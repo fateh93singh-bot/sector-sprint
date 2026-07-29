@@ -1,0 +1,44 @@
+# Sector Sprint
+
+An original, mobile-friendly browser endless runner set in a colourful,
+fictional Chandigarh-inspired city.
+
+Run through changing sectors, collect coins, switch between three lanes, and
+jump over police nakas while a comic police character gives chase.
+
+## Play locally
+
+No installation or build step is required. Open `index.html` in a browser, or
+serve the directory with any static web server:
+
+```sh
+python -m http.server 8080
+```
+
+Then open `http://localhost:8080`.
+
+## Controls
+
+- Left/Right arrows or A/D: switch lanes
+- Up arrow, W, or Space: jump
+- Mobile: swipe or use the on-screen controls
+
+## Features in version 0.1
+
+- Responsive HTML5 Canvas gameplay
+- Keyboard, swipe, and touch controls
+- Increasing speed and difficulty
+- Police chase and jumpable naka barricades
+- Five changing Chandigarh-inspired areas
+- Coins, distance, and persistent best score
+- Generated sound effects with mute control
+- No external packages or copyrighted game assets
+
+## Deployment
+
+The project is a static site and can be hosted on GitHub Pages, Cloudflare
+Pages, Netlify, Vercel, or any normal web server.
+
+## License
+
+MIT
