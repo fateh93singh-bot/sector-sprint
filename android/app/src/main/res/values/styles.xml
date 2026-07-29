@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.SectorSprint" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">@color/game_background</item>
+        <item name="android:colorAccent">#FF8A35</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

@@ -6,16 +6,22 @@ fictional Chandigarh-inspired city.
 Run through changing sectors, collect coins, switch between three lanes, and
 jump over police nakas while a comic police character gives chase.
 
-## Play locally
+## Play on the web
 
-No installation or build step is required. Open `index.html` in a browser, or
-serve the directory with any static web server:
+No installation or build step is required. Open `docs/index.html` in a browser,
+or serve the repository with any static web server:
 
 ```sh
 python -m http.server 8080
 ```
 
-Then open `http://localhost:8080`.
+Then open `http://localhost:8080/docs/`.
+
+## Run as an Android app
+
+Open the `android` folder in Android Studio and press **Run**. The native app
+packages the same files from `docs`, works offline, and is locked to landscape.
+See [`android/README.md`](android/README.md) for APK instructions.
 
 ## Controls
 
@@ -36,7 +42,7 @@ Then open `http://localhost:8080`.
 
 ## Deployment
 
-The project is a static site and can be hosted on GitHub Pages, Cloudflare
+The `docs` directory is a static site and can be hosted on GitHub Pages, Cloudflare
 Pages, Netlify, Vercel, or any normal web server.
 
 ## License
