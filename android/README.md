@@ -14,6 +14,18 @@ an internet connection.
 The app is locked to landscape orientation. The package ID is
 `com.fateh.sectorsprint`, and the first release is version `0.1.0`.
 
+## Build a test APK
+
+From the `android` directory on Windows:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+The APK is created at `app/build/outputs/apk/debug/app-debug.apk`. This debug
+APK is suitable for testing directly on an Android phone, but not for publishing
+to Google Play.
+
 ## Make a release APK
 
 In Android Studio, choose **Build → Generate Signed Bundle / APK**, select APK,
