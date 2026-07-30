@@ -23,6 +23,32 @@ Open the `android` folder in Android Studio and press **Run**. The native app
 packages the same files from `docs`, works offline, and is locked to landscape.
 See [`android/README.md`](android/README.md) for APK instructions.
 
+## Run as an iOS app
+
+The `ios` folder is a Capacitor iOS project powered by the same game files in
+`docs`. On a Mac with Xcode 26 or newer:
+
+```sh
+pnpm install
+pnpm sync:ios
+pnpm open:ios
+```
+
+Choose an iPhone simulator or connected device in Xcode and press **Run**.
+
+## Cross-platform update rule
+
+All gameplay, interface, and art changes belong in `docs`. Android packages that
+folder directly. After every change, run:
+
+```sh
+pnpm sync:stores
+pnpm check:sync
+```
+
+This copies the same version into the Xcode project and verifies that the web,
+Android, and iOS game assets are aligned.
+
 ## Controls
 
 - Left/Right arrows or A/D: switch lanes

@@ -1,0 +1,9 @@
+{
+  "appId": "com.fateh.sectorsprint",
+  "appName": "Sector Sprint",
+  "webDir": "docs",
+  "ios": {
+    "contentInset": "never",
+    "preferredContentMode": "mobile"
+  }
+}

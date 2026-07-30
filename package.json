@@ -1,0 +1,20 @@
+{
+  "name": "sector-sprint",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "description": "A Chandigarh-inspired endless runner for web, Android, and iOS.",
+  "scripts": {
+    "sync:ios": "cap sync ios",
+    "sync:stores": "cap sync ios",
+    "check:sync": "node scripts/check-platform-sync.mjs",
+    "open:ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}
