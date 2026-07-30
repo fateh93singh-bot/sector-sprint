@@ -165,7 +165,7 @@
     speed = Math.min(650, 310 + distance * .095);
     distance += speed * dt * .055;
     stripeOffset = (stripeOffset + speed * dt) % 110;
-    sectorIndex = Math.floor(distance / 450) % SECTORS.length;
+    sectorIndex = Math.floor(Math.max(0, distance) / 450) % SECTORS.length;
 
     player.x += (player.targetX - player.x) * Math.min(1, dt * 14);
     player.velocityY += 1900 * dt;
@@ -487,7 +487,8 @@
   }
 
   function loop(now) {
-    const dt = Math.min(.034, (now - lastTime) / 1000 || 0);
+    const elapsed = (now - lastTime) / 1000;
+    const dt = Math.max(0, Math.min(.034, Number.isFinite(elapsed) ? elapsed : 0));
     lastTime = now;
     update(dt);
     draw();
