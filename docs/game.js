@@ -1,690 +1,4118 @@
-(() => {
-  "use strict";
+(()=>{var I2=0,n1=1,L2=2;var En=1,D2=2,os=3,zi=0,Ge=1,bi=2,Ei=0,vn=1,s1=2,r1=3,a1=4,U2=5;var tn=100,N2=101,F2=102,O2=103,B2=104,z2=200,V2=201,k2=202,H2=203,kr=204,Hr=205,G2=206,W2=207,X2=208,q2=209,Y2=210,Z2=211,J2=212,$2=213,K2=214,Gr=0,Wr=1,Xr=2,Mn=3,qr=4,Yr=5,Zr=6,Jr=7,o1=0,Q2=1,j2=2,ui=0,d1=1,l1=2,c1=3,er=4,h1=5,p1=6,u1=7;var f1=300,ln=301,Tn=302,Sa=303,ba=304,ir=306,$r=1e3,wi=1001,Kr=1002,Ce=1003,td=1004;var nr=1005;var Pe=1006,Ea=1007;var cn=1008;var qe=1009,m1=1010,y1=1011,ds=1012,Ta=1013,fi=1014,ri=1015,Ti=1016,Aa=1017,Ca=1018,ls=1020,g1=35902,_1=35899,x1=1021,w1=1022,ai=1023,vi=1026,hn=1027,Ra=1028,Pa=1029,pn=1030,Ia=1031;var La=1033,sr=33776,rr=33777,ar=33778,or=33779,Da=35840,Ua=35841,Na=35842,Fa=35843,Oa=36196,Ba=37492,za=37496,Va=37488,ka=37489,dr=37490,Ha=37491,Ga=37808,Wa=37809,Xa=37810,qa=37811,Ya=37812,Za=37813,Ja=37814,$a=37815,Ka=37816,Qa=37817,ja=37818,to=37819,eo=37820,io=37821,no=36492,so=36494,ro=36495,ao=36283,oo=36284,lr=36285,lo=36286;var As=2300,Qr=2301,Vr=2302,Zo=2303,Jo=2400,$o=2401,Ko=2402;var ed=3200;var co=0,id=1,Wi="",Ne="srgb",Cs="srgb-linear",Rs="linear",$t="srgb";var xn=7680;var Qo=519,nd=512,sd=513,rd=514,ho=515,ad=516,od=517,po=518,dd=519,jr=35044;var v1="300 es",pi=2e3,Kn=2001;function fl(n){for(let t=n.length-1;t>=0;--t)if(n[t]>=65535)return!0;return!1}function ml(n){return ArrayBuffer.isView(n)&&!(n instanceof DataView)}function Ps(n){return document.createElementNS("http://www.w3.org/1999/xhtml",n)}function ld(){let n=Ps("canvas");return n.style.display="block",n}var a2={},Qn=null;function Is(...n){let t="THREE."+n.shift();Qn?Qn("log",t,...n):console.log(t,...n)}function cd(n){let t=n[0];if(typeof t=="string"&&t.startsWith("TSL:")){let e=n[1];e&&e.isStackTrace?n[0]+=" "+e.getLocation():n[1]='Stack trace not available. Enable "THREE.Node.captureStackTrace" to capture stack traces.'}return n}function Et(...n){n=cd(n);let t="THREE."+n.shift();if(Qn)Qn("warn",t,...n);else{let e=n[0];e&&e.isStackTrace?console.warn(e.getError(t)):console.warn(t,...n)}}function Ct(...n){n=cd(n);let t="THREE."+n.shift();if(Qn)Qn("error",t,...n);else{let e=n[0];e&&e.isStackTrace?console.error(e.getError(t)):console.error(t,...n)}}function wn(...n){let t=n.join(" ");t in a2||(a2[t]=!0,Et(...n))}function hd(n,t,e){return new Promise(function(i,s){function r(){switch(n.clientWaitSync(t,n.SYNC_FLUSH_COMMANDS_BIT,0)){case n.WAIT_FAILED:s();break;case n.TIMEOUT_EXPIRED:setTimeout(r,e);break;default:i()}}setTimeout(r,e)})}var pd={[Gr]:Wr,[Xr]:Zr,[qr]:Jr,[Mn]:Yr,[Wr]:Gr,[Zr]:Xr,[Jr]:qr,[Yr]:Mn},Mi=class{addEventListener(t,e){this._listeners===void 0&&(this._listeners={});let i=this._listeners;i[t]===void 0&&(i[t]=[]),i[t].indexOf(e)===-1&&i[t].push(e)}hasEventListener(t,e){let i=this._listeners;return i===void 0?!1:i[t]!==void 0&&i[t].indexOf(e)!==-1}removeEventListener(t,e){let i=this._listeners;if(i===void 0)return;let s=i[t];if(s!==void 0){let r=s.indexOf(e);r!==-1&&s.splice(r,1)}}dispatchEvent(t){let e=this._listeners;if(e===void 0)return;let i=e[t.type];if(i!==void 0){t.target=this;let s=i.slice(0);for(let r=0,a=s.length;r<a;r++)s[r].call(this,t);t.target=null}}},De=["00","01","02","03","04","05","06","07","08","09","0a","0b","0c","0d","0e","0f","10","11","12","13","14","15","16","17","18","19","1a","1b","1c","1d","1e","1f","20","21","22","23","24","25","26","27","28","29","2a","2b","2c","2d","2e","2f","30","31","32","33","34","35","36","37","38","39","3a","3b","3c","3d","3e","3f","40","41","42","43","44","45","46","47","48","49","4a","4b","4c","4d","4e","4f","50","51","52","53","54","55","56","57","58","59","5a","5b","5c","5d","5e","5f","60","61","62","63","64","65","66","67","68","69","6a","6b","6c","6d","6e","6f","70","71","72","73","74","75","76","77","78","79","7a","7b","7c","7d","7e","7f","80","81","82","83","84","85","86","87","88","89","8a","8b","8c","8d","8e","8f","90","91","92","93","94","95","96","97","98","99","9a","9b","9c","9d","9e","9f","a0","a1","a2","a3","a4","a5","a6","a7","a8","a9","aa","ab","ac","ad","ae","af","b0","b1","b2","b3","b4","b5","b6","b7","b8","b9","ba","bb","bc","bd","be","bf","c0","c1","c2","c3","c4","c5","c6","c7","c8","c9","ca","cb","cc","cd","ce","cf","d0","d1","d2","d3","d4","d5","d6","d7","d8","d9","da","db","dc","dd","de","df","e0","e1","e2","e3","e4","e5","e6","e7","e8","e9","ea","eb","ec","ed","ee","ef","f0","f1","f2","f3","f4","f5","f6","f7","f8","f9","fa","fb","fc","fd","fe","ff"],o2=1234567,Es=Math.PI/180,jn=180/Math.PI;function Oi(){let n=Math.random()*4294967295|0,t=Math.random()*4294967295|0,e=Math.random()*4294967295|0,i=Math.random()*4294967295|0;return(De[n&255]+De[n>>8&255]+De[n>>16&255]+De[n>>24&255]+"-"+De[t&255]+De[t>>8&255]+"-"+De[t>>16&15|64]+De[t>>24&255]+"-"+De[e&63|128]+De[e>>8&255]+"-"+De[e>>16&255]+De[e>>24&255]+De[i&255]+De[i>>8&255]+De[i>>16&255]+De[i>>24&255]).toLowerCase()}function zt(n,t,e){return Math.max(t,Math.min(e,n))}function M1(n,t){return(n%t+t)%t}function yl(n,t,e,i,s){return i+(n-t)*(s-i)/(e-t)}function gl(n,t,e){return n!==t?(e-n)/(t-n):0}function Ts(n,t,e){return(1-e)*n+e*t}function _l(n,t,e,i){return Ts(n,t,1-Math.exp(-e*i))}function xl(n,t=1){return t-Math.abs(M1(n,t*2)-t)}function wl(n,t,e){return n<=t?0:n>=e?1:(n=(n-t)/(e-t),n*n*(3-2*n))}function vl(n,t,e){return n<=t?0:n>=e?1:(n=(n-t)/(e-t),n*n*n*(n*(n*6-15)+10))}function Ml(n,t){return n+Math.floor(Math.random()*(t-n+1))}function Sl(n,t){return n+Math.random()*(t-n)}function bl(n){return n*(.5-Math.random())}function El(n){n!==void 0&&(o2=n);let t=o2+=1831565813;return t=Math.imul(t^t>>>15,t|1),t^=t+Math.imul(t^t>>>7,t|61),((t^t>>>14)>>>0)/4294967296}function Tl(n){return n*Es}function Al(n){return n*jn}function Cl(n){return(n&n-1)===0&&n!==0}function Rl(n){return Math.pow(2,Math.ceil(Math.log(n)/Math.LN2))}function Pl(n){return Math.pow(2,Math.floor(Math.log(n)/Math.LN2))}function Il(n,t,e,i,s){let r=Math.cos,a=Math.sin,o=r(e/2),d=a(e/2),l=r((t+i)/2),h=a((t+i)/2),u=r((t-i)/2),c=a((t-i)/2),m=r((i-t)/2),_=a((i-t)/2);switch(s){case"XYX":n.set(o*h,d*u,d*c,o*l);break;case"YZY":n.set(d*c,o*h,d*u,o*l);break;case"ZXZ":n.set(d*u,d*c,o*h,o*l);break;case"XZX":n.set(o*h,d*_,d*m,o*l);break;case"YXY":n.set(d*m,o*h,d*_,o*l);break;case"ZYZ":n.set(d*_,d*m,o*h,o*l);break;default:Et("MathUtils: .setQuaternionFromProperEuler() encountered an unknown order: "+s)}}function hi(n,t){switch(t.constructor){case Float32Array:return n;case Uint32Array:return n/4294967295;case Uint16Array:return n/65535;case Uint8Array:return n/255;case Int32Array:return Math.max(n/2147483647,-1);case Int16Array:return Math.max(n/32767,-1);case Int8Array:return Math.max(n/127,-1);default:throw new Error("THREE.MathUtils: Invalid component type.")}}function Qt(n,t){switch(t.constructor){case Float32Array:return n;case Uint32Array:return Math.round(n*4294967295);case Uint16Array:return Math.round(n*65535);case Uint8Array:return Math.round(n*255);case Int32Array:return Math.round(n*2147483647);case Int16Array:return Math.round(n*32767);case Int8Array:return Math.round(n*127);default:throw new Error("THREE.MathUtils: Invalid component type.")}}var S1={DEG2RAD:Es,RAD2DEG:jn,generateUUID:Oi,clamp:zt,euclideanModulo:M1,mapLinear:yl,inverseLerp:gl,lerp:Ts,damp:_l,pingpong:xl,smoothstep:wl,smootherstep:vl,randInt:Ml,randFloat:Sl,randFloatSpread:bl,seededRandom:El,degToRad:Tl,radToDeg:Al,isPowerOfTwo:Cl,ceilPowerOfTwo:Rl,floorPowerOfTwo:Pl,setQuaternionFromProperEuler:Il,normalize:Qt,denormalize:hi},C1=class C1{constructor(t=0,e=0){this.x=t,this.y=e}get width(){return this.x}set width(t){this.x=t}get height(){return this.y}set height(t){this.y=t}set(t,e){return this.x=t,this.y=e,this}setScalar(t){return this.x=t,this.y=t,this}setX(t){return this.x=t,this}setY(t){return this.y=t,this}setComponent(t,e){switch(t){case 0:this.x=e;break;case 1:this.y=e;break;default:throw new Error("THREE.Vector2: index is out of range: "+t)}return this}getComponent(t){switch(t){case 0:return this.x;case 1:return this.y;default:throw new Error("THREE.Vector2: index is out of range: "+t)}}clone(){return new this.constructor(this.x,this.y)}copy(t){return this.x=t.x,this.y=t.y,this}add(t){return this.x+=t.x,this.y+=t.y,this}addScalar(t){return this.x+=t,this.y+=t,this}addVectors(t,e){return this.x=t.x+e.x,this.y=t.y+e.y,this}addScaledVector(t,e){return this.x+=t.x*e,this.y+=t.y*e,this}sub(t){return this.x-=t.x,this.y-=t.y,this}subScalar(t){return this.x-=t,this.y-=t,this}subVectors(t,e){return this.x=t.x-e.x,this.y=t.y-e.y,this}multiply(t){return this.x*=t.x,this.y*=t.y,this}multiplyScalar(t){return this.x*=t,this.y*=t,this}divide(t){return this.x/=t.x,this.y/=t.y,this}divideScalar(t){return this.multiplyScalar(1/t)}applyMatrix3(t){let e=this.x,i=this.y,s=t.elements;return this.x=s[0]*e+s[3]*i+s[6],this.y=s[1]*e+s[4]*i+s[7],this}min(t){return this.x=Math.min(this.x,t.x),this.y=Math.min(this.y,t.y),this}max(t){return this.x=Math.max(this.x,t.x),this.y=Math.max(this.y,t.y),this}clamp(t,e){return this.x=zt(this.x,t.x,e.x),this.y=zt(this.y,t.y,e.y),this}clampScalar(t,e){return this.x=zt(this.x,t,e),this.y=zt(this.y,t,e),this}clampLength(t,e){let i=this.length();return this.divideScalar(i||1).multiplyScalar(zt(i,t,e))}floor(){return this.x=Math.floor(this.x),this.y=Math.floor(this.y),this}ceil(){return this.x=Math.ceil(this.x),this.y=Math.ceil(this.y),this}round(){return this.x=Math.round(this.x),this.y=Math.round(this.y),this}roundToZero(){return this.x=Math.trunc(this.x),this.y=Math.trunc(this.y),this}negate(){return this.x=-this.x,this.y=-this.y,this}dot(t){return this.x*t.x+this.y*t.y}cross(t){return this.x*t.y-this.y*t.x}lengthSq(){return this.x*this.x+this.y*this.y}length(){return Math.sqrt(this.x*this.x+this.y*this.y)}manhattanLength(){return Math.abs(this.x)+Math.abs(this.y)}normalize(){return this.divideScalar(this.length()||1)}angle(){return Math.atan2(-this.y,-this.x)+Math.PI}angleTo(t){let e=Math.sqrt(this.lengthSq()*t.lengthSq());if(e===0)return Math.PI/2;let i=this.dot(t)/e;return Math.acos(zt(i,-1,1))}distanceTo(t){return Math.sqrt(this.distanceToSquared(t))}distanceToSquared(t){let e=this.x-t.x,i=this.y-t.y;return e*e+i*i}manhattanDistanceTo(t){return Math.abs(this.x-t.x)+Math.abs(this.y-t.y)}setLength(t){return this.normalize().multiplyScalar(t)}lerp(t,e){return this.x+=(t.x-this.x)*e,this.y+=(t.y-this.y)*e,this}lerpVectors(t,e,i){return this.x=t.x+(e.x-t.x)*i,this.y=t.y+(e.y-t.y)*i,this}equals(t){return t.x===this.x&&t.y===this.y}fromArray(t,e=0){return this.x=t[e],this.y=t[e+1],this}toArray(t=[],e=0){return t[e]=this.x,t[e+1]=this.y,t}fromBufferAttribute(t,e){return this.x=t.getX(e),this.y=t.getY(e),this}rotateAround(t,e){let i=Math.cos(e),s=Math.sin(e),r=this.x-t.x,a=this.y-t.y;return this.x=r*i-a*s+t.x,this.y=r*s+a*i+t.y,this}random(){return this.x=Math.random(),this.y=Math.random(),this}*[Symbol.iterator](){yield this.x,yield this.y}};C1.prototype.isVector2=!0;var Rt=C1,Xe=class{constructor(t=0,e=0,i=0,s=1){this.isQuaternion=!0,this._x=t,this._y=e,this._z=i,this._w=s}static slerpFlat(t,e,i,s,r,a,o){let d=i[s+0],l=i[s+1],h=i[s+2],u=i[s+3],c=r[a+0],m=r[a+1],_=r[a+2],v=r[a+3];if(u!==v||d!==c||l!==m||h!==_){let f=d*c+l*m+h*_+u*v;f<0&&(c=-c,m=-m,_=-_,v=-v,f=-f);let p=1-o;if(f<.9995){let M=Math.acos(f),A=Math.sin(M);p=Math.sin(p*M)/A,o=Math.sin(o*M)/A,d=d*p+c*o,l=l*p+m*o,h=h*p+_*o,u=u*p+v*o}else{d=d*p+c*o,l=l*p+m*o,h=h*p+_*o,u=u*p+v*o;let M=1/Math.sqrt(d*d+l*l+h*h+u*u);d*=M,l*=M,h*=M,u*=M}}t[e]=d,t[e+1]=l,t[e+2]=h,t[e+3]=u}static multiplyQuaternionsFlat(t,e,i,s,r,a){let o=i[s],d=i[s+1],l=i[s+2],h=i[s+3],u=r[a],c=r[a+1],m=r[a+2],_=r[a+3];return t[e]=o*_+h*u+d*m-l*c,t[e+1]=d*_+h*c+l*u-o*m,t[e+2]=l*_+h*m+o*c-d*u,t[e+3]=h*_-o*u-d*c-l*m,t}get x(){return this._x}set x(t){this._x=t,this._onChangeCallback()}get y(){return this._y}set y(t){this._y=t,this._onChangeCallback()}get z(){return this._z}set z(t){this._z=t,this._onChangeCallback()}get w(){return this._w}set w(t){this._w=t,this._onChangeCallback()}set(t,e,i,s){return this._x=t,this._y=e,this._z=i,this._w=s,this._onChangeCallback(),this}clone(){return new this.constructor(this._x,this._y,this._z,this._w)}copy(t){return this._x=t.x,this._y=t.y,this._z=t.z,this._w=t.w,this._onChangeCallback(),this}setFromEuler(t,e=!0){let i=t._x,s=t._y,r=t._z,a=t._order,o=Math.cos,d=Math.sin,l=o(i/2),h=o(s/2),u=o(r/2),c=d(i/2),m=d(s/2),_=d(r/2);switch(a){case"XYZ":this._x=c*h*u+l*m*_,this._y=l*m*u-c*h*_,this._z=l*h*_+c*m*u,this._w=l*h*u-c*m*_;break;case"YXZ":this._x=c*h*u+l*m*_,this._y=l*m*u-c*h*_,this._z=l*h*_-c*m*u,this._w=l*h*u+c*m*_;break;case"ZXY":this._x=c*h*u-l*m*_,this._y=l*m*u+c*h*_,this._z=l*h*_+c*m*u,this._w=l*h*u-c*m*_;break;case"ZYX":this._x=c*h*u-l*m*_,this._y=l*m*u+c*h*_,this._z=l*h*_-c*m*u,this._w=l*h*u+c*m*_;break;case"YZX":this._x=c*h*u+l*m*_,this._y=l*m*u+c*h*_,this._z=l*h*_-c*m*u,this._w=l*h*u-c*m*_;break;case"XZY":this._x=c*h*u-l*m*_,this._y=l*m*u-c*h*_,this._z=l*h*_+c*m*u,this._w=l*h*u+c*m*_;break;default:Et("Quaternion: .setFromEuler() encountered an unknown order: "+a)}return e===!0&&this._onChangeCallback(),this}setFromAxisAngle(t,e){let i=e/2,s=Math.sin(i);return this._x=t.x*s,this._y=t.y*s,this._z=t.z*s,this._w=Math.cos(i),this._onChangeCallback(),this}setFromRotationMatrix(t){let e=t.elements,i=e[0],s=e[4],r=e[8],a=e[1],o=e[5],d=e[9],l=e[2],h=e[6],u=e[10],c=i+o+u;if(c>0){let m=.5/Math.sqrt(c+1);this._w=.25/m,this._x=(h-d)*m,this._y=(r-l)*m,this._z=(a-s)*m}else if(i>o&&i>u){let m=2*Math.sqrt(1+i-o-u);this._w=(h-d)/m,this._x=.25*m,this._y=(s+a)/m,this._z=(r+l)/m}else if(o>u){let m=2*Math.sqrt(1+o-i-u);this._w=(r-l)/m,this._x=(s+a)/m,this._y=.25*m,this._z=(d+h)/m}else{let m=2*Math.sqrt(1+u-i-o);this._w=(a-s)/m,this._x=(r+l)/m,this._y=(d+h)/m,this._z=.25*m}return this._onChangeCallback(),this}setFromUnitVectors(t,e){let i=t.dot(e)+1;return i<1e-8?(i=0,Math.abs(t.x)>Math.abs(t.z)?(this._x=-t.y,this._y=t.x,this._z=0,this._w=i):(this._x=0,this._y=-t.z,this._z=t.y,this._w=i)):(this._x=t.y*e.z-t.z*e.y,this._y=t.z*e.x-t.x*e.z,this._z=t.x*e.y-t.y*e.x,this._w=i),this.normalize()}angleTo(t){return 2*Math.acos(Math.abs(zt(this.dot(t),-1,1)))}rotateTowards(t,e){let i=this.angleTo(t);if(i===0)return this;let s=Math.min(1,e/i);return this.slerp(t,s),this}identity(){return this.set(0,0,0,1)}invert(){return this.conjugate()}conjugate(){return this._x*=-1,this._y*=-1,this._z*=-1,this._onChangeCallback(),this}dot(t){return this._x*t._x+this._y*t._y+this._z*t._z+this._w*t._w}lengthSq(){return this._x*this._x+this._y*this._y+this._z*this._z+this._w*this._w}length(){return Math.sqrt(this._x*this._x+this._y*this._y+this._z*this._z+this._w*this._w)}normalize(){let t=this.length();return t===0?(this._x=0,this._y=0,this._z=0,this._w=1):(t=1/t,this._x=this._x*t,this._y=this._y*t,this._z=this._z*t,this._w=this._w*t),this._onChangeCallback(),this}multiply(t){return this.multiplyQuaternions(this,t)}premultiply(t){return this.multiplyQuaternions(t,this)}multiplyQuaternions(t,e){let i=t._x,s=t._y,r=t._z,a=t._w,o=e._x,d=e._y,l=e._z,h=e._w;return this._x=i*h+a*o+s*l-r*d,this._y=s*h+a*d+r*o-i*l,this._z=r*h+a*l+i*d-s*o,this._w=a*h-i*o-s*d-r*l,this._onChangeCallback(),this}slerp(t,e){let i=t._x,s=t._y,r=t._z,a=t._w,o=this.dot(t);o<0&&(i=-i,s=-s,r=-r,a=-a,o=-o);let d=1-e;if(o<.9995){let l=Math.acos(o),h=Math.sin(l);d=Math.sin(d*l)/h,e=Math.sin(e*l)/h,this._x=this._x*d+i*e,this._y=this._y*d+s*e,this._z=this._z*d+r*e,this._w=this._w*d+a*e,this._onChangeCallback()}else this._x=this._x*d+i*e,this._y=this._y*d+s*e,this._z=this._z*d+r*e,this._w=this._w*d+a*e,this.normalize();return this}slerpQuaternions(t,e,i){return this.copy(t).slerp(e,i)}random(){let t=2*Math.PI*Math.random(),e=2*Math.PI*Math.random(),i=Math.random(),s=Math.sqrt(1-i),r=Math.sqrt(i);return this.set(s*Math.sin(t),s*Math.cos(t),r*Math.sin(e),r*Math.cos(e))}equals(t){return t._x===this._x&&t._y===this._y&&t._z===this._z&&t._w===this._w}fromArray(t,e=0){return this._x=t[e],this._y=t[e+1],this._z=t[e+2],this._w=t[e+3],this._onChangeCallback(),this}toArray(t=[],e=0){return t[e]=this._x,t[e+1]=this._y,t[e+2]=this._z,t[e+3]=this._w,t}fromBufferAttribute(t,e){return this._x=t.getX(e),this._y=t.getY(e),this._z=t.getZ(e),this._w=t.getW(e),this._onChangeCallback(),this}toJSON(){return this.toArray()}_onChange(t){return this._onChangeCallback=t,this}_onChangeCallback(){}*[Symbol.iterator](){yield this._x,yield this._y,yield this._z,yield this._w}},R1=class R1{constructor(t=0,e=0,i=0){this.x=t,this.y=e,this.z=i}set(t,e,i){return i===void 0&&(i=this.z),this.x=t,this.y=e,this.z=i,this}setScalar(t){return this.x=t,this.y=t,this.z=t,this}setX(t){return this.x=t,this}setY(t){return this.y=t,this}setZ(t){return this.z=t,this}setComponent(t,e){switch(t){case 0:this.x=e;break;case 1:this.y=e;break;case 2:this.z=e;break;default:throw new Error("THREE.Vector3: index is out of range: "+t)}return this}getComponent(t){switch(t){case 0:return this.x;case 1:return this.y;case 2:return this.z;default:throw new Error("THREE.Vector3: index is out of range: "+t)}}clone(){return new this.constructor(this.x,this.y,this.z)}copy(t){return this.x=t.x,this.y=t.y,this.z=t.z,this}add(t){return this.x+=t.x,this.y+=t.y,this.z+=t.z,this}addScalar(t){return this.x+=t,this.y+=t,this.z+=t,this}addVectors(t,e){return this.x=t.x+e.x,this.y=t.y+e.y,this.z=t.z+e.z,this}addScaledVector(t,e){return this.x+=t.x*e,this.y+=t.y*e,this.z+=t.z*e,this}sub(t){return this.x-=t.x,this.y-=t.y,this.z-=t.z,this}subScalar(t){return this.x-=t,this.y-=t,this.z-=t,this}subVectors(t,e){return this.x=t.x-e.x,this.y=t.y-e.y,this.z=t.z-e.z,this}multiply(t){return this.x*=t.x,this.y*=t.y,this.z*=t.z,this}multiplyScalar(t){return this.x*=t,this.y*=t,this.z*=t,this}multiplyVectors(t,e){return this.x=t.x*e.x,this.y=t.y*e.y,this.z=t.z*e.z,this}applyEuler(t){return this.applyQuaternion(d2.setFromEuler(t))}applyAxisAngle(t,e){return this.applyQuaternion(d2.setFromAxisAngle(t,e))}applyMatrix3(t){let e=this.x,i=this.y,s=this.z,r=t.elements;return this.x=r[0]*e+r[3]*i+r[6]*s,this.y=r[1]*e+r[4]*i+r[7]*s,this.z=r[2]*e+r[5]*i+r[8]*s,this}applyNormalMatrix(t){return this.applyMatrix3(t).normalize()}applyMatrix4(t){let e=this.x,i=this.y,s=this.z,r=t.elements,a=1/(r[3]*e+r[7]*i+r[11]*s+r[15]);return this.x=(r[0]*e+r[4]*i+r[8]*s+r[12])*a,this.y=(r[1]*e+r[5]*i+r[9]*s+r[13])*a,this.z=(r[2]*e+r[6]*i+r[10]*s+r[14])*a,this}applyQuaternion(t){let e=this.x,i=this.y,s=this.z,r=t.x,a=t.y,o=t.z,d=t.w,l=2*(a*s-o*i),h=2*(o*e-r*s),u=2*(r*i-a*e);return this.x=e+d*l+a*u-o*h,this.y=i+d*h+o*l-r*u,this.z=s+d*u+r*h-a*l,this}project(t){return this.applyMatrix4(t.matrixWorldInverse).applyMatrix4(t.projectionMatrix)}unproject(t){return this.applyMatrix4(t.projectionMatrixInverse).applyMatrix4(t.matrixWorld)}transformDirection(t){let e=this.x,i=this.y,s=this.z,r=t.elements;return this.x=r[0]*e+r[4]*i+r[8]*s,this.y=r[1]*e+r[5]*i+r[9]*s,this.z=r[2]*e+r[6]*i+r[10]*s,this.normalize()}divide(t){return this.x/=t.x,this.y/=t.y,this.z/=t.z,this}divideScalar(t){return this.multiplyScalar(1/t)}min(t){return this.x=Math.min(this.x,t.x),this.y=Math.min(this.y,t.y),this.z=Math.min(this.z,t.z),this}max(t){return this.x=Math.max(this.x,t.x),this.y=Math.max(this.y,t.y),this.z=Math.max(this.z,t.z),this}clamp(t,e){return this.x=zt(this.x,t.x,e.x),this.y=zt(this.y,t.y,e.y),this.z=zt(this.z,t.z,e.z),this}clampScalar(t,e){return this.x=zt(this.x,t,e),this.y=zt(this.y,t,e),this.z=zt(this.z,t,e),this}clampLength(t,e){let i=this.length();return this.divideScalar(i||1).multiplyScalar(zt(i,t,e))}floor(){return this.x=Math.floor(this.x),this.y=Math.floor(this.y),this.z=Math.floor(this.z),this}ceil(){return this.x=Math.ceil(this.x),this.y=Math.ceil(this.y),this.z=Math.ceil(this.z),this}round(){return this.x=Math.round(this.x),this.y=Math.round(this.y),this.z=Math.round(this.z),this}roundToZero(){return this.x=Math.trunc(this.x),this.y=Math.trunc(this.y),this.z=Math.trunc(this.z),this}negate(){return this.x=-this.x,this.y=-this.y,this.z=-this.z,this}dot(t){return this.x*t.x+this.y*t.y+this.z*t.z}lengthSq(){return this.x*this.x+this.y*this.y+this.z*this.z}length(){return Math.sqrt(this.x*this.x+this.y*this.y+this.z*this.z)}manhattanLength(){return Math.abs(this.x)+Math.abs(this.y)+Math.abs(this.z)}normalize(){return this.divideScalar(this.length()||1)}setLength(t){return this.normalize().multiplyScalar(t)}lerp(t,e){return this.x+=(t.x-this.x)*e,this.y+=(t.y-this.y)*e,this.z+=(t.z-this.z)*e,this}lerpVectors(t,e,i){return this.x=t.x+(e.x-t.x)*i,this.y=t.y+(e.y-t.y)*i,this.z=t.z+(e.z-t.z)*i,this}cross(t){return this.crossVectors(this,t)}crossVectors(t,e){let i=t.x,s=t.y,r=t.z,a=e.x,o=e.y,d=e.z;return this.x=s*d-r*o,this.y=r*a-i*d,this.z=i*o-s*a,this}projectOnVector(t){let e=t.lengthSq();if(e===0)return this.set(0,0,0);let i=t.dot(this)/e;return this.copy(t).multiplyScalar(i)}projectOnPlane(t){return Eo.copy(this).projectOnVector(t),this.sub(Eo)}reflect(t){return this.sub(Eo.copy(t).multiplyScalar(2*this.dot(t)))}angleTo(t){let e=Math.sqrt(this.lengthSq()*t.lengthSq());if(e===0)return Math.PI/2;let i=this.dot(t)/e;return Math.acos(zt(i,-1,1))}distanceTo(t){return Math.sqrt(this.distanceToSquared(t))}distanceToSquared(t){let e=this.x-t.x,i=this.y-t.y,s=this.z-t.z;return e*e+i*i+s*s}manhattanDistanceTo(t){return Math.abs(this.x-t.x)+Math.abs(this.y-t.y)+Math.abs(this.z-t.z)}setFromSpherical(t){return this.setFromSphericalCoords(t.radius,t.phi,t.theta)}setFromSphericalCoords(t,e,i){let s=Math.sin(e)*t;return this.x=s*Math.sin(i),this.y=Math.cos(e)*t,this.z=s*Math.cos(i),this}setFromCylindrical(t){return this.setFromCylindricalCoords(t.radius,t.theta,t.y)}setFromCylindricalCoords(t,e,i){return this.x=t*Math.sin(e),this.y=i,this.z=t*Math.cos(e),this}setFromMatrixPosition(t){let e=t.elements;return this.x=e[12],this.y=e[13],this.z=e[14],this}setFromMatrixScale(t){let e=this.setFromMatrixColumn(t,0).length(),i=this.setFromMatrixColumn(t,1).length(),s=this.setFromMatrixColumn(t,2).length();return this.x=e,this.y=i,this.z=s,this}setFromMatrixColumn(t,e){return this.fromArray(t.elements,e*4)}setFromMatrix3Column(t,e){return this.fromArray(t.elements,e*3)}setFromEuler(t){return this.x=t._x,this.y=t._y,this.z=t._z,this}setFromColor(t){return this.x=t.r,this.y=t.g,this.z=t.b,this}equals(t){return t.x===this.x&&t.y===this.y&&t.z===this.z}fromArray(t,e=0){return this.x=t[e],this.y=t[e+1],this.z=t[e+2],this}toArray(t=[],e=0){return t[e]=this.x,t[e+1]=this.y,t[e+2]=this.z,t}fromBufferAttribute(t,e){return this.x=t.getX(e),this.y=t.getY(e),this.z=t.getZ(e),this}random(){return this.x=Math.random(),this.y=Math.random(),this.z=Math.random(),this}randomDirection(){let t=Math.random()*Math.PI*2,e=Math.random()*2-1,i=Math.sqrt(1-e*e);return this.x=i*Math.cos(t),this.y=e,this.z=i*Math.sin(t),this}*[Symbol.iterator](){yield this.x,yield this.y,yield this.z}};R1.prototype.isVector3=!0;var I=R1,Eo=new I,d2=new Xe,P1=class P1{constructor(t,e,i,s,r,a,o,d,l){this.elements=[1,0,0,0,1,0,0,0,1],t!==void 0&&this.set(t,e,i,s,r,a,o,d,l)}set(t,e,i,s,r,a,o,d,l){let h=this.elements;return h[0]=t,h[1]=s,h[2]=o,h[3]=e,h[4]=r,h[5]=d,h[6]=i,h[7]=a,h[8]=l,this}identity(){return this.set(1,0,0,0,1,0,0,0,1),this}copy(t){let e=this.elements,i=t.elements;return e[0]=i[0],e[1]=i[1],e[2]=i[2],e[3]=i[3],e[4]=i[4],e[5]=i[5],e[6]=i[6],e[7]=i[7],e[8]=i[8],this}extractBasis(t,e,i){return t.setFromMatrix3Column(this,0),e.setFromMatrix3Column(this,1),i.setFromMatrix3Column(this,2),this}setFromMatrix4(t){let e=t.elements;return this.set(e[0],e[4],e[8],e[1],e[5],e[9],e[2],e[6],e[10]),this}multiply(t){return this.multiplyMatrices(this,t)}premultiply(t){return this.multiplyMatrices(t,this)}multiplyMatrices(t,e){let i=t.elements,s=e.elements,r=this.elements,a=i[0],o=i[3],d=i[6],l=i[1],h=i[4],u=i[7],c=i[2],m=i[5],_=i[8],v=s[0],f=s[3],p=s[6],M=s[1],A=s[4],w=s[7],E=s[2],b=s[5],C=s[8];return r[0]=a*v+o*M+d*E,r[3]=a*f+o*A+d*b,r[6]=a*p+o*w+d*C,r[1]=l*v+h*M+u*E,r[4]=l*f+h*A+u*b,r[7]=l*p+h*w+u*C,r[2]=c*v+m*M+_*E,r[5]=c*f+m*A+_*b,r[8]=c*p+m*w+_*C,this}multiplyScalar(t){let e=this.elements;return e[0]*=t,e[3]*=t,e[6]*=t,e[1]*=t,e[4]*=t,e[7]*=t,e[2]*=t,e[5]*=t,e[8]*=t,this}determinant(){let t=this.elements,e=t[0],i=t[1],s=t[2],r=t[3],a=t[4],o=t[5],d=t[6],l=t[7],h=t[8];return e*a*h-e*o*l-i*r*h+i*o*d+s*r*l-s*a*d}invert(){let t=this.elements,e=t[0],i=t[1],s=t[2],r=t[3],a=t[4],o=t[5],d=t[6],l=t[7],h=t[8],u=h*a-o*l,c=o*d-h*r,m=l*r-a*d,_=e*u+i*c+s*m;if(_===0)return this.set(0,0,0,0,0,0,0,0,0);let v=1/_;return t[0]=u*v,t[1]=(s*l-h*i)*v,t[2]=(o*i-s*a)*v,t[3]=c*v,t[4]=(h*e-s*d)*v,t[5]=(s*r-o*e)*v,t[6]=m*v,t[7]=(i*d-l*e)*v,t[8]=(a*e-i*r)*v,this}transpose(){let t,e=this.elements;return t=e[1],e[1]=e[3],e[3]=t,t=e[2],e[2]=e[6],e[6]=t,t=e[5],e[5]=e[7],e[7]=t,this}getNormalMatrix(t){return this.setFromMatrix4(t).invert().transpose()}transposeIntoArray(t){let e=this.elements;return t[0]=e[0],t[1]=e[3],t[2]=e[6],t[3]=e[1],t[4]=e[4],t[5]=e[7],t[6]=e[2],t[7]=e[5],t[8]=e[8],this}setUvTransform(t,e,i,s,r,a,o){let d=Math.cos(r),l=Math.sin(r);return this.set(i*d,i*l,-i*(d*a+l*o)+a+t,-s*l,s*d,-s*(-l*a+d*o)+o+e,0,0,1),this}scale(t,e){return wn("Matrix3: .scale() is deprecated. Use .makeScale() instead."),this.premultiply(To.makeScale(t,e)),this}rotate(t){return wn("Matrix3: .rotate() is deprecated. Use .makeRotation() instead."),this.premultiply(To.makeRotation(-t)),this}translate(t,e){return wn("Matrix3: .translate() is deprecated. Use .makeTranslation() instead."),this.premultiply(To.makeTranslation(t,e)),this}makeTranslation(t,e){return t.isVector2?this.set(1,0,t.x,0,1,t.y,0,0,1):this.set(1,0,t,0,1,e,0,0,1),this}makeRotation(t){let e=Math.cos(t),i=Math.sin(t);return this.set(e,-i,0,i,e,0,0,0,1),this}makeScale(t,e){return this.set(t,0,0,0,e,0,0,0,1),this}equals(t){let e=this.elements,i=t.elements;for(let s=0;s<9;s++)if(e[s]!==i[s])return!1;return!0}fromArray(t,e=0){for(let i=0;i<9;i++)this.elements[i]=t[i+e];return this}toArray(t=[],e=0){let i=this.elements;return t[e]=i[0],t[e+1]=i[1],t[e+2]=i[2],t[e+3]=i[3],t[e+4]=i[4],t[e+5]=i[5],t[e+6]=i[6],t[e+7]=i[7],t[e+8]=i[8],t}clone(){return new this.constructor().fromArray(this.elements)}};P1.prototype.isMatrix3=!0;var Lt=P1,To=new Lt,l2=new Lt().set(.4123908,.3575843,.1804808,.212639,.7151687,.0721923,.0193308,.1191948,.9505322),c2=new Lt().set(3.2409699,-1.5373832,-.4986108,-.9692436,1.8759675,.0415551,.0556301,-.203977,1.0569715);function Ll(){let n={enabled:!0,workingColorSpace:Cs,spaces:{},convert:function(s,r,a){return this.enabled===!1||r===a||!r||!a||(this.spaces[r].transfer===$t&&(s.r=Bi(s.r),s.g=Bi(s.g),s.b=Bi(s.b)),this.spaces[r].primaries!==this.spaces[a].primaries&&(s.applyMatrix3(this.spaces[r].toXYZ),s.applyMatrix3(this.spaces[a].fromXYZ)),this.spaces[a].transfer===$t&&(s.r=$n(s.r),s.g=$n(s.g),s.b=$n(s.b))),s},workingToColorSpace:function(s,r){return this.convert(s,this.workingColorSpace,r)},colorSpaceToWorking:function(s,r){return this.convert(s,r,this.workingColorSpace)},getPrimaries:function(s){return this.spaces[s].primaries},getTransfer:function(s){return s===Wi?Rs:this.spaces[s].transfer},getToneMappingMode:function(s){return this.spaces[s].outputColorSpaceConfig.toneMappingMode||"standard"},getLuminanceCoefficients:function(s,r=this.workingColorSpace){return s.fromArray(this.spaces[r].luminanceCoefficients)},define:function(s){Object.assign(this.spaces,s)},_getMatrix:function(s,r,a){return s.copy(this.spaces[r].toXYZ).multiply(this.spaces[a].fromXYZ)},_getDrawingBufferColorSpace:function(s){return this.spaces[s].outputColorSpaceConfig.drawingBufferColorSpace},_getUnpackColorSpace:function(s=this.workingColorSpace){return this.spaces[s].workingColorSpaceConfig.unpackColorSpace},fromWorkingColorSpace:function(s,r){return wn("ColorManagement: .fromWorkingColorSpace() has been renamed to .workingToColorSpace()."),n.workingToColorSpace(s,r)},toWorkingColorSpace:function(s,r){return wn("ColorManagement: .toWorkingColorSpace() has been renamed to .colorSpaceToWorking()."),n.colorSpaceToWorking(s,r)}},t=[.64,.33,.3,.6,.15,.06],e=[.2126,.7152,.0722],i=[.3127,.329];return n.define({[Cs]:{primaries:t,whitePoint:i,transfer:Rs,toXYZ:l2,fromXYZ:c2,luminanceCoefficients:e,workingColorSpaceConfig:{unpackColorSpace:Ne},outputColorSpaceConfig:{drawingBufferColorSpace:Ne}},[Ne]:{primaries:t,whitePoint:i,transfer:$t,toXYZ:l2,fromXYZ:c2,luminanceCoefficients:e,outputColorSpaceConfig:{drawingBufferColorSpace:Ne}}}),n}var kt=Ll();function Bi(n){return n<.04045?n*.0773993808:Math.pow(n*.9478672986+.0521327014,2.4)}function $n(n){return n<.0031308?n*12.92:1.055*Math.pow(n,.41666)-.055}var Dn,ta=class{static getDataURL(t,e="image/png"){if(/^data:/i.test(t.src)||typeof HTMLCanvasElement>"u")return t.src;let i;if(t instanceof HTMLCanvasElement)i=t;else{Dn===void 0&&(Dn=Ps("canvas")),Dn.width=t.width,Dn.height=t.height;let s=Dn.getContext("2d");t instanceof ImageData?s.putImageData(t,0,0):s.drawImage(t,0,0,t.width,t.height),i=Dn}return i.toDataURL(e)}static sRGBToLinear(t){if(typeof HTMLImageElement<"u"&&t instanceof HTMLImageElement||typeof HTMLCanvasElement<"u"&&t instanceof HTMLCanvasElement||typeof ImageBitmap<"u"&&t instanceof ImageBitmap){let e=Ps("canvas");e.width=t.width,e.height=t.height;let i=e.getContext("2d");i.drawImage(t,0,0,t.width,t.height);let s=i.getImageData(0,0,t.width,t.height),r=s.data;for(let a=0;a<r.length;a++)r[a]=Bi(r[a]/255)*255;return i.putImageData(s,0,0),e}else if(t.data){let e=t.data.slice(0);for(let i=0;i<e.length;i++)e instanceof Uint8Array||e instanceof Uint8ClampedArray?e[i]=Math.floor(Bi(e[i]/255)*255):e[i]=Bi(e[i]);return{data:e,width:t.width,height:t.height}}else return Et("ImageUtils.sRGBToLinear(): Unsupported image type. No color space conversion applied."),t}},Dl=0,ts=class{constructor(t=null){this.isSource=!0,Object.defineProperty(this,"id",{value:Dl++}),this.uuid=Oi(),this.data=t,this.dataReady=!0,this.version=0}getSize(t){let e=this.data;return typeof HTMLVideoElement<"u"&&e instanceof HTMLVideoElement?t.set(e.videoWidth,e.videoHeight,0):typeof VideoFrame<"u"&&e instanceof VideoFrame?t.set(e.displayWidth,e.displayHeight,0):e!==null?t.set(e.width,e.height,e.depth||0):t.set(0,0,0),t}set needsUpdate(t){t===!0&&this.version++}toJSON(t){let e=t===void 0||typeof t=="string";if(!e&&t.images[this.uuid]!==void 0)return t.images[this.uuid];let i={uuid:this.uuid,url:""},s=this.data;if(s!==null){let r;if(Array.isArray(s)){r=[];for(let a=0,o=s.length;a<o;a++)s[a].isDataTexture?r.push(Ao(s[a].image)):r.push(Ao(s[a]))}else r=Ao(s);i.url=r}return e||(t.images[this.uuid]=i),i}};function Ao(n){return typeof HTMLImageElement<"u"&&n instanceof HTMLImageElement||typeof HTMLCanvasElement<"u"&&n instanceof HTMLCanvasElement||typeof ImageBitmap<"u"&&n instanceof ImageBitmap?ta.getDataURL(n):n.data?{data:Array.from(n.data),width:n.width,height:n.height,type:n.data.constructor.name}:(Et("Texture: Unable to serialize Texture."),{})}var Ul=0,Co=new I,He=class n extends Mi{constructor(t=n.DEFAULT_IMAGE,e=n.DEFAULT_MAPPING,i=wi,s=wi,r=Pe,a=cn,o=ai,d=qe,l=n.DEFAULT_ANISOTROPY,h=Wi){super(),this.isTexture=!0,Object.defineProperty(this,"id",{value:Ul++}),this.uuid=Oi(),this.name="",this.source=new ts(t),this.mipmaps=[],this.mapping=e,this.channel=0,this.wrapS=i,this.wrapT=s,this.magFilter=r,this.minFilter=a,this.anisotropy=l,this.format=o,this.internalFormat=null,this.type=d,this.offset=new Rt(0,0),this.repeat=new Rt(1,1),this.center=new Rt(0,0),this.rotation=0,this.matrixAutoUpdate=!0,this.matrix=new Lt,this.generateMipmaps=!0,this.premultiplyAlpha=!1,this.flipY=!0,this.unpackAlignment=4,this.colorSpace=h,this.userData={},this.updateRanges=[],this.version=0,this.onUpdate=null,this.renderTarget=null,this.isRenderTargetTexture=!1,this.isArrayTexture=!!(t&&t.depth&&t.depth>1),this.pmremVersion=0,this.normalized=!1}get width(){return this.source.getSize(Co).x}get height(){return this.source.getSize(Co).y}get depth(){return this.source.getSize(Co).z}get image(){return this.source.data}set image(t){this.source.data=t}updateMatrix(){this.matrix.setUvTransform(this.offset.x,this.offset.y,this.repeat.x,this.repeat.y,this.rotation,this.center.x,this.center.y)}addUpdateRange(t,e){this.updateRanges.push({start:t,count:e})}clearUpdateRanges(){this.updateRanges.length=0}clone(){return new this.constructor().copy(this)}copy(t){return this.name=t.name,this.source=t.source,this.mipmaps=t.mipmaps.slice(0),this.mapping=t.mapping,this.channel=t.channel,this.wrapS=t.wrapS,this.wrapT=t.wrapT,this.magFilter=t.magFilter,this.minFilter=t.minFilter,this.anisotropy=t.anisotropy,this.format=t.format,this.internalFormat=t.internalFormat,this.type=t.type,this.normalized=t.normalized,this.offset.copy(t.offset),this.repeat.copy(t.repeat),this.center.copy(t.center),this.rotation=t.rotation,this.matrixAutoUpdate=t.matrixAutoUpdate,this.matrix.copy(t.matrix),this.generateMipmaps=t.generateMipmaps,this.premultiplyAlpha=t.premultiplyAlpha,this.flipY=t.flipY,this.unpackAlignment=t.unpackAlignment,this.colorSpace=t.colorSpace,this.renderTarget=t.renderTarget,this.isRenderTargetTexture=t.isRenderTargetTexture,this.isArrayTexture=t.isArrayTexture,this.userData=JSON.parse(JSON.stringify(t.userData)),this.needsUpdate=!0,this}setValues(t){for(let e in t){let i=t[e];if(i===void 0){Et(`Texture.setValues(): parameter '${e}' has value of undefined.`);continue}let s=this[e];if(s===void 0){Et(`Texture.setValues(): property '${e}' does not exist.`);continue}s&&i&&s.isVector2&&i.isVector2||s&&i&&s.isVector3&&i.isVector3||s&&i&&s.isMatrix3&&i.isMatrix3?s.copy(i):this[e]=i}}toJSON(t){let e=t===void 0||typeof t=="string";if(!e&&t.textures[this.uuid]!==void 0)return t.textures[this.uuid];let i={metadata:{version:4.7,type:"Texture",generator:"Texture.toJSON"},uuid:this.uuid,name:this.name,image:this.source.toJSON(t).uuid,mapping:this.mapping,channel:this.channel,repeat:[this.repeat.x,this.repeat.y],offset:[this.offset.x,this.offset.y],center:[this.center.x,this.center.y],rotation:this.rotation,wrap:[this.wrapS,this.wrapT],format:this.format,internalFormat:this.internalFormat,type:this.type,normalized:this.normalized,colorSpace:this.colorSpace,minFilter:this.minFilter,magFilter:this.magFilter,anisotropy:this.anisotropy,flipY:this.flipY,generateMipmaps:this.generateMipmaps,premultiplyAlpha:this.premultiplyAlpha,unpackAlignment:this.unpackAlignment};return Object.keys(this.userData).length>0&&(i.userData=this.userData),e||(t.textures[this.uuid]=i),i}dispose(){this.dispatchEvent({type:"dispose"})}transformUv(t){if(this.mapping!==f1)return t;if(t.applyMatrix3(this.matrix),t.x<0||t.x>1)switch(this.wrapS){case $r:t.x=t.x-Math.floor(t.x);break;case wi:t.x=t.x<0?0:1;break;case Kr:Math.abs(Math.floor(t.x)%2)===1?t.x=Math.ceil(t.x)-t.x:t.x=t.x-Math.floor(t.x);break}if(t.y<0||t.y>1)switch(this.wrapT){case $r:t.y=t.y-Math.floor(t.y);break;case wi:t.y=t.y<0?0:1;break;case Kr:Math.abs(Math.floor(t.y)%2)===1?t.y=Math.ceil(t.y)-t.y:t.y=t.y-Math.floor(t.y);break}return this.flipY&&(t.y=1-t.y),t}set needsUpdate(t){t===!0&&(this.version++,this.source.needsUpdate=!0)}set needsPMREMUpdate(t){t===!0&&this.pmremVersion++}};He.DEFAULT_IMAGE=null;He.DEFAULT_MAPPING=f1;He.DEFAULT_ANISOTROPY=1;var I1=class I1{constructor(t=0,e=0,i=0,s=1){this.x=t,this.y=e,this.z=i,this.w=s}get width(){return this.z}set width(t){this.z=t}get height(){return this.w}set height(t){this.w=t}set(t,e,i,s){return this.x=t,this.y=e,this.z=i,this.w=s,this}setScalar(t){return this.x=t,this.y=t,this.z=t,this.w=t,this}setX(t){return this.x=t,this}setY(t){return this.y=t,this}setZ(t){return this.z=t,this}setW(t){return this.w=t,this}setComponent(t,e){switch(t){case 0:this.x=e;break;case 1:this.y=e;break;case 2:this.z=e;break;case 3:this.w=e;break;default:throw new Error("THREE.Vector4: index is out of range: "+t)}return this}getComponent(t){switch(t){case 0:return this.x;case 1:return this.y;case 2:return this.z;case 3:return this.w;default:throw new Error("THREE.Vector4: index is out of range: "+t)}}clone(){return new this.constructor(this.x,this.y,this.z,this.w)}copy(t){return this.x=t.x,this.y=t.y,this.z=t.z,this.w=t.w!==void 0?t.w:1,this}add(t){return this.x+=t.x,this.y+=t.y,this.z+=t.z,this.w+=t.w,this}addScalar(t){return this.x+=t,this.y+=t,this.z+=t,this.w+=t,this}addVectors(t,e){return this.x=t.x+e.x,this.y=t.y+e.y,this.z=t.z+e.z,this.w=t.w+e.w,this}addScaledVector(t,e){return this.x+=t.x*e,this.y+=t.y*e,this.z+=t.z*e,this.w+=t.w*e,this}sub(t){return this.x-=t.x,this.y-=t.y,this.z-=t.z,this.w-=t.w,this}subScalar(t){return this.x-=t,this.y-=t,this.z-=t,this.w-=t,this}subVectors(t,e){return this.x=t.x-e.x,this.y=t.y-e.y,this.z=t.z-e.z,this.w=t.w-e.w,this}multiply(t){return this.x*=t.x,this.y*=t.y,this.z*=t.z,this.w*=t.w,this}multiplyScalar(t){return this.x*=t,this.y*=t,this.z*=t,this.w*=t,this}applyMatrix4(t){let e=this.x,i=this.y,s=this.z,r=this.w,a=t.elements;return this.x=a[0]*e+a[4]*i+a[8]*s+a[12]*r,this.y=a[1]*e+a[5]*i+a[9]*s+a[13]*r,this.z=a[2]*e+a[6]*i+a[10]*s+a[14]*r,this.w=a[3]*e+a[7]*i+a[11]*s+a[15]*r,this}divide(t){return this.x/=t.x,this.y/=t.y,this.z/=t.z,this.w/=t.w,this}divideScalar(t){return this.multiplyScalar(1/t)}setAxisAngleFromQuaternion(t){this.w=2*Math.acos(t.w);let e=Math.sqrt(1-t.w*t.w);return e<1e-4?(this.x=1,this.y=0,this.z=0):(this.x=t.x/e,this.y=t.y/e,this.z=t.z/e),this}setAxisAngleFromRotationMatrix(t){let e,i,s,r,d=t.elements,l=d[0],h=d[4],u=d[8],c=d[1],m=d[5],_=d[9],v=d[2],f=d[6],p=d[10];if(Math.abs(h-c)<.01&&Math.abs(u-v)<.01&&Math.abs(_-f)<.01){if(Math.abs(h+c)<.1&&Math.abs(u+v)<.1&&Math.abs(_+f)<.1&&Math.abs(l+m+p-3)<.1)return this.set(1,0,0,0),this;e=Math.PI;let A=(l+1)/2,w=(m+1)/2,E=(p+1)/2,b=(h+c)/4,C=(u+v)/4,g=(_+f)/4;return A>w&&A>E?A<.01?(i=0,s=.707106781,r=.707106781):(i=Math.sqrt(A),s=b/i,r=C/i):w>E?w<.01?(i=.707106781,s=0,r=.707106781):(s=Math.sqrt(w),i=b/s,r=g/s):E<.01?(i=.707106781,s=.707106781,r=0):(r=Math.sqrt(E),i=C/r,s=g/r),this.set(i,s,r,e),this}let M=Math.sqrt((f-_)*(f-_)+(u-v)*(u-v)+(c-h)*(c-h));return Math.abs(M)<.001&&(M=1),this.x=(f-_)/M,this.y=(u-v)/M,this.z=(c-h)/M,this.w=Math.acos((l+m+p-1)/2),this}setFromMatrixPosition(t){let e=t.elements;return this.x=e[12],this.y=e[13],this.z=e[14],this.w=e[15],this}min(t){return this.x=Math.min(this.x,t.x),this.y=Math.min(this.y,t.y),this.z=Math.min(this.z,t.z),this.w=Math.min(this.w,t.w),this}max(t){return this.x=Math.max(this.x,t.x),this.y=Math.max(this.y,t.y),this.z=Math.max(this.z,t.z),this.w=Math.max(this.w,t.w),this}clamp(t,e){return this.x=zt(this.x,t.x,e.x),this.y=zt(this.y,t.y,e.y),this.z=zt(this.z,t.z,e.z),this.w=zt(this.w,t.w,e.w),this}clampScalar(t,e){return this.x=zt(this.x,t,e),this.y=zt(this.y,t,e),this.z=zt(this.z,t,e),this.w=zt(this.w,t,e),this}clampLength(t,e){let i=this.length();return this.divideScalar(i||1).multiplyScalar(zt(i,t,e))}floor(){return this.x=Math.floor(this.x),this.y=Math.floor(this.y),this.z=Math.floor(this.z),this.w=Math.floor(this.w),this}ceil(){return this.x=Math.ceil(this.x),this.y=Math.ceil(this.y),this.z=Math.ceil(this.z),this.w=Math.ceil(this.w),this}round(){return this.x=Math.round(this.x),this.y=Math.round(this.y),this.z=Math.round(this.z),this.w=Math.round(this.w),this}roundToZero(){return this.x=Math.trunc(this.x),this.y=Math.trunc(this.y),this.z=Math.trunc(this.z),this.w=Math.trunc(this.w),this}negate(){return this.x=-this.x,this.y=-this.y,this.z=-this.z,this.w=-this.w,this}dot(t){return this.x*t.x+this.y*t.y+this.z*t.z+this.w*t.w}lengthSq(){return this.x*this.x+this.y*this.y+this.z*this.z+this.w*this.w}length(){return Math.sqrt(this.x*this.x+this.y*this.y+this.z*this.z+this.w*this.w)}manhattanLength(){return Math.abs(this.x)+Math.abs(this.y)+Math.abs(this.z)+Math.abs(this.w)}normalize(){return this.divideScalar(this.length()||1)}setLength(t){return this.normalize().multiplyScalar(t)}lerp(t,e){return this.x+=(t.x-this.x)*e,this.y+=(t.y-this.y)*e,this.z+=(t.z-this.z)*e,this.w+=(t.w-this.w)*e,this}lerpVectors(t,e,i){return this.x=t.x+(e.x-t.x)*i,this.y=t.y+(e.y-t.y)*i,this.z=t.z+(e.z-t.z)*i,this.w=t.w+(e.w-t.w)*i,this}equals(t){return t.x===this.x&&t.y===this.y&&t.z===this.z&&t.w===this.w}fromArray(t,e=0){return this.x=t[e],this.y=t[e+1],this.z=t[e+2],this.w=t[e+3],this}toArray(t=[],e=0){return t[e]=this.x,t[e+1]=this.y,t[e+2]=this.z,t[e+3]=this.w,t}fromBufferAttribute(t,e){return this.x=t.getX(e),this.y=t.getY(e),this.z=t.getZ(e),this.w=t.getW(e),this}random(){return this.x=Math.random(),this.y=Math.random(),this.z=Math.random(),this.w=Math.random(),this}*[Symbol.iterator](){yield this.x,yield this.y,yield this.z,yield this.w}};I1.prototype.isVector4=!0;var oe=I1,ea=class extends Mi{constructor(t=1,e=1,i={}){super(),i=Object.assign({generateMipmaps:!1,internalFormat:null,minFilter:Pe,depthBuffer:!0,stencilBuffer:!1,resolveDepthBuffer:!0,resolveStencilBuffer:!0,depthTexture:null,samples:0,count:1,depth:1,multiview:!1,useArrayDepthTexture:!1},i),this.isRenderTarget=!0,this.width=t,this.height=e,this.depth=i.depth,this.scissor=new oe(0,0,t,e),this.scissorTest=!1,this.viewport=new oe(0,0,t,e),this.textures=[];let s={width:t,height:e,depth:i.depth},r=new He(s),a=i.count;for(let o=0;o<a;o++)this.textures[o]=r.clone(),this.textures[o].isRenderTargetTexture=!0,this.textures[o].renderTarget=this;this._setTextureOptions(i),this.depthBuffer=i.depthBuffer,this.stencilBuffer=i.stencilBuffer,this.resolveDepthBuffer=i.resolveDepthBuffer,this.resolveStencilBuffer=i.resolveStencilBuffer,this._depthTexture=null,this.depthTexture=i.depthTexture,this.samples=i.samples,this.multiview=i.multiview,this.useArrayDepthTexture=i.useArrayDepthTexture}_setTextureOptions(t={}){let e={minFilter:Pe,generateMipmaps:!1,flipY:!1,internalFormat:null};t.mapping!==void 0&&(e.mapping=t.mapping),t.wrapS!==void 0&&(e.wrapS=t.wrapS),t.wrapT!==void 0&&(e.wrapT=t.wrapT),t.wrapR!==void 0&&(e.wrapR=t.wrapR),t.magFilter!==void 0&&(e.magFilter=t.magFilter),t.minFilter!==void 0&&(e.minFilter=t.minFilter),t.format!==void 0&&(e.format=t.format),t.type!==void 0&&(e.type=t.type),t.anisotropy!==void 0&&(e.anisotropy=t.anisotropy),t.colorSpace!==void 0&&(e.colorSpace=t.colorSpace),t.flipY!==void 0&&(e.flipY=t.flipY),t.generateMipmaps!==void 0&&(e.generateMipmaps=t.generateMipmaps),t.internalFormat!==void 0&&(e.internalFormat=t.internalFormat);for(let i=0;i<this.textures.length;i++)this.textures[i].setValues(e)}get texture(){return this.textures[0]}set texture(t){this.textures[0]=t}set depthTexture(t){this._depthTexture!==null&&(this._depthTexture.renderTarget=null),t!==null&&(t.renderTarget=this),this._depthTexture=t}get depthTexture(){return this._depthTexture}setSize(t,e,i=1){if(this.width!==t||this.height!==e||this.depth!==i){this.width=t,this.height=e,this.depth=i;for(let s=0,r=this.textures.length;s<r;s++)this.textures[s].image.width=t,this.textures[s].image.height=e,this.textures[s].image.depth=i,this.textures[s].isData3DTexture!==!0&&(this.textures[s].isArrayTexture=this.textures[s].image.depth>1);this.dispose()}this.viewport.set(0,0,t,e),this.scissor.set(0,0,t,e)}clone(){return new this.constructor().copy(this)}copy(t){this.width=t.width,this.height=t.height,this.depth=t.depth,this.scissor.copy(t.scissor),this.scissorTest=t.scissorTest,this.viewport.copy(t.viewport),this.textures.length=0;for(let e=0,i=t.textures.length;e<i;e++){this.textures[e]=t.textures[e].clone(),this.textures[e].isRenderTargetTexture=!0,this.textures[e].renderTarget=this;let s=Object.assign({},t.textures[e].image);this.textures[e].source=new ts(s)}return this.depthBuffer=t.depthBuffer,this.stencilBuffer=t.stencilBuffer,this.resolveDepthBuffer=t.resolveDepthBuffer,this.resolveStencilBuffer=t.resolveStencilBuffer,t.depthTexture!==null&&(this.depthTexture=t.depthTexture.clone()),this.samples=t.samples,this.multiview=t.multiview,this.useArrayDepthTexture=t.useArrayDepthTexture,this}dispose(){this.dispatchEvent({type:"dispose"})}},Qe=class extends ea{constructor(t=1,e=1,i={}){super(t,e,i),this.isWebGLRenderTarget=!0}},Ls=class extends He{constructor(t=null,e=1,i=1,s=1){super(null),this.isDataArrayTexture=!0,this.image={data:t,width:e,height:i,depth:s},this.magFilter=Ce,this.minFilter=Ce,this.wrapR=wi,this.generateMipmaps=!1,this.flipY=!1,this.unpackAlignment=1,this.layerUpdates=new Set}addLayerUpdate(t){this.layerUpdates.add(t)}clearLayerUpdates(){this.layerUpdates.clear()}};var ia=class extends He{constructor(t=null,e=1,i=1,s=1){super(null),this.isData3DTexture=!0,this.image={data:t,width:e,height:i,depth:s},this.magFilter=Ce,this.minFilter=Ce,this.wrapR=wi,this.generateMipmaps=!1,this.flipY=!1,this.unpackAlignment=1}};var Ma=class Ma{constructor(t,e,i,s,r,a,o,d,l,h,u,c,m,_,v,f){this.elements=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],t!==void 0&&this.set(t,e,i,s,r,a,o,d,l,h,u,c,m,_,v,f)}set(t,e,i,s,r,a,o,d,l,h,u,c,m,_,v,f){let p=this.elements;return p[0]=t,p[4]=e,p[8]=i,p[12]=s,p[1]=r,p[5]=a,p[9]=o,p[13]=d,p[2]=l,p[6]=h,p[10]=u,p[14]=c,p[3]=m,p[7]=_,p[11]=v,p[15]=f,this}identity(){return this.set(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1),this}clone(){return new Ma().fromArray(this.elements)}copy(t){let e=this.elements,i=t.elements;return e[0]=i[0],e[1]=i[1],e[2]=i[2],e[3]=i[3],e[4]=i[4],e[5]=i[5],e[6]=i[6],e[7]=i[7],e[8]=i[8],e[9]=i[9],e[10]=i[10],e[11]=i[11],e[12]=i[12],e[13]=i[13],e[14]=i[14],e[15]=i[15],this}copyPosition(t){let e=this.elements,i=t.elements;return e[12]=i[12],e[13]=i[13],e[14]=i[14],this}setFromMatrix3(t){let e=t.elements;return this.set(e[0],e[3],e[6],0,e[1],e[4],e[7],0,e[2],e[5],e[8],0,0,0,0,1),this}extractBasis(t,e,i){return this.determinantAffine()===0?(t.set(1,0,0),e.set(0,1,0),i.set(0,0,1),this):(t.setFromMatrixColumn(this,0),e.setFromMatrixColumn(this,1),i.setFromMatrixColumn(this,2),this)}makeBasis(t,e,i){return this.set(t.x,e.x,i.x,0,t.y,e.y,i.y,0,t.z,e.z,i.z,0,0,0,0,1),this}extractRotation(t){if(t.determinantAffine()===0)return this.identity();let e=this.elements,i=t.elements,s=1/Un.setFromMatrixColumn(t,0).length(),r=1/Un.setFromMatrixColumn(t,1).length(),a=1/Un.setFromMatrixColumn(t,2).length();return e[0]=i[0]*s,e[1]=i[1]*s,e[2]=i[2]*s,e[3]=0,e[4]=i[4]*r,e[5]=i[5]*r,e[6]=i[6]*r,e[7]=0,e[8]=i[8]*a,e[9]=i[9]*a,e[10]=i[10]*a,e[11]=0,e[12]=0,e[13]=0,e[14]=0,e[15]=1,this}makeRotationFromEuler(t){let e=this.elements,i=t.x,s=t.y,r=t.z,a=Math.cos(i),o=Math.sin(i),d=Math.cos(s),l=Math.sin(s),h=Math.cos(r),u=Math.sin(r);if(t.order==="XYZ"){let c=a*h,m=a*u,_=o*h,v=o*u;e[0]=d*h,e[4]=-d*u,e[8]=l,e[1]=m+_*l,e[5]=c-v*l,e[9]=-o*d,e[2]=v-c*l,e[6]=_+m*l,e[10]=a*d}else if(t.order==="YXZ"){let c=d*h,m=d*u,_=l*h,v=l*u;e[0]=c+v*o,e[4]=_*o-m,e[8]=a*l,e[1]=a*u,e[5]=a*h,e[9]=-o,e[2]=m*o-_,e[6]=v+c*o,e[10]=a*d}else if(t.order==="ZXY"){let c=d*h,m=d*u,_=l*h,v=l*u;e[0]=c-v*o,e[4]=-a*u,e[8]=_+m*o,e[1]=m+_*o,e[5]=a*h,e[9]=v-c*o,e[2]=-a*l,e[6]=o,e[10]=a*d}else if(t.order==="ZYX"){let c=a*h,m=a*u,_=o*h,v=o*u;e[0]=d*h,e[4]=_*l-m,e[8]=c*l+v,e[1]=d*u,e[5]=v*l+c,e[9]=m*l-_,e[2]=-l,e[6]=o*d,e[10]=a*d}else if(t.order==="YZX"){let c=a*d,m=a*l,_=o*d,v=o*l;e[0]=d*h,e[4]=v-c*u,e[8]=_*u+m,e[1]=u,e[5]=a*h,e[9]=-o*h,e[2]=-l*h,e[6]=m*u+_,e[10]=c-v*u}else if(t.order==="XZY"){let c=a*d,m=a*l,_=o*d,v=o*l;e[0]=d*h,e[4]=-u,e[8]=l*h,e[1]=c*u+v,e[5]=a*h,e[9]=m*u-_,e[2]=_*u-m,e[6]=o*h,e[10]=v*u+c}return e[3]=0,e[7]=0,e[11]=0,e[12]=0,e[13]=0,e[14]=0,e[15]=1,this}makeRotationFromQuaternion(t){return this.compose(Nl,t,Fl)}lookAt(t,e,i){let s=this.elements;return Je.subVectors(t,e),Je.lengthSq()===0&&(Je.z=1),Je.normalize(),Zi.crossVectors(i,Je),Zi.lengthSq()===0&&(Math.abs(i.z)===1?Je.x+=1e-4:Je.z+=1e-4,Je.normalize(),Zi.crossVectors(i,Je)),Zi.normalize(),yr.crossVectors(Je,Zi),s[0]=Zi.x,s[4]=yr.x,s[8]=Je.x,s[1]=Zi.y,s[5]=yr.y,s[9]=Je.y,s[2]=Zi.z,s[6]=yr.z,s[10]=Je.z,this}multiply(t){return this.multiplyMatrices(this,t)}premultiply(t){return this.multiplyMatrices(t,this)}multiplyMatrices(t,e){let i=t.elements,s=e.elements,r=this.elements,a=i[0],o=i[4],d=i[8],l=i[12],h=i[1],u=i[5],c=i[9],m=i[13],_=i[2],v=i[6],f=i[10],p=i[14],M=i[3],A=i[7],w=i[11],E=i[15],b=s[0],C=s[4],g=s[8],S=s[12],R=s[1],P=s[5],D=s[9],H=s[13],X=s[2],O=s[6],W=s[10],G=s[14],K=s[3],j=s[7],ct=s[11],ft=s[15];return r[0]=a*b+o*R+d*X+l*K,r[4]=a*C+o*P+d*O+l*j,r[8]=a*g+o*D+d*W+l*ct,r[12]=a*S+o*H+d*G+l*ft,r[1]=h*b+u*R+c*X+m*K,r[5]=h*C+u*P+c*O+m*j,r[9]=h*g+u*D+c*W+m*ct,r[13]=h*S+u*H+c*G+m*ft,r[2]=_*b+v*R+f*X+p*K,r[6]=_*C+v*P+f*O+p*j,r[10]=_*g+v*D+f*W+p*ct,r[14]=_*S+v*H+f*G+p*ft,r[3]=M*b+A*R+w*X+E*K,r[7]=M*C+A*P+w*O+E*j,r[11]=M*g+A*D+w*W+E*ct,r[15]=M*S+A*H+w*G+E*ft,this}multiplyScalar(t){let e=this.elements;return e[0]*=t,e[4]*=t,e[8]*=t,e[12]*=t,e[1]*=t,e[5]*=t,e[9]*=t,e[13]*=t,e[2]*=t,e[6]*=t,e[10]*=t,e[14]*=t,e[3]*=t,e[7]*=t,e[11]*=t,e[15]*=t,this}determinant(){let t=this.elements,e=t[0],i=t[4],s=t[8],r=t[12],a=t[1],o=t[5],d=t[9],l=t[13],h=t[2],u=t[6],c=t[10],m=t[14],_=t[3],v=t[7],f=t[11],p=t[15],M=d*m-l*c,A=o*m-l*u,w=o*c-d*u,E=a*m-l*h,b=a*c-d*h,C=a*u-o*h;return e*(v*M-f*A+p*w)-i*(_*M-f*E+p*b)+s*(_*A-v*E+p*C)-r*(_*w-v*b+f*C)}determinantAffine(){let t=this.elements,e=t[0],i=t[4],s=t[8],r=t[1],a=t[5],o=t[9],d=t[2],l=t[6],h=t[10];return e*(a*h-o*l)-i*(r*h-o*d)+s*(r*l-a*d)}transpose(){let t=this.elements,e;return e=t[1],t[1]=t[4],t[4]=e,e=t[2],t[2]=t[8],t[8]=e,e=t[6],t[6]=t[9],t[9]=e,e=t[3],t[3]=t[12],t[12]=e,e=t[7],t[7]=t[13],t[13]=e,e=t[11],t[11]=t[14],t[14]=e,this}setPosition(t,e,i){let s=this.elements;return t.isVector3?(s[12]=t.x,s[13]=t.y,s[14]=t.z):(s[12]=t,s[13]=e,s[14]=i),this}invert(){let t=this.elements,e=t[0],i=t[1],s=t[2],r=t[3],a=t[4],o=t[5],d=t[6],l=t[7],h=t[8],u=t[9],c=t[10],m=t[11],_=t[12],v=t[13],f=t[14],p=t[15],M=e*o-i*a,A=e*d-s*a,w=e*l-r*a,E=i*d-s*o,b=i*l-r*o,C=s*l-r*d,g=h*v-u*_,S=h*f-c*_,R=h*p-m*_,P=u*f-c*v,D=u*p-m*v,H=c*p-m*f,X=M*H-A*D+w*P+E*R-b*S+C*g;if(X===0)return this.set(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);let O=1/X;return t[0]=(o*H-d*D+l*P)*O,t[1]=(s*D-i*H-r*P)*O,t[2]=(v*C-f*b+p*E)*O,t[3]=(c*b-u*C-m*E)*O,t[4]=(d*R-a*H-l*S)*O,t[5]=(e*H-s*R+r*S)*O,t[6]=(f*w-_*C-p*A)*O,t[7]=(h*C-c*w+m*A)*O,t[8]=(a*D-o*R+l*g)*O,t[9]=(i*R-e*D-r*g)*O,t[10]=(_*b-v*w+p*M)*O,t[11]=(u*w-h*b-m*M)*O,t[12]=(o*S-a*P-d*g)*O,t[13]=(e*P-i*S+s*g)*O,t[14]=(v*A-_*E-f*M)*O,t[15]=(h*E-u*A+c*M)*O,this}scale(t){let e=this.elements,i=t.x,s=t.y,r=t.z;return e[0]*=i,e[4]*=s,e[8]*=r,e[1]*=i,e[5]*=s,e[9]*=r,e[2]*=i,e[6]*=s,e[10]*=r,e[3]*=i,e[7]*=s,e[11]*=r,this}getMaxScaleOnAxis(){let t=this.elements,e=t[0]*t[0]+t[1]*t[1]+t[2]*t[2],i=t[4]*t[4]+t[5]*t[5]+t[6]*t[6],s=t[8]*t[8]+t[9]*t[9]+t[10]*t[10];return Math.sqrt(Math.max(e,i,s))}makeTranslation(t,e,i){return t.isVector3?this.set(1,0,0,t.x,0,1,0,t.y,0,0,1,t.z,0,0,0,1):this.set(1,0,0,t,0,1,0,e,0,0,1,i,0,0,0,1),this}makeRotationX(t){let e=Math.cos(t),i=Math.sin(t);return this.set(1,0,0,0,0,e,-i,0,0,i,e,0,0,0,0,1),this}makeRotationY(t){let e=Math.cos(t),i=Math.sin(t);return this.set(e,0,i,0,0,1,0,0,-i,0,e,0,0,0,0,1),this}makeRotationZ(t){let e=Math.cos(t),i=Math.sin(t);return this.set(e,-i,0,0,i,e,0,0,0,0,1,0,0,0,0,1),this}makeRotationAxis(t,e){let i=Math.cos(e),s=Math.sin(e),r=1-i,a=t.x,o=t.y,d=t.z,l=r*a,h=r*o;return this.set(l*a+i,l*o-s*d,l*d+s*o,0,l*o+s*d,h*o+i,h*d-s*a,0,l*d-s*o,h*d+s*a,r*d*d+i,0,0,0,0,1),this}makeScale(t,e,i){return this.set(t,0,0,0,0,e,0,0,0,0,i,0,0,0,0,1),this}makeShear(t,e,i,s,r,a){return this.set(1,i,r,0,t,1,a,0,e,s,1,0,0,0,0,1),this}compose(t,e,i){let s=this.elements,r=e._x,a=e._y,o=e._z,d=e._w,l=r+r,h=a+a,u=o+o,c=r*l,m=r*h,_=r*u,v=a*h,f=a*u,p=o*u,M=d*l,A=d*h,w=d*u,E=i.x,b=i.y,C=i.z;return s[0]=(1-(v+p))*E,s[1]=(m+w)*E,s[2]=(_-A)*E,s[3]=0,s[4]=(m-w)*b,s[5]=(1-(c+p))*b,s[6]=(f+M)*b,s[7]=0,s[8]=(_+A)*C,s[9]=(f-M)*C,s[10]=(1-(c+v))*C,s[11]=0,s[12]=t.x,s[13]=t.y,s[14]=t.z,s[15]=1,this}decompose(t,e,i){let s=this.elements;t.x=s[12],t.y=s[13],t.z=s[14];let r=this.determinantAffine();if(r===0)return i.set(1,1,1),e.identity(),this;let a=Un.set(s[0],s[1],s[2]).length(),o=Un.set(s[4],s[5],s[6]).length(),d=Un.set(s[8],s[9],s[10]).length();r<0&&(a=-a),di.copy(this);let l=1/a,h=1/o,u=1/d;return di.elements[0]*=l,di.elements[1]*=l,di.elements[2]*=l,di.elements[4]*=h,di.elements[5]*=h,di.elements[6]*=h,di.elements[8]*=u,di.elements[9]*=u,di.elements[10]*=u,e.setFromRotationMatrix(di),i.x=a,i.y=o,i.z=d,this}makePerspective(t,e,i,s,r,a,o=pi,d=!1){let l=this.elements,h=2*r/(e-t),u=2*r/(i-s),c=(e+t)/(e-t),m=(i+s)/(i-s),_,v;if(d)_=r/(a-r),v=a*r/(a-r);else if(o===pi)_=-(a+r)/(a-r),v=-2*a*r/(a-r);else if(o===Kn)_=-a/(a-r),v=-a*r/(a-r);else throw new Error("THREE.Matrix4.makePerspective(): Invalid coordinate system: "+o);return l[0]=h,l[4]=0,l[8]=c,l[12]=0,l[1]=0,l[5]=u,l[9]=m,l[13]=0,l[2]=0,l[6]=0,l[10]=_,l[14]=v,l[3]=0,l[7]=0,l[11]=-1,l[15]=0,this}makeOrthographic(t,e,i,s,r,a,o=pi,d=!1){let l=this.elements,h=2/(e-t),u=2/(i-s),c=-(e+t)/(e-t),m=-(i+s)/(i-s),_,v;if(d)_=1/(a-r),v=a/(a-r);else if(o===pi)_=-2/(a-r),v=-(a+r)/(a-r);else if(o===Kn)_=-1/(a-r),v=-r/(a-r);else throw new Error("THREE.Matrix4.makeOrthographic(): Invalid coordinate system: "+o);return l[0]=h,l[4]=0,l[8]=0,l[12]=c,l[1]=0,l[5]=u,l[9]=0,l[13]=m,l[2]=0,l[6]=0,l[10]=_,l[14]=v,l[3]=0,l[7]=0,l[11]=0,l[15]=1,this}equals(t){let e=this.elements,i=t.elements;for(let s=0;s<16;s++)if(e[s]!==i[s])return!1;return!0}fromArray(t,e=0){for(let i=0;i<16;i++)this.elements[i]=t[i+e];return this}toArray(t=[],e=0){let i=this.elements;return t[e]=i[0],t[e+1]=i[1],t[e+2]=i[2],t[e+3]=i[3],t[e+4]=i[4],t[e+5]=i[5],t[e+6]=i[6],t[e+7]=i[7],t[e+8]=i[8],t[e+9]=i[9],t[e+10]=i[10],t[e+11]=i[11],t[e+12]=i[12],t[e+13]=i[13],t[e+14]=i[14],t[e+15]=i[15],t}};Ma.prototype.isMatrix4=!0;var Jt=Ma,Un=new I,di=new Jt,Nl=new I(0,0,0),Fl=new I(1,1,1),Zi=new I,yr=new I,Je=new I,h2=new Jt,p2=new Xe,Vi=class n{constructor(t=0,e=0,i=0,s=n.DEFAULT_ORDER){this.isEuler=!0,this._x=t,this._y=e,this._z=i,this._order=s}get x(){return this._x}set x(t){this._x=t,this._onChangeCallback()}get y(){return this._y}set y(t){this._y=t,this._onChangeCallback()}get z(){return this._z}set z(t){this._z=t,this._onChangeCallback()}get order(){return this._order}set order(t){this._order=t,this._onChangeCallback()}set(t,e,i,s=this._order){return this._x=t,this._y=e,this._z=i,this._order=s,this._onChangeCallback(),this}clone(){return new this.constructor(this._x,this._y,this._z,this._order)}copy(t){return this._x=t._x,this._y=t._y,this._z=t._z,this._order=t._order,this._onChangeCallback(),this}setFromRotationMatrix(t,e=this._order,i=!0){let s=t.elements,r=s[0],a=s[4],o=s[8],d=s[1],l=s[5],h=s[9],u=s[2],c=s[6],m=s[10];switch(e){case"XYZ":this._y=Math.asin(zt(o,-1,1)),Math.abs(o)<.9999999?(this._x=Math.atan2(-h,m),this._z=Math.atan2(-a,r)):(this._x=Math.atan2(c,l),this._z=0);break;case"YXZ":this._x=Math.asin(-zt(h,-1,1)),Math.abs(h)<.9999999?(this._y=Math.atan2(o,m),this._z=Math.atan2(d,l)):(this._y=Math.atan2(-u,r),this._z=0);break;case"ZXY":this._x=Math.asin(zt(c,-1,1)),Math.abs(c)<.9999999?(this._y=Math.atan2(-u,m),this._z=Math.atan2(-a,l)):(this._y=0,this._z=Math.atan2(d,r));break;case"ZYX":this._y=Math.asin(-zt(u,-1,1)),Math.abs(u)<.9999999?(this._x=Math.atan2(c,m),this._z=Math.atan2(d,r)):(this._x=0,this._z=Math.atan2(-a,l));break;case"YZX":this._z=Math.asin(zt(d,-1,1)),Math.abs(d)<.9999999?(this._x=Math.atan2(-h,l),this._y=Math.atan2(-u,r)):(this._x=0,this._y=Math.atan2(o,m));break;case"XZY":this._z=Math.asin(-zt(a,-1,1)),Math.abs(a)<.9999999?(this._x=Math.atan2(c,l),this._y=Math.atan2(o,r)):(this._x=Math.atan2(-h,m),this._y=0);break;default:Et("Euler: .setFromRotationMatrix() encountered an unknown order: "+e)}return this._order=e,i===!0&&this._onChangeCallback(),this}setFromQuaternion(t,e,i){return h2.makeRotationFromQuaternion(t),this.setFromRotationMatrix(h2,e,i)}setFromVector3(t,e=this._order){return this.set(t.x,t.y,t.z,e)}reorder(t){return p2.setFromEuler(this),this.setFromQuaternion(p2,t)}equals(t){return t._x===this._x&&t._y===this._y&&t._z===this._z&&t._order===this._order}fromArray(t){return this._x=t[0],this._y=t[1],this._z=t[2],t[3]!==void 0&&(this._order=t[3]),this._onChangeCallback(),this}toArray(t=[],e=0){return t[e]=this._x,t[e+1]=this._y,t[e+2]=this._z,t[e+3]=this._order,t}_onChange(t){return this._onChangeCallback=t,this}_onChangeCallback(){}*[Symbol.iterator](){yield this._x,yield this._y,yield this._z,yield this._order}};Vi.DEFAULT_ORDER="XYZ";var Ds=class{constructor(){this.mask=1}set(t){this.mask=(1<<t|0)>>>0}enable(t){this.mask|=1<<t|0}enableAll(){this.mask=-1}toggle(t){this.mask^=1<<t|0}disable(t){this.mask&=~(1<<t|0)}disableAll(){this.mask=0}test(t){return(this.mask&t.mask)!==0}isEnabled(t){return(this.mask&(1<<t|0))!==0}},Ol=0,u2=new I,Nn=new Xe,Ii=new Jt,gr=new I,ys=new I,Bl=new I,zl=new Xe,f2=new I(1,0,0),m2=new I(0,1,0),y2=new I(0,0,1),g2={type:"added"},Vl={type:"removed"},Fn={type:"childadded",child:null},Ro={type:"childremoved",child:null},Ie=class n extends Mi{constructor(){super(),this.isObject3D=!0,Object.defineProperty(this,"id",{value:Ol++}),this.uuid=Oi(),this.name="",this.type="Object3D",this.parent=null,this.children=[],this.up=n.DEFAULT_UP.clone();let t=new I,e=new Vi,i=new Xe,s=new I(1,1,1);function r(){i.setFromEuler(e,!1)}function a(){e.setFromQuaternion(i,void 0,!1)}e._onChange(r),i._onChange(a),Object.defineProperties(this,{position:{configurable:!0,enumerable:!0,value:t},rotation:{configurable:!0,enumerable:!0,value:e},quaternion:{configurable:!0,enumerable:!0,value:i},scale:{configurable:!0,enumerable:!0,value:s},modelViewMatrix:{value:new Jt},normalMatrix:{value:new Lt}}),this.matrix=new Jt,this.matrixWorld=new Jt,this.matrixAutoUpdate=n.DEFAULT_MATRIX_AUTO_UPDATE,this.matrixWorldAutoUpdate=n.DEFAULT_MATRIX_WORLD_AUTO_UPDATE,this.matrixWorldNeedsUpdate=!1,this.layers=new Ds,this.visible=!0,this.castShadow=!1,this.receiveShadow=!1,this.frustumCulled=!0,this.renderOrder=0,this.animations=[],this.customDepthMaterial=void 0,this.customDistanceMaterial=void 0,this.static=!1,this.userData={},this.pivot=null}onBeforeShadow(){}onAfterShadow(){}onBeforeRender(){}onAfterRender(){}applyMatrix4(t){this.matrixAutoUpdate&&this.updateMatrix(),this.matrix.premultiply(t),this.matrix.decompose(this.position,this.quaternion,this.scale)}applyQuaternion(t){return this.quaternion.premultiply(t),this}setRotationFromAxisAngle(t,e){this.quaternion.setFromAxisAngle(t,e)}setRotationFromEuler(t){this.quaternion.setFromEuler(t,!0)}setRotationFromMatrix(t){this.quaternion.setFromRotationMatrix(t)}setRotationFromQuaternion(t){this.quaternion.copy(t)}rotateOnAxis(t,e){return Nn.setFromAxisAngle(t,e),this.quaternion.multiply(Nn),this}rotateOnWorldAxis(t,e){return Nn.setFromAxisAngle(t,e),this.quaternion.premultiply(Nn),this}rotateX(t){return this.rotateOnAxis(f2,t)}rotateY(t){return this.rotateOnAxis(m2,t)}rotateZ(t){return this.rotateOnAxis(y2,t)}translateOnAxis(t,e){return u2.copy(t).applyQuaternion(this.quaternion),this.position.add(u2.multiplyScalar(e)),this}translateX(t){return this.translateOnAxis(f2,t)}translateY(t){return this.translateOnAxis(m2,t)}translateZ(t){return this.translateOnAxis(y2,t)}localToWorld(t){return this.updateWorldMatrix(!0,!1),t.applyMatrix4(this.matrixWorld)}worldToLocal(t){return this.updateWorldMatrix(!0,!1),t.applyMatrix4(Ii.copy(this.matrixWorld).invert())}lookAt(t,e,i){t.isVector3?gr.copy(t):gr.set(t,e,i);let s=this.parent;this.updateWorldMatrix(!0,!1),ys.setFromMatrixPosition(this.matrixWorld),this.isCamera||this.isLight?Ii.lookAt(ys,gr,this.up):Ii.lookAt(gr,ys,this.up),this.quaternion.setFromRotationMatrix(Ii),s&&(Ii.extractRotation(s.matrixWorld),Nn.setFromRotationMatrix(Ii),this.quaternion.premultiply(Nn.invert()))}add(t){if(arguments.length>1){for(let e=0;e<arguments.length;e++)this.add(arguments[e]);return this}return t===this?(Ct("Object3D.add: object can't be added as a child of itself.",t),this):(t&&t.isObject3D?(t.removeFromParent(),t.parent=this,this.children.push(t),t.dispatchEvent(g2),Fn.child=t,this.dispatchEvent(Fn),Fn.child=null):Ct("Object3D.add: object not an instance of THREE.Object3D.",t),this)}remove(t){if(arguments.length>1){for(let i=0;i<arguments.length;i++)this.remove(arguments[i]);return this}let e=this.children.indexOf(t);return e!==-1&&(t.parent=null,this.children.splice(e,1),t.dispatchEvent(Vl),Ro.child=t,this.dispatchEvent(Ro),Ro.child=null),this}removeFromParent(){let t=this.parent;return t!==null&&t.remove(this),this}clear(){return this.remove(...this.children)}attach(t){return this.updateWorldMatrix(!0,!1),Ii.copy(this.matrixWorld).invert(),t.parent!==null&&(t.parent.updateWorldMatrix(!0,!1),Ii.multiply(t.parent.matrixWorld)),t.applyMatrix4(Ii),t.removeFromParent(),t.parent=this,this.children.push(t),t.updateWorldMatrix(!1,!0),t.dispatchEvent(g2),Fn.child=t,this.dispatchEvent(Fn),Fn.child=null,this}getObjectById(t){return this.getObjectByProperty("id",t)}getObjectByName(t){return this.getObjectByProperty("name",t)}getObjectByProperty(t,e){if(this[t]===e)return this;for(let i=0,s=this.children.length;i<s;i++){let a=this.children[i].getObjectByProperty(t,e);if(a!==void 0)return a}}getObjectsByProperty(t,e,i=[]){this[t]===e&&i.push(this);let s=this.children;for(let r=0,a=s.length;r<a;r++)s[r].getObjectsByProperty(t,e,i);return i}getWorldPosition(t){return this.updateWorldMatrix(!0,!1),t.setFromMatrixPosition(this.matrixWorld)}getWorldQuaternion(t){return this.updateWorldMatrix(!0,!1),this.matrixWorld.decompose(ys,t,Bl),t}getWorldScale(t){return this.updateWorldMatrix(!0,!1),this.matrixWorld.decompose(ys,zl,t),t}getWorldDirection(t){this.updateWorldMatrix(!0,!1);let e=this.matrixWorld.elements;return t.set(e[8],e[9],e[10]).normalize()}raycast(){}traverse(t){t(this);let e=this.children;for(let i=0,s=e.length;i<s;i++)e[i].traverse(t)}traverseVisible(t){if(this.visible===!1)return;t(this);let e=this.children;for(let i=0,s=e.length;i<s;i++)e[i].traverseVisible(t)}traverseAncestors(t){let e=this.parent;e!==null&&(t(e),e.traverseAncestors(t))}updateMatrix(){this.matrix.compose(this.position,this.quaternion,this.scale);let t=this.pivot;if(t!==null){let e=t.x,i=t.y,s=t.z,r=this.matrix.elements;r[12]+=e-r[0]*e-r[4]*i-r[8]*s,r[13]+=i-r[1]*e-r[5]*i-r[9]*s,r[14]+=s-r[2]*e-r[6]*i-r[10]*s}this.matrixWorldNeedsUpdate=!0}updateMatrixWorld(t){this.matrixAutoUpdate&&this.updateMatrix(),(this.matrixWorldNeedsUpdate||t)&&(this.matrixWorldAutoUpdate===!0&&(this.parent===null?this.matrixWorld.copy(this.matrix):this.matrixWorld.multiplyMatrices(this.parent.matrixWorld,this.matrix)),this.matrixWorldNeedsUpdate=!1,t=!0);let e=this.children;for(let i=0,s=e.length;i<s;i++)e[i].updateMatrixWorld(t)}updateWorldMatrix(t,e,i=!1){let s=this.parent;if(t===!0&&s!==null&&s.updateWorldMatrix(!0,!1),this.matrixAutoUpdate&&this.updateMatrix(),(this.matrixWorldNeedsUpdate||i)&&(this.matrixWorldAutoUpdate===!0&&(this.parent===null?this.matrixWorld.copy(this.matrix):this.matrixWorld.multiplyMatrices(this.parent.matrixWorld,this.matrix)),this.matrixWorldNeedsUpdate=!1,i=!0),e===!0){let r=this.children;for(let a=0,o=r.length;a<o;a++)r[a].updateWorldMatrix(!1,!0,i)}}toJSON(t){let e=t===void 0||typeof t=="string",i={};e&&(t={geometries:{},materials:{},textures:{},images:{},shapes:{},skeletons:{},animations:{},nodes:{}},i.metadata={version:4.7,type:"Object",generator:"Object3D.toJSON"});let s={};s.uuid=this.uuid,s.type=this.type,this.name!==""&&(s.name=this.name),this.castShadow===!0&&(s.castShadow=!0),this.receiveShadow===!0&&(s.receiveShadow=!0),this.visible===!1&&(s.visible=!1),this.frustumCulled===!1&&(s.frustumCulled=!1),this.renderOrder!==0&&(s.renderOrder=this.renderOrder),this.static!==!1&&(s.static=this.static),Object.keys(this.userData).length>0&&(s.userData=this.userData),s.layers=this.layers.mask,s.matrix=this.matrix.toArray(),s.up=this.up.toArray(),this.pivot!==null&&(s.pivot=this.pivot.toArray()),this.matrixAutoUpdate===!1&&(s.matrixAutoUpdate=!1),this.morphTargetDictionary!==void 0&&(s.morphTargetDictionary=Object.assign({},this.morphTargetDictionary)),this.morphTargetInfluences!==void 0&&(s.morphTargetInfluences=this.morphTargetInfluences.slice()),this.isInstancedMesh&&(s.type="InstancedMesh",s.count=this.count,s.instanceMatrix=this.instanceMatrix.toJSON(),this.instanceColor!==null&&(s.instanceColor=this.instanceColor.toJSON())),this.isBatchedMesh&&(s.type="BatchedMesh",s.perObjectFrustumCulled=this.perObjectFrustumCulled,s.sortObjects=this.sortObjects,s.drawRanges=this._drawRanges,s.reservedRanges=this._reservedRanges,s.geometryInfo=this._geometryInfo.map(o=>({...o,boundingBox:o.boundingBox?o.boundingBox.toJSON():void 0,boundingSphere:o.boundingSphere?o.boundingSphere.toJSON():void 0})),s.instanceInfo=this._instanceInfo.map(o=>({...o})),s.availableInstanceIds=this._availableInstanceIds.slice(),s.availableGeometryIds=this._availableGeometryIds.slice(),s.nextIndexStart=this._nextIndexStart,s.nextVertexStart=this._nextVertexStart,s.geometryCount=this._geometryCount,s.maxInstanceCount=this._maxInstanceCount,s.maxVertexCount=this._maxVertexCount,s.maxIndexCount=this._maxIndexCount,s.geometryInitialized=this._geometryInitialized,s.matricesTexture=this._matricesTexture.toJSON(t),s.indirectTexture=this._indirectTexture.toJSON(t),this._colorsTexture!==null&&(s.colorsTexture=this._colorsTexture.toJSON(t)),this.boundingSphere!==null&&(s.boundingSphere=this.boundingSphere.toJSON()),this.boundingBox!==null&&(s.boundingBox=this.boundingBox.toJSON()));function r(o,d){return o[d.uuid]===void 0&&(o[d.uuid]=d.toJSON(t)),d.uuid}if(this.isScene)this.background&&(this.background.isColor?s.background=this.background.toJSON():this.background.isTexture&&(s.background=this.background.toJSON(t).uuid)),this.environment&&this.environment.isTexture&&this.environment.isRenderTargetTexture!==!0&&(s.environment=this.environment.toJSON(t).uuid);else if(this.isMesh||this.isLine||this.isPoints){s.geometry=r(t.geometries,this.geometry);let o=this.geometry.parameters;if(o!==void 0&&o.shapes!==void 0){let d=o.shapes;if(Array.isArray(d))for(let l=0,h=d.length;l<h;l++){let u=d[l];r(t.shapes,u)}else r(t.shapes,d)}}if(this.isSkinnedMesh&&(s.bindMode=this.bindMode,s.bindMatrix=this.bindMatrix.toArray(),this.skeleton!==void 0&&(r(t.skeletons,this.skeleton),s.skeleton=this.skeleton.uuid)),this.material!==void 0)if(Array.isArray(this.material)){let o=[];for(let d=0,l=this.material.length;d<l;d++)o.push(r(t.materials,this.material[d]));s.material=o}else s.material=r(t.materials,this.material);if(this.children.length>0){s.children=[];for(let o=0;o<this.children.length;o++)s.children.push(this.children[o].toJSON(t).object)}if(this.animations.length>0){s.animations=[];for(let o=0;o<this.animations.length;o++){let d=this.animations[o];s.animations.push(r(t.animations,d))}}if(e){let o=a(t.geometries),d=a(t.materials),l=a(t.textures),h=a(t.images),u=a(t.shapes),c=a(t.skeletons),m=a(t.animations),_=a(t.nodes);o.length>0&&(i.geometries=o),d.length>0&&(i.materials=d),l.length>0&&(i.textures=l),h.length>0&&(i.images=h),u.length>0&&(i.shapes=u),c.length>0&&(i.skeletons=c),m.length>0&&(i.animations=m),_.length>0&&(i.nodes=_)}return i.object=s,i;function a(o){let d=[];for(let l in o){let h=o[l];delete h.metadata,d.push(h)}return d}}clone(t){return new this.constructor().copy(this,t)}copy(t,e=!0){if(this.name=t.name,this.up.copy(t.up),this.position.copy(t.position),this.rotation.order=t.rotation.order,this.quaternion.copy(t.quaternion),this.scale.copy(t.scale),this.pivot=t.pivot!==null?t.pivot.clone():null,this.matrix.copy(t.matrix),this.matrixWorld.copy(t.matrixWorld),this.matrixAutoUpdate=t.matrixAutoUpdate,this.matrixWorldAutoUpdate=t.matrixWorldAutoUpdate,this.matrixWorldNeedsUpdate=t.matrixWorldNeedsUpdate,this.layers.mask=t.layers.mask,this.visible=t.visible,this.castShadow=t.castShadow,this.receiveShadow=t.receiveShadow,this.frustumCulled=t.frustumCulled,this.renderOrder=t.renderOrder,this.static=t.static,this.animations=t.animations.slice(),this.userData=JSON.parse(JSON.stringify(t.userData)),e===!0)for(let i=0;i<t.children.length;i++){let s=t.children[i];this.add(s.clone())}return this}};Ie.DEFAULT_UP=new I(0,1,0);Ie.DEFAULT_MATRIX_AUTO_UPDATE=!0;Ie.DEFAULT_MATRIX_WORLD_AUTO_UPDATE=!0;var Ke=class extends Ie{constructor(){super(),this.isGroup=!0,this.type="Group"}},kl={type:"move"},es=class{constructor(){this._targetRay=null,this._grip=null,this._hand=null}getHandSpace(){return this._hand===null&&(this._hand=new Ke,this._hand.matrixAutoUpdate=!1,this._hand.visible=!1,this._hand.joints={},this._hand.inputState={pinching:!1}),this._hand}getTargetRaySpace(){return this._targetRay===null&&(this._targetRay=new Ke,this._targetRay.matrixAutoUpdate=!1,this._targetRay.visible=!1,this._targetRay.hasLinearVelocity=!1,this._targetRay.linearVelocity=new I,this._targetRay.hasAngularVelocity=!1,this._targetRay.angularVelocity=new I),this._targetRay}getGripSpace(){return this._grip===null&&(this._grip=new Ke,this._grip.matrixAutoUpdate=!1,this._grip.visible=!1,this._grip.hasLinearVelocity=!1,this._grip.linearVelocity=new I,this._grip.hasAngularVelocity=!1,this._grip.angularVelocity=new I,this._grip.eventsEnabled=!1),this._grip}dispatchEvent(t){return this._targetRay!==null&&this._targetRay.dispatchEvent(t),this._grip!==null&&this._grip.dispatchEvent(t),this._hand!==null&&this._hand.dispatchEvent(t),this}connect(t){if(t&&t.hand){let e=this._hand;if(e)for(let i of t.hand.values())this._getHandJoint(e,i)}return this.dispatchEvent({type:"connected",data:t}),this}disconnect(t){return this.dispatchEvent({type:"disconnected",data:t}),this._targetRay!==null&&(this._targetRay.visible=!1),this._grip!==null&&(this._grip.visible=!1),this._hand!==null&&(this._hand.visible=!1),this}update(t,e,i){let s=null,r=null,a=null,o=this._targetRay,d=this._grip,l=this._hand;if(t&&e.session.visibilityState!=="visible-blurred"){if(l&&t.hand){a=!0;for(let v of t.hand.values()){let f=e.getJointPose(v,i),p=this._getHandJoint(l,v);f!==null&&(p.matrix.fromArray(f.transform.matrix),p.matrix.decompose(p.position,p.rotation,p.scale),p.matrixWorldNeedsUpdate=!0,p.jointRadius=f.radius),p.visible=f!==null}let h=l.joints["index-finger-tip"],u=l.joints["thumb-tip"],c=h.position.distanceTo(u.position),m=.02,_=.005;l.inputState.pinching&&c>m+_?(l.inputState.pinching=!1,this.dispatchEvent({type:"pinchend",handedness:t.handedness,target:this})):!l.inputState.pinching&&c<=m-_&&(l.inputState.pinching=!0,this.dispatchEvent({type:"pinchstart",handedness:t.handedness,target:this}))}else d!==null&&t.gripSpace&&(r=e.getPose(t.gripSpace,i),r!==null&&(d.matrix.fromArray(r.transform.matrix),d.matrix.decompose(d.position,d.rotation,d.scale),d.matrixWorldNeedsUpdate=!0,r.linearVelocity?(d.hasLinearVelocity=!0,d.linearVelocity.copy(r.linearVelocity)):d.hasLinearVelocity=!1,r.angularVelocity?(d.hasAngularVelocity=!0,d.angularVelocity.copy(r.angularVelocity)):d.hasAngularVelocity=!1,d.eventsEnabled&&d.dispatchEvent({type:"gripUpdated",data:t,target:this})));o!==null&&(s=e.getPose(t.targetRaySpace,i),s===null&&r!==null&&(s=r),s!==null&&(o.matrix.fromArray(s.transform.matrix),o.matrix.decompose(o.position,o.rotation,o.scale),o.matrixWorldNeedsUpdate=!0,s.linearVelocity?(o.hasLinearVelocity=!0,o.linearVelocity.copy(s.linearVelocity)):o.hasLinearVelocity=!1,s.angularVelocity?(o.hasAngularVelocity=!0,o.angularVelocity.copy(s.angularVelocity)):o.hasAngularVelocity=!1,this.dispatchEvent(kl)))}return o!==null&&(o.visible=s!==null),d!==null&&(d.visible=r!==null),l!==null&&(l.visible=a!==null),this}_getHandJoint(t,e){if(t.joints[e.jointName]===void 0){let i=new Ke;i.matrixAutoUpdate=!1,i.visible=!1,t.joints[e.jointName]=i,t.add(i)}return t.joints[e.jointName]}},ud={aliceblue:15792383,antiquewhite:16444375,aqua:65535,aquamarine:8388564,azure:15794175,beige:16119260,bisque:16770244,black:0,blanchedalmond:16772045,blue:255,blueviolet:9055202,brown:10824234,burlywood:14596231,cadetblue:6266528,chartreuse:8388352,chocolate:13789470,coral:16744272,cornflowerblue:6591981,cornsilk:16775388,crimson:14423100,cyan:65535,darkblue:139,darkcyan:35723,darkgoldenrod:12092939,darkgray:11119017,darkgreen:25600,darkgrey:11119017,darkkhaki:12433259,darkmagenta:9109643,darkolivegreen:5597999,darkorange:16747520,darkorchid:10040012,darkred:9109504,darksalmon:15308410,darkseagreen:9419919,darkslateblue:4734347,darkslategray:3100495,darkslategrey:3100495,darkturquoise:52945,darkviolet:9699539,deeppink:16716947,deepskyblue:49151,dimgray:6908265,dimgrey:6908265,dodgerblue:2003199,firebrick:11674146,floralwhite:16775920,forestgreen:2263842,fuchsia:16711935,gainsboro:14474460,ghostwhite:16316671,gold:16766720,goldenrod:14329120,gray:8421504,green:32768,greenyellow:11403055,grey:8421504,honeydew:15794160,hotpink:16738740,indianred:13458524,indigo:4915330,ivory:16777200,khaki:15787660,lavender:15132410,lavenderblush:16773365,lawngreen:8190976,lemonchiffon:16775885,lightblue:11393254,lightcoral:15761536,lightcyan:14745599,lightgoldenrodyellow:16448210,lightgray:13882323,lightgreen:9498256,lightgrey:13882323,lightpink:16758465,lightsalmon:16752762,lightseagreen:2142890,lightskyblue:8900346,lightslategray:7833753,lightslategrey:7833753,lightsteelblue:11584734,lightyellow:16777184,lime:65280,limegreen:3329330,linen:16445670,magenta:16711935,maroon:8388608,mediumaquamarine:6737322,mediumblue:205,mediumorchid:12211667,mediumpurple:9662683,mediumseagreen:3978097,mediumslateblue:8087790,mediumspringgreen:64154,mediumturquoise:4772300,mediumvioletred:13047173,midnightblue:1644912,mintcream:16121850,mistyrose:16770273,moccasin:16770229,navajowhite:16768685,navy:128,oldlace:16643558,olive:8421376,olivedrab:7048739,orange:16753920,orangered:16729344,orchid:14315734,palegoldenrod:15657130,palegreen:10025880,paleturquoise:11529966,palevioletred:14381203,papayawhip:16773077,peachpuff:16767673,peru:13468991,pink:16761035,plum:14524637,powderblue:11591910,purple:8388736,rebeccapurple:6697881,red:16711680,rosybrown:12357519,royalblue:4286945,saddlebrown:9127187,salmon:16416882,sandybrown:16032864,seagreen:3050327,seashell:16774638,sienna:10506797,silver:12632256,skyblue:8900331,slateblue:6970061,slategray:7372944,slategrey:7372944,snow:16775930,springgreen:65407,steelblue:4620980,tan:13808780,teal:32896,thistle:14204888,tomato:16737095,turquoise:4251856,violet:15631086,wheat:16113331,white:16777215,whitesmoke:16119285,yellow:16776960,yellowgreen:10145074},Ji={h:0,s:0,l:0},_r={h:0,s:0,l:0};function Po(n,t,e){return e<0&&(e+=1),e>1&&(e-=1),e<1/6?n+(t-n)*6*e:e<1/2?t:e<2/3?n+(t-n)*6*(2/3-e):n}var It=class{constructor(t,e,i){return this.isColor=!0,this.r=1,this.g=1,this.b=1,this.set(t,e,i)}set(t,e,i){if(e===void 0&&i===void 0){let s=t;s&&s.isColor?this.copy(s):typeof s=="number"?this.setHex(s):typeof s=="string"&&this.setStyle(s)}else this.setRGB(t,e,i);return this}setScalar(t){return this.r=t,this.g=t,this.b=t,this}setHex(t,e=Ne){return t=Math.floor(t),this.r=(t>>16&255)/255,this.g=(t>>8&255)/255,this.b=(t&255)/255,kt.colorSpaceToWorking(this,e),this}setRGB(t,e,i,s=kt.workingColorSpace){return this.r=t,this.g=e,this.b=i,kt.colorSpaceToWorking(this,s),this}setHSL(t,e,i,s=kt.workingColorSpace){if(t=M1(t,1),e=zt(e,0,1),i=zt(i,0,1),e===0)this.r=this.g=this.b=i;else{let r=i<=.5?i*(1+e):i+e-i*e,a=2*i-r;this.r=Po(a,r,t+1/3),this.g=Po(a,r,t),this.b=Po(a,r,t-1/3)}return kt.colorSpaceToWorking(this,s),this}setStyle(t,e=Ne){function i(r){r!==void 0&&parseFloat(r)<1&&Et("Color: Alpha component of "+t+" will be ignored.")}let s;if(s=/^(\w+)\(([^\)]*)\)/.exec(t)){let r,a=s[1],o=s[2];switch(a){case"rgb":case"rgba":if(r=/^\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*(\d*\.?\d+)\s*)?$/.exec(o))return i(r[4]),this.setRGB(Math.min(255,parseInt(r[1],10))/255,Math.min(255,parseInt(r[2],10))/255,Math.min(255,parseInt(r[3],10))/255,e);if(r=/^\s*(\d+)\%\s*,\s*(\d+)\%\s*,\s*(\d+)\%\s*(?:,\s*(\d*\.?\d+)\s*)?$/.exec(o))return i(r[4]),this.setRGB(Math.min(100,parseInt(r[1],10))/100,Math.min(100,parseInt(r[2],10))/100,Math.min(100,parseInt(r[3],10))/100,e);break;case"hsl":case"hsla":if(r=/^\s*(\d*\.?\d+)\s*,\s*(\d*\.?\d+)\%\s*,\s*(\d*\.?\d+)\%\s*(?:,\s*(\d*\.?\d+)\s*)?$/.exec(o))return i(r[4]),this.setHSL(parseFloat(r[1])/360,parseFloat(r[2])/100,parseFloat(r[3])/100,e);break;default:Et("Color: Unknown color model "+t)}}else if(s=/^\#([A-Fa-f\d]+)$/.exec(t)){let r=s[1],a=r.length;if(a===3)return this.setRGB(parseInt(r.charAt(0),16)/15,parseInt(r.charAt(1),16)/15,parseInt(r.charAt(2),16)/15,e);if(a===6)return this.setHex(parseInt(r,16),e);Et("Color: Invalid hex color "+t)}else if(t&&t.length>0)return this.setColorName(t,e);return this}setColorName(t,e=Ne){let i=ud[t.toLowerCase()];return i!==void 0?this.setHex(i,e):Et("Color: Unknown color "+t),this}clone(){return new this.constructor(this.r,this.g,this.b)}copy(t){return this.r=t.r,this.g=t.g,this.b=t.b,this}copySRGBToLinear(t){return this.r=Bi(t.r),this.g=Bi(t.g),this.b=Bi(t.b),this}copyLinearToSRGB(t){return this.r=$n(t.r),this.g=$n(t.g),this.b=$n(t.b),this}convertSRGBToLinear(){return this.copySRGBToLinear(this),this}convertLinearToSRGB(){return this.copyLinearToSRGB(this),this}getHex(t=Ne){return kt.workingToColorSpace(Ue.copy(this),t),Math.round(zt(Ue.r*255,0,255))*65536+Math.round(zt(Ue.g*255,0,255))*256+Math.round(zt(Ue.b*255,0,255))}getHexString(t=Ne){return("000000"+this.getHex(t).toString(16)).slice(-6)}getHSL(t,e=kt.workingColorSpace){kt.workingToColorSpace(Ue.copy(this),e);let i=Ue.r,s=Ue.g,r=Ue.b,a=Math.max(i,s,r),o=Math.min(i,s,r),d,l,h=(o+a)/2;if(o===a)d=0,l=0;else{let u=a-o;switch(l=h<=.5?u/(a+o):u/(2-a-o),a){case i:d=(s-r)/u+(s<r?6:0);break;case s:d=(r-i)/u+2;break;case r:d=(i-s)/u+4;break}d/=6}return t.h=d,t.s=l,t.l=h,t}getRGB(t,e=kt.workingColorSpace){return kt.workingToColorSpace(Ue.copy(this),e),t.r=Ue.r,t.g=Ue.g,t.b=Ue.b,t}getStyle(t=Ne){kt.workingToColorSpace(Ue.copy(this),t);let e=Ue.r,i=Ue.g,s=Ue.b;return t!==Ne?`color(${t} ${e.toFixed(3)} ${i.toFixed(3)} ${s.toFixed(3)})`:`rgb(${Math.round(e*255)},${Math.round(i*255)},${Math.round(s*255)})`}offsetHSL(t,e,i){return this.getHSL(Ji),this.setHSL(Ji.h+t,Ji.s+e,Ji.l+i)}add(t){return this.r+=t.r,this.g+=t.g,this.b+=t.b,this}addColors(t,e){return this.r=t.r+e.r,this.g=t.g+e.g,this.b=t.b+e.b,this}addScalar(t){return this.r+=t,this.g+=t,this.b+=t,this}sub(t){return this.r=Math.max(0,this.r-t.r),this.g=Math.max(0,this.g-t.g),this.b=Math.max(0,this.b-t.b),this}multiply(t){return this.r*=t.r,this.g*=t.g,this.b*=t.b,this}multiplyScalar(t){return this.r*=t,this.g*=t,this.b*=t,this}lerp(t,e){return this.r+=(t.r-this.r)*e,this.g+=(t.g-this.g)*e,this.b+=(t.b-this.b)*e,this}lerpColors(t,e,i){return this.r=t.r+(e.r-t.r)*i,this.g=t.g+(e.g-t.g)*i,this.b=t.b+(e.b-t.b)*i,this}lerpHSL(t,e){this.getHSL(Ji),t.getHSL(_r);let i=Ts(Ji.h,_r.h,e),s=Ts(Ji.s,_r.s,e),r=Ts(Ji.l,_r.l,e);return this.setHSL(i,s,r),this}setFromVector3(t){return this.r=t.x,this.g=t.y,this.b=t.z,this}applyMatrix3(t){let e=this.r,i=this.g,s=this.b,r=t.elements;return this.r=r[0]*e+r[3]*i+r[6]*s,this.g=r[1]*e+r[4]*i+r[7]*s,this.b=r[2]*e+r[5]*i+r[8]*s,this}equals(t){return t.r===this.r&&t.g===this.g&&t.b===this.b}fromArray(t,e=0){return this.r=t[e],this.g=t[e+1],this.b=t[e+2],this}toArray(t=[],e=0){return t[e]=this.r,t[e+1]=this.g,t[e+2]=this.b,t}fromBufferAttribute(t,e){return this.r=t.getX(e),this.g=t.getY(e),this.b=t.getZ(e),this}toJSON(){return this.getHex()}*[Symbol.iterator](){yield this.r,yield this.g,yield this.b}},Ue=new It;It.NAMES=ud;var Us=class n{constructor(t,e=25e-5){this.isFogExp2=!0,this.name="",this.color=new It(t),this.density=e}clone(){return new n(this.color,this.density)}toJSON(){return{type:"FogExp2",name:this.name,color:this.color.getHex(),density:this.density}}};var Ns=class extends Ie{constructor(){super(),this.isScene=!0,this.type="Scene",this.background=null,this.environment=null,this.fog=null,this.backgroundBlurriness=0,this.backgroundIntensity=1,this.backgroundRotation=new Vi,this.environmentIntensity=1,this.environmentRotation=new Vi,this.overrideMaterial=null,typeof __THREE_DEVTOOLS__<"u"&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe",{detail:this}))}copy(t,e){return super.copy(t,e),t.background!==null&&(this.background=t.background.clone()),t.environment!==null&&(this.environment=t.environment.clone()),t.fog!==null&&(this.fog=t.fog.clone()),this.backgroundBlurriness=t.backgroundBlurriness,this.backgroundIntensity=t.backgroundIntensity,this.backgroundRotation.copy(t.backgroundRotation),this.environmentIntensity=t.environmentIntensity,this.environmentRotation.copy(t.environmentRotation),t.overrideMaterial!==null&&(this.overrideMaterial=t.overrideMaterial.clone()),this.matrixAutoUpdate=t.matrixAutoUpdate,this}toJSON(t){let e=super.toJSON(t);return this.fog!==null&&(e.object.fog=this.fog.toJSON()),this.backgroundBlurriness>0&&(e.object.backgroundBlurriness=this.backgroundBlurriness),this.backgroundIntensity!==1&&(e.object.backgroundIntensity=this.backgroundIntensity),e.object.backgroundRotation=this.backgroundRotation.toArray(),this.environmentIntensity!==1&&(e.object.environmentIntensity=this.environmentIntensity),e.object.environmentRotation=this.environmentRotation.toArray(),e}},li=new I,Li=new I,Io=new I,Di=new I,On=new I,Bn=new I,_2=new I,Lo=new I,Do=new I,Uo=new I,No=new oe,Fo=new oe,Oo=new oe,Fi=class n{constructor(t=new I,e=new I,i=new I){this.a=t,this.b=e,this.c=i}static getNormal(t,e,i,s){s.subVectors(i,e),li.subVectors(t,e),s.cross(li);let r=s.lengthSq();return r>0?s.multiplyScalar(1/Math.sqrt(r)):s.set(0,0,0)}static getBarycoord(t,e,i,s,r){li.subVectors(s,e),Li.subVectors(i,e),Io.subVectors(t,e);let a=li.dot(li),o=li.dot(Li),d=li.dot(Io),l=Li.dot(Li),h=Li.dot(Io),u=a*l-o*o;if(u===0)return r.set(0,0,0),null;let c=1/u,m=(l*d-o*h)*c,_=(a*h-o*d)*c;return r.set(1-m-_,_,m)}static containsPoint(t,e,i,s){return this.getBarycoord(t,e,i,s,Di)===null?!1:Di.x>=0&&Di.y>=0&&Di.x+Di.y<=1}static getInterpolation(t,e,i,s,r,a,o,d){return this.getBarycoord(t,e,i,s,Di)===null?(d.x=0,d.y=0,"z"in d&&(d.z=0),"w"in d&&(d.w=0),null):(d.setScalar(0),d.addScaledVector(r,Di.x),d.addScaledVector(a,Di.y),d.addScaledVector(o,Di.z),d)}static getInterpolatedAttribute(t,e,i,s,r,a){return No.setScalar(0),Fo.setScalar(0),Oo.setScalar(0),No.fromBufferAttribute(t,e),Fo.fromBufferAttribute(t,i),Oo.fromBufferAttribute(t,s),a.setScalar(0),a.addScaledVector(No,r.x),a.addScaledVector(Fo,r.y),a.addScaledVector(Oo,r.z),a}static isFrontFacing(t,e,i,s){return li.subVectors(i,e),Li.subVectors(t,e),li.cross(Li).dot(s)<0}set(t,e,i){return this.a.copy(t),this.b.copy(e),this.c.copy(i),this}setFromPointsAndIndices(t,e,i,s){return this.a.copy(t[e]),this.b.copy(t[i]),this.c.copy(t[s]),this}setFromAttributeAndIndices(t,e,i,s){return this.a.fromBufferAttribute(t,e),this.b.fromBufferAttribute(t,i),this.c.fromBufferAttribute(t,s),this}clone(){return new this.constructor().copy(this)}copy(t){return this.a.copy(t.a),this.b.copy(t.b),this.c.copy(t.c),this}getArea(){return li.subVectors(this.c,this.b),Li.subVectors(this.a,this.b),li.cross(Li).length()*.5}getMidpoint(t){return t.addVectors(this.a,this.b).add(this.c).multiplyScalar(1/3)}getNormal(t){return n.getNormal(this.a,this.b,this.c,t)}getPlane(t){return t.setFromCoplanarPoints(this.a,this.b,this.c)}getBarycoord(t,e){return n.getBarycoord(t,this.a,this.b,this.c,e)}getInterpolation(t,e,i,s,r){return n.getInterpolation(t,this.a,this.b,this.c,e,i,s,r)}containsPoint(t){return n.containsPoint(t,this.a,this.b,this.c)}isFrontFacing(t){return n.isFrontFacing(this.a,this.b,this.c,t)}intersectsBox(t){return t.intersectsTriangle(this)}closestPointToPoint(t,e){let i=this.a,s=this.b,r=this.c,a,o;On.subVectors(s,i),Bn.subVectors(r,i),Lo.subVectors(t,i);let d=On.dot(Lo),l=Bn.dot(Lo);if(d<=0&&l<=0)return e.copy(i);Do.subVectors(t,s);let h=On.dot(Do),u=Bn.dot(Do);if(h>=0&&u<=h)return e.copy(s);let c=d*u-h*l;if(c<=0&&d>=0&&h<=0)return a=d/(d-h),e.copy(i).addScaledVector(On,a);Uo.subVectors(t,r);let m=On.dot(Uo),_=Bn.dot(Uo);if(_>=0&&m<=_)return e.copy(r);let v=m*l-d*_;if(v<=0&&l>=0&&_<=0)return o=l/(l-_),e.copy(i).addScaledVector(Bn,o);let f=h*_-m*u;if(f<=0&&u-h>=0&&m-_>=0)return _2.subVectors(r,s),o=(u-h)/(u-h+(m-_)),e.copy(s).addScaledVector(_2,o);let p=1/(f+v+c);return a=v*p,o=c*p,e.copy(i).addScaledVector(On,a).addScaledVector(Bn,o)}equals(t){return t.a.equals(this.a)&&t.b.equals(this.b)&&t.c.equals(this.c)}},Si=class{constructor(t=new I(1/0,1/0,1/0),e=new I(-1/0,-1/0,-1/0)){this.isBox3=!0,this.min=t,this.max=e}set(t,e){return this.min.copy(t),this.max.copy(e),this}setFromArray(t){this.makeEmpty();for(let e=0,i=t.length;e<i;e+=3)this.expandByPoint(ci.fromArray(t,e));return this}setFromBufferAttribute(t){this.makeEmpty();for(let e=0,i=t.count;e<i;e++)this.expandByPoint(ci.fromBufferAttribute(t,e));return this}setFromPoints(t){this.makeEmpty();for(let e=0,i=t.length;e<i;e++)this.expandByPoint(t[e]);return this}setFromCenterAndSize(t,e){let i=ci.copy(e).multiplyScalar(.5);return this.min.copy(t).sub(i),this.max.copy(t).add(i),this}setFromObject(t,e=!1){return this.makeEmpty(),this.expandByObject(t,e)}clone(){return new this.constructor().copy(this)}copy(t){return this.min.copy(t.min),this.max.copy(t.max),this}makeEmpty(){return this.min.x=this.min.y=this.min.z=1/0,this.max.x=this.max.y=this.max.z=-1/0,this}isEmpty(){return this.max.x<this.min.x||this.max.y<this.min.y||this.max.z<this.min.z}getCenter(t){return this.isEmpty()?t.set(0,0,0):t.addVectors(this.min,this.max).multiplyScalar(.5)}getSize(t){return this.isEmpty()?t.set(0,0,0):t.subVectors(this.max,this.min)}expandByPoint(t){return this.min.min(t),this.max.max(t),this}expandByVector(t){return this.min.sub(t),this.max.add(t),this}expandByScalar(t){return this.min.addScalar(-t),this.max.addScalar(t),this}expandByObject(t,e=!1){t.updateWorldMatrix(!1,!1);let i=t.geometry;if(i!==void 0){let r=i.getAttribute("position");if(e===!0&&r!==void 0&&t.isInstancedMesh!==!0)for(let a=0,o=r.count;a<o;a++)t.isMesh===!0?t.getVertexPosition(a,ci):ci.fromBufferAttribute(r,a),ci.applyMatrix4(t.matrixWorld),this.expandByPoint(ci);else t.boundingBox!==void 0?(t.boundingBox===null&&t.computeBoundingBox(),xr.copy(t.boundingBox)):(i.boundingBox===null&&i.computeBoundingBox(),xr.copy(i.boundingBox)),xr.applyMatrix4(t.matrixWorld),this.union(xr)}let s=t.children;for(let r=0,a=s.length;r<a;r++)this.expandByObject(s[r],e);return this}containsPoint(t){return t.x>=this.min.x&&t.x<=this.max.x&&t.y>=this.min.y&&t.y<=this.max.y&&t.z>=this.min.z&&t.z<=this.max.z}containsBox(t){return this.min.x<=t.min.x&&t.max.x<=this.max.x&&this.min.y<=t.min.y&&t.max.y<=this.max.y&&this.min.z<=t.min.z&&t.max.z<=this.max.z}getParameter(t,e){return e.set((t.x-this.min.x)/(this.max.x-this.min.x),(t.y-this.min.y)/(this.max.y-this.min.y),(t.z-this.min.z)/(this.max.z-this.min.z))}intersectsBox(t){return t.max.x>=this.min.x&&t.min.x<=this.max.x&&t.max.y>=this.min.y&&t.min.y<=this.max.y&&t.max.z>=this.min.z&&t.min.z<=this.max.z}intersectsSphere(t){return this.clampPoint(t.center,ci),ci.distanceToSquared(t.center)<=t.radius*t.radius}intersectsPlane(t){let e,i;return t.normal.x>0?(e=t.normal.x*this.min.x,i=t.normal.x*this.max.x):(e=t.normal.x*this.max.x,i=t.normal.x*this.min.x),t.normal.y>0?(e+=t.normal.y*this.min.y,i+=t.normal.y*this.max.y):(e+=t.normal.y*this.max.y,i+=t.normal.y*this.min.y),t.normal.z>0?(e+=t.normal.z*this.min.z,i+=t.normal.z*this.max.z):(e+=t.normal.z*this.max.z,i+=t.normal.z*this.min.z),e<=-t.constant&&i>=-t.constant}intersectsTriangle(t){if(this.isEmpty())return!1;this.getCenter(gs),wr.subVectors(this.max,gs),zn.subVectors(t.a,gs),Vn.subVectors(t.b,gs),kn.subVectors(t.c,gs),$i.subVectors(Vn,zn),Ki.subVectors(kn,Vn),mn.subVectors(zn,kn);let e=[0,-$i.z,$i.y,0,-Ki.z,Ki.y,0,-mn.z,mn.y,$i.z,0,-$i.x,Ki.z,0,-Ki.x,mn.z,0,-mn.x,-$i.y,$i.x,0,-Ki.y,Ki.x,0,-mn.y,mn.x,0];return!Bo(e,zn,Vn,kn,wr)||(e=[1,0,0,0,1,0,0,0,1],!Bo(e,zn,Vn,kn,wr))?!1:(vr.crossVectors($i,Ki),e=[vr.x,vr.y,vr.z],Bo(e,zn,Vn,kn,wr))}clampPoint(t,e){return e.copy(t).clamp(this.min,this.max)}distanceToPoint(t){return this.clampPoint(t,ci).distanceTo(t)}getBoundingSphere(t){return this.isEmpty()?t.makeEmpty():(this.getCenter(t.center),t.radius=this.getSize(ci).length()*.5),t}intersect(t){return this.min.max(t.min),this.max.min(t.max),this.isEmpty()&&this.makeEmpty(),this}union(t){return this.min.min(t.min),this.max.max(t.max),this}applyMatrix4(t){return this.isEmpty()?this:(Ui[0].set(this.min.x,this.min.y,this.min.z).applyMatrix4(t),Ui[1].set(this.min.x,this.min.y,this.max.z).applyMatrix4(t),Ui[2].set(this.min.x,this.max.y,this.min.z).applyMatrix4(t),Ui[3].set(this.min.x,this.max.y,this.max.z).applyMatrix4(t),Ui[4].set(this.max.x,this.min.y,this.min.z).applyMatrix4(t),Ui[5].set(this.max.x,this.min.y,this.max.z).applyMatrix4(t),Ui[6].set(this.max.x,this.max.y,this.min.z).applyMatrix4(t),Ui[7].set(this.max.x,this.max.y,this.max.z).applyMatrix4(t),this.setFromPoints(Ui),this)}translate(t){return this.min.add(t),this.max.add(t),this}equals(t){return t.min.equals(this.min)&&t.max.equals(this.max)}toJSON(){return{min:this.min.toArray(),max:this.max.toArray()}}fromJSON(t){return this.min.fromArray(t.min),this.max.fromArray(t.max),this}},Ui=[new I,new I,new I,new I,new I,new I,new I,new I],ci=new I,xr=new Si,zn=new I,Vn=new I,kn=new I,$i=new I,Ki=new I,mn=new I,gs=new I,wr=new I,vr=new I,yn=new I;function Bo(n,t,e,i,s){for(let r=0,a=n.length-3;r<=a;r+=3){yn.fromArray(n,r);let o=s.x*Math.abs(yn.x)+s.y*Math.abs(yn.y)+s.z*Math.abs(yn.z),d=t.dot(yn),l=e.dot(yn),h=i.dot(yn);if(Math.max(-Math.max(d,l,h),Math.min(d,l,h))>o)return!1}return!0}var ve=new I,Mr=new Rt,Hl=0,ke=class extends Mi{constructor(t,e,i=!1){if(super(),Array.isArray(t))throw new TypeError("THREE.BufferAttribute: array should be a Typed Array.");this.isBufferAttribute=!0,Object.defineProperty(this,"id",{value:Hl++}),this.name="",this.array=t,this.itemSize=e,this.count=t!==void 0?t.length/e:0,this.normalized=i,this.usage=jr,this.updateRanges=[],this.gpuType=ri,this.version=0}onUploadCallback(){}set needsUpdate(t){t===!0&&this.version++}setUsage(t){return this.usage=t,this}addUpdateRange(t,e){this.updateRanges.push({start:t,count:e})}clearUpdateRanges(){this.updateRanges.length=0}copy(t){return this.name=t.name,this.array=new t.array.constructor(t.array),this.itemSize=t.itemSize,this.count=t.count,this.normalized=t.normalized,this.usage=t.usage,this.gpuType=t.gpuType,this}copyAt(t,e,i){t*=this.itemSize,i*=e.itemSize;for(let s=0,r=this.itemSize;s<r;s++)this.array[t+s]=e.array[i+s];return this}copyArray(t){return this.array.set(t),this}applyMatrix3(t){if(this.itemSize===2)for(let e=0,i=this.count;e<i;e++)Mr.fromBufferAttribute(this,e),Mr.applyMatrix3(t),this.setXY(e,Mr.x,Mr.y);else if(this.itemSize===3)for(let e=0,i=this.count;e<i;e++)ve.fromBufferAttribute(this,e),ve.applyMatrix3(t),this.setXYZ(e,ve.x,ve.y,ve.z);return this}applyMatrix4(t){for(let e=0,i=this.count;e<i;e++)ve.fromBufferAttribute(this,e),ve.applyMatrix4(t),this.setXYZ(e,ve.x,ve.y,ve.z);return this}applyNormalMatrix(t){for(let e=0,i=this.count;e<i;e++)ve.fromBufferAttribute(this,e),ve.applyNormalMatrix(t),this.setXYZ(e,ve.x,ve.y,ve.z);return this}transformDirection(t){for(let e=0,i=this.count;e<i;e++)ve.fromBufferAttribute(this,e),ve.transformDirection(t),this.setXYZ(e,ve.x,ve.y,ve.z);return this}set(t,e=0){return this.array.set(t,e),this}getComponent(t,e){let i=this.array[t*this.itemSize+e];return this.normalized&&(i=hi(i,this.array)),i}setComponent(t,e,i){return this.normalized&&(i=Qt(i,this.array)),this.array[t*this.itemSize+e]=i,this}getX(t){let e=this.array[t*this.itemSize];return this.normalized&&(e=hi(e,this.array)),e}setX(t,e){return this.normalized&&(e=Qt(e,this.array)),this.array[t*this.itemSize]=e,this}getY(t){let e=this.array[t*this.itemSize+1];return this.normalized&&(e=hi(e,this.array)),e}setY(t,e){return this.normalized&&(e=Qt(e,this.array)),this.array[t*this.itemSize+1]=e,this}getZ(t){let e=this.array[t*this.itemSize+2];return this.normalized&&(e=hi(e,this.array)),e}setZ(t,e){return this.normalized&&(e=Qt(e,this.array)),this.array[t*this.itemSize+2]=e,this}getW(t){let e=this.array[t*this.itemSize+3];return this.normalized&&(e=hi(e,this.array)),e}setW(t,e){return this.normalized&&(e=Qt(e,this.array)),this.array[t*this.itemSize+3]=e,this}setXY(t,e,i){return t*=this.itemSize,this.normalized&&(e=Qt(e,this.array),i=Qt(i,this.array)),this.array[t+0]=e,this.array[t+1]=i,this}setXYZ(t,e,i,s){return t*=this.itemSize,this.normalized&&(e=Qt(e,this.array),i=Qt(i,this.array),s=Qt(s,this.array)),this.array[t+0]=e,this.array[t+1]=i,this.array[t+2]=s,this}setXYZW(t,e,i,s,r){return t*=this.itemSize,this.normalized&&(e=Qt(e,this.array),i=Qt(i,this.array),s=Qt(s,this.array),r=Qt(r,this.array)),this.array[t+0]=e,this.array[t+1]=i,this.array[t+2]=s,this.array[t+3]=r,this}onUpload(t){return this.onUploadCallback=t,this}clone(){return new this.constructor(this.array,this.itemSize).copy(this)}toJSON(){let t={itemSize:this.itemSize,type:this.array.constructor.name,array:Array.from(this.array),normalized:this.normalized};return this.name!==""&&(t.name=this.name),this.usage!==jr&&(t.usage=this.usage),t}dispose(){this.dispatchEvent({type:"dispose"})}};var Fs=class extends ke{constructor(t,e,i){super(new Uint16Array(t),e,i)}};var Os=class extends ke{constructor(t,e,i){super(new Uint32Array(t),e,i)}};var Ht=class extends ke{constructor(t,e,i){super(new Float32Array(t),e,i)}},Gl=new Si,_s=new I,zo=new I,en=class{constructor(t=new I,e=-1){this.isSphere=!0,this.center=t,this.radius=e}set(t,e){return this.center.copy(t),this.radius=e,this}setFromPoints(t,e){let i=this.center;e!==void 0?i.copy(e):Gl.setFromPoints(t).getCenter(i);let s=0;for(let r=0,a=t.length;r<a;r++)s=Math.max(s,i.distanceToSquared(t[r]));return this.radius=Math.sqrt(s),this}copy(t){return this.center.copy(t.center),this.radius=t.radius,this}isEmpty(){return this.radius<0}makeEmpty(){return this.center.set(0,0,0),this.radius=-1,this}containsPoint(t){return t.distanceToSquared(this.center)<=this.radius*this.radius}distanceToPoint(t){return t.distanceTo(this.center)-this.radius}intersectsSphere(t){let e=this.radius+t.radius;return t.center.distanceToSquared(this.center)<=e*e}intersectsBox(t){return t.intersectsSphere(this)}intersectsPlane(t){return Math.abs(t.distanceToPoint(this.center))<=this.radius}clampPoint(t,e){let i=this.center.distanceToSquared(t);return e.copy(t),i>this.radius*this.radius&&(e.sub(this.center).normalize(),e.multiplyScalar(this.radius).add(this.center)),e}getBoundingBox(t){return this.isEmpty()?(t.makeEmpty(),t):(t.set(this.center,this.center),t.expandByScalar(this.radius),t)}applyMatrix4(t){return this.center.applyMatrix4(t),this.radius=this.radius*t.getMaxScaleOnAxis(),this}translate(t){return this.center.add(t),this}expandByPoint(t){if(this.isEmpty())return this.center.copy(t),this.radius=0,this;_s.subVectors(t,this.center);let e=_s.lengthSq();if(e>this.radius*this.radius){let i=Math.sqrt(e),s=(i-this.radius)*.5;this.center.addScaledVector(_s,s/i),this.radius+=s}return this}union(t){return t.isEmpty()?this:this.isEmpty()?(this.copy(t),this):(this.center.equals(t.center)===!0?this.radius=Math.max(this.radius,t.radius):(zo.subVectors(t.center,this.center).setLength(t.radius),this.expandByPoint(_s.copy(t.center).add(zo)),this.expandByPoint(_s.copy(t.center).sub(zo))),this)}equals(t){return t.center.equals(this.center)&&t.radius===this.radius}clone(){return new this.constructor().copy(this)}toJSON(){return{radius:this.radius,center:this.center.toArray()}}fromJSON(t){return this.radius=t.radius,this.center.fromArray(t.center),this}},Wl=0,ni=new Jt,Vo=new Ie,Hn=new I,$e=new Si,xs=new Si,Ae=new I,ye=class n extends Mi{constructor(){super(),this.isBufferGeometry=!0,Object.defineProperty(this,"id",{value:Wl++}),this.uuid=Oi(),this.name="",this.type="BufferGeometry",this.index=null,this.indirect=null,this.indirectOffset=0,this.attributes={},this.morphAttributes={},this.morphTargetsRelative=!1,this.groups=[],this.boundingBox=null,this.boundingSphere=null,this.drawRange={start:0,count:1/0},this.userData={},this._transformed=!1}getIndex(){return this.index}setIndex(t){return Array.isArray(t)?this.index=new(fl(t)?Os:Fs)(t,1):this.index=t,this}setIndirect(t,e=0){return this.indirect=t,this.indirectOffset=e,this}getIndirect(){return this.indirect}getAttribute(t){return this.attributes[t]}setAttribute(t,e){return this.attributes[t]=e,this}deleteAttribute(t){return delete this.attributes[t],this}hasAttribute(t){return this.attributes[t]!==void 0}addGroup(t,e,i=0){this.groups.push({start:t,count:e,materialIndex:i})}clearGroups(){this.groups=[]}setDrawRange(t,e){this.drawRange.start=t,this.drawRange.count=e}applyMatrix4(t){let e=this.attributes.position;e!==void 0&&(e.applyMatrix4(t),e.needsUpdate=!0);let i=this.attributes.normal;if(i!==void 0){let r=new Lt().getNormalMatrix(t);i.applyNormalMatrix(r),i.needsUpdate=!0}let s=this.attributes.tangent;return s!==void 0&&(s.transformDirection(t),s.needsUpdate=!0),this.boundingBox!==null&&this.computeBoundingBox(),this.boundingSphere!==null&&this.computeBoundingSphere(),this._transformed=!0,this}applyQuaternion(t){return ni.makeRotationFromQuaternion(t),this.applyMatrix4(ni),this}rotateX(t){return ni.makeRotationX(t),this.applyMatrix4(ni),this}rotateY(t){return ni.makeRotationY(t),this.applyMatrix4(ni),this}rotateZ(t){return ni.makeRotationZ(t),this.applyMatrix4(ni),this}translate(t,e,i){return ni.makeTranslation(t,e,i),this.applyMatrix4(ni),this}scale(t,e,i){return ni.makeScale(t,e,i),this.applyMatrix4(ni),this}lookAt(t){return Vo.lookAt(t),Vo.updateMatrix(),this.applyMatrix4(Vo.matrix),this}center(){return this.computeBoundingBox(),this.boundingBox.getCenter(Hn).negate(),this.translate(Hn.x,Hn.y,Hn.z),this}setFromPoints(t){let e=this.getAttribute("position");if(e===void 0){let i=[];for(let s=0,r=t.length;s<r;s++){let a=t[s];i.push(a.x,a.y,a.z||0)}this.setAttribute("position",new Ht(i,3))}else{let i=Math.min(t.length,e.count);for(let s=0;s<i;s++){let r=t[s];e.setXYZ(s,r.x,r.y,r.z||0)}t.length>e.count&&Et("BufferGeometry: Buffer size too small for points data. Use .dispose() and create a new geometry."),e.needsUpdate=!0}return this}computeBoundingBox(){this.boundingBox===null&&(this.boundingBox=new Si);let t=this.attributes.position,e=this.morphAttributes.position;if(t&&t.isGLBufferAttribute){Ct("BufferGeometry.computeBoundingBox(): GLBufferAttribute requires a manual bounding box.",this),this.boundingBox.set(new I(-1/0,-1/0,-1/0),new I(1/0,1/0,1/0));return}if(t!==void 0){if(this.boundingBox.setFromBufferAttribute(t),e)for(let i=0,s=e.length;i<s;i++){let r=e[i];$e.setFromBufferAttribute(r),this.morphTargetsRelative?(Ae.addVectors(this.boundingBox.min,$e.min),this.boundingBox.expandByPoint(Ae),Ae.addVectors(this.boundingBox.max,$e.max),this.boundingBox.expandByPoint(Ae)):(this.boundingBox.expandByPoint($e.min),this.boundingBox.expandByPoint($e.max))}}else this.boundingBox.makeEmpty();(isNaN(this.boundingBox.min.x)||isNaN(this.boundingBox.min.y)||isNaN(this.boundingBox.min.z))&&Ct('BufferGeometry.computeBoundingBox(): Computed min/max have NaN values. The "position" attribute is likely to have NaN values.',this)}computeBoundingSphere(){this.boundingSphere===null&&(this.boundingSphere=new en);let t=this.attributes.position,e=this.morphAttributes.position;if(t&&t.isGLBufferAttribute){Ct("BufferGeometry.computeBoundingSphere(): GLBufferAttribute requires a manual bounding sphere.",this),this.boundingSphere.set(new I,1/0);return}if(t){let i=this.boundingSphere.center;if($e.setFromBufferAttribute(t),e)for(let r=0,a=e.length;r<a;r++){let o=e[r];xs.setFromBufferAttribute(o),this.morphTargetsRelative?(Ae.addVectors($e.min,xs.min),$e.expandByPoint(Ae),Ae.addVectors($e.max,xs.max),$e.expandByPoint(Ae)):($e.expandByPoint(xs.min),$e.expandByPoint(xs.max))}$e.getCenter(i);let s=0;for(let r=0,a=t.count;r<a;r++)Ae.fromBufferAttribute(t,r),s=Math.max(s,i.distanceToSquared(Ae));if(e)for(let r=0,a=e.length;r<a;r++){let o=e[r],d=this.morphTargetsRelative;for(let l=0,h=o.count;l<h;l++)Ae.fromBufferAttribute(o,l),d&&(Hn.fromBufferAttribute(t,l),Ae.add(Hn)),s=Math.max(s,i.distanceToSquared(Ae))}this.boundingSphere.radius=Math.sqrt(s),isNaN(this.boundingSphere.radius)&&Ct('BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values.',this)}}computeTangents(){let t=this.index,e=this.attributes;if(t===null||e.position===void 0||e.normal===void 0||e.uv===void 0){Ct("BufferGeometry: .computeTangents() failed. Missing required attributes (index, position, normal or uv)");return}let i=e.position,s=e.normal,r=e.uv,a=this.getAttribute("tangent");(a===void 0||a.count!==i.count)&&(a=new ke(new Float32Array(4*i.count),4),this.setAttribute("tangent",a));let o=[],d=[];for(let g=0;g<i.count;g++)o[g]=new I,d[g]=new I;let l=new I,h=new I,u=new I,c=new Rt,m=new Rt,_=new Rt,v=new I,f=new I;function p(g,S,R){l.fromBufferAttribute(i,g),h.fromBufferAttribute(i,S),u.fromBufferAttribute(i,R),c.fromBufferAttribute(r,g),m.fromBufferAttribute(r,S),_.fromBufferAttribute(r,R),h.sub(l),u.sub(l),m.sub(c),_.sub(c);let P=1/(m.x*_.y-_.x*m.y);isFinite(P)&&(v.copy(h).multiplyScalar(_.y).addScaledVector(u,-m.y).multiplyScalar(P),f.copy(u).multiplyScalar(m.x).addScaledVector(h,-_.x).multiplyScalar(P),o[g].add(v),o[S].add(v),o[R].add(v),d[g].add(f),d[S].add(f),d[R].add(f))}let M=this.groups;M.length===0&&(M=[{start:0,count:t.count}]);for(let g=0,S=M.length;g<S;++g){let R=M[g],P=R.start,D=R.count;for(let H=P,X=P+D;H<X;H+=3)p(t.getX(H+0),t.getX(H+1),t.getX(H+2))}let A=new I,w=new I,E=new I,b=new I;function C(g){E.fromBufferAttribute(s,g),b.copy(E);let S=o[g];A.copy(S),A.sub(E.multiplyScalar(E.dot(S))).normalize(),w.crossVectors(b,S);let P=w.dot(d[g])<0?-1:1;a.setXYZW(g,A.x,A.y,A.z,P)}for(let g=0,S=M.length;g<S;++g){let R=M[g],P=R.start,D=R.count;for(let H=P,X=P+D;H<X;H+=3)C(t.getX(H+0)),C(t.getX(H+1)),C(t.getX(H+2))}this._transformed=!0}computeVertexNormals(){let t=this.index,e=this.getAttribute("position");if(e!==void 0){let i=this.getAttribute("normal");if(i===void 0||i.count!==e.count)i=new ke(new Float32Array(e.count*3),3),this.setAttribute("normal",i);else for(let c=0,m=i.count;c<m;c++)i.setXYZ(c,0,0,0);let s=new I,r=new I,a=new I,o=new I,d=new I,l=new I,h=new I,u=new I;if(t)for(let c=0,m=t.count;c<m;c+=3){let _=t.getX(c+0),v=t.getX(c+1),f=t.getX(c+2);s.fromBufferAttribute(e,_),r.fromBufferAttribute(e,v),a.fromBufferAttribute(e,f),h.subVectors(a,r),u.subVectors(s,r),h.cross(u),o.fromBufferAttribute(i,_),d.fromBufferAttribute(i,v),l.fromBufferAttribute(i,f),o.add(h),d.add(h),l.add(h),i.setXYZ(_,o.x,o.y,o.z),i.setXYZ(v,d.x,d.y,d.z),i.setXYZ(f,l.x,l.y,l.z)}else for(let c=0,m=e.count;c<m;c+=3)s.fromBufferAttribute(e,c+0),r.fromBufferAttribute(e,c+1),a.fromBufferAttribute(e,c+2),h.subVectors(a,r),u.subVectors(s,r),h.cross(u),i.setXYZ(c+0,h.x,h.y,h.z),i.setXYZ(c+1,h.x,h.y,h.z),i.setXYZ(c+2,h.x,h.y,h.z);this.normalizeNormals(),i.needsUpdate=!0}}normalizeNormals(){let t=this.attributes.normal;for(let e=0,i=t.count;e<i;e++)Ae.fromBufferAttribute(t,e),Ae.normalize(),t.setXYZ(e,Ae.x,Ae.y,Ae.z)}toNonIndexed(){function t(o,d){let l=o.array,h=o.itemSize,u=o.normalized,c=new l.constructor(d.length*h),m=0,_=0;for(let v=0,f=d.length;v<f;v++){o.isInterleavedBufferAttribute?m=d[v]*o.data.stride+o.offset:m=d[v]*h;for(let p=0;p<h;p++)c[_++]=l[m++]}return new ke(c,h,u)}if(this.index===null)return Et("BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed."),this;let e=new n,i=this.index.array,s=this.attributes;for(let o in s){let d=s[o],l=t(d,i);e.setAttribute(o,l)}let r=this.morphAttributes;for(let o in r){let d=[],l=r[o];for(let h=0,u=l.length;h<u;h++){let c=l[h],m=t(c,i);d.push(m)}e.morphAttributes[o]=d}e.morphTargetsRelative=this.morphTargetsRelative;let a=this.groups;for(let o=0,d=a.length;o<d;o++){let l=a[o];e.addGroup(l.start,l.count,l.materialIndex)}return e}toJSON(){let t={metadata:{version:4.7,type:"BufferGeometry",generator:"BufferGeometry.toJSON"}};if(t.uuid=this.uuid,t.type=this.parameters!==void 0&&this._transformed===!0?"BufferGeometry":this.type,this.name!==""&&(t.name=this.name),Object.keys(this.userData).length>0&&(t.userData=this.userData),this.parameters!==void 0&&this._transformed!==!0){let d=this.parameters;for(let l in d)d[l]!==void 0&&(t[l]=d[l]);return t}t.data={attributes:{}};let e=this.index;e!==null&&(t.data.index={type:e.array.constructor.name,array:Array.prototype.slice.call(e.array)});let i=this.attributes;for(let d in i){let l=i[d];t.data.attributes[d]=l.toJSON(t.data)}let s={},r=!1;for(let d in this.morphAttributes){let l=this.morphAttributes[d],h=[];for(let u=0,c=l.length;u<c;u++){let m=l[u];h.push(m.toJSON(t.data))}h.length>0&&(s[d]=h,r=!0)}r&&(t.data.morphAttributes=s,t.data.morphTargetsRelative=this.morphTargetsRelative);let a=this.groups;a.length>0&&(t.data.groups=JSON.parse(JSON.stringify(a)));let o=this.boundingSphere;return o!==null&&(t.data.boundingSphere=o.toJSON()),t}clone(){return new this.constructor().copy(this)}copy(t){this.index=null,this.attributes={},this.morphAttributes={},this.groups=[],this.boundingBox=null,this.boundingSphere=null;let e={};this.name=t.name;let i=t.index;i!==null&&this.setIndex(i.clone());let s=t.attributes;for(let l in s){let h=s[l];this.setAttribute(l,h.clone(e))}let r=t.morphAttributes;for(let l in r){let h=[],u=r[l];for(let c=0,m=u.length;c<m;c++)h.push(u[c].clone(e));this.morphAttributes[l]=h}this.morphTargetsRelative=t.morphTargetsRelative;let a=t.groups;for(let l=0,h=a.length;l<h;l++){let u=a[l];this.addGroup(u.start,u.count,u.materialIndex)}let o=t.boundingBox;o!==null&&(this.boundingBox=o.clone());let d=t.boundingSphere;return d!==null&&(this.boundingSphere=d.clone()),this.drawRange.start=t.drawRange.start,this.drawRange.count=t.drawRange.count,this.userData=t.userData,this._transformed=t._transformed,this}dispose(){this.dispatchEvent({type:"dispose"})}},na=class{constructor(t,e){this.isInterleavedBuffer=!0,this.array=t,this.stride=e,this.count=t!==void 0?t.length/e:0,this.usage=jr,this.updateRanges=[],this.version=0,this.uuid=Oi()}onUploadCallback(){}set needsUpdate(t){t===!0&&this.version++}setUsage(t){return this.usage=t,this}addUpdateRange(t,e){this.updateRanges.push({start:t,count:e})}clearUpdateRanges(){this.updateRanges.length=0}copy(t){return this.array=new t.array.constructor(t.array),this.count=t.count,this.stride=t.stride,this.usage=t.usage,this}copyAt(t,e,i){t*=this.stride,i*=e.stride;for(let s=0,r=this.stride;s<r;s++)this.array[t+s]=e.array[i+s];return this}set(t,e=0){return this.array.set(t,e),this}clone(t){t.arrayBuffers===void 0&&(t.arrayBuffers={}),this.array.buffer._uuid===void 0&&(this.array.buffer._uuid=Oi()),t.arrayBuffers[this.array.buffer._uuid]===void 0&&(t.arrayBuffers[this.array.buffer._uuid]=this.array.slice(0).buffer);let e=new this.array.constructor(t.arrayBuffers[this.array.buffer._uuid]),i=new this.constructor(e,this.stride);return i.setUsage(this.usage),i}onUpload(t){return this.onUploadCallback=t,this}toJSON(t){return t.arrayBuffers===void 0&&(t.arrayBuffers={}),this.array.buffer._uuid===void 0&&(this.array.buffer._uuid=Oi()),t.arrayBuffers[this.array.buffer._uuid]===void 0&&(t.arrayBuffers[this.array.buffer._uuid]=Array.from(new Uint32Array(this.array.buffer))),{uuid:this.uuid,buffer:this.array.buffer._uuid,type:this.array.constructor.name,stride:this.stride}}},Ve=new I,Bs=class n{constructor(t,e,i,s=!1){this.isInterleavedBufferAttribute=!0,this.name="",this.data=t,this.itemSize=e,this.offset=i,this.normalized=s}get count(){return this.data.count}get array(){return this.data.array}set needsUpdate(t){this.data.needsUpdate=t}applyMatrix4(t){for(let e=0,i=this.data.count;e<i;e++)Ve.fromBufferAttribute(this,e),Ve.applyMatrix4(t),this.setXYZ(e,Ve.x,Ve.y,Ve.z);return this}applyNormalMatrix(t){for(let e=0,i=this.count;e<i;e++)Ve.fromBufferAttribute(this,e),Ve.applyNormalMatrix(t),this.setXYZ(e,Ve.x,Ve.y,Ve.z);return this}transformDirection(t){for(let e=0,i=this.count;e<i;e++)Ve.fromBufferAttribute(this,e),Ve.transformDirection(t),this.setXYZ(e,Ve.x,Ve.y,Ve.z);return this}getComponent(t,e){let i=this.array[t*this.data.stride+this.offset+e];return this.normalized&&(i=hi(i,this.array)),i}setComponent(t,e,i){return this.normalized&&(i=Qt(i,this.array)),this.data.array[t*this.data.stride+this.offset+e]=i,this}setX(t,e){return this.normalized&&(e=Qt(e,this.array)),this.data.array[t*this.data.stride+this.offset]=e,this}setY(t,e){return this.normalized&&(e=Qt(e,this.array)),this.data.array[t*this.data.stride+this.offset+1]=e,this}setZ(t,e){return this.normalized&&(e=Qt(e,this.array)),this.data.array[t*this.data.stride+this.offset+2]=e,this}setW(t,e){return this.normalized&&(e=Qt(e,this.array)),this.data.array[t*this.data.stride+this.offset+3]=e,this}getX(t){let e=this.data.array[t*this.data.stride+this.offset];return this.normalized&&(e=hi(e,this.array)),e}getY(t){let e=this.data.array[t*this.data.stride+this.offset+1];return this.normalized&&(e=hi(e,this.array)),e}getZ(t){let e=this.data.array[t*this.data.stride+this.offset+2];return this.normalized&&(e=hi(e,this.array)),e}getW(t){let e=this.data.array[t*this.data.stride+this.offset+3];return this.normalized&&(e=hi(e,this.array)),e}setXY(t,e,i){return t=t*this.data.stride+this.offset,this.normalized&&(e=Qt(e,this.array),i=Qt(i,this.array)),this.data.array[t+0]=e,this.data.array[t+1]=i,this}setXYZ(t,e,i,s){return t=t*this.data.stride+this.offset,this.normalized&&(e=Qt(e,this.array),i=Qt(i,this.array),s=Qt(s,this.array)),this.data.array[t+0]=e,this.data.array[t+1]=i,this.data.array[t+2]=s,this}setXYZW(t,e,i,s,r){return t=t*this.data.stride+this.offset,this.normalized&&(e=Qt(e,this.array),i=Qt(i,this.array),s=Qt(s,this.array),r=Qt(r,this.array)),this.data.array[t+0]=e,this.data.array[t+1]=i,this.data.array[t+2]=s,this.data.array[t+3]=r,this}clone(t){if(t===void 0){Is("InterleavedBufferAttribute.clone(): Cloning an interleaved buffer attribute will de-interleave buffer data.");let e=[];for(let i=0;i<this.count;i++){let s=i*this.data.stride+this.offset;for(let r=0;r<this.itemSize;r++)e.push(this.data.array[s+r])}return new ke(new this.array.constructor(e),this.itemSize,this.normalized)}else return t.interleavedBuffers===void 0&&(t.interleavedBuffers={}),t.interleavedBuffers[this.data.uuid]===void 0&&(t.interleavedBuffers[this.data.uuid]=this.data.clone(t)),new n(t.interleavedBuffers[this.data.uuid],this.itemSize,this.offset,this.normalized)}toJSON(t){if(t===void 0){Is("InterleavedBufferAttribute.toJSON(): Serializing an interleaved buffer attribute will de-interleave buffer data.");let e=[];for(let i=0;i<this.count;i++){let s=i*this.data.stride+this.offset;for(let r=0;r<this.itemSize;r++)e.push(this.data.array[s+r])}return{itemSize:this.itemSize,type:this.array.constructor.name,array:e,normalized:this.normalized}}else return t.interleavedBuffers===void 0&&(t.interleavedBuffers={}),t.interleavedBuffers[this.data.uuid]===void 0&&(t.interleavedBuffers[this.data.uuid]=this.data.toJSON(t)),{isInterleavedBufferAttribute:!0,itemSize:this.itemSize,data:this.data.uuid,offset:this.offset,normalized:this.normalized}}},Xl=0,ki=class extends Mi{constructor(){super(),this.isMaterial=!0,Object.defineProperty(this,"id",{value:Xl++}),this.uuid=Oi(),this.name="",this.type="Material",this.blending=vn,this.side=zi,this.vertexColors=!1,this.opacity=1,this.transparent=!1,this.alphaHash=!1,this.blendSrc=kr,this.blendDst=Hr,this.blendEquation=tn,this.blendSrcAlpha=null,this.blendDstAlpha=null,this.blendEquationAlpha=null,this.blendColor=new It(0,0,0),this.blendAlpha=0,this.depthFunc=Mn,this.depthTest=!0,this.depthWrite=!0,this.stencilWriteMask=255,this.stencilFunc=Qo,this.stencilRef=0,this.stencilFuncMask=255,this.stencilFail=xn,this.stencilZFail=xn,this.stencilZPass=xn,this.stencilWrite=!1,this.clippingPlanes=null,this.clipIntersection=!1,this.clipShadows=!1,this.shadowSide=null,this.colorWrite=!0,this.precision=null,this.polygonOffset=!1,this.polygonOffsetFactor=0,this.polygonOffsetUnits=0,this.dithering=!1,this.alphaToCoverage=!1,this.premultipliedAlpha=!1,this.forceSinglePass=!1,this.allowOverride=!0,this.visible=!0,this.toneMapped=!0,this.userData={},this.version=0,this._alphaTest=0}get alphaTest(){return this._alphaTest}set alphaTest(t){this._alphaTest>0!=t>0&&this.version++,this._alphaTest=t}onBeforeRender(){}onBeforeCompile(){}customProgramCacheKey(){return this.onBeforeCompile.toString()}setValues(t){if(t!==void 0)for(let e in t){let i=t[e];if(i===void 0){Et(`Material: parameter '${e}' has value of undefined.`);continue}let s=this[e];if(s===void 0){Et(`Material: '${e}' is not a property of THREE.${this.type}.`);continue}s&&s.isColor?s.set(i):s&&s.isVector2&&i&&i.isVector2||s&&s.isEuler&&i&&i.isEuler||s&&s.isVector3&&i&&i.isVector3?s.copy(i):this[e]=i}}toJSON(t){let e=t===void 0||typeof t=="string";e&&(t={textures:{},images:{}});let i={metadata:{version:4.7,type:"Material",generator:"Material.toJSON"}};i.uuid=this.uuid,i.type=this.type,this.name!==""&&(i.name=this.name),this.color&&this.color.isColor&&(i.color=this.color.getHex()),this.roughness!==void 0&&(i.roughness=this.roughness),this.metalness!==void 0&&(i.metalness=this.metalness),this.sheen!==void 0&&(i.sheen=this.sheen),this.sheenColor&&this.sheenColor.isColor&&(i.sheenColor=this.sheenColor.getHex()),this.sheenRoughness!==void 0&&(i.sheenRoughness=this.sheenRoughness),this.emissive&&this.emissive.isColor&&(i.emissive=this.emissive.getHex()),this.emissiveIntensity!==void 0&&this.emissiveIntensity!==1&&(i.emissiveIntensity=this.emissiveIntensity),this.specular&&this.specular.isColor&&(i.specular=this.specular.getHex()),this.specularIntensity!==void 0&&(i.specularIntensity=this.specularIntensity),this.specularColor&&this.specularColor.isColor&&(i.specularColor=this.specularColor.getHex()),this.shininess!==void 0&&(i.shininess=this.shininess),this.clearcoat!==void 0&&(i.clearcoat=this.clearcoat),this.clearcoatRoughness!==void 0&&(i.clearcoatRoughness=this.clearcoatRoughness),this.clearcoatMap&&this.clearcoatMap.isTexture&&(i.clearcoatMap=this.clearcoatMap.toJSON(t).uuid),this.clearcoatRoughnessMap&&this.clearcoatRoughnessMap.isTexture&&(i.clearcoatRoughnessMap=this.clearcoatRoughnessMap.toJSON(t).uuid),this.clearcoatNormalMap&&this.clearcoatNormalMap.isTexture&&(i.clearcoatNormalMap=this.clearcoatNormalMap.toJSON(t).uuid,i.clearcoatNormalScale=this.clearcoatNormalScale.toArray()),this.sheenColorMap&&this.sheenColorMap.isTexture&&(i.sheenColorMap=this.sheenColorMap.toJSON(t).uuid),this.sheenRoughnessMap&&this.sheenRoughnessMap.isTexture&&(i.sheenRoughnessMap=this.sheenRoughnessMap.toJSON(t).uuid),this.dispersion!==void 0&&(i.dispersion=this.dispersion),this.iridescence!==void 0&&(i.iridescence=this.iridescence),this.iridescenceIOR!==void 0&&(i.iridescenceIOR=this.iridescenceIOR),this.iridescenceThicknessRange!==void 0&&(i.iridescenceThicknessRange=this.iridescenceThicknessRange),this.iridescenceMap&&this.iridescenceMap.isTexture&&(i.iridescenceMap=this.iridescenceMap.toJSON(t).uuid),this.iridescenceThicknessMap&&this.iridescenceThicknessMap.isTexture&&(i.iridescenceThicknessMap=this.iridescenceThicknessMap.toJSON(t).uuid),this.anisotropy!==void 0&&(i.anisotropy=this.anisotropy),this.anisotropyRotation!==void 0&&(i.anisotropyRotation=this.anisotropyRotation),this.anisotropyMap&&this.anisotropyMap.isTexture&&(i.anisotropyMap=this.anisotropyMap.toJSON(t).uuid),this.map&&this.map.isTexture&&(i.map=this.map.toJSON(t).uuid),this.matcap&&this.matcap.isTexture&&(i.matcap=this.matcap.toJSON(t).uuid),this.alphaMap&&this.alphaMap.isTexture&&(i.alphaMap=this.alphaMap.toJSON(t).uuid),this.lightMap&&this.lightMap.isTexture&&(i.lightMap=this.lightMap.toJSON(t).uuid,i.lightMapIntensity=this.lightMapIntensity),this.aoMap&&this.aoMap.isTexture&&(i.aoMap=this.aoMap.toJSON(t).uuid,i.aoMapIntensity=this.aoMapIntensity),this.bumpMap&&this.bumpMap.isTexture&&(i.bumpMap=this.bumpMap.toJSON(t).uuid,i.bumpScale=this.bumpScale),this.normalMap&&this.normalMap.isTexture&&(i.normalMap=this.normalMap.toJSON(t).uuid,i.normalMapType=this.normalMapType,i.normalScale=this.normalScale.toArray()),this.displacementMap&&this.displacementMap.isTexture&&(i.displacementMap=this.displacementMap.toJSON(t).uuid,i.displacementScale=this.displacementScale,i.displacementBias=this.displacementBias),this.roughnessMap&&this.roughnessMap.isTexture&&(i.roughnessMap=this.roughnessMap.toJSON(t).uuid),this.metalnessMap&&this.metalnessMap.isTexture&&(i.metalnessMap=this.metalnessMap.toJSON(t).uuid),this.emissiveMap&&this.emissiveMap.isTexture&&(i.emissiveMap=this.emissiveMap.toJSON(t).uuid),this.specularMap&&this.specularMap.isTexture&&(i.specularMap=this.specularMap.toJSON(t).uuid),this.specularIntensityMap&&this.specularIntensityMap.isTexture&&(i.specularIntensityMap=this.specularIntensityMap.toJSON(t).uuid),this.specularColorMap&&this.specularColorMap.isTexture&&(i.specularColorMap=this.specularColorMap.toJSON(t).uuid),this.envMap&&this.envMap.isTexture&&(i.envMap=this.envMap.toJSON(t).uuid,this.combine!==void 0&&(i.combine=this.combine)),this.envMapRotation!==void 0&&(i.envMapRotation=this.envMapRotation.toArray()),this.envMapIntensity!==void 0&&(i.envMapIntensity=this.envMapIntensity),this.reflectivity!==void 0&&(i.reflectivity=this.reflectivity),this.refractionRatio!==void 0&&(i.refractionRatio=this.refractionRatio),this.gradientMap&&this.gradientMap.isTexture&&(i.gradientMap=this.gradientMap.toJSON(t).uuid),this.transmission!==void 0&&(i.transmission=this.transmission),this.transmissionMap&&this.transmissionMap.isTexture&&(i.transmissionMap=this.transmissionMap.toJSON(t).uuid),this.thickness!==void 0&&(i.thickness=this.thickness),this.thicknessMap&&this.thicknessMap.isTexture&&(i.thicknessMap=this.thicknessMap.toJSON(t).uuid),this.attenuationDistance!==void 0&&this.attenuationDistance!==1/0&&(i.attenuationDistance=this.attenuationDistance),this.attenuationColor!==void 0&&(i.attenuationColor=this.attenuationColor.getHex()),this.size!==void 0&&(i.size=this.size),this.shadowSide!==null&&(i.shadowSide=this.shadowSide),this.sizeAttenuation!==void 0&&(i.sizeAttenuation=this.sizeAttenuation),this.blending!==vn&&(i.blending=this.blending),this.side!==zi&&(i.side=this.side),this.vertexColors===!0&&(i.vertexColors=!0),this.opacity<1&&(i.opacity=this.opacity),this.transparent===!0&&(i.transparent=!0),this.blendSrc!==kr&&(i.blendSrc=this.blendSrc),this.blendDst!==Hr&&(i.blendDst=this.blendDst),this.blendEquation!==tn&&(i.blendEquation=this.blendEquation),this.blendSrcAlpha!==null&&(i.blendSrcAlpha=this.blendSrcAlpha),this.blendDstAlpha!==null&&(i.blendDstAlpha=this.blendDstAlpha),this.blendEquationAlpha!==null&&(i.blendEquationAlpha=this.blendEquationAlpha),this.blendColor&&this.blendColor.isColor&&(i.blendColor=this.blendColor.getHex()),this.blendAlpha!==0&&(i.blendAlpha=this.blendAlpha),this.depthFunc!==Mn&&(i.depthFunc=this.depthFunc),this.depthTest===!1&&(i.depthTest=this.depthTest),this.depthWrite===!1&&(i.depthWrite=this.depthWrite),this.colorWrite===!1&&(i.colorWrite=this.colorWrite),this.stencilWriteMask!==255&&(i.stencilWriteMask=this.stencilWriteMask),this.stencilFunc!==Qo&&(i.stencilFunc=this.stencilFunc),this.stencilRef!==0&&(i.stencilRef=this.stencilRef),this.stencilFuncMask!==255&&(i.stencilFuncMask=this.stencilFuncMask),this.stencilFail!==xn&&(i.stencilFail=this.stencilFail),this.stencilZFail!==xn&&(i.stencilZFail=this.stencilZFail),this.stencilZPass!==xn&&(i.stencilZPass=this.stencilZPass),this.stencilWrite===!0&&(i.stencilWrite=this.stencilWrite),this.rotation!==void 0&&this.rotation!==0&&(i.rotation=this.rotation),this.polygonOffset===!0&&(i.polygonOffset=!0),this.polygonOffsetFactor!==0&&(i.polygonOffsetFactor=this.polygonOffsetFactor),this.polygonOffsetUnits!==0&&(i.polygonOffsetUnits=this.polygonOffsetUnits),this.linewidth!==void 0&&this.linewidth!==1&&(i.linewidth=this.linewidth),this.dashSize!==void 0&&(i.dashSize=this.dashSize),this.gapSize!==void 0&&(i.gapSize=this.gapSize),this.scale!==void 0&&(i.scale=this.scale),this.dithering===!0&&(i.dithering=!0),this.alphaTest>0&&(i.alphaTest=this.alphaTest),this.alphaHash===!0&&(i.alphaHash=!0),this.alphaToCoverage===!0&&(i.alphaToCoverage=!0),this.premultipliedAlpha===!0&&(i.premultipliedAlpha=!0),this.forceSinglePass===!0&&(i.forceSinglePass=!0),this.allowOverride===!1&&(i.allowOverride=!1),this.wireframe===!0&&(i.wireframe=!0),this.wireframeLinewidth>1&&(i.wireframeLinewidth=this.wireframeLinewidth),this.wireframeLinecap!=="round"&&(i.wireframeLinecap=this.wireframeLinecap),this.wireframeLinejoin!=="round"&&(i.wireframeLinejoin=this.wireframeLinejoin),this.flatShading===!0&&(i.flatShading=!0),this.visible===!1&&(i.visible=!1),this.toneMapped===!1&&(i.toneMapped=!1),this.fog===!1&&(i.fog=!1),Object.keys(this.userData).length>0&&(i.userData=this.userData);function s(r){let a=[];for(let o in r){let d=r[o];delete d.metadata,a.push(d)}return a}if(e){let r=s(t.textures),a=s(t.images);r.length>0&&(i.textures=r),a.length>0&&(i.images=a)}return i}fromJSON(t,e){if(t.uuid!==void 0&&(this.uuid=t.uuid),t.name!==void 0&&(this.name=t.name),t.color!==void 0&&this.color!==void 0&&this.color.setHex(t.color),t.roughness!==void 0&&(this.roughness=t.roughness),t.metalness!==void 0&&(this.metalness=t.metalness),t.sheen!==void 0&&(this.sheen=t.sheen),t.sheenColor!==void 0&&(this.sheenColor=new It().setHex(t.sheenColor)),t.sheenRoughness!==void 0&&(this.sheenRoughness=t.sheenRoughness),t.emissive!==void 0&&this.emissive!==void 0&&this.emissive.setHex(t.emissive),t.specular!==void 0&&this.specular!==void 0&&this.specular.setHex(t.specular),t.specularIntensity!==void 0&&(this.specularIntensity=t.specularIntensity),t.specularColor!==void 0&&this.specularColor!==void 0&&this.specularColor.setHex(t.specularColor),t.shininess!==void 0&&(this.shininess=t.shininess),t.clearcoat!==void 0&&(this.clearcoat=t.clearcoat),t.clearcoatRoughness!==void 0&&(this.clearcoatRoughness=t.clearcoatRoughness),t.dispersion!==void 0&&(this.dispersion=t.dispersion),t.iridescence!==void 0&&(this.iridescence=t.iridescence),t.iridescenceIOR!==void 0&&(this.iridescenceIOR=t.iridescenceIOR),t.iridescenceThicknessRange!==void 0&&(this.iridescenceThicknessRange=t.iridescenceThicknessRange),t.transmission!==void 0&&(this.transmission=t.transmission),t.thickness!==void 0&&(this.thickness=t.thickness),t.attenuationDistance!==void 0&&(this.attenuationDistance=t.attenuationDistance),t.attenuationColor!==void 0&&this.attenuationColor!==void 0&&this.attenuationColor.setHex(t.attenuationColor),t.anisotropy!==void 0&&(this.anisotropy=t.anisotropy),t.anisotropyRotation!==void 0&&(this.anisotropyRotation=t.anisotropyRotation),t.fog!==void 0&&(this.fog=t.fog),t.flatShading!==void 0&&(this.flatShading=t.flatShading),t.blending!==void 0&&(this.blending=t.blending),t.combine!==void 0&&(this.combine=t.combine),t.side!==void 0&&(this.side=t.side),t.shadowSide!==void 0&&(this.shadowSide=t.shadowSide),t.opacity!==void 0&&(this.opacity=t.opacity),t.transparent!==void 0&&(this.transparent=t.transparent),t.alphaTest!==void 0&&(this.alphaTest=t.alphaTest),t.alphaHash!==void 0&&(this.alphaHash=t.alphaHash),t.depthFunc!==void 0&&(this.depthFunc=t.depthFunc),t.depthTest!==void 0&&(this.depthTest=t.depthTest),t.depthWrite!==void 0&&(this.depthWrite=t.depthWrite),t.colorWrite!==void 0&&(this.colorWrite=t.colorWrite),t.blendSrc!==void 0&&(this.blendSrc=t.blendSrc),t.blendDst!==void 0&&(this.blendDst=t.blendDst),t.blendEquation!==void 0&&(this.blendEquation=t.blendEquation),t.blendSrcAlpha!==void 0&&(this.blendSrcAlpha=t.blendSrcAlpha),t.blendDstAlpha!==void 0&&(this.blendDstAlpha=t.blendDstAlpha),t.blendEquationAlpha!==void 0&&(this.blendEquationAlpha=t.blendEquationAlpha),t.blendColor!==void 0&&this.blendColor!==void 0&&this.blendColor.setHex(t.blendColor),t.blendAlpha!==void 0&&(this.blendAlpha=t.blendAlpha),t.stencilWriteMask!==void 0&&(this.stencilWriteMask=t.stencilWriteMask),t.stencilFunc!==void 0&&(this.stencilFunc=t.stencilFunc),t.stencilRef!==void 0&&(this.stencilRef=t.stencilRef),t.stencilFuncMask!==void 0&&(this.stencilFuncMask=t.stencilFuncMask),t.stencilFail!==void 0&&(this.stencilFail=t.stencilFail),t.stencilZFail!==void 0&&(this.stencilZFail=t.stencilZFail),t.stencilZPass!==void 0&&(this.stencilZPass=t.stencilZPass),t.stencilWrite!==void 0&&(this.stencilWrite=t.stencilWrite),t.wireframe!==void 0&&(this.wireframe=t.wireframe),t.wireframeLinewidth!==void 0&&(this.wireframeLinewidth=t.wireframeLinewidth),t.wireframeLinecap!==void 0&&(this.wireframeLinecap=t.wireframeLinecap),t.wireframeLinejoin!==void 0&&(this.wireframeLinejoin=t.wireframeLinejoin),t.rotation!==void 0&&(this.rotation=t.rotation),t.linewidth!==void 0&&(this.linewidth=t.linewidth),t.dashSize!==void 0&&(this.dashSize=t.dashSize),t.gapSize!==void 0&&(this.gapSize=t.gapSize),t.scale!==void 0&&(this.scale=t.scale),t.polygonOffset!==void 0&&(this.polygonOffset=t.polygonOffset),t.polygonOffsetFactor!==void 0&&(this.polygonOffsetFactor=t.polygonOffsetFactor),t.polygonOffsetUnits!==void 0&&(this.polygonOffsetUnits=t.polygonOffsetUnits),t.dithering!==void 0&&(this.dithering=t.dithering),t.alphaToCoverage!==void 0&&(this.alphaToCoverage=t.alphaToCoverage),t.premultipliedAlpha!==void 0&&(this.premultipliedAlpha=t.premultipliedAlpha),t.forceSinglePass!==void 0&&(this.forceSinglePass=t.forceSinglePass),t.allowOverride!==void 0&&(this.allowOverride=t.allowOverride),t.visible!==void 0&&(this.visible=t.visible),t.toneMapped!==void 0&&(this.toneMapped=t.toneMapped),t.userData!==void 0&&(this.userData=t.userData),t.vertexColors!==void 0&&(typeof t.vertexColors=="number"?this.vertexColors=t.vertexColors>0:this.vertexColors=t.vertexColors),t.size!==void 0&&(this.size=t.size),t.sizeAttenuation!==void 0&&(this.sizeAttenuation=t.sizeAttenuation),t.map!==void 0&&(this.map=e[t.map]||null),t.matcap!==void 0&&(this.matcap=e[t.matcap]||null),t.alphaMap!==void 0&&(this.alphaMap=e[t.alphaMap]||null),t.bumpMap!==void 0&&(this.bumpMap=e[t.bumpMap]||null),t.bumpScale!==void 0&&(this.bumpScale=t.bumpScale),t.normalMap!==void 0&&(this.normalMap=e[t.normalMap]||null),t.normalMapType!==void 0&&(this.normalMapType=t.normalMapType),t.normalScale!==void 0){let i=t.normalScale;Array.isArray(i)===!1&&(i=[i,i]),this.normalScale=new Rt().fromArray(i)}return t.displacementMap!==void 0&&(this.displacementMap=e[t.displacementMap]||null),t.displacementScale!==void 0&&(this.displacementScale=t.displacementScale),t.displacementBias!==void 0&&(this.displacementBias=t.displacementBias),t.roughnessMap!==void 0&&(this.roughnessMap=e[t.roughnessMap]||null),t.metalnessMap!==void 0&&(this.metalnessMap=e[t.metalnessMap]||null),t.emissiveMap!==void 0&&(this.emissiveMap=e[t.emissiveMap]||null),t.emissiveIntensity!==void 0&&(this.emissiveIntensity=t.emissiveIntensity),t.specularMap!==void 0&&(this.specularMap=e[t.specularMap]||null),t.specularIntensityMap!==void 0&&(this.specularIntensityMap=e[t.specularIntensityMap]||null),t.specularColorMap!==void 0&&(this.specularColorMap=e[t.specularColorMap]||null),t.envMap!==void 0&&(this.envMap=e[t.envMap]||null),t.envMapRotation!==void 0&&this.envMapRotation.fromArray(t.envMapRotation),t.envMapIntensity!==void 0&&(this.envMapIntensity=t.envMapIntensity),t.reflectivity!==void 0&&(this.reflectivity=t.reflectivity),t.refractionRatio!==void 0&&(this.refractionRatio=t.refractionRatio),t.lightMap!==void 0&&(this.lightMap=e[t.lightMap]||null),t.lightMapIntensity!==void 0&&(this.lightMapIntensity=t.lightMapIntensity),t.aoMap!==void 0&&(this.aoMap=e[t.aoMap]||null),t.aoMapIntensity!==void 0&&(this.aoMapIntensity=t.aoMapIntensity),t.gradientMap!==void 0&&(this.gradientMap=e[t.gradientMap]||null),t.clearcoatMap!==void 0&&(this.clearcoatMap=e[t.clearcoatMap]||null),t.clearcoatRoughnessMap!==void 0&&(this.clearcoatRoughnessMap=e[t.clearcoatRoughnessMap]||null),t.clearcoatNormalMap!==void 0&&(this.clearcoatNormalMap=e[t.clearcoatNormalMap]||null),t.clearcoatNormalScale!==void 0&&(this.clearcoatNormalScale=new Rt().fromArray(t.clearcoatNormalScale)),t.iridescenceMap!==void 0&&(this.iridescenceMap=e[t.iridescenceMap]||null),t.iridescenceThicknessMap!==void 0&&(this.iridescenceThicknessMap=e[t.iridescenceThicknessMap]||null),t.transmissionMap!==void 0&&(this.transmissionMap=e[t.transmissionMap]||null),t.thicknessMap!==void 0&&(this.thicknessMap=e[t.thicknessMap]||null),t.anisotropyMap!==void 0&&(this.anisotropyMap=e[t.anisotropyMap]||null),t.sheenColorMap!==void 0&&(this.sheenColorMap=e[t.sheenColorMap]||null),t.sheenRoughnessMap!==void 0&&(this.sheenRoughnessMap=e[t.sheenRoughnessMap]||null),this}clone(){return new this.constructor().copy(this)}copy(t){this.name=t.name,this.blending=t.blending,this.side=t.side,this.vertexColors=t.vertexColors,this.opacity=t.opacity,this.transparent=t.transparent,this.blendSrc=t.blendSrc,this.blendDst=t.blendDst,this.blendEquation=t.blendEquation,this.blendSrcAlpha=t.blendSrcAlpha,this.blendDstAlpha=t.blendDstAlpha,this.blendEquationAlpha=t.blendEquationAlpha,this.blendColor.copy(t.blendColor),this.blendAlpha=t.blendAlpha,this.depthFunc=t.depthFunc,this.depthTest=t.depthTest,this.depthWrite=t.depthWrite,this.stencilWriteMask=t.stencilWriteMask,this.stencilFunc=t.stencilFunc,this.stencilRef=t.stencilRef,this.stencilFuncMask=t.stencilFuncMask,this.stencilFail=t.stencilFail,this.stencilZFail=t.stencilZFail,this.stencilZPass=t.stencilZPass,this.stencilWrite=t.stencilWrite;let e=t.clippingPlanes,i=null;if(e!==null){let s=e.length;i=new Array(s);for(let r=0;r!==s;++r)i[r]=e[r].clone()}return this.clippingPlanes=i,this.clipIntersection=t.clipIntersection,this.clipShadows=t.clipShadows,this.shadowSide=t.shadowSide,this.colorWrite=t.colorWrite,this.precision=t.precision,this.polygonOffset=t.polygonOffset,this.polygonOffsetFactor=t.polygonOffsetFactor,this.polygonOffsetUnits=t.polygonOffsetUnits,this.dithering=t.dithering,this.alphaTest=t.alphaTest,this.alphaHash=t.alphaHash,this.alphaToCoverage=t.alphaToCoverage,this.premultipliedAlpha=t.premultipliedAlpha,this.forceSinglePass=t.forceSinglePass,this.allowOverride=t.allowOverride,this.visible=t.visible,this.toneMapped=t.toneMapped,this.userData=JSON.parse(JSON.stringify(t.userData)),this}dispose(){this.dispatchEvent({type:"dispose"})}set needsUpdate(t){t===!0&&this.version++}},is=class extends ki{constructor(t){super(),this.isSpriteMaterial=!0,this.type="SpriteMaterial",this.color=new It(16777215),this.map=null,this.alphaMap=null,this.rotation=0,this.sizeAttenuation=!0,this.transparent=!0,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.map=t.map,this.alphaMap=t.alphaMap,this.rotation=t.rotation,this.sizeAttenuation=t.sizeAttenuation,this.fog=t.fog,this}},Gn,ws=new I,Wn=new I,Xn=new I,qn=new Rt,vs=new Rt,fd=new Jt,Sr=new I,Ms=new I,br=new I,x2=new Rt,ko=new Rt,w2=new Rt,zs=class extends Ie{constructor(t=new is){if(super(),this.isSprite=!0,this.type="Sprite",Gn===void 0){Gn=new ye;let e=new Float32Array([-.5,-.5,0,0,0,.5,-.5,0,1,0,.5,.5,0,1,1,-.5,.5,0,0,1]),i=new na(e,5);Gn.setIndex([0,1,2,0,2,3]),Gn.setAttribute("position",new Bs(i,3,0,!1)),Gn.setAttribute("uv",new Bs(i,2,3,!1))}this.geometry=Gn,this.material=t,this.center=new Rt(.5,.5),this.count=1}raycast(t,e){t.camera===null&&Ct('Sprite: "Raycaster.camera" needs to be set in order to raycast against sprites.'),Wn.setFromMatrixScale(this.matrixWorld),fd.copy(t.camera.matrixWorld),this.modelViewMatrix.multiplyMatrices(t.camera.matrixWorldInverse,this.matrixWorld),Xn.setFromMatrixPosition(this.modelViewMatrix),t.camera.isPerspectiveCamera&&this.material.sizeAttenuation===!1&&Wn.multiplyScalar(-Xn.z);let i=this.material.rotation,s,r;i!==0&&(r=Math.cos(i),s=Math.sin(i));let a=this.center;Er(Sr.set(-.5,-.5,0),Xn,a,Wn,s,r),Er(Ms.set(.5,-.5,0),Xn,a,Wn,s,r),Er(br.set(.5,.5,0),Xn,a,Wn,s,r),x2.set(0,0),ko.set(1,0),w2.set(1,1);let o=t.ray.intersectTriangle(Sr,Ms,br,!1,ws);if(o===null&&(Er(Ms.set(-.5,.5,0),Xn,a,Wn,s,r),ko.set(0,1),o=t.ray.intersectTriangle(Sr,br,Ms,!1,ws),o===null))return;let d=t.ray.origin.distanceTo(ws);d<t.near||d>t.far||e.push({distance:d,point:ws.clone(),uv:Fi.getInterpolation(ws,Sr,Ms,br,x2,ko,w2,new Rt),face:null,object:this})}copy(t,e){return super.copy(t,e),t.center!==void 0&&this.center.copy(t.center),this.material=t.material,this}};function Er(n,t,e,i,s,r){qn.subVectors(n,e).addScalar(.5).multiply(i),s!==void 0?(vs.x=r*qn.x-s*qn.y,vs.y=s*qn.x+r*qn.y):vs.copy(qn),n.copy(t),n.x+=vs.x,n.y+=vs.y,n.applyMatrix4(fd)}var Ni=new I,Ho=new I,Tr=new I,Qi=new I,Go=new I,Ar=new I,Wo=new I,sa=class{constructor(t=new I,e=new I(0,0,-1)){this.origin=t,this.direction=e}set(t,e){return this.origin.copy(t),this.direction.copy(e),this}copy(t){return this.origin.copy(t.origin),this.direction.copy(t.direction),this}at(t,e){return e.copy(this.origin).addScaledVector(this.direction,t)}lookAt(t){return this.direction.copy(t).sub(this.origin).normalize(),this}recast(t){return this.origin.copy(this.at(t,Ni)),this}closestPointToPoint(t,e){e.subVectors(t,this.origin);let i=e.dot(this.direction);return i<0?e.copy(this.origin):e.copy(this.origin).addScaledVector(this.direction,i)}distanceToPoint(t){return Math.sqrt(this.distanceSqToPoint(t))}distanceSqToPoint(t){let e=Ni.subVectors(t,this.origin).dot(this.direction);return e<0?this.origin.distanceToSquared(t):(Ni.copy(this.origin).addScaledVector(this.direction,e),Ni.distanceToSquared(t))}distanceSqToSegment(t,e,i,s){Ho.copy(t).add(e).multiplyScalar(.5),Tr.copy(e).sub(t).normalize(),Qi.copy(this.origin).sub(Ho);let r=t.distanceTo(e)*.5,a=-this.direction.dot(Tr),o=Qi.dot(this.direction),d=-Qi.dot(Tr),l=Qi.lengthSq(),h=Math.abs(1-a*a),u,c,m,_;if(h>0)if(u=a*d-o,c=a*o-d,_=r*h,u>=0)if(c>=-_)if(c<=_){let v=1/h;u*=v,c*=v,m=u*(u+a*c+2*o)+c*(a*u+c+2*d)+l}else c=r,u=Math.max(0,-(a*c+o)),m=-u*u+c*(c+2*d)+l;else c=-r,u=Math.max(0,-(a*c+o)),m=-u*u+c*(c+2*d)+l;else c<=-_?(u=Math.max(0,-(-a*r+o)),c=u>0?-r:Math.min(Math.max(-r,-d),r),m=-u*u+c*(c+2*d)+l):c<=_?(u=0,c=Math.min(Math.max(-r,-d),r),m=c*(c+2*d)+l):(u=Math.max(0,-(a*r+o)),c=u>0?r:Math.min(Math.max(-r,-d),r),m=-u*u+c*(c+2*d)+l);else c=a>0?-r:r,u=Math.max(0,-(a*c+o)),m=-u*u+c*(c+2*d)+l;return i&&i.copy(this.origin).addScaledVector(this.direction,u),s&&s.copy(Ho).addScaledVector(Tr,c),m}intersectSphere(t,e){Ni.subVectors(t.center,this.origin);let i=Ni.dot(this.direction),s=Ni.dot(Ni)-i*i,r=t.radius*t.radius;if(s>r)return null;let a=Math.sqrt(r-s),o=i-a,d=i+a;return d<0?null:o<0?this.at(d,e):this.at(o,e)}intersectsSphere(t){return t.radius<0?!1:this.distanceSqToPoint(t.center)<=t.radius*t.radius}distanceToPlane(t){let e=t.normal.dot(this.direction);if(e===0)return t.distanceToPoint(this.origin)===0?0:null;let i=-(this.origin.dot(t.normal)+t.constant)/e;return i>=0?i:null}intersectPlane(t,e){let i=this.distanceToPlane(t);return i===null?null:this.at(i,e)}intersectsPlane(t){let e=t.distanceToPoint(this.origin);return e===0||t.normal.dot(this.direction)*e<0}intersectBox(t,e){let i,s,r,a,o,d,l=1/this.direction.x,h=1/this.direction.y,u=1/this.direction.z,c=this.origin;return l>=0?(i=(t.min.x-c.x)*l,s=(t.max.x-c.x)*l):(i=(t.max.x-c.x)*l,s=(t.min.x-c.x)*l),h>=0?(r=(t.min.y-c.y)*h,a=(t.max.y-c.y)*h):(r=(t.max.y-c.y)*h,a=(t.min.y-c.y)*h),i>a||r>s||((r>i||isNaN(i))&&(i=r),(a<s||isNaN(s))&&(s=a),u>=0?(o=(t.min.z-c.z)*u,d=(t.max.z-c.z)*u):(o=(t.max.z-c.z)*u,d=(t.min.z-c.z)*u),i>d||o>s)||((o>i||i!==i)&&(i=o),(d<s||s!==s)&&(s=d),s<0)?null:this.at(i>=0?i:s,e)}intersectsBox(t){return this.intersectBox(t,Ni)!==null}intersectTriangle(t,e,i,s,r){Go.subVectors(e,t),Ar.subVectors(i,t),Wo.crossVectors(Go,Ar);let a=this.direction.dot(Wo),o;if(a>0){if(s)return null;o=1}else if(a<0)o=-1,a=-a;else return null;Qi.subVectors(this.origin,t);let d=o*this.direction.dot(Ar.crossVectors(Qi,Ar));if(d<0)return null;let l=o*this.direction.dot(Go.cross(Qi));if(l<0||d+l>a)return null;let h=-o*Qi.dot(Wo);return h<0?null:this.at(h/a,r)}applyMatrix4(t){return this.origin.applyMatrix4(t),this.direction.transformDirection(t),this}equals(t){return t.origin.equals(this.origin)&&t.direction.equals(this.direction)}clone(){return new this.constructor().copy(this)}},nn=class extends ki{constructor(t){super(),this.isMeshBasicMaterial=!0,this.type="MeshBasicMaterial",this.color=new It(16777215),this.map=null,this.lightMap=null,this.lightMapIntensity=1,this.aoMap=null,this.aoMapIntensity=1,this.specularMap=null,this.alphaMap=null,this.envMap=null,this.envMapRotation=new Vi,this.combine=o1,this.reflectivity=1,this.refractionRatio=.98,this.wireframe=!1,this.wireframeLinewidth=1,this.wireframeLinecap="round",this.wireframeLinejoin="round",this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.map=t.map,this.lightMap=t.lightMap,this.lightMapIntensity=t.lightMapIntensity,this.aoMap=t.aoMap,this.aoMapIntensity=t.aoMapIntensity,this.specularMap=t.specularMap,this.alphaMap=t.alphaMap,this.envMap=t.envMap,this.envMapRotation.copy(t.envMapRotation),this.combine=t.combine,this.reflectivity=t.reflectivity,this.refractionRatio=t.refractionRatio,this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this.wireframeLinecap=t.wireframeLinecap,this.wireframeLinejoin=t.wireframeLinejoin,this.fog=t.fog,this}},v2=new Jt,gn=new sa,Cr=new en,M2=new I,Rr=new I,Pr=new I,Ir=new I,Xo=new I,Lr=new I,S2=new I,Dr=new I,Gt=class extends Ie{constructor(t=new ye,e=new nn){super(),this.isMesh=!0,this.type="Mesh",this.geometry=t,this.material=e,this.morphTargetDictionary=void 0,this.morphTargetInfluences=void 0,this.count=1,this.updateMorphTargets()}copy(t,e){return super.copy(t,e),t.morphTargetInfluences!==void 0&&(this.morphTargetInfluences=t.morphTargetInfluences.slice()),t.morphTargetDictionary!==void 0&&(this.morphTargetDictionary=Object.assign({},t.morphTargetDictionary)),this.material=Array.isArray(t.material)?t.material.slice():t.material,this.geometry=t.geometry,this}updateMorphTargets(){let e=this.geometry.morphAttributes,i=Object.keys(e);if(i.length>0){let s=e[i[0]];if(s!==void 0){this.morphTargetInfluences=[],this.morphTargetDictionary={};for(let r=0,a=s.length;r<a;r++){let o=s[r].name||String(r);this.morphTargetInfluences.push(0),this.morphTargetDictionary[o]=r}}}}getVertexPosition(t,e){let i=this.geometry,s=i.attributes.position,r=i.morphAttributes.position,a=i.morphTargetsRelative;e.fromBufferAttribute(s,t);let o=this.morphTargetInfluences;if(r&&o){Lr.set(0,0,0);for(let d=0,l=r.length;d<l;d++){let h=o[d],u=r[d];h!==0&&(Xo.fromBufferAttribute(u,t),a?Lr.addScaledVector(Xo,h):Lr.addScaledVector(Xo.sub(e),h))}e.add(Lr)}return e}raycast(t,e){let i=this.geometry,s=this.material,r=this.matrixWorld;s!==void 0&&(i.boundingSphere===null&&i.computeBoundingSphere(),Cr.copy(i.boundingSphere),Cr.applyMatrix4(r),gn.copy(t.ray).recast(t.near),!(Cr.containsPoint(gn.origin)===!1&&(gn.intersectSphere(Cr,M2)===null||gn.origin.distanceToSquared(M2)>(t.far-t.near)**2))&&(v2.copy(r).invert(),gn.copy(t.ray).applyMatrix4(v2),!(i.boundingBox!==null&&gn.intersectsBox(i.boundingBox)===!1)&&this._computeIntersections(t,e,gn)))}_computeIntersections(t,e,i){let s,r=this.geometry,a=this.material,o=r.index,d=r.attributes.position,l=r.attributes.uv,h=r.attributes.uv1,u=r.attributes.normal,c=r.groups,m=r.drawRange;if(o!==null)if(Array.isArray(a))for(let _=0,v=c.length;_<v;_++){let f=c[_],p=a[f.materialIndex],M=Math.max(f.start,m.start),A=Math.min(o.count,Math.min(f.start+f.count,m.start+m.count));for(let w=M,E=A;w<E;w+=3){let b=o.getX(w),C=o.getX(w+1),g=o.getX(w+2);s=Ur(this,p,t,i,l,h,u,b,C,g),s&&(s.faceIndex=Math.floor(w/3),s.face.materialIndex=f.materialIndex,e.push(s))}}else{let _=Math.max(0,m.start),v=Math.min(o.count,m.start+m.count);for(let f=_,p=v;f<p;f+=3){let M=o.getX(f),A=o.getX(f+1),w=o.getX(f+2);s=Ur(this,a,t,i,l,h,u,M,A,w),s&&(s.faceIndex=Math.floor(f/3),e.push(s))}}else if(d!==void 0)if(Array.isArray(a))for(let _=0,v=c.length;_<v;_++){let f=c[_],p=a[f.materialIndex],M=Math.max(f.start,m.start),A=Math.min(d.count,Math.min(f.start+f.count,m.start+m.count));for(let w=M,E=A;w<E;w+=3){let b=w,C=w+1,g=w+2;s=Ur(this,p,t,i,l,h,u,b,C,g),s&&(s.faceIndex=Math.floor(w/3),s.face.materialIndex=f.materialIndex,e.push(s))}}else{let _=Math.max(0,m.start),v=Math.min(d.count,m.start+m.count);for(let f=_,p=v;f<p;f+=3){let M=f,A=f+1,w=f+2;s=Ur(this,a,t,i,l,h,u,M,A,w),s&&(s.faceIndex=Math.floor(f/3),e.push(s))}}}};function ql(n,t,e,i,s,r,a,o){let d;if(t.side===Ge?d=i.intersectTriangle(a,r,s,!0,o):d=i.intersectTriangle(s,r,a,t.side===zi,o),d===null)return null;Dr.copy(o),Dr.applyMatrix4(n.matrixWorld);let l=e.ray.origin.distanceTo(Dr);return l<e.near||l>e.far?null:{distance:l,point:Dr.clone(),object:n}}function Ur(n,t,e,i,s,r,a,o,d,l){n.getVertexPosition(o,Rr),n.getVertexPosition(d,Pr),n.getVertexPosition(l,Ir);let h=ql(n,t,e,i,Rr,Pr,Ir,S2);if(h){let u=new I;Fi.getBarycoord(S2,Rr,Pr,Ir,u),s&&(h.uv=Fi.getInterpolatedAttribute(s,o,d,l,u,new Rt)),r&&(h.uv1=Fi.getInterpolatedAttribute(r,o,d,l,u,new Rt)),a&&(h.normal=Fi.getInterpolatedAttribute(a,o,d,l,u,new I),h.normal.dot(i.direction)>0&&h.normal.multiplyScalar(-1));let c={a:o,b:d,c:l,normal:new I,materialIndex:0};Fi.getNormal(Rr,Pr,Ir,c.normal),h.face=c,h.barycoord=u}return h}var Vs=class extends He{constructor(t=null,e=1,i=1,s,r,a,o,d,l=Ce,h=Ce,u,c){super(null,a,o,d,l,h,s,r,u,c),this.isDataTexture=!0,this.image={data:t,width:e,height:i},this.generateMipmaps=!1,this.flipY=!1,this.unpackAlignment=1}};var ks=class extends ke{constructor(t,e,i,s=1){super(t,e,i),this.isInstancedBufferAttribute=!0,this.meshPerAttribute=s}copy(t){return super.copy(t),this.meshPerAttribute=t.meshPerAttribute,this}toJSON(){let t=super.toJSON();return t.meshPerAttribute=this.meshPerAttribute,t.isInstancedBufferAttribute=!0,t}},Yn=new Jt,b2=new Jt,Nr=[],E2=new Si,Yl=new Jt,Ss=new Gt,bs=new en,Hi=class extends Gt{constructor(t,e,i){super(t,e),this.isInstancedMesh=!0,this.instanceMatrix=new ks(new Float32Array(i*16),16),this.instanceColor=null,this.morphTexture=null,this.count=i,this.boundingBox=null,this.boundingSphere=null;for(let s=0;s<i;s++)this.setMatrixAt(s,Yl)}computeBoundingBox(){let t=this.geometry,e=this.count;this.boundingBox===null&&(this.boundingBox=new Si),t.boundingBox===null&&t.computeBoundingBox(),this.boundingBox.makeEmpty();for(let i=0;i<e;i++)this.getMatrixAt(i,Yn),E2.copy(t.boundingBox).applyMatrix4(Yn),this.boundingBox.union(E2)}computeBoundingSphere(){let t=this.geometry,e=this.count;this.boundingSphere===null&&(this.boundingSphere=new en),t.boundingSphere===null&&t.computeBoundingSphere(),this.boundingSphere.makeEmpty();for(let i=0;i<e;i++)this.getMatrixAt(i,Yn),bs.copy(t.boundingSphere).applyMatrix4(Yn),this.boundingSphere.union(bs)}copy(t,e){return super.copy(t,e),this.instanceMatrix.copy(t.instanceMatrix),t.morphTexture!==null&&(this.morphTexture=t.morphTexture.clone()),t.instanceColor!==null&&(this.instanceColor=t.instanceColor.clone()),this.count=t.count,t.boundingBox!==null&&(this.boundingBox=t.boundingBox.clone()),t.boundingSphere!==null&&(this.boundingSphere=t.boundingSphere.clone()),this}getColorAt(t,e){return this.instanceColor===null?e.setRGB(1,1,1):e.fromArray(this.instanceColor.array,t*3)}getMatrixAt(t,e){return e.fromArray(this.instanceMatrix.array,t*16)}getMorphAt(t,e){let i=e.morphTargetInfluences,s=this.morphTexture.source.data.data,r=i.length+1,a=t*r+1;for(let o=0;o<i.length;o++)i[o]=s[a+o]}raycast(t,e){let i=this.matrixWorld,s=this.count;if(Ss.geometry=this.geometry,Ss.material=this.material,Ss.material!==void 0&&(this.boundingSphere===null&&this.computeBoundingSphere(),bs.copy(this.boundingSphere),bs.applyMatrix4(i),t.ray.intersectsSphere(bs)!==!1))for(let r=0;r<s;r++){this.getMatrixAt(r,Yn),b2.multiplyMatrices(i,Yn),Ss.matrixWorld=b2,Ss.raycast(t,Nr);for(let a=0,o=Nr.length;a<o;a++){let d=Nr[a];d.instanceId=r,d.object=this,e.push(d)}Nr.length=0}}setColorAt(t,e){return this.instanceColor===null&&(this.instanceColor=new ks(new Float32Array(this.instanceMatrix.count*3).fill(1),3)),e.toArray(this.instanceColor.array,t*3),this}setMatrixAt(t,e){return e.toArray(this.instanceMatrix.array,t*16),this}setMorphAt(t,e){let i=e.morphTargetInfluences,s=i.length+1;this.morphTexture===null&&(this.morphTexture=new Vs(new Float32Array(s*this.count),s,this.count,Ra,ri));let r=this.morphTexture.source.data.data,a=0;for(let l=0;l<i.length;l++)a+=i[l];let o=this.geometry.morphTargetsRelative?1:1-a,d=s*t;return r[d]=o,r.set(i,d+1),this}updateMorphTargets(){}dispose(){this.dispatchEvent({type:"dispose"}),this.morphTexture!==null&&(this.morphTexture.dispose(),this.morphTexture=null)}},qo=new I,Zl=new I,Jl=new Lt,xi=class{constructor(t=new I(1,0,0),e=0){this.isPlane=!0,this.normal=t,this.constant=e}set(t,e){return this.normal.copy(t),this.constant=e,this}setComponents(t,e,i,s){return this.normal.set(t,e,i),this.constant=s,this}setFromNormalAndCoplanarPoint(t,e){return this.normal.copy(t),this.constant=-e.dot(this.normal),this}setFromCoplanarPoints(t,e,i){let s=qo.subVectors(i,e).cross(Zl.subVectors(t,e)).normalize();return this.setFromNormalAndCoplanarPoint(s,t),this}copy(t){return this.normal.copy(t.normal),this.constant=t.constant,this}normalize(){let t=1/this.normal.length();return this.normal.multiplyScalar(t),this.constant*=t,this}negate(){return this.constant*=-1,this.normal.negate(),this}distanceToPoint(t){return this.normal.dot(t)+this.constant}distanceToSphere(t){return this.distanceToPoint(t.center)-t.radius}projectPoint(t,e){return e.copy(t).addScaledVector(this.normal,-this.distanceToPoint(t))}intersectLine(t,e,i=!0){let s=t.delta(qo),r=this.normal.dot(s);if(r===0)return this.distanceToPoint(t.start)===0?e.copy(t.start):null;let a=-(t.start.dot(this.normal)+this.constant)/r;return i===!0&&(a<0||a>1)?null:e.copy(t.start).addScaledVector(s,a)}intersectsLine(t){let e=this.distanceToPoint(t.start),i=this.distanceToPoint(t.end);return e<0&&i>0||i<0&&e>0}intersectsBox(t){return t.intersectsPlane(this)}intersectsSphere(t){return t.intersectsPlane(this)}coplanarPoint(t){return t.copy(this.normal).multiplyScalar(-this.constant)}applyMatrix4(t,e){let i=e||Jl.getNormalMatrix(t),s=this.coplanarPoint(qo).applyMatrix4(t),r=this.normal.applyMatrix3(i).normalize();return this.constant=-s.dot(r),this}translate(t){return this.constant-=t.dot(this.normal),this}equals(t){return t.normal.equals(this.normal)&&t.constant===this.constant}clone(){return new this.constructor().copy(this)}},_n=new en,$l=new Rt(.5,.5),Fr=new I,ns=class{constructor(t=new xi,e=new xi,i=new xi,s=new xi,r=new xi,a=new xi){this.planes=[t,e,i,s,r,a]}set(t,e,i,s,r,a){let o=this.planes;return o[0].copy(t),o[1].copy(e),o[2].copy(i),o[3].copy(s),o[4].copy(r),o[5].copy(a),this}copy(t){let e=this.planes;for(let i=0;i<6;i++)e[i].copy(t.planes[i]);return this}setFromProjectionMatrix(t,e=pi,i=!1){let s=this.planes,r=t.elements,a=r[0],o=r[1],d=r[2],l=r[3],h=r[4],u=r[5],c=r[6],m=r[7],_=r[8],v=r[9],f=r[10],p=r[11],M=r[12],A=r[13],w=r[14],E=r[15];if(s[0].setComponents(l-a,m-h,p-_,E-M).normalize(),s[1].setComponents(l+a,m+h,p+_,E+M).normalize(),s[2].setComponents(l+o,m+u,p+v,E+A).normalize(),s[3].setComponents(l-o,m-u,p-v,E-A).normalize(),i)s[4].setComponents(d,c,f,w).normalize(),s[5].setComponents(l-d,m-c,p-f,E-w).normalize();else if(s[4].setComponents(l-d,m-c,p-f,E-w).normalize(),e===pi)s[5].setComponents(l+d,m+c,p+f,E+w).normalize();else if(e===Kn)s[5].setComponents(d,c,f,w).normalize();else throw new Error("THREE.Frustum.setFromProjectionMatrix(): Invalid coordinate system: "+e);return this}intersectsObject(t){if(t.boundingSphere!==void 0)t.boundingSphere===null&&t.computeBoundingSphere(),_n.copy(t.boundingSphere).applyMatrix4(t.matrixWorld);else{let e=t.geometry;e.boundingSphere===null&&e.computeBoundingSphere(),_n.copy(e.boundingSphere).applyMatrix4(t.matrixWorld)}return this.intersectsSphere(_n)}intersectsSprite(t){_n.center.set(0,0,0);let e=$l.distanceTo(t.center);return _n.radius=.7071067811865476+e,_n.applyMatrix4(t.matrixWorld),this.intersectsSphere(_n)}intersectsSphere(t){let e=this.planes,i=t.center,s=-t.radius;for(let r=0;r<6;r++)if(e[r].distanceToPoint(i)<s)return!1;return!0}intersectsBox(t){let e=this.planes;for(let i=0;i<6;i++){let s=e[i];if(Fr.x=s.normal.x>0?t.max.x:t.min.x,Fr.y=s.normal.y>0?t.max.y:t.min.y,Fr.z=s.normal.z>0?t.max.z:t.min.z,s.distanceToPoint(Fr)<0)return!1}return!0}containsPoint(t){let e=this.planes;for(let i=0;i<6;i++)if(e[i].distanceToPoint(t)<0)return!1;return!0}clone(){return new this.constructor().copy(this)}};var Hs=class extends He{constructor(t=[],e=ln,i,s,r,a,o,d,l,h){super(t,e,i,s,r,a,o,d,l,h),this.isCubeTexture=!0,this.flipY=!1}get images(){return this.image}set images(t){this.image=t}},Gs=class extends He{constructor(t,e,i,s,r,a,o,d,l){super(t,e,i,s,r,a,o,d,l),this.isCanvasTexture=!0,this.needsUpdate=!0}};var Gi=class extends He{constructor(t,e,i=fi,s,r,a,o=Ce,d=Ce,l,h=vi,u=1){if(h!==vi&&h!==hn)throw new Error("THREE.DepthTexture: format must be either THREE.DepthFormat or THREE.DepthStencilFormat");let c={width:t,height:e,depth:u};super(c,s,r,a,o,d,h,i,l),this.isDepthTexture=!0,this.flipY=!1,this.generateMipmaps=!1,this.compareFunction=null}copy(t){return super.copy(t),this.source=new ts(Object.assign({},t.image)),this.compareFunction=t.compareFunction,this}toJSON(t){let e=super.toJSON(t);return this.compareFunction!==null&&(e.compareFunction=this.compareFunction),e}},ra=class extends Gi{constructor(t,e=fi,i=ln,s,r,a=Ce,o=Ce,d,l=vi){let h={width:t,height:t,depth:1},u=[h,h,h,h,h,h];super(t,t,e,i,s,r,a,o,d,l),this.image=u,this.isCubeDepthTexture=!0,this.isCubeTexture=!0}get images(){return this.image}set images(t){this.image=t}},Ws=class extends He{constructor(t=null){super(),this.sourceTexture=t,this.isExternalTexture=!0}copy(t){return super.copy(t),this.sourceTexture=t.sourceTexture,this}},si=class n extends ye{constructor(t=1,e=1,i=1,s=1,r=1,a=1){super(),this.type="BoxGeometry",this.parameters={width:t,height:e,depth:i,widthSegments:s,heightSegments:r,depthSegments:a};let o=this;s=Math.floor(s),r=Math.floor(r),a=Math.floor(a);let d=[],l=[],h=[],u=[],c=0,m=0;_("z","y","x",-1,-1,i,e,t,a,r,0),_("z","y","x",1,-1,i,e,-t,a,r,1),_("x","z","y",1,1,t,i,e,s,a,2),_("x","z","y",1,-1,t,i,-e,s,a,3),_("x","y","z",1,-1,t,e,i,s,r,4),_("x","y","z",-1,-1,t,e,-i,s,r,5),this.setIndex(d),this.setAttribute("position",new Ht(l,3)),this.setAttribute("normal",new Ht(h,3)),this.setAttribute("uv",new Ht(u,2));function _(v,f,p,M,A,w,E,b,C,g,S){let R=w/C,P=E/g,D=w/2,H=E/2,X=b/2,O=C+1,W=g+1,G=0,K=0,j=new I;for(let ct=0;ct<W;ct++){let ft=ct*P-H;for(let gt=0;gt<O;gt++){let qt=gt*R-D;j[v]=qt*M,j[f]=ft*A,j[p]=X,l.push(j.x,j.y,j.z),j[v]=0,j[f]=0,j[p]=b>0?1:-1,h.push(j.x,j.y,j.z),u.push(gt/C),u.push(1-ct/g),G+=1}}for(let ct=0;ct<g;ct++)for(let ft=0;ft<C;ft++){let gt=c+ft+O*ct,qt=c+ft+O*(ct+1),le=c+(ft+1)+O*(ct+1),Yt=c+(ft+1)+O*ct;d.push(gt,qt,Yt),d.push(qt,le,Yt),K+=6}o.addGroup(m,K,S),m+=K,c+=G}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new n(t.width,t.height,t.depth,t.widthSegments,t.heightSegments,t.depthSegments)}},Sn=class n extends ye{constructor(t=1,e=1,i=4,s=8,r=1){super(),this.type="CapsuleGeometry",this.parameters={radius:t,height:e,capSegments:i,radialSegments:s,heightSegments:r},e=Math.max(0,e),i=Math.max(1,Math.floor(i)),s=Math.max(3,Math.floor(s)),r=Math.max(1,Math.floor(r));let a=[],o=[],d=[],l=[],h=e/2,u=Math.PI/2*t,c=e,m=2*u+c,_=i*2+r,v=s+1,f=new I,p=new I;for(let M=0;M<=_;M++){let A=0,w=0,E=0,b=0;if(M<=i){let S=M/i,R=S*Math.PI/2;w=-h-t*Math.cos(R),E=t*Math.sin(R),b=-t*Math.cos(R),A=S*u}else if(M<=i+r){let S=(M-i)/r;w=-h+S*e,E=t,b=0,A=u+S*c}else{let S=(M-i-r)/i,R=S*Math.PI/2;w=h+t*Math.sin(R),E=t*Math.cos(R),b=t*Math.sin(R),A=u+c+S*u}let C=Math.max(0,Math.min(1,A/m)),g=0;M===0?g=.5/s:M===_&&(g=-.5/s);for(let S=0;S<=s;S++){let R=S/s,P=R*Math.PI*2,D=Math.sin(P),H=Math.cos(P);p.x=-E*H,p.y=w,p.z=E*D,o.push(p.x,p.y,p.z),f.set(-E*H,b,E*D),f.normalize(),d.push(f.x,f.y,f.z),l.push(R+g,C)}if(M>0){let S=(M-1)*v;for(let R=0;R<s;R++){let P=S+R,D=S+R+1,H=M*v+R,X=M*v+R+1;a.push(P,D,H),a.push(D,X,H)}}}this.setIndex(a),this.setAttribute("position",new Ht(o,3)),this.setAttribute("normal",new Ht(d,3)),this.setAttribute("uv",new Ht(l,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new n(t.radius,t.height,t.capSegments,t.radialSegments,t.heightSegments)}},sn=class n extends ye{constructor(t=1,e=32,i=0,s=Math.PI*2){super(),this.type="CircleGeometry",this.parameters={radius:t,segments:e,thetaStart:i,thetaLength:s},e=Math.max(3,e);let r=[],a=[],o=[],d=[],l=new I,h=new Rt;a.push(0,0,0),o.push(0,0,1),d.push(.5,.5);for(let u=0,c=3;u<=e;u++,c+=3){let m=i+u/e*s;l.x=t*Math.cos(m),l.y=t*Math.sin(m),a.push(l.x,l.y,l.z),o.push(0,0,1),h.x=(a[c]/t+1)/2,h.y=(a[c+1]/t+1)/2,d.push(h.x,h.y)}for(let u=1;u<=e;u++)r.push(u,u+1,0);this.setIndex(r),this.setAttribute("position",new Ht(a,3)),this.setAttribute("normal",new Ht(o,3)),this.setAttribute("uv",new Ht(d,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new n(t.radius,t.segments,t.thetaStart,t.thetaLength)}},ss=class n extends ye{constructor(t=1,e=1,i=1,s=32,r=1,a=!1,o=0,d=Math.PI*2){super(),this.type="CylinderGeometry",this.parameters={radiusTop:t,radiusBottom:e,height:i,radialSegments:s,heightSegments:r,openEnded:a,thetaStart:o,thetaLength:d};let l=this;s=Math.floor(s),r=Math.floor(r);let h=[],u=[],c=[],m=[],_=0,v=[],f=i/2,p=0;M(),a===!1&&(t>0&&A(!0),e>0&&A(!1)),this.setIndex(h),this.setAttribute("position",new Ht(u,3)),this.setAttribute("normal",new Ht(c,3)),this.setAttribute("uv",new Ht(m,2));function M(){let w=new I,E=new I,b=0,C=(e-t)/i;for(let g=0;g<=r;g++){let S=[],R=g/r,P=R*(e-t)+t;for(let D=0;D<=s;D++){let H=D/s,X=H*d+o,O=Math.sin(X),W=Math.cos(X);E.x=P*O,E.y=-R*i+f,E.z=P*W,u.push(E.x,E.y,E.z),w.set(O,C,W).normalize(),c.push(w.x,w.y,w.z),m.push(H,1-R),S.push(_++)}v.push(S)}for(let g=0;g<s;g++)for(let S=0;S<r;S++){let R=v[S][g],P=v[S+1][g],D=v[S+1][g+1],H=v[S][g+1];(t>0||S!==0)&&(h.push(R,P,H),b+=3),(e>0||S!==r-1)&&(h.push(P,D,H),b+=3)}l.addGroup(p,b,0),p+=b}function A(w){let E=_,b=new Rt,C=new I,g=0,S=w===!0?t:e,R=w===!0?1:-1;for(let D=1;D<=s;D++)u.push(0,f*R,0),c.push(0,R,0),m.push(.5,.5),_++;let P=_;for(let D=0;D<=s;D++){let X=D/s*d+o,O=Math.cos(X),W=Math.sin(X);C.x=S*W,C.y=f*R,C.z=S*O,u.push(C.x,C.y,C.z),c.push(0,R,0),b.x=O*.5+.5,b.y=W*.5*R+.5,m.push(b.x,b.y),_++}for(let D=0;D<s;D++){let H=E+D,X=P+D;w===!0?h.push(X,X+1,H):h.push(X+1,X,H),g+=3}l.addGroup(p,g,w===!0?1:2),p+=g}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new n(t.radiusTop,t.radiusBottom,t.height,t.radialSegments,t.heightSegments,t.openEnded,t.thetaStart,t.thetaLength)}};var aa=class n extends ye{constructor(t=[],e=[],i=1,s=0){super(),this.type="PolyhedronGeometry",this.parameters={vertices:t,indices:e,radius:i,detail:s};let r=[],a=[];o(s),l(i),h(),this.setAttribute("position",new Ht(r,3)),this.setAttribute("normal",new Ht(r.slice(),3)),this.setAttribute("uv",new Ht(a,2)),s===0?this.computeVertexNormals():this.normalizeNormals();function o(M){let A=new I,w=new I,E=new I;for(let b=0;b<e.length;b+=3)m(e[b+0],A),m(e[b+1],w),m(e[b+2],E),d(A,w,E,M)}function d(M,A,w,E){let b=E+1,C=[];for(let g=0;g<=b;g++){C[g]=[];let S=M.clone().lerp(w,g/b),R=A.clone().lerp(w,g/b),P=b-g;for(let D=0;D<=P;D++)D===0&&g===b?C[g][D]=S:C[g][D]=S.clone().lerp(R,D/P)}for(let g=0;g<b;g++)for(let S=0;S<2*(b-g)-1;S++){let R=Math.floor(S/2);S%2===0?(c(C[g][R+1]),c(C[g+1][R]),c(C[g][R])):(c(C[g][R+1]),c(C[g+1][R+1]),c(C[g+1][R]))}}function l(M){let A=new I;for(let w=0;w<r.length;w+=3)A.x=r[w+0],A.y=r[w+1],A.z=r[w+2],A.normalize().multiplyScalar(M),r[w+0]=A.x,r[w+1]=A.y,r[w+2]=A.z}function h(){let M=new I;for(let A=0;A<r.length;A+=3){M.x=r[A+0],M.y=r[A+1],M.z=r[A+2];let w=f(M)/2/Math.PI+.5,E=p(M)/Math.PI+.5;a.push(w,1-E)}_(),u()}function u(){for(let M=0;M<a.length;M+=6){let A=a[M+0],w=a[M+2],E=a[M+4],b=Math.max(A,w,E),C=Math.min(A,w,E);b>.9&&C<.1&&(A<.2&&(a[M+0]+=1),w<.2&&(a[M+2]+=1),E<.2&&(a[M+4]+=1))}}function c(M){r.push(M.x,M.y,M.z)}function m(M,A){let w=M*3;A.x=t[w+0],A.y=t[w+1],A.z=t[w+2]}function _(){let M=new I,A=new I,w=new I,E=new I,b=new Rt,C=new Rt,g=new Rt;for(let S=0,R=0;S<r.length;S+=9,R+=6){M.set(r[S+0],r[S+1],r[S+2]),A.set(r[S+3],r[S+4],r[S+5]),w.set(r[S+6],r[S+7],r[S+8]),b.set(a[R+0],a[R+1]),C.set(a[R+2],a[R+3]),g.set(a[R+4],a[R+5]),E.copy(M).add(A).add(w).divideScalar(3);let P=f(E);v(b,R+0,M,P),v(C,R+2,A,P),v(g,R+4,w,P)}}function v(M,A,w,E){E<0&&M.x===1&&(a[A]=M.x-1),w.x===0&&w.z===0&&(a[A]=E/2/Math.PI+.5)}function f(M){return Math.atan2(M.z,-M.x)}function p(M){return Math.atan2(-M.y,Math.sqrt(M.x*M.x+M.z*M.z))}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new n(t.vertices,t.indices,t.radius,t.detail)}};var Xs=class n extends aa{constructor(t=1,e=0){let i=(1+Math.sqrt(5))/2,s=[-1,i,0,1,i,0,-1,-i,0,1,-i,0,0,-1,i,0,1,i,0,-1,-i,0,1,-i,i,0,-1,i,0,1,-i,0,-1,-i,0,1],r=[0,11,5,0,5,1,0,1,7,0,7,10,0,10,11,1,5,9,5,11,4,11,10,2,10,7,6,7,1,8,3,9,4,3,4,2,3,2,6,3,6,8,3,8,9,4,9,5,2,4,11,6,2,10,8,6,7,9,8,1];super(s,r,t,e),this.type="IcosahedronGeometry",this.parameters={radius:t,detail:e}}static fromJSON(t){return new n(t.radius,t.detail)}};var rn=class n extends ye{constructor(t=1,e=1,i=1,s=1){super(),this.type="PlaneGeometry",this.parameters={width:t,height:e,widthSegments:i,heightSegments:s};let r=t/2,a=e/2,o=Math.floor(i),d=Math.floor(s),l=o+1,h=d+1,u=t/o,c=e/d,m=[],_=[],v=[],f=[];for(let p=0;p<h;p++){let M=p*c-a;for(let A=0;A<l;A++){let w=A*u-r;_.push(w,-M,0),v.push(0,0,1),f.push(A/o),f.push(1-p/d)}}for(let p=0;p<d;p++)for(let M=0;M<o;M++){let A=M+l*p,w=M+l*(p+1),E=M+1+l*(p+1),b=M+1+l*p;m.push(A,w,b),m.push(w,E,b)}this.setIndex(m),this.setAttribute("position",new Ht(_,3)),this.setAttribute("normal",new Ht(v,3)),this.setAttribute("uv",new Ht(f,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new n(t.width,t.height,t.widthSegments,t.heightSegments)}},qs=class n extends ye{constructor(t=.5,e=1,i=32,s=1,r=0,a=Math.PI*2){super(),this.type="RingGeometry",this.parameters={innerRadius:t,outerRadius:e,thetaSegments:i,phiSegments:s,thetaStart:r,thetaLength:a},i=Math.max(3,i),s=Math.max(1,s);let o=[],d=[],l=[],h=[],u=t,c=(e-t)/s,m=new I,_=new Rt;for(let v=0;v<=s;v++){for(let f=0;f<=i;f++){let p=r+f/i*a;m.x=u*Math.cos(p),m.y=u*Math.sin(p),d.push(m.x,m.y,m.z),l.push(0,0,1),_.x=(m.x/e+1)/2,_.y=(m.y/e+1)/2,h.push(_.x,_.y)}u+=c}for(let v=0;v<s;v++){let f=v*(i+1);for(let p=0;p<i;p++){let M=p+f,A=M,w=M+i+1,E=M+i+2,b=M+1;o.push(A,w,b),o.push(w,E,b)}}this.setIndex(o),this.setAttribute("position",new Ht(d,3)),this.setAttribute("normal",new Ht(l,3)),this.setAttribute("uv",new Ht(h,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new n(t.innerRadius,t.outerRadius,t.thetaSegments,t.phiSegments,t.thetaStart,t.thetaLength)}};var rs=class n extends ye{constructor(t=1,e=32,i=16,s=0,r=Math.PI*2,a=0,o=Math.PI){super(),this.type="SphereGeometry",this.parameters={radius:t,widthSegments:e,heightSegments:i,phiStart:s,phiLength:r,thetaStart:a,thetaLength:o},e=Math.max(3,Math.floor(e)),i=Math.max(2,Math.floor(i));let d=Math.min(a+o,Math.PI),l=0,h=[],u=new I,c=new I,m=[],_=[],v=[],f=[];for(let p=0;p<=i;p++){let M=[],A=p/i,w=a+A*o,E=t*Math.cos(w),b=Math.sqrt(t*t-E*E),C=0;p===0&&a===0?C=.5/e:p===i&&d===Math.PI&&(C=-.5/e);for(let g=0;g<=e;g++){let S=g/e,R=s+S*r;u.x=-b*Math.cos(R),u.y=E,u.z=b*Math.sin(R),_.push(u.x,u.y,u.z),c.copy(u).normalize(),v.push(c.x,c.y,c.z),f.push(S+C,1-A),M.push(l++)}h.push(M)}for(let p=0;p<i;p++)for(let M=0;M<e;M++){let A=h[p][M+1],w=h[p][M],E=h[p+1][M],b=h[p+1][M+1];(p!==0||a>0)&&m.push(A,w,b),(p!==i-1||d<Math.PI)&&m.push(w,E,b)}this.setIndex(m),this.setAttribute("position",new Ht(_,3)),this.setAttribute("normal",new Ht(v,3)),this.setAttribute("uv",new Ht(f,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new n(t.radius,t.widthSegments,t.heightSegments,t.phiStart,t.phiLength,t.thetaStart,t.thetaLength)}};var Ys=class n extends ye{constructor(t=1,e=.4,i=12,s=48,r=Math.PI*2,a=0,o=Math.PI*2){super(),this.type="TorusGeometry",this.parameters={radius:t,tube:e,radialSegments:i,tubularSegments:s,arc:r,thetaStart:a,thetaLength:o},i=Math.floor(i),s=Math.floor(s);let d=[],l=[],h=[],u=[],c=new I,m=new I,_=new I;for(let v=0;v<=i;v++){let f=a+v/i*o;for(let p=0;p<=s;p++){let M=p/s*r;m.x=(t+e*Math.cos(f))*Math.cos(M),m.y=(t+e*Math.cos(f))*Math.sin(M),m.z=e*Math.sin(f),l.push(m.x,m.y,m.z),c.x=t*Math.cos(M),c.y=t*Math.sin(M),_.subVectors(m,c).normalize(),h.push(_.x,_.y,_.z),u.push(p/s),u.push(v/i)}}for(let v=1;v<=i;v++)for(let f=1;f<=s;f++){let p=(s+1)*v+f-1,M=(s+1)*(v-1)+f-1,A=(s+1)*(v-1)+f,w=(s+1)*v+f;d.push(p,M,w),d.push(M,A,w)}this.setIndex(d),this.setAttribute("position",new Ht(l,3)),this.setAttribute("normal",new Ht(h,3)),this.setAttribute("uv",new Ht(u,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new n(t.radius,t.tube,t.radialSegments,t.tubularSegments,t.arc)}};function An(n){let t={};for(let e in n){t[e]={};for(let i in n[e]){let s=n[e][i];if(T2(s))s.isRenderTargetTexture?(Et("UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms()."),t[e][i]=null):t[e][i]=s.clone();else if(Array.isArray(s))if(T2(s[0])){let r=[];for(let a=0,o=s.length;a<o;a++)r[a]=s[a].clone();t[e][i]=r}else t[e][i]=s.slice();else t[e][i]=s}}return t}function Oe(n){let t={};for(let e=0;e<n.length;e++){let i=An(n[e]);for(let s in i)t[s]=i[s]}return t}function T2(n){return n&&(n.isColor||n.isMatrix3||n.isMatrix4||n.isVector2||n.isVector3||n.isVector4||n.isTexture||n.isQuaternion)}function Kl(n){let t=[];for(let e=0;e<n.length;e++)t.push(n[e].clone());return t}function b1(n){let t=n.getRenderTarget();return t===null?n.outputColorSpace:t.isXRRenderTarget===!0?t.texture.colorSpace:kt.workingColorSpace}var md={clone:An,merge:Oe},Ql=`void main() {
+	gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+}`,jl=`void main() {
+	gl_FragColor = vec4( 1.0, 0.0, 0.0, 1.0 );
+}`,je=class extends ki{constructor(t){super(),this.isShaderMaterial=!0,this.type="ShaderMaterial",this.defines={},this.uniforms={},this.uniformsGroups=[],this.vertexShader=Ql,this.fragmentShader=jl,this.linewidth=1,this.wireframe=!1,this.wireframeLinewidth=1,this.fog=!1,this.lights=!1,this.clipping=!1,this.forceSinglePass=!0,this.extensions={clipCullDistance:!1,multiDraw:!1},this.defaultAttributeValues={color:[1,1,1],uv:[0,0],uv1:[0,0]},this.index0AttributeName=void 0,this.uniformsNeedUpdate=!1,this.glslVersion=null,t!==void 0&&this.setValues(t)}copy(t){return super.copy(t),this.fragmentShader=t.fragmentShader,this.vertexShader=t.vertexShader,this.uniforms=An(t.uniforms),this.uniformsGroups=Kl(t.uniformsGroups),this.defines=Object.assign({},t.defines),this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this.fog=t.fog,this.lights=t.lights,this.clipping=t.clipping,this.extensions=Object.assign({},t.extensions),this.glslVersion=t.glslVersion,this.defaultAttributeValues=Object.assign({},t.defaultAttributeValues),this.index0AttributeName=t.index0AttributeName,this.uniformsNeedUpdate=t.uniformsNeedUpdate,this}toJSON(t){let e=super.toJSON(t);e.glslVersion=this.glslVersion,e.uniforms={};for(let s in this.uniforms){let a=this.uniforms[s].value;a&&a.isTexture?e.uniforms[s]={type:"t",value:a.toJSON(t).uuid}:a&&a.isColor?e.uniforms[s]={type:"c",value:a.getHex()}:a&&a.isVector2?e.uniforms[s]={type:"v2",value:a.toArray()}:a&&a.isVector3?e.uniforms[s]={type:"v3",value:a.toArray()}:a&&a.isVector4?e.uniforms[s]={type:"v4",value:a.toArray()}:a&&a.isMatrix3?e.uniforms[s]={type:"m3",value:a.toArray()}:a&&a.isMatrix4?e.uniforms[s]={type:"m4",value:a.toArray()}:e.uniforms[s]={value:a}}Object.keys(this.defines).length>0&&(e.defines=this.defines),e.vertexShader=this.vertexShader,e.fragmentShader=this.fragmentShader,e.lights=this.lights,e.clipping=this.clipping;let i={};for(let s in this.extensions)this.extensions[s]===!0&&(i[s]=!0);return Object.keys(i).length>0&&(e.extensions=i),e}fromJSON(t,e){if(super.fromJSON(t,e),t.uniforms!==void 0)for(let i in t.uniforms){let s=t.uniforms[i];switch(this.uniforms[i]={},s.type){case"t":this.uniforms[i].value=e[s.value]||null;break;case"c":this.uniforms[i].value=new It().setHex(s.value);break;case"v2":this.uniforms[i].value=new Rt().fromArray(s.value);break;case"v3":this.uniforms[i].value=new I().fromArray(s.value);break;case"v4":this.uniforms[i].value=new oe().fromArray(s.value);break;case"m3":this.uniforms[i].value=new Lt().fromArray(s.value);break;case"m4":this.uniforms[i].value=new Jt().fromArray(s.value);break;default:this.uniforms[i].value=s.value}}if(t.defines!==void 0&&(this.defines=t.defines),t.vertexShader!==void 0&&(this.vertexShader=t.vertexShader),t.fragmentShader!==void 0&&(this.fragmentShader=t.fragmentShader),t.glslVersion!==void 0&&(this.glslVersion=t.glslVersion),t.extensions!==void 0)for(let i in t.extensions)this.extensions[i]=t.extensions[i];return t.lights!==void 0&&(this.lights=t.lights),t.clipping!==void 0&&(this.clipping=t.clipping),this}},oa=class extends je{constructor(t){super(t),this.isRawShaderMaterial=!0,this.type="RawShaderMaterial"}},bn=class extends ki{constructor(t){super(),this.isMeshStandardMaterial=!0,this.type="MeshStandardMaterial",this.defines={STANDARD:""},this.color=new It(16777215),this.roughness=1,this.metalness=0,this.map=null,this.lightMap=null,this.lightMapIntensity=1,this.aoMap=null,this.aoMapIntensity=1,this.emissive=new It(0),this.emissiveIntensity=1,this.emissiveMap=null,this.bumpMap=null,this.bumpScale=1,this.normalMap=null,this.normalMapType=co,this.normalScale=new Rt(1,1),this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.roughnessMap=null,this.metalnessMap=null,this.alphaMap=null,this.envMap=null,this.envMapRotation=new Vi,this.envMapIntensity=1,this.wireframe=!1,this.wireframeLinewidth=1,this.wireframeLinecap="round",this.wireframeLinejoin="round",this.flatShading=!1,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.defines={STANDARD:""},this.color.copy(t.color),this.roughness=t.roughness,this.metalness=t.metalness,this.map=t.map,this.lightMap=t.lightMap,this.lightMapIntensity=t.lightMapIntensity,this.aoMap=t.aoMap,this.aoMapIntensity=t.aoMapIntensity,this.emissive.copy(t.emissive),this.emissiveMap=t.emissiveMap,this.emissiveIntensity=t.emissiveIntensity,this.bumpMap=t.bumpMap,this.bumpScale=t.bumpScale,this.normalMap=t.normalMap,this.normalMapType=t.normalMapType,this.normalScale.copy(t.normalScale),this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.roughnessMap=t.roughnessMap,this.metalnessMap=t.metalnessMap,this.alphaMap=t.alphaMap,this.envMap=t.envMap,this.envMapRotation.copy(t.envMapRotation),this.envMapIntensity=t.envMapIntensity,this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this.wireframeLinecap=t.wireframeLinecap,this.wireframeLinejoin=t.wireframeLinejoin,this.flatShading=t.flatShading,this.fog=t.fog,this}},Zs=class extends bn{constructor(t){super(),this.isMeshPhysicalMaterial=!0,this.defines={STANDARD:"",PHYSICAL:""},this.type="MeshPhysicalMaterial",this.anisotropyRotation=0,this.anisotropyMap=null,this.clearcoatMap=null,this.clearcoatRoughness=0,this.clearcoatRoughnessMap=null,this.clearcoatNormalScale=new Rt(1,1),this.clearcoatNormalMap=null,this.ior=1.5,Object.defineProperty(this,"reflectivity",{get:function(){return zt(2.5*(this.ior-1)/(this.ior+1),0,1)},set:function(e){this.ior=(1+.4*e)/(1-.4*e)}}),this.iridescenceMap=null,this.iridescenceIOR=1.3,this.iridescenceThicknessRange=[100,400],this.iridescenceThicknessMap=null,this.sheenColor=new It(0),this.sheenColorMap=null,this.sheenRoughness=1,this.sheenRoughnessMap=null,this.transmissionMap=null,this.thickness=0,this.thicknessMap=null,this.attenuationDistance=1/0,this.attenuationColor=new It(1,1,1),this.specularIntensity=1,this.specularIntensityMap=null,this.specularColor=new It(1,1,1),this.specularColorMap=null,this._anisotropy=0,this._clearcoat=0,this._dispersion=0,this._iridescence=0,this._sheen=0,this._transmission=0,this.setValues(t)}get anisotropy(){return this._anisotropy}set anisotropy(t){this._anisotropy>0!=t>0&&this.version++,this._anisotropy=t}get clearcoat(){return this._clearcoat}set clearcoat(t){this._clearcoat>0!=t>0&&this.version++,this._clearcoat=t}get iridescence(){return this._iridescence}set iridescence(t){this._iridescence>0!=t>0&&this.version++,this._iridescence=t}get dispersion(){return this._dispersion}set dispersion(t){this._dispersion>0!=t>0&&this.version++,this._dispersion=t}get sheen(){return this._sheen}set sheen(t){this._sheen>0!=t>0&&this.version++,this._sheen=t}get transmission(){return this._transmission}set transmission(t){this._transmission>0!=t>0&&this.version++,this._transmission=t}copy(t){return super.copy(t),this.defines={STANDARD:"",PHYSICAL:""},this.anisotropy=t.anisotropy,this.anisotropyRotation=t.anisotropyRotation,this.anisotropyMap=t.anisotropyMap,this.clearcoat=t.clearcoat,this.clearcoatMap=t.clearcoatMap,this.clearcoatRoughness=t.clearcoatRoughness,this.clearcoatRoughnessMap=t.clearcoatRoughnessMap,this.clearcoatNormalMap=t.clearcoatNormalMap,this.clearcoatNormalScale.copy(t.clearcoatNormalScale),this.dispersion=t.dispersion,this.ior=t.ior,this.iridescence=t.iridescence,this.iridescenceMap=t.iridescenceMap,this.iridescenceIOR=t.iridescenceIOR,this.iridescenceThicknessRange=[...t.iridescenceThicknessRange],this.iridescenceThicknessMap=t.iridescenceThicknessMap,this.sheen=t.sheen,this.sheenColor.copy(t.sheenColor),this.sheenColorMap=t.sheenColorMap,this.sheenRoughness=t.sheenRoughness,this.sheenRoughnessMap=t.sheenRoughnessMap,this.transmission=t.transmission,this.transmissionMap=t.transmissionMap,this.thickness=t.thickness,this.thicknessMap=t.thicknessMap,this.attenuationDistance=t.attenuationDistance,this.attenuationColor.copy(t.attenuationColor),this.specularIntensity=t.specularIntensity,this.specularIntensityMap=t.specularIntensityMap,this.specularColor.copy(t.specularColor),this.specularColorMap=t.specularColorMap,this}};var da=class extends ki{constructor(t){super(),this.isMeshDepthMaterial=!0,this.type="MeshDepthMaterial",this.depthPacking=ed,this.map=null,this.alphaMap=null,this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.wireframe=!1,this.wireframeLinewidth=1,this.setValues(t)}copy(t){return super.copy(t),this.depthPacking=t.depthPacking,this.map=t.map,this.alphaMap=t.alphaMap,this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this}},la=class extends ki{constructor(t){super(),this.isMeshDistanceMaterial=!0,this.type="MeshDistanceMaterial",this.map=null,this.alphaMap=null,this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.setValues(t)}copy(t){return super.copy(t),this.map=t.map,this.alphaMap=t.alphaMap,this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this}};function Or(n,t){return!n||n.constructor===t?n:typeof t.BYTES_PER_ELEMENT=="number"?new t(n):Array.prototype.slice.call(n)}var an=class{constructor(t,e,i,s){this.parameterPositions=t,this._cachedIndex=0,this.resultBuffer=s!==void 0?s:new e.constructor(i),this.sampleValues=e,this.valueSize=i,this.settings=null,this.DefaultSettings_={}}evaluate(t){let e=this.parameterPositions,i=this._cachedIndex,s=e[i],r=e[i-1];i:{t:{let a;e:{n:if(!(t<s)){for(let o=i+2;;){if(s===void 0){if(t<r)break n;return i=e.length,this._cachedIndex=i,this.copySampleValue_(i-1)}if(i===o)break;if(r=s,s=e[++i],t<s)break t}a=e.length;break e}if(!(t>=r)){let o=e[1];t<o&&(i=2,r=o);for(let d=i-2;;){if(r===void 0)return this._cachedIndex=0,this.copySampleValue_(0);if(i===d)break;if(s=r,r=e[--i-1],t>=r)break t}a=i,i=0;break e}break i}for(;i<a;){let o=i+a>>>1;t<e[o]?a=o:i=o+1}if(s=e[i],r=e[i-1],r===void 0)return this._cachedIndex=0,this.copySampleValue_(0);if(s===void 0)return i=e.length,this._cachedIndex=i,this.copySampleValue_(i-1)}this._cachedIndex=i,this.intervalChanged_(i,r,s)}return this.interpolate_(i,r,t,s)}getSettings_(){return this.settings||this.DefaultSettings_}copySampleValue_(t){let e=this.resultBuffer,i=this.sampleValues,s=this.valueSize,r=t*s;for(let a=0;a!==s;++a)e[a]=i[r+a];return e}interpolate_(){throw new Error("THREE.Interpolant: Call to abstract method.")}intervalChanged_(){}},ca=class extends an{constructor(t,e,i,s){super(t,e,i,s),this._weightPrev=-0,this._offsetPrev=-0,this._weightNext=-0,this._offsetNext=-0,this.DefaultSettings_={endingStart:Jo,endingEnd:Jo}}intervalChanged_(t,e,i){let s=this.parameterPositions,r=t-2,a=t+1,o=s[r],d=s[a];if(o===void 0)switch(this.getSettings_().endingStart){case $o:r=t,o=2*e-i;break;case Ko:r=s.length-2,o=e+s[r]-s[r+1];break;default:r=t,o=i}if(d===void 0)switch(this.getSettings_().endingEnd){case $o:a=t,d=2*i-e;break;case Ko:a=1,d=i+s[1]-s[0];break;default:a=t-1,d=e}let l=(i-e)*.5,h=this.valueSize;this._weightPrev=l/(e-o),this._weightNext=l/(d-i),this._offsetPrev=r*h,this._offsetNext=a*h}interpolate_(t,e,i,s){let r=this.resultBuffer,a=this.sampleValues,o=this.valueSize,d=t*o,l=d-o,h=this._offsetPrev,u=this._offsetNext,c=this._weightPrev,m=this._weightNext,_=(i-e)/(s-e),v=_*_,f=v*_,p=-c*f+2*c*v-c*_,M=(1+c)*f+(-1.5-2*c)*v+(-.5+c)*_+1,A=(-1-m)*f+(1.5+m)*v+.5*_,w=m*f-m*v;for(let E=0;E!==o;++E)r[E]=p*a[h+E]+M*a[l+E]+A*a[d+E]+w*a[u+E];return r}},ha=class extends an{constructor(t,e,i,s){super(t,e,i,s)}interpolate_(t,e,i,s){let r=this.resultBuffer,a=this.sampleValues,o=this.valueSize,d=t*o,l=d-o,h=(i-e)/(s-e),u=1-h;for(let c=0;c!==o;++c)r[c]=a[l+c]*u+a[d+c]*h;return r}},pa=class extends an{constructor(t,e,i,s){super(t,e,i,s)}interpolate_(t){return this.copySampleValue_(t-1)}},ua=class extends an{interpolate_(t,e,i,s){let r=this.resultBuffer,a=this.sampleValues,o=this.valueSize,d=t*o,l=d-o,h=this.inTangents,u=this.outTangents;if(!h||!u){let _=(i-e)/(s-e),v=1-_;for(let f=0;f!==o;++f)r[f]=a[l+f]*v+a[d+f]*_;return r}let c=o*2,m=t-1;for(let _=0;_!==o;++_){let v=a[l+_],f=a[d+_],p=m*c+_*2,M=u[p],A=u[p+1],w=t*c+_*2,E=h[w],b=h[w+1],C=(i-e)/(s-e),g,S,R,P,D;for(let H=0;H<8;H++){g=C*C,S=g*C,R=1-C,P=R*R,D=P*R;let O=D*e+3*P*C*M+3*R*g*E+S*s-i;if(Math.abs(O)<1e-10)break;let W=3*P*(M-e)+6*R*C*(E-M)+3*g*(s-E);if(Math.abs(W)<1e-10)break;C=C-O/W,C=Math.max(0,Math.min(1,C))}r[_]=D*v+3*P*C*A+3*R*g*b+S*f}return r}},ti=class{constructor(t,e,i,s){if(t===void 0)throw new Error("THREE.KeyframeTrack: track name is undefined");if(e===void 0||e.length===0)throw new Error("THREE.KeyframeTrack: no keyframes in track named "+t);this.name=t,this.times=Or(e,this.TimeBufferType),this.values=Or(i,this.ValueBufferType),this.setInterpolation(s||this.DefaultInterpolation)}static toJSON(t){let e=t.constructor,i;if(e.toJSON!==this.toJSON)i=e.toJSON(t);else{i={name:t.name,times:Or(t.times,Array),values:Or(t.values,Array)};let s=t.getInterpolation();s!==t.DefaultInterpolation&&(i.interpolation=s)}return i.type=t.ValueTypeName,i}InterpolantFactoryMethodDiscrete(t){return new pa(this.times,this.values,this.getValueSize(),t)}InterpolantFactoryMethodLinear(t){return new ha(this.times,this.values,this.getValueSize(),t)}InterpolantFactoryMethodSmooth(t){return new ca(this.times,this.values,this.getValueSize(),t)}InterpolantFactoryMethodBezier(t){let e=new ua(this.times,this.values,this.getValueSize(),t);return this.settings&&(e.inTangents=this.settings.inTangents,e.outTangents=this.settings.outTangents),e}setInterpolation(t){let e;switch(t){case As:e=this.InterpolantFactoryMethodDiscrete;break;case Qr:e=this.InterpolantFactoryMethodLinear;break;case Vr:e=this.InterpolantFactoryMethodSmooth;break;case Zo:e=this.InterpolantFactoryMethodBezier;break}if(e===void 0){let i="unsupported interpolation for "+this.ValueTypeName+" keyframe track named "+this.name;if(this.createInterpolant===void 0)if(t!==this.DefaultInterpolation)this.setInterpolation(this.DefaultInterpolation);else throw new Error(i);return Et("KeyframeTrack:",i),this}return this.createInterpolant=e,this}getInterpolation(){switch(this.createInterpolant){case this.InterpolantFactoryMethodDiscrete:return As;case this.InterpolantFactoryMethodLinear:return Qr;case this.InterpolantFactoryMethodSmooth:return Vr;case this.InterpolantFactoryMethodBezier:return Zo}}getValueSize(){return this.values.length/this.times.length}shift(t){if(t!==0){let e=this.times;for(let i=0,s=e.length;i!==s;++i)e[i]+=t}return this}scale(t){if(t!==1){let e=this.times;for(let i=0,s=e.length;i!==s;++i)e[i]*=t}return this}trim(t,e){let i=this.times,s=i.length,r=0,a=s-1;for(;r!==s&&i[r]<t;)++r;for(;a!==-1&&i[a]>e;)--a;if(++a,r!==0||a!==s){r>=a&&(a=Math.max(a,1),r=a-1);let o=this.getValueSize();this.times=i.slice(r,a),this.values=this.values.slice(r*o,a*o)}return this}validate(){let t=!0,e=this.getValueSize();e-Math.floor(e)!==0&&(Ct("KeyframeTrack: Invalid value size in track.",this),t=!1);let i=this.times,s=this.values,r=i.length;r===0&&(Ct("KeyframeTrack: Track is empty.",this),t=!1);let a=null;for(let o=0;o!==r;o++){let d=i[o];if(typeof d=="number"&&isNaN(d)){Ct("KeyframeTrack: Time is not a valid number.",this,o,d),t=!1;break}if(a!==null&&a>d){Ct("KeyframeTrack: Out of order keys.",this,o,d,a),t=!1;break}a=d}if(s!==void 0&&ml(s))for(let o=0,d=s.length;o!==d;++o){let l=s[o];if(isNaN(l)){Ct("KeyframeTrack: Value is not a valid number.",this,o,l),t=!1;break}}return t}optimize(){let t=this.times.slice(),e=this.values.slice(),i=this.getValueSize(),s=this.getInterpolation()===Vr,r=t.length-1,a=1;for(let o=1;o<r;++o){let d=!1,l=t[o],h=t[o+1];if(l!==h&&(o!==1||l!==t[0]))if(s)d=!0;else{let u=o*i,c=u-i,m=u+i;for(let _=0;_!==i;++_){let v=e[u+_];if(v!==e[c+_]||v!==e[m+_]){d=!0;break}}}if(d){if(o!==a){t[a]=t[o];let u=o*i,c=a*i;for(let m=0;m!==i;++m)e[c+m]=e[u+m]}++a}}if(r>0){t[a]=t[r];for(let o=r*i,d=a*i,l=0;l!==i;++l)e[d+l]=e[o+l];++a}return a!==t.length?(this.times=t.slice(0,a),this.values=e.slice(0,a*i)):(this.times=t,this.values=e),this}clone(){let t=this.times.slice(),e=this.values.slice(),i=this.constructor,s=new i(this.name,t,e);return s.createInterpolant=this.createInterpolant,s}};ti.prototype.ValueTypeName="";ti.prototype.TimeBufferType=Float32Array;ti.prototype.ValueBufferType=Float32Array;ti.prototype.DefaultInterpolation=Qr;var on=class extends ti{constructor(t,e,i){super(t,e,i)}};on.prototype.ValueTypeName="bool";on.prototype.ValueBufferType=Array;on.prototype.DefaultInterpolation=As;on.prototype.InterpolantFactoryMethodLinear=void 0;on.prototype.InterpolantFactoryMethodSmooth=void 0;var fa=class extends ti{constructor(t,e,i,s){super(t,e,i,s)}};fa.prototype.ValueTypeName="color";var ma=class extends ti{constructor(t,e,i,s){super(t,e,i,s)}};ma.prototype.ValueTypeName="number";var ya=class extends an{constructor(t,e,i,s){super(t,e,i,s)}interpolate_(t,e,i,s){let r=this.resultBuffer,a=this.sampleValues,o=this.valueSize,d=(i-e)/(s-e),l=t*o;for(let h=l+o;l!==h;l+=4)Xe.slerpFlat(r,0,a,l-o,a,l,d);return r}},Js=class extends ti{constructor(t,e,i,s){super(t,e,i,s)}InterpolantFactoryMethodLinear(t){return new ya(this.times,this.values,this.getValueSize(),t)}};Js.prototype.ValueTypeName="quaternion";Js.prototype.InterpolantFactoryMethodSmooth=void 0;var dn=class extends ti{constructor(t,e,i){super(t,e,i)}};dn.prototype.ValueTypeName="string";dn.prototype.ValueBufferType=Array;dn.prototype.DefaultInterpolation=As;dn.prototype.InterpolantFactoryMethodLinear=void 0;dn.prototype.InterpolantFactoryMethodSmooth=void 0;var ga=class extends ti{constructor(t,e,i,s){super(t,e,i,s)}};ga.prototype.ValueTypeName="vector";var _a=class{constructor(t,e,i){let s=this,r=!1,a=0,o=0,d,l=[];this.onStart=void 0,this.onLoad=t,this.onProgress=e,this.onError=i,this._abortController=null,this.itemStart=function(h){o++,r===!1&&s.onStart!==void 0&&s.onStart(h,a,o),r=!0},this.itemEnd=function(h){a++,s.onProgress!==void 0&&s.onProgress(h,a,o),a===o&&(r=!1,s.onLoad!==void 0&&s.onLoad())},this.itemError=function(h){s.onError!==void 0&&s.onError(h)},this.resolveURL=function(h){return h=h.normalize("NFC"),d?d(h):h},this.setURLModifier=function(h){return d=h,this},this.addHandler=function(h,u){return l.push(h,u),this},this.removeHandler=function(h){let u=l.indexOf(h);return u!==-1&&l.splice(u,2),this},this.getHandler=function(h){for(let u=0,c=l.length;u<c;u+=2){let m=l[u],_=l[u+1];if(m.global&&(m.lastIndex=0),m.test(h))return _}return null},this.abort=function(){return this.abortController.abort(),this._abortController=null,this}}get abortController(){return this._abortController||(this._abortController=new AbortController),this._abortController}},yd=new _a,xa=class{constructor(t){this.manager=t!==void 0?t:yd,this.crossOrigin="anonymous",this.withCredentials=!1,this.path="",this.resourcePath="",this.requestHeader={},typeof __THREE_DEVTOOLS__<"u"&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe",{detail:this}))}load(){}loadAsync(t,e){let i=this;return new Promise(function(s,r){i.load(t,s,e,r)})}parse(){}setCrossOrigin(t){return this.crossOrigin=t,this}setWithCredentials(t){return this.withCredentials=t,this}setPath(t){return this.path=t,this}setResourcePath(t){return this.resourcePath=t,this}setRequestHeader(t){return this.requestHeader=t,this}abort(){return this}};xa.DEFAULT_MATERIAL_NAME="__DEFAULT";var $s=class extends Ie{constructor(t,e=1){super(),this.isLight=!0,this.type="Light",this.color=new It(t),this.intensity=e}dispose(){this.dispatchEvent({type:"dispose"})}copy(t,e){return super.copy(t,e),this.color.copy(t.color),this.intensity=t.intensity,this}toJSON(t){let e=super.toJSON(t);return e.object.color=this.color.getHex(),e.object.intensity=this.intensity,e}},Ks=class extends $s{constructor(t,e,i){super(t,i),this.isHemisphereLight=!0,this.type="HemisphereLight",this.position.copy(Ie.DEFAULT_UP),this.updateMatrix(),this.groundColor=new It(e)}copy(t,e){return super.copy(t,e),this.groundColor.copy(t.groundColor),this}toJSON(t){let e=super.toJSON(t);return e.object.groundColor=this.groundColor.getHex(),e}},Yo=new Jt,A2=new I,C2=new I,jo=class{constructor(t){this.camera=t,this.intensity=1,this.bias=0,this.biasNode=null,this.normalBias=0,this.radius=1,this.blurSamples=8,this.mapSize=new Rt(512,512),this.mapType=qe,this.map=null,this.mapPass=null,this.matrix=new Jt,this.autoUpdate=!0,this.needsUpdate=!1,this._frustum=new ns,this._frameExtents=new Rt(1,1),this._viewportCount=1,this._viewports=[new oe(0,0,1,1)]}getViewportCount(){return this._viewportCount}getFrustum(){return this._frustum}updateMatrices(t){let e=this.camera,i=this.matrix;A2.setFromMatrixPosition(t.matrixWorld),e.position.copy(A2),C2.setFromMatrixPosition(t.target.matrixWorld),e.lookAt(C2),e.updateMatrixWorld(),Yo.multiplyMatrices(e.projectionMatrix,e.matrixWorldInverse),this._frustum.setFromProjectionMatrix(Yo,e.coordinateSystem,e.reversedDepth),e.coordinateSystem===Kn||e.reversedDepth?i.set(.5,0,0,.5,0,.5,0,.5,0,0,1,0,0,0,0,1):i.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),i.multiply(Yo)}getViewport(t){return this._viewports[t]}getFrameExtents(){return this._frameExtents}dispose(){this.map&&this.map.dispose(),this.mapPass&&this.mapPass.dispose()}copy(t){return this.camera=t.camera.clone(),this.intensity=t.intensity,this.bias=t.bias,this.radius=t.radius,this.autoUpdate=t.autoUpdate,this.needsUpdate=t.needsUpdate,this.normalBias=t.normalBias,this.blurSamples=t.blurSamples,this.mapSize.copy(t.mapSize),this.biasNode=t.biasNode,this}clone(){return new this.constructor().copy(this)}toJSON(){let t={};return this.intensity!==1&&(t.intensity=this.intensity),this.bias!==0&&(t.bias=this.bias),this.normalBias!==0&&(t.normalBias=this.normalBias),this.radius!==1&&(t.radius=this.radius),(this.mapSize.x!==512||this.mapSize.y!==512)&&(t.mapSize=this.mapSize.toArray()),t.camera=this.camera.toJSON(!1).object,delete t.camera.matrix,t}},Br=new I,zr=new Xe,_i=new I,Qs=class extends Ie{constructor(){super(),this.isCamera=!0,this.type="Camera",this.matrixWorldInverse=new Jt,this.projectionMatrix=new Jt,this.projectionMatrixInverse=new Jt,this.coordinateSystem=pi,this._reversedDepth=!1}get reversedDepth(){return this._reversedDepth}copy(t,e){return super.copy(t,e),this.matrixWorldInverse.copy(t.matrixWorldInverse),this.projectionMatrix.copy(t.projectionMatrix),this.projectionMatrixInverse.copy(t.projectionMatrixInverse),this.coordinateSystem=t.coordinateSystem,this}getWorldDirection(t){return super.getWorldDirection(t).negate()}updateMatrixWorld(t){super.updateMatrixWorld(t),this.matrixWorld.decompose(Br,zr,_i),_i.x===1&&_i.y===1&&_i.z===1?this.matrixWorldInverse.copy(this.matrixWorld).invert():this.matrixWorldInverse.compose(Br,zr,_i.set(1,1,1)).invert()}updateWorldMatrix(t,e,i=!1){super.updateWorldMatrix(t,e,i),this.matrixWorld.decompose(Br,zr,_i),_i.x===1&&_i.y===1&&_i.z===1?this.matrixWorldInverse.copy(this.matrixWorld).invert():this.matrixWorldInverse.compose(Br,zr,_i.set(1,1,1)).invert()}clone(){return new this.constructor().copy(this)}},ji=new I,R2=new Rt,P2=new Rt,Fe=class extends Qs{constructor(t=50,e=1,i=.1,s=2e3){super(),this.isPerspectiveCamera=!0,this.type="PerspectiveCamera",this.fov=t,this.zoom=1,this.near=i,this.far=s,this.focus=10,this.aspect=e,this.view=null,this.filmGauge=35,this.filmOffset=0,this.updateProjectionMatrix()}copy(t,e){return super.copy(t,e),this.fov=t.fov,this.zoom=t.zoom,this.near=t.near,this.far=t.far,this.focus=t.focus,this.aspect=t.aspect,this.view=t.view===null?null:Object.assign({},t.view),this.filmGauge=t.filmGauge,this.filmOffset=t.filmOffset,this}setFocalLength(t){let e=.5*this.getFilmHeight()/t;this.fov=jn*2*Math.atan(e),this.updateProjectionMatrix()}getFocalLength(){let t=Math.tan(Es*.5*this.fov);return .5*this.getFilmHeight()/t}getEffectiveFOV(){return jn*2*Math.atan(Math.tan(Es*.5*this.fov)/this.zoom)}getFilmWidth(){return this.filmGauge*Math.min(this.aspect,1)}getFilmHeight(){return this.filmGauge/Math.max(this.aspect,1)}getViewBounds(t,e,i){ji.set(-1,-1,.5).applyMatrix4(this.projectionMatrixInverse),e.set(ji.x,ji.y).multiplyScalar(-t/ji.z),ji.set(1,1,.5).applyMatrix4(this.projectionMatrixInverse),i.set(ji.x,ji.y).multiplyScalar(-t/ji.z)}getViewSize(t,e){return this.getViewBounds(t,R2,P2),e.subVectors(P2,R2)}setViewOffset(t,e,i,s,r,a){this.aspect=t/e,this.view===null&&(this.view={enabled:!0,fullWidth:1,fullHeight:1,offsetX:0,offsetY:0,width:1,height:1}),this.view.enabled=!0,this.view.fullWidth=t,this.view.fullHeight=e,this.view.offsetX=i,this.view.offsetY=s,this.view.width=r,this.view.height=a,this.updateProjectionMatrix()}clearViewOffset(){this.view!==null&&(this.view.enabled=!1),this.updateProjectionMatrix()}updateProjectionMatrix(){let t=this.near,e=t*Math.tan(Es*.5*this.fov)/this.zoom,i=2*e,s=this.aspect*i,r=-.5*s,a=this.view;if(this.view!==null&&this.view.enabled){let d=a.fullWidth,l=a.fullHeight;r+=a.offsetX*s/d,e-=a.offsetY*i/l,s*=a.width/d,i*=a.height/l}let o=this.filmOffset;o!==0&&(r+=t*o/this.getFilmWidth()),this.projectionMatrix.makePerspective(r,r+s,e,e-i,t,this.far,this.coordinateSystem,this.reversedDepth),this.projectionMatrixInverse.copy(this.projectionMatrix).invert()}toJSON(t){let e=super.toJSON(t);return e.object.fov=this.fov,e.object.zoom=this.zoom,e.object.near=this.near,e.object.far=this.far,e.object.focus=this.focus,e.object.aspect=this.aspect,this.view!==null&&(e.object.view=Object.assign({},this.view)),e.object.filmGauge=this.filmGauge,e.object.filmOffset=this.filmOffset,e}};var as=class extends Qs{constructor(t=-1,e=1,i=1,s=-1,r=.1,a=2e3){super(),this.isOrthographicCamera=!0,this.type="OrthographicCamera",this.zoom=1,this.view=null,this.left=t,this.right=e,this.top=i,this.bottom=s,this.near=r,this.far=a,this.updateProjectionMatrix()}copy(t,e){return super.copy(t,e),this.left=t.left,this.right=t.right,this.top=t.top,this.bottom=t.bottom,this.near=t.near,this.far=t.far,this.zoom=t.zoom,this.view=t.view===null?null:Object.assign({},t.view),this}setViewOffset(t,e,i,s,r,a){this.view===null&&(this.view={enabled:!0,fullWidth:1,fullHeight:1,offsetX:0,offsetY:0,width:1,height:1}),this.view.enabled=!0,this.view.fullWidth=t,this.view.fullHeight=e,this.view.offsetX=i,this.view.offsetY=s,this.view.width=r,this.view.height=a,this.updateProjectionMatrix()}clearViewOffset(){this.view!==null&&(this.view.enabled=!1),this.updateProjectionMatrix()}updateProjectionMatrix(){let t=(this.right-this.left)/(2*this.zoom),e=(this.top-this.bottom)/(2*this.zoom),i=(this.right+this.left)/2,s=(this.top+this.bottom)/2,r=i-t,a=i+t,o=s+e,d=s-e;if(this.view!==null&&this.view.enabled){let l=(this.right-this.left)/this.view.fullWidth/this.zoom,h=(this.top-this.bottom)/this.view.fullHeight/this.zoom;r+=l*this.view.offsetX,a=r+l*this.view.width,o-=h*this.view.offsetY,d=o-h*this.view.height}this.projectionMatrix.makeOrthographic(r,a,o,d,this.near,this.far,this.coordinateSystem,this.reversedDepth),this.projectionMatrixInverse.copy(this.projectionMatrix).invert()}toJSON(t){let e=super.toJSON(t);return e.object.zoom=this.zoom,e.object.left=this.left,e.object.right=this.right,e.object.top=this.top,e.object.bottom=this.bottom,e.object.near=this.near,e.object.far=this.far,this.view!==null&&(e.object.view=Object.assign({},this.view)),e}},t1=class extends jo{constructor(){super(new as(-5,5,5,-5,.5,500)),this.isDirectionalLightShadow=!0}},js=class extends $s{constructor(t,e){super(t,e),this.isDirectionalLight=!0,this.type="DirectionalLight",this.position.copy(Ie.DEFAULT_UP),this.updateMatrix(),this.target=new Ie,this.shadow=new t1}dispose(){super.dispose(),this.shadow.dispose()}copy(t){return super.copy(t),this.target=t.target.clone(),this.shadow=t.shadow.clone(),this}toJSON(t){let e=super.toJSON(t);return e.object.shadow=this.shadow.toJSON(),e.object.target=this.target.uuid,e}};var Zn=-90,Jn=1,wa=class extends Ie{constructor(t,e,i){super(),this.type="CubeCamera",this.renderTarget=i,this.coordinateSystem=null,this.activeMipmapLevel=0;let s=new Fe(Zn,Jn,t,e);s.layers=this.layers,this.add(s);let r=new Fe(Zn,Jn,t,e);r.layers=this.layers,this.add(r);let a=new Fe(Zn,Jn,t,e);a.layers=this.layers,this.add(a);let o=new Fe(Zn,Jn,t,e);o.layers=this.layers,this.add(o);let d=new Fe(Zn,Jn,t,e);d.layers=this.layers,this.add(d);let l=new Fe(Zn,Jn,t,e);l.layers=this.layers,this.add(l)}updateCoordinateSystem(){let t=this.coordinateSystem,e=this.children.concat(),[i,s,r,a,o,d]=e;for(let l of e)this.remove(l);if(t===pi)i.up.set(0,1,0),i.lookAt(1,0,0),s.up.set(0,1,0),s.lookAt(-1,0,0),r.up.set(0,0,-1),r.lookAt(0,1,0),a.up.set(0,0,1),a.lookAt(0,-1,0),o.up.set(0,1,0),o.lookAt(0,0,1),d.up.set(0,1,0),d.lookAt(0,0,-1);else if(t===Kn)i.up.set(0,-1,0),i.lookAt(-1,0,0),s.up.set(0,-1,0),s.lookAt(1,0,0),r.up.set(0,0,1),r.lookAt(0,1,0),a.up.set(0,0,-1),a.lookAt(0,-1,0),o.up.set(0,-1,0),o.lookAt(0,0,1),d.up.set(0,-1,0),d.lookAt(0,0,-1);else throw new Error("THREE.CubeCamera.updateCoordinateSystem(): Invalid coordinate system: "+t);for(let l of e)this.add(l),l.updateMatrixWorld()}update(t,e){this.parent===null&&this.updateMatrixWorld();let{renderTarget:i,activeMipmapLevel:s}=this;this.coordinateSystem!==t.coordinateSystem&&(this.coordinateSystem=t.coordinateSystem,this.updateCoordinateSystem());let[r,a,o,d,l,h]=this.children,u=t.getRenderTarget(),c=t.getActiveCubeFace(),m=t.getActiveMipmapLevel(),_=t.xr.enabled;t.xr.enabled=!1;let v=i.texture.generateMipmaps;i.texture.generateMipmaps=!1;let f=!1;t.isWebGLRenderer===!0?f=t.state.buffers.depth.getReversed():f=t.reversedDepthBuffer,t.setRenderTarget(i,0,s),f&&t.autoClear===!1&&t.clearDepth(),t.render(e,r),t.setRenderTarget(i,1,s),f&&t.autoClear===!1&&t.clearDepth(),t.render(e,a),t.setRenderTarget(i,2,s),f&&t.autoClear===!1&&t.clearDepth(),t.render(e,o),t.setRenderTarget(i,3,s),f&&t.autoClear===!1&&t.clearDepth(),t.render(e,d),t.setRenderTarget(i,4,s),f&&t.autoClear===!1&&t.clearDepth(),t.render(e,l),i.texture.generateMipmaps=v,t.setRenderTarget(i,5,s),f&&t.autoClear===!1&&t.clearDepth(),t.render(e,h),t.setRenderTarget(u,c,m),t.xr.enabled=_,i.texture.needsPMREMUpdate=!0}},va=class extends Fe{constructor(t=[]){super(),this.isArrayCamera=!0,this.isMultiViewCamera=!1,this.cameras=t}},tr=class{constructor(){this._previousTime=0,this._currentTime=0,this._startTime=performance.now(),this._delta=0,this._elapsed=0,this._timescale=1,this._document=null,this._pageVisibilityHandler=null}connect(t){this._document=t,t.hidden!==void 0&&(this._pageVisibilityHandler=tc.bind(this),t.addEventListener("visibilitychange",this._pageVisibilityHandler,!1))}disconnect(){this._pageVisibilityHandler!==null&&(this._document.removeEventListener("visibilitychange",this._pageVisibilityHandler),this._pageVisibilityHandler=null),this._document=null}getDelta(){return this._delta/1e3}getElapsed(){return this._elapsed/1e3}getTimescale(){return this._timescale}setTimescale(t){return this._timescale=t,this}reset(){return this._currentTime=performance.now()-this._startTime,this}dispose(){this.disconnect()}update(t){return this._pageVisibilityHandler!==null&&this._document.hidden===!0?this._delta=0:(this._previousTime=this._currentTime,this._currentTime=(t!==void 0?t:performance.now())-this._startTime,this._delta=(this._currentTime-this._previousTime)*this._timescale,this._elapsed+=this._delta),this}};function tc(){this._document.hidden===!1&&this.reset()}var E1="\\[\\]\\.:\\/",ec=new RegExp("["+E1+"]","g"),T1="[^"+E1+"]",ic="[^"+E1.replace("\\.","")+"]",nc=/((?:WC+[\/:])*)/.source.replace("WC",T1),sc=/(WCOD+)?/.source.replace("WCOD",ic),rc=/(?:\.(WC+)(?:\[(.+)\])?)?/.source.replace("WC",T1),ac=/\.(WC+)(?:\[(.+)\])?/.source.replace("WC",T1),oc=new RegExp("^"+nc+sc+rc+ac+"$"),dc=["material","materials","bones","map"],e1=class{constructor(t,e,i){let s=i||re.parseTrackName(e);this._targetGroup=t,this._bindings=t.subscribe_(e,s)}getValue(t,e){this.bind();let i=this._targetGroup.nCachedObjects_,s=this._bindings[i];s!==void 0&&s.getValue(t,e)}setValue(t,e){let i=this._bindings;for(let s=this._targetGroup.nCachedObjects_,r=i.length;s!==r;++s)i[s].setValue(t,e)}bind(){let t=this._bindings;for(let e=this._targetGroup.nCachedObjects_,i=t.length;e!==i;++e)t[e].bind()}unbind(){let t=this._bindings;for(let e=this._targetGroup.nCachedObjects_,i=t.length;e!==i;++e)t[e].unbind()}},re=class n{constructor(t,e,i){this.path=e,this.parsedPath=i||n.parseTrackName(e),this.node=n.findNode(t,this.parsedPath.nodeName),this.rootNode=t,this.getValue=this._getValue_unbound,this.setValue=this._setValue_unbound}static create(t,e,i){return t&&t.isAnimationObjectGroup?new n.Composite(t,e,i):new n(t,e,i)}static sanitizeNodeName(t){return t.replace(/\s/g,"_").replace(ec,"")}static parseTrackName(t){let e=oc.exec(t);if(e===null)throw new Error("THREE.PropertyBinding: Cannot parse trackName: "+t);let i={nodeName:e[2],objectName:e[3],objectIndex:e[4],propertyName:e[5],propertyIndex:e[6]},s=i.nodeName&&i.nodeName.lastIndexOf(".");if(s!==void 0&&s!==-1){let r=i.nodeName.substring(s+1);dc.indexOf(r)!==-1&&(i.nodeName=i.nodeName.substring(0,s),i.objectName=r)}if(i.propertyName===null||i.propertyName.length===0)throw new Error("THREE.PropertyBinding: can not parse propertyName from trackName: "+t);return i}static findNode(t,e){if(e===void 0||e===""||e==="."||e===-1||e===t.name||e===t.uuid)return t;if(t.skeleton){let i=t.skeleton.getBoneByName(e);if(i!==void 0)return i}if(t.children){let i=function(r){for(let a=0;a<r.length;a++){let o=r[a];if(o.name===e||o.uuid===e)return o;let d=i(o.children);if(d)return d}return null},s=i(t.children);if(s)return s}return null}_getValue_unavailable(){}_setValue_unavailable(){}_getValue_direct(t,e){t[e]=this.targetObject[this.propertyName]}_getValue_array(t,e){let i=this.resolvedProperty;for(let s=0,r=i.length;s!==r;++s)t[e++]=i[s]}_getValue_arrayElement(t,e){t[e]=this.resolvedProperty[this.propertyIndex]}_getValue_toArray(t,e){this.resolvedProperty.toArray(t,e)}_setValue_direct(t,e){this.targetObject[this.propertyName]=t[e]}_setValue_direct_setNeedsUpdate(t,e){this.targetObject[this.propertyName]=t[e],this.targetObject.needsUpdate=!0}_setValue_direct_setMatrixWorldNeedsUpdate(t,e){this.targetObject[this.propertyName]=t[e],this.targetObject.matrixWorldNeedsUpdate=!0}_setValue_array(t,e){let i=this.resolvedProperty;for(let s=0,r=i.length;s!==r;++s)i[s]=t[e++]}_setValue_array_setNeedsUpdate(t,e){let i=this.resolvedProperty;for(let s=0,r=i.length;s!==r;++s)i[s]=t[e++];this.targetObject.needsUpdate=!0}_setValue_array_setMatrixWorldNeedsUpdate(t,e){let i=this.resolvedProperty;for(let s=0,r=i.length;s!==r;++s)i[s]=t[e++];this.targetObject.matrixWorldNeedsUpdate=!0}_setValue_arrayElement(t,e){this.resolvedProperty[this.propertyIndex]=t[e]}_setValue_arrayElement_setNeedsUpdate(t,e){this.resolvedProperty[this.propertyIndex]=t[e],this.targetObject.needsUpdate=!0}_setValue_arrayElement_setMatrixWorldNeedsUpdate(t,e){this.resolvedProperty[this.propertyIndex]=t[e],this.targetObject.matrixWorldNeedsUpdate=!0}_setValue_fromArray(t,e){this.resolvedProperty.fromArray(t,e)}_setValue_fromArray_setNeedsUpdate(t,e){this.resolvedProperty.fromArray(t,e),this.targetObject.needsUpdate=!0}_setValue_fromArray_setMatrixWorldNeedsUpdate(t,e){this.resolvedProperty.fromArray(t,e),this.targetObject.matrixWorldNeedsUpdate=!0}_getValue_unbound(t,e){this.bind(),this.getValue(t,e)}_setValue_unbound(t,e){this.bind(),this.setValue(t,e)}bind(){let t=this.node,e=this.parsedPath,i=e.objectName,s=e.propertyName,r=e.propertyIndex;if(t||(t=n.findNode(this.rootNode,e.nodeName),this.node=t),this.getValue=this._getValue_unavailable,this.setValue=this._setValue_unavailable,!t){Et("PropertyBinding: No target node found for track: "+this.path+".");return}if(i){let l=e.objectIndex;switch(i){case"materials":if(!t.material){Ct("PropertyBinding: Can not bind to material as node does not have a material.",this);return}if(!t.material.materials){Ct("PropertyBinding: Can not bind to material.materials as node.material does not have a materials array.",this);return}t=t.material.materials;break;case"bones":if(!t.skeleton){Ct("PropertyBinding: Can not bind to bones as node does not have a skeleton.",this);return}t=t.skeleton.bones;for(let h=0;h<t.length;h++)if(t[h].name===l){l=h;break}break;case"map":if("map"in t){t=t.map;break}if(!t.material){Ct("PropertyBinding: Can not bind to material as node does not have a material.",this);return}if(!t.material.map){Ct("PropertyBinding: Can not bind to material.map as node.material does not have a map.",this);return}t=t.material.map;break;default:if(t[i]===void 0){Ct("PropertyBinding: Can not bind to objectName of node undefined.",this);return}t=t[i]}if(l!==void 0){if(t[l]===void 0){Ct("PropertyBinding: Trying to bind to objectIndex of objectName, but is undefined.",this,t);return}t=t[l]}}let a=t[s];if(a===void 0){let l=e.nodeName;Ct("PropertyBinding: Trying to update property for track: "+l+"."+s+" but it wasn't found.",t);return}let o=this.Versioning.None;this.targetObject=t,t.isMaterial===!0?o=this.Versioning.NeedsUpdate:t.isObject3D===!0&&(o=this.Versioning.MatrixWorldNeedsUpdate);let d=this.BindingType.Direct;if(r!==void 0){if(s==="morphTargetInfluences"){if(!t.geometry){Ct("PropertyBinding: Can not bind to morphTargetInfluences because node does not have a geometry.",this);return}if(!t.geometry.morphAttributes){Ct("PropertyBinding: Can not bind to morphTargetInfluences because node does not have a geometry.morphAttributes.",this);return}t.morphTargetDictionary[r]!==void 0&&(r=t.morphTargetDictionary[r])}d=this.BindingType.ArrayElement,this.resolvedProperty=a,this.propertyIndex=r}else a.fromArray!==void 0&&a.toArray!==void 0?(d=this.BindingType.HasFromToArray,this.resolvedProperty=a):Array.isArray(a)?(d=this.BindingType.EntireArray,this.resolvedProperty=a):this.propertyName=s;this.getValue=this.GetterByBindingType[d],this.setValue=this.SetterByBindingTypeAndVersioning[d][o]}unbind(){this.node=null,this.getValue=this._getValue_unbound,this.setValue=this._setValue_unbound}};re.Composite=e1;re.prototype.BindingType={Direct:0,EntireArray:1,ArrayElement:2,HasFromToArray:3};re.prototype.Versioning={None:0,NeedsUpdate:1,MatrixWorldNeedsUpdate:2};re.prototype.GetterByBindingType=[re.prototype._getValue_direct,re.prototype._getValue_array,re.prototype._getValue_arrayElement,re.prototype._getValue_toArray];re.prototype.SetterByBindingTypeAndVersioning=[[re.prototype._setValue_direct,re.prototype._setValue_direct_setNeedsUpdate,re.prototype._setValue_direct_setMatrixWorldNeedsUpdate],[re.prototype._setValue_array,re.prototype._setValue_array_setNeedsUpdate,re.prototype._setValue_array_setMatrixWorldNeedsUpdate],[re.prototype._setValue_arrayElement,re.prototype._setValue_arrayElement_setNeedsUpdate,re.prototype._setValue_arrayElement_setMatrixWorldNeedsUpdate],[re.prototype._setValue_fromArray,re.prototype._setValue_fromArray_setNeedsUpdate,re.prototype._setValue_fromArray_setMatrixWorldNeedsUpdate]];var T3=new Float32Array(1);var L1=class L1{constructor(t,e,i,s){this.elements=[1,0,0,1],t!==void 0&&this.set(t,e,i,s)}identity(){return this.set(1,0,0,1),this}fromArray(t,e=0){for(let i=0;i<4;i++)this.elements[i]=t[i+e];return this}set(t,e,i,s){let r=this.elements;return r[0]=t,r[2]=e,r[1]=i,r[3]=s,this}};L1.prototype.isMatrix2=!0;var i1=L1;function A1(n,t,e,i){let s=lc(i);switch(e){case x1:return n*t;case Ra:return n*t/s.components*s.byteLength;case Pa:return n*t/s.components*s.byteLength;case pn:return n*t*2/s.components*s.byteLength;case Ia:return n*t*2/s.components*s.byteLength;case w1:return n*t*3/s.components*s.byteLength;case ai:return n*t*4/s.components*s.byteLength;case La:return n*t*4/s.components*s.byteLength;case sr:case rr:return Math.floor((n+3)/4)*Math.floor((t+3)/4)*8;case ar:case or:return Math.floor((n+3)/4)*Math.floor((t+3)/4)*16;case Ua:case Fa:return Math.max(n,16)*Math.max(t,8)/4;case Da:case Na:return Math.max(n,8)*Math.max(t,8)/2;case Oa:case Ba:case Va:case ka:return Math.floor((n+3)/4)*Math.floor((t+3)/4)*8;case za:case dr:case Ha:return Math.floor((n+3)/4)*Math.floor((t+3)/4)*16;case Ga:return Math.floor((n+3)/4)*Math.floor((t+3)/4)*16;case Wa:return Math.floor((n+4)/5)*Math.floor((t+3)/4)*16;case Xa:return Math.floor((n+4)/5)*Math.floor((t+4)/5)*16;case qa:return Math.floor((n+5)/6)*Math.floor((t+4)/5)*16;case Ya:return Math.floor((n+5)/6)*Math.floor((t+5)/6)*16;case Za:return Math.floor((n+7)/8)*Math.floor((t+4)/5)*16;case Ja:return Math.floor((n+7)/8)*Math.floor((t+5)/6)*16;case $a:return Math.floor((n+7)/8)*Math.floor((t+7)/8)*16;case Ka:return Math.floor((n+9)/10)*Math.floor((t+4)/5)*16;case Qa:return Math.floor((n+9)/10)*Math.floor((t+5)/6)*16;case ja:return Math.floor((n+9)/10)*Math.floor((t+7)/8)*16;case to:return Math.floor((n+9)/10)*Math.floor((t+9)/10)*16;case eo:return Math.floor((n+11)/12)*Math.floor((t+9)/10)*16;case io:return Math.floor((n+11)/12)*Math.floor((t+11)/12)*16;case no:case so:case ro:return Math.ceil(n/4)*Math.ceil(t/4)*16;case ao:case oo:return Math.ceil(n/4)*Math.ceil(t/4)*8;case lr:case lo:return Math.ceil(n/4)*Math.ceil(t/4)*16}throw new Error(`Unable to determine texture byte length for ${e} format.`)}function lc(n){switch(n){case qe:case m1:return{byteLength:1,components:1};case ds:case y1:case Ti:return{byteLength:2,components:1};case Aa:case Ca:return{byteLength:2,components:4};case fi:case Ta:case ri:return{byteLength:4,components:1};case g1:case _1:return{byteLength:4,components:3}}throw new Error(`THREE.TextureUtils: Unknown texture type ${n}.`)}typeof __THREE_DEVTOOLS__<"u"&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register",{detail:{revision:"185"}}));typeof window<"u"&&(window.__THREE__?Et("WARNING: Multiple instances of Three.js being imported."):window.__THREE__="185");function zd(){let n=null,t=!1,e=null,i=null;function s(r,a){e(r,a),i=n.requestAnimationFrame(s)}return{start:function(){t!==!0&&e!==null&&n!==null&&(i=n.requestAnimationFrame(s),t=!0)},stop:function(){n!==null&&n.cancelAnimationFrame(i),t=!1},setAnimationLoop:function(r){e=r},setContext:function(r){n=r}}}function hc(n){let t=new WeakMap;function e(o,d){let l=o.array,h=o.usage,u=l.byteLength,c=n.createBuffer();n.bindBuffer(d,c),n.bufferData(d,l,h),o.onUploadCallback();let m;if(l instanceof Float32Array)m=n.FLOAT;else if(typeof Float16Array<"u"&&l instanceof Float16Array)m=n.HALF_FLOAT;else if(l instanceof Uint16Array)o.isFloat16BufferAttribute?m=n.HALF_FLOAT:m=n.UNSIGNED_SHORT;else if(l instanceof Int16Array)m=n.SHORT;else if(l instanceof Uint32Array)m=n.UNSIGNED_INT;else if(l instanceof Int32Array)m=n.INT;else if(l instanceof Int8Array)m=n.BYTE;else if(l instanceof Uint8Array)m=n.UNSIGNED_BYTE;else if(l instanceof Uint8ClampedArray)m=n.UNSIGNED_BYTE;else throw new Error("THREE.WebGLAttributes: Unsupported buffer data format: "+l);return{buffer:c,type:m,bytesPerElement:l.BYTES_PER_ELEMENT,version:o.version,size:u}}function i(o,d,l){let h=d.array,u=d.updateRanges;if(n.bindBuffer(l,o),u.length===0)n.bufferSubData(l,0,h);else{u.sort((m,_)=>m.start-_.start);let c=0;for(let m=1;m<u.length;m++){let _=u[c],v=u[m];v.start<=_.start+_.count+1?_.count=Math.max(_.count,v.start+v.count-_.start):(++c,u[c]=v)}u.length=c+1;for(let m=0,_=u.length;m<_;m++){let v=u[m];n.bufferSubData(l,v.start*h.BYTES_PER_ELEMENT,h,v.start,v.count)}d.clearUpdateRanges()}d.onUploadCallback()}function s(o){return o.isInterleavedBufferAttribute&&(o=o.data),t.get(o)}function r(o){o.isInterleavedBufferAttribute&&(o=o.data);let d=t.get(o);d&&(n.deleteBuffer(d.buffer),t.delete(o))}function a(o,d){if(o.isInterleavedBufferAttribute&&(o=o.data),o.isGLBufferAttribute){let h=t.get(o);(!h||h.version<o.version)&&t.set(o,{buffer:o.buffer,type:o.type,bytesPerElement:o.elementSize,version:o.version});return}let l=t.get(o);if(l===void 0)t.set(o,e(o,d));else if(l.version<o.version){if(l.size!==o.array.byteLength)throw new Error("THREE.WebGLAttributes: The size of the buffer attribute's array buffer does not match the original size. Resizing buffer attributes is not supported.");i(l.buffer,o,d),l.version=o.version}}return{get:s,remove:r,update:a}}var pc=`#ifdef USE_ALPHAHASH
+	if ( diffuseColor.a < getAlphaHashThreshold( vPosition ) ) discard;
+#endif`,uc=`#ifdef USE_ALPHAHASH
+	const float ALPHA_HASH_SCALE = 0.05;
+	float hash2D( vec2 value ) {
+		return fract( 1.0e4 * sin( 17.0 * value.x + 0.1 * value.y ) * ( 0.1 + abs( sin( 13.0 * value.y + value.x ) ) ) );
+	}
+	float hash3D( vec3 value ) {
+		return hash2D( vec2( hash2D( value.xy ), value.z ) );
+	}
+	float getAlphaHashThreshold( vec3 position ) {
+		float maxDeriv = max(
+			length( dFdx( position.xyz ) ),
+			length( dFdy( position.xyz ) )
+		);
+		float pixScale = 1.0 / ( ALPHA_HASH_SCALE * maxDeriv );
+		vec2 pixScales = vec2(
+			exp2( floor( log2( pixScale ) ) ),
+			exp2( ceil( log2( pixScale ) ) )
+		);
+		vec2 alpha = vec2(
+			hash3D( floor( pixScales.x * position.xyz ) ),
+			hash3D( floor( pixScales.y * position.xyz ) )
+		);
+		float lerpFactor = fract( log2( pixScale ) );
+		float x = ( 1.0 - lerpFactor ) * alpha.x + lerpFactor * alpha.y;
+		float a = min( lerpFactor, 1.0 - lerpFactor );
+		vec3 cases = vec3(
+			x * x / ( 2.0 * a * ( 1.0 - a ) ),
+			( x - 0.5 * a ) / ( 1.0 - a ),
+			1.0 - ( ( 1.0 - x ) * ( 1.0 - x ) / ( 2.0 * a * ( 1.0 - a ) ) )
+		);
+		float threshold = ( x < ( 1.0 - a ) )
+			? ( ( x < a ) ? cases.x : cases.y )
+			: cases.z;
+		return clamp( threshold , 1.0e-6, 1.0 );
+	}
+#endif`,fc=`#ifdef USE_ALPHAMAP
+	diffuseColor.a *= texture2D( alphaMap, vAlphaMapUv ).g;
+#endif`,mc=`#ifdef USE_ALPHAMAP
+	uniform sampler2D alphaMap;
+#endif`,yc=`#ifdef USE_ALPHATEST
+	#ifdef ALPHA_TO_COVERAGE
+	diffuseColor.a = smoothstep( alphaTest, alphaTest + fwidth( diffuseColor.a ), diffuseColor.a );
+	if ( diffuseColor.a == 0.0 ) discard;
+	#else
+	if ( diffuseColor.a < alphaTest ) discard;
+	#endif
+#endif`,gc=`#ifdef USE_ALPHATEST
+	uniform float alphaTest;
+#endif`,_c=`#ifdef USE_AOMAP
+	float ambientOcclusion = ( texture2D( aoMap, vAoMapUv ).r - 1.0 ) * aoMapIntensity + 1.0;
+	reflectedLight.indirectDiffuse *= ambientOcclusion;
+	#if defined( USE_CLEARCOAT ) 
+		clearcoatSpecularIndirect *= ambientOcclusion;
+	#endif
+	#if defined( USE_SHEEN ) 
+		sheenSpecularIndirect *= ambientOcclusion;
+	#endif
+	#if defined( USE_ENVMAP ) && defined( STANDARD )
+		float dotNV = saturate( dot( geometryNormal, geometryViewDir ) );
+		reflectedLight.indirectSpecular *= computeSpecularOcclusion( dotNV, ambientOcclusion, material.roughness );
+	#endif
+#endif`,xc=`#ifdef USE_AOMAP
+	uniform sampler2D aoMap;
+	uniform float aoMapIntensity;
+#endif`,wc=`#ifdef USE_BATCHING
+	#if ! defined( GL_ANGLE_multi_draw )
+	#define gl_DrawID _gl_DrawID
+	uniform int _gl_DrawID;
+	#endif
+	uniform highp sampler2D batchingTexture;
+	uniform highp usampler2D batchingIdTexture;
+	mat4 getBatchingMatrix( const in float i ) {
+		int size = textureSize( batchingTexture, 0 ).x;
+		int j = int( i ) * 4;
+		int x = j % size;
+		int y = j / size;
+		vec4 v1 = texelFetch( batchingTexture, ivec2( x, y ), 0 );
+		vec4 v2 = texelFetch( batchingTexture, ivec2( x + 1, y ), 0 );
+		vec4 v3 = texelFetch( batchingTexture, ivec2( x + 2, y ), 0 );
+		vec4 v4 = texelFetch( batchingTexture, ivec2( x + 3, y ), 0 );
+		return mat4( v1, v2, v3, v4 );
+	}
+	float getIndirectIndex( const in int i ) {
+		int size = textureSize( batchingIdTexture, 0 ).x;
+		int x = i % size;
+		int y = i / size;
+		return float( texelFetch( batchingIdTexture, ivec2( x, y ), 0 ).r );
+	}
+#endif
+#ifdef USE_BATCHING_COLOR
+	uniform sampler2D batchingColorTexture;
+	vec4 getBatchingColor( const in float i ) {
+		int size = textureSize( batchingColorTexture, 0 ).x;
+		int j = int( i );
+		int x = j % size;
+		int y = j / size;
+		return texelFetch( batchingColorTexture, ivec2( x, y ), 0 );
+	}
+#endif`,vc=`#ifdef USE_BATCHING
+	mat4 batchingMatrix = getBatchingMatrix( getIndirectIndex( gl_DrawID ) );
+#endif`,Mc=`vec3 transformed = vec3( position );
+#ifdef USE_ALPHAHASH
+	vPosition = vec3( position );
+#endif`,Sc=`vec3 objectNormal = vec3( normal );
+#ifdef USE_TANGENT
+	vec3 objectTangent = vec3( tangent.xyz );
+#endif`,bc=`float G_BlinnPhong_Implicit( ) {
+	return 0.25;
+}
+float D_BlinnPhong( const in float shininess, const in float dotNH ) {
+	return RECIPROCAL_PI * ( shininess * 0.5 + 1.0 ) * pow( dotNH, shininess );
+}
+vec3 BRDF_BlinnPhong( const in vec3 lightDir, const in vec3 viewDir, const in vec3 normal, const in vec3 specularColor, const in float shininess ) {
+	vec3 halfDir = normalize( lightDir + viewDir );
+	float dotNH = saturate( dot( normal, halfDir ) );
+	float dotVH = saturate( dot( viewDir, halfDir ) );
+	vec3 F = F_Schlick( specularColor, 1.0, dotVH );
+	float G = G_BlinnPhong_Implicit( );
+	float D = D_BlinnPhong( shininess, dotNH );
+	return F * ( G * D );
+} // validated`,Ec=`#ifdef USE_IRIDESCENCE
+	const mat3 XYZ_TO_REC709 = mat3(
+		 3.2404542, -0.9692660,  0.0556434,
+		-1.5371385,  1.8760108, -0.2040259,
+		-0.4985314,  0.0415560,  1.0572252
+	);
+	vec3 Fresnel0ToIor( vec3 fresnel0 ) {
+		vec3 sqrtF0 = sqrt( fresnel0 );
+		return ( vec3( 1.0 ) + sqrtF0 ) / ( vec3( 1.0 ) - sqrtF0 );
+	}
+	vec3 IorToFresnel0( vec3 transmittedIor, float incidentIor ) {
+		return pow2( ( transmittedIor - vec3( incidentIor ) ) / ( transmittedIor + vec3( incidentIor ) ) );
+	}
+	float IorToFresnel0( float transmittedIor, float incidentIor ) {
+		return pow2( ( transmittedIor - incidentIor ) / ( transmittedIor + incidentIor ));
+	}
+	vec3 evalSensitivity( float OPD, vec3 shift ) {
+		float phase = 2.0 * PI * OPD * 1.0e-9;
+		vec3 val = vec3( 5.4856e-13, 4.4201e-13, 5.2481e-13 );
+		vec3 pos = vec3( 1.6810e+06, 1.7953e+06, 2.2084e+06 );
+		vec3 var = vec3( 4.3278e+09, 9.3046e+09, 6.6121e+09 );
+		vec3 xyz = val * sqrt( 2.0 * PI * var ) * cos( pos * phase + shift ) * exp( - pow2( phase ) * var );
+		xyz.x += 9.7470e-14 * sqrt( 2.0 * PI * 4.5282e+09 ) * cos( 2.2399e+06 * phase + shift[ 0 ] ) * exp( - 4.5282e+09 * pow2( phase ) );
+		xyz /= 1.0685e-7;
+		vec3 rgb = XYZ_TO_REC709 * xyz;
+		return rgb;
+	}
+	vec3 evalIridescence( float outsideIOR, float eta2, float cosTheta1, float thinFilmThickness, vec3 baseF0 ) {
+		vec3 I;
+		float iridescenceIOR = mix( outsideIOR, eta2, smoothstep( 0.0, 0.03, thinFilmThickness ) );
+		float sinTheta2Sq = pow2( outsideIOR / iridescenceIOR ) * ( 1.0 - pow2( cosTheta1 ) );
+		float cosTheta2Sq = 1.0 - sinTheta2Sq;
+		if ( cosTheta2Sq < 0.0 ) {
+			return vec3( 1.0 );
+		}
+		float cosTheta2 = sqrt( cosTheta2Sq );
+		float R0 = IorToFresnel0( iridescenceIOR, outsideIOR );
+		float R12 = F_Schlick( R0, 1.0, cosTheta1 );
+		float T121 = 1.0 - R12;
+		float phi12 = 0.0;
+		if ( iridescenceIOR < outsideIOR ) phi12 = PI;
+		float phi21 = PI - phi12;
+		vec3 baseIOR = Fresnel0ToIor( clamp( baseF0, 0.0, 0.9999 ) );		vec3 R1 = IorToFresnel0( baseIOR, iridescenceIOR );
+		vec3 R23 = F_Schlick( R1, 1.0, cosTheta2 );
+		vec3 phi23 = vec3( 0.0 );
+		if ( baseIOR[ 0 ] < iridescenceIOR ) phi23[ 0 ] = PI;
+		if ( baseIOR[ 1 ] < iridescenceIOR ) phi23[ 1 ] = PI;
+		if ( baseIOR[ 2 ] < iridescenceIOR ) phi23[ 2 ] = PI;
+		float OPD = 2.0 * iridescenceIOR * thinFilmThickness * cosTheta2;
+		vec3 phi = vec3( phi21 ) + phi23;
+		vec3 R123 = clamp( R12 * R23, 1e-5, 0.9999 );
+		vec3 r123 = sqrt( R123 );
+		vec3 Rs = pow2( T121 ) * R23 / ( vec3( 1.0 ) - R123 );
+		vec3 C0 = R12 + Rs;
+		I = C0;
+		vec3 Cm = Rs - T121;
+		for ( int m = 1; m <= 2; ++ m ) {
+			Cm *= r123;
+			vec3 Sm = 2.0 * evalSensitivity( float( m ) * OPD, float( m ) * phi );
+			I += Cm * Sm;
+		}
+		return max( I, vec3( 0.0 ) );
+	}
+#endif`,Tc=`#ifdef USE_BUMPMAP
+	uniform sampler2D bumpMap;
+	uniform float bumpScale;
+	vec2 dHdxy_fwd() {
+		vec2 dSTdx = dFdx( vBumpMapUv );
+		vec2 dSTdy = dFdy( vBumpMapUv );
+		float Hll = bumpScale * texture2D( bumpMap, vBumpMapUv ).x;
+		float dBx = bumpScale * texture2D( bumpMap, vBumpMapUv + dSTdx ).x - Hll;
+		float dBy = bumpScale * texture2D( bumpMap, vBumpMapUv + dSTdy ).x - Hll;
+		return vec2( dBx, dBy );
+	}
+	vec3 perturbNormalArb( vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float faceDirection ) {
+		vec3 vSigmaX = normalize( dFdx( surf_pos.xyz ) );
+		vec3 vSigmaY = normalize( dFdy( surf_pos.xyz ) );
+		vec3 vN = surf_norm;
+		vec3 R1 = cross( vSigmaY, vN );
+		vec3 R2 = cross( vN, vSigmaX );
+		float fDet = dot( vSigmaX, R1 ) * faceDirection;
+		vec3 vGrad = sign( fDet ) * ( dHdxy.x * R1 + dHdxy.y * R2 );
+		return normalize( abs( fDet ) * surf_norm - vGrad );
+	}
+#endif`,Ac=`#if NUM_CLIPPING_PLANES > 0
+	vec4 plane;
+	#ifdef ALPHA_TO_COVERAGE
+		float distanceToPlane, distanceGradient;
+		float clipOpacity = 1.0;
+		#pragma unroll_loop_start
+		for ( int i = 0; i < UNION_CLIPPING_PLANES; i ++ ) {
+			plane = clippingPlanes[ i ];
+			distanceToPlane = - dot( vClipPosition, plane.xyz ) + plane.w;
+			distanceGradient = fwidth( distanceToPlane ) / 2.0;
+			clipOpacity *= smoothstep( - distanceGradient, distanceGradient, distanceToPlane );
+			if ( clipOpacity == 0.0 ) discard;
+		}
+		#pragma unroll_loop_end
+		#if UNION_CLIPPING_PLANES < NUM_CLIPPING_PLANES
+			float unionClipOpacity = 1.0;
+			#pragma unroll_loop_start
+			for ( int i = UNION_CLIPPING_PLANES; i < NUM_CLIPPING_PLANES; i ++ ) {
+				plane = clippingPlanes[ i ];
+				distanceToPlane = - dot( vClipPosition, plane.xyz ) + plane.w;
+				distanceGradient = fwidth( distanceToPlane ) / 2.0;
+				unionClipOpacity *= 1.0 - smoothstep( - distanceGradient, distanceGradient, distanceToPlane );
+			}
+			#pragma unroll_loop_end
+			clipOpacity *= 1.0 - unionClipOpacity;
+		#endif
+		diffuseColor.a *= clipOpacity;
+		if ( diffuseColor.a == 0.0 ) discard;
+	#else
+		#pragma unroll_loop_start
+		for ( int i = 0; i < UNION_CLIPPING_PLANES; i ++ ) {
+			plane = clippingPlanes[ i ];
+			if ( dot( vClipPosition, plane.xyz ) > plane.w ) discard;
+		}
+		#pragma unroll_loop_end
+		#if UNION_CLIPPING_PLANES < NUM_CLIPPING_PLANES
+			bool clipped = true;
+			#pragma unroll_loop_start
+			for ( int i = UNION_CLIPPING_PLANES; i < NUM_CLIPPING_PLANES; i ++ ) {
+				plane = clippingPlanes[ i ];
+				clipped = ( dot( vClipPosition, plane.xyz ) > plane.w ) && clipped;
+			}
+			#pragma unroll_loop_end
+			if ( clipped ) discard;
+		#endif
+	#endif
+#endif`,Cc=`#if NUM_CLIPPING_PLANES > 0
+	varying vec3 vClipPosition;
+	uniform vec4 clippingPlanes[ NUM_CLIPPING_PLANES ];
+#endif`,Rc=`#if NUM_CLIPPING_PLANES > 0
+	varying vec3 vClipPosition;
+#endif`,Pc=`#if NUM_CLIPPING_PLANES > 0
+	vClipPosition = - mvPosition.xyz;
+#endif`,Ic=`#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )
+	diffuseColor *= vColor;
+#endif`,Lc=`#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )
+	varying vec4 vColor;
+#endif`,Dc=`#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA ) || defined( USE_INSTANCING_COLOR ) || defined( USE_BATCHING_COLOR )
+	varying vec4 vColor;
+#endif`,Uc=`#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA ) || defined( USE_INSTANCING_COLOR ) || defined( USE_BATCHING_COLOR )
+	vColor = vec4( 1.0 );
+#endif
+#ifdef USE_COLOR_ALPHA
+	vColor *= color;
+#elif defined( USE_COLOR )
+	vColor.rgb *= color;
+#endif
+#ifdef USE_INSTANCING_COLOR
+	vColor.rgb *= instanceColor.rgb;
+#endif
+#ifdef USE_BATCHING_COLOR
+	vColor *= getBatchingColor( getIndirectIndex( gl_DrawID ) );
+#endif`,Nc=`#define PI 3.141592653589793
+#define PI2 6.283185307179586
+#define PI_HALF 1.5707963267948966
+#define RECIPROCAL_PI 0.3183098861837907
+#define RECIPROCAL_PI2 0.15915494309189535
+#define EPSILON 1e-6
+#ifndef saturate
+#define saturate( a ) clamp( a, 0.0, 1.0 )
+#endif
+#define whiteComplement( a ) ( 1.0 - saturate( a ) )
+float pow2( const in float x ) { return x*x; }
+vec3 pow2( const in vec3 x ) { return x*x; }
+float pow3( const in float x ) { return x*x*x; }
+float pow4( const in float x ) { float x2 = x*x; return x2*x2; }
+float max3( const in vec3 v ) { return max( max( v.x, v.y ), v.z ); }
+float average( const in vec3 v ) { return dot( v, vec3( 0.3333333 ) ); }
+highp float rand( const in vec2 uv ) {
+	const highp float a = 12.9898, b = 78.233, c = 43758.5453;
+	highp float dt = dot( uv.xy, vec2( a,b ) ), sn = mod( dt, PI );
+	return fract( sin( sn ) * c );
+}
+#ifdef HIGH_PRECISION
+	float precisionSafeLength( vec3 v ) { return length( v ); }
+#else
+	float precisionSafeLength( vec3 v ) {
+		float maxComponent = max3( abs( v ) );
+		return length( v / maxComponent ) * maxComponent;
+	}
+#endif
+struct IncidentLight {
+	vec3 color;
+	vec3 direction;
+	bool visible;
+};
+struct ReflectedLight {
+	vec3 directDiffuse;
+	vec3 directSpecular;
+	vec3 indirectDiffuse;
+	vec3 indirectSpecular;
+};
+#ifdef USE_ALPHAHASH
+	varying vec3 vPosition;
+#endif
+vec3 transformDirection( in vec3 dir, in mat4 matrix ) {
+	return normalize( ( matrix * vec4( dir, 0.0 ) ).xyz );
+}
+#define inverseTransformDirection transformDirectionByInverseViewMatrix
+vec3 transformNormalByInverseViewMatrix( in vec3 normal, in mat4 viewMatrix ) {
+	return normalize( ( vec4( normal, 0.0 ) * viewMatrix ).xyz );
+}
+vec3 transformDirectionByInverseViewMatrix( in vec3 dir, in mat4 viewMatrix ) {
+	return normalize( ( vec4( dir, 0.0 ) * viewMatrix ).xyz );
+}
+bool isPerspectiveMatrix( mat4 m ) {
+	return m[ 2 ][ 3 ] == - 1.0;
+}
+vec2 equirectUv( in vec3 dir ) {
+	float u = atan( dir.z, dir.x ) * RECIPROCAL_PI2 + 0.5;
+	float v = asin( clamp( dir.y, - 1.0, 1.0 ) ) * RECIPROCAL_PI + 0.5;
+	return vec2( u, v );
+}
+vec3 BRDF_Lambert( const in vec3 diffuseColor ) {
+	return RECIPROCAL_PI * diffuseColor;
+}
+vec3 F_Schlick( const in vec3 f0, const in float f90, const in float dotVH ) {
+	float fresnel = exp2( ( - 5.55473 * dotVH - 6.98316 ) * dotVH );
+	return f0 * ( 1.0 - fresnel ) + ( f90 * fresnel );
+}
+float F_Schlick( const in float f0, const in float f90, const in float dotVH ) {
+	float fresnel = exp2( ( - 5.55473 * dotVH - 6.98316 ) * dotVH );
+	return f0 * ( 1.0 - fresnel ) + ( f90 * fresnel );
+} // validated`,Fc=`#ifdef ENVMAP_TYPE_CUBE_UV
+	#define cubeUV_minMipLevel 4.0
+	#define cubeUV_minTileSize 16.0
+	float getFace( vec3 direction ) {
+		vec3 absDirection = abs( direction );
+		float face = - 1.0;
+		if ( absDirection.x > absDirection.z ) {
+			if ( absDirection.x > absDirection.y )
+				face = direction.x > 0.0 ? 0.0 : 3.0;
+			else
+				face = direction.y > 0.0 ? 1.0 : 4.0;
+		} else {
+			if ( absDirection.z > absDirection.y )
+				face = direction.z > 0.0 ? 2.0 : 5.0;
+			else
+				face = direction.y > 0.0 ? 1.0 : 4.0;
+		}
+		return face;
+	}
+	vec2 getUV( vec3 direction, float face ) {
+		vec2 uv;
+		if ( face == 0.0 ) {
+			uv = vec2( direction.z, direction.y ) / abs( direction.x );
+		} else if ( face == 1.0 ) {
+			uv = vec2( - direction.x, - direction.z ) / abs( direction.y );
+		} else if ( face == 2.0 ) {
+			uv = vec2( - direction.x, direction.y ) / abs( direction.z );
+		} else if ( face == 3.0 ) {
+			uv = vec2( - direction.z, direction.y ) / abs( direction.x );
+		} else if ( face == 4.0 ) {
+			uv = vec2( - direction.x, direction.z ) / abs( direction.y );
+		} else {
+			uv = vec2( direction.x, direction.y ) / abs( direction.z );
+		}
+		return 0.5 * ( uv + 1.0 );
+	}
+	vec3 bilinearCubeUV( sampler2D envMap, vec3 direction, float mipInt ) {
+		float face = getFace( direction );
+		float filterInt = max( cubeUV_minMipLevel - mipInt, 0.0 );
+		mipInt = max( mipInt, cubeUV_minMipLevel );
+		float faceSize = exp2( mipInt );
+		highp vec2 uv = getUV( direction, face ) * ( faceSize - 2.0 ) + 1.0;
+		if ( face > 2.0 ) {
+			uv.y += faceSize;
+			face -= 3.0;
+		}
+		uv.x += face * faceSize;
+		uv.x += filterInt * 3.0 * cubeUV_minTileSize;
+		uv.y += 4.0 * ( exp2( CUBEUV_MAX_MIP ) - faceSize );
+		uv.x *= CUBEUV_TEXEL_WIDTH;
+		uv.y *= CUBEUV_TEXEL_HEIGHT;
+		#ifdef texture2DGradEXT
+			return texture2DGradEXT( envMap, uv, vec2( 0.0 ), vec2( 0.0 ) ).rgb;
+		#else
+			return texture2D( envMap, uv ).rgb;
+		#endif
+	}
+	#define cubeUV_r0 1.0
+	#define cubeUV_m0 - 2.0
+	#define cubeUV_r1 0.8
+	#define cubeUV_m1 - 1.0
+	#define cubeUV_r4 0.4
+	#define cubeUV_m4 2.0
+	#define cubeUV_r5 0.305
+	#define cubeUV_m5 3.0
+	#define cubeUV_r6 0.21
+	#define cubeUV_m6 4.0
+	float roughnessToMip( float roughness ) {
+		float mip = 0.0;
+		if ( roughness >= cubeUV_r1 ) {
+			mip = ( cubeUV_r0 - roughness ) * ( cubeUV_m1 - cubeUV_m0 ) / ( cubeUV_r0 - cubeUV_r1 ) + cubeUV_m0;
+		} else if ( roughness >= cubeUV_r4 ) {
+			mip = ( cubeUV_r1 - roughness ) * ( cubeUV_m4 - cubeUV_m1 ) / ( cubeUV_r1 - cubeUV_r4 ) + cubeUV_m1;
+		} else if ( roughness >= cubeUV_r5 ) {
+			mip = ( cubeUV_r4 - roughness ) * ( cubeUV_m5 - cubeUV_m4 ) / ( cubeUV_r4 - cubeUV_r5 ) + cubeUV_m4;
+		} else if ( roughness >= cubeUV_r6 ) {
+			mip = ( cubeUV_r5 - roughness ) * ( cubeUV_m6 - cubeUV_m5 ) / ( cubeUV_r5 - cubeUV_r6 ) + cubeUV_m5;
+		} else {
+			mip = - 2.0 * log2( 1.16 * roughness );		}
+		return mip;
+	}
+	vec4 textureCubeUV( sampler2D envMap, vec3 sampleDir, float roughness ) {
+		float mip = clamp( roughnessToMip( roughness ), cubeUV_m0, CUBEUV_MAX_MIP );
+		float mipF = fract( mip );
+		float mipInt = floor( mip );
+		vec3 color0 = bilinearCubeUV( envMap, sampleDir, mipInt );
+		if ( mipF == 0.0 ) {
+			return vec4( color0, 1.0 );
+		} else {
+			vec3 color1 = bilinearCubeUV( envMap, sampleDir, mipInt + 1.0 );
+			return vec4( mix( color0, color1, mipF ), 1.0 );
+		}
+	}
+#endif`,Oc=`vec3 transformedNormal = objectNormal;
+#ifdef USE_TANGENT
+	vec3 transformedTangent = objectTangent;
+#endif
+#ifdef USE_BATCHING
+	mat3 bm = mat3( batchingMatrix );
+	transformedNormal /= vec3( dot( bm[ 0 ], bm[ 0 ] ), dot( bm[ 1 ], bm[ 1 ] ), dot( bm[ 2 ], bm[ 2 ] ) );
+	transformedNormal = bm * transformedNormal;
+	#ifdef USE_TANGENT
+		transformedTangent = bm * transformedTangent;
+	#endif
+#endif
+#ifdef USE_INSTANCING
+	mat3 im = mat3( instanceMatrix );
+	transformedNormal /= vec3( dot( im[ 0 ], im[ 0 ] ), dot( im[ 1 ], im[ 1 ] ), dot( im[ 2 ], im[ 2 ] ) );
+	transformedNormal = im * transformedNormal;
+	#ifdef USE_TANGENT
+		transformedTangent = im * transformedTangent;
+	#endif
+#endif
+transformedNormal = normalMatrix * transformedNormal;
+#ifdef FLIP_SIDED
+	transformedNormal = - transformedNormal;
+#endif
+#ifdef USE_TANGENT
+	transformedTangent = ( modelViewMatrix * vec4( transformedTangent, 0.0 ) ).xyz;
+#endif`,Bc=`#ifdef USE_DISPLACEMENTMAP
+	uniform sampler2D displacementMap;
+	uniform float displacementScale;
+	uniform float displacementBias;
+#endif`,zc=`#ifdef USE_DISPLACEMENTMAP
+	transformed += normalize( objectNormal ) * ( texture2D( displacementMap, vDisplacementMapUv ).x * displacementScale + displacementBias );
+#endif`,Vc=`#ifdef USE_EMISSIVEMAP
+	vec4 emissiveColor = texture2D( emissiveMap, vEmissiveMapUv );
+	#ifdef DECODE_VIDEO_TEXTURE_EMISSIVE
+		emissiveColor = sRGBTransferEOTF( emissiveColor );
+	#endif
+	totalEmissiveRadiance *= emissiveColor.rgb;
+#endif`,kc=`#ifdef USE_EMISSIVEMAP
+	uniform sampler2D emissiveMap;
+#endif`,Hc="gl_FragColor = linearToOutputTexel( gl_FragColor );",Gc=`vec4 LinearTransferOETF( in vec4 value ) {
+	return value;
+}
+vec4 sRGBTransferEOTF( in vec4 value ) {
+	return vec4( mix( pow( value.rgb * 0.9478672986 + vec3( 0.0521327014 ), vec3( 2.4 ) ), value.rgb * 0.0773993808, vec3( lessThanEqual( value.rgb, vec3( 0.04045 ) ) ) ), value.a );
+}
+vec4 sRGBTransferOETF( in vec4 value ) {
+	return vec4( mix( pow( value.rgb, vec3( 0.41666 ) ) * 1.055 - vec3( 0.055 ), value.rgb * 12.92, vec3( lessThanEqual( value.rgb, vec3( 0.0031308 ) ) ) ), value.a );
+}`,Wc=`#ifdef USE_ENVMAP
+	#ifdef ENV_WORLDPOS
+		vec3 cameraToFrag;
+		if ( isOrthographic ) {
+			cameraToFrag = normalize( vec3( - viewMatrix[ 0 ][ 2 ], - viewMatrix[ 1 ][ 2 ], - viewMatrix[ 2 ][ 2 ] ) );
+		} else {
+			cameraToFrag = normalize( vWorldPosition - cameraPosition );
+		}
+		vec3 worldNormal = transformNormalByInverseViewMatrix( normal, viewMatrix );
+		#ifdef ENVMAP_MODE_REFLECTION
+			vec3 reflectVec = reflect( cameraToFrag, worldNormal );
+		#else
+			vec3 reflectVec = refract( cameraToFrag, worldNormal, refractionRatio );
+		#endif
+	#else
+		vec3 reflectVec = vReflect;
+	#endif
+	#ifdef ENVMAP_TYPE_CUBE
+		vec4 envColor = textureCube( envMap, envMapRotation * reflectVec );
+		#ifdef ENVMAP_BLENDING_MULTIPLY
+			outgoingLight = mix( outgoingLight, outgoingLight * envColor.xyz, specularStrength * reflectivity );
+		#elif defined( ENVMAP_BLENDING_MIX )
+			outgoingLight = mix( outgoingLight, envColor.xyz, specularStrength * reflectivity );
+		#elif defined( ENVMAP_BLENDING_ADD )
+			outgoingLight += envColor.xyz * specularStrength * reflectivity;
+		#endif
+	#endif
+#endif`,Xc=`#ifdef USE_ENVMAP
+	uniform float envMapIntensity;
+	uniform mat3 envMapRotation;
+	#ifdef ENVMAP_TYPE_CUBE
+		uniform samplerCube envMap;
+	#else
+		uniform sampler2D envMap;
+	#endif
+#endif`,qc=`#ifdef USE_ENVMAP
+	uniform float reflectivity;
+	#if defined( USE_BUMPMAP ) || defined( USE_NORMALMAP ) || defined( PHONG ) || defined( LAMBERT )
+		#define ENV_WORLDPOS
+	#endif
+	#ifdef ENV_WORLDPOS
+		varying vec3 vWorldPosition;
+		uniform float refractionRatio;
+	#else
+		varying vec3 vReflect;
+	#endif
+#endif`,Yc=`#ifdef USE_ENVMAP
+	#if defined( USE_BUMPMAP ) || defined( USE_NORMALMAP ) || defined( PHONG ) || defined( LAMBERT )
+		#define ENV_WORLDPOS
+	#endif
+	#ifdef ENV_WORLDPOS
+		
+		varying vec3 vWorldPosition;
+	#else
+		varying vec3 vReflect;
+		uniform float refractionRatio;
+	#endif
+#endif`,Zc=`#ifdef USE_ENVMAP
+	#ifdef ENV_WORLDPOS
+		vWorldPosition = worldPosition.xyz;
+	#else
+		vec3 cameraToVertex;
+		if ( isOrthographic ) {
+			cameraToVertex = normalize( vec3( - viewMatrix[ 0 ][ 2 ], - viewMatrix[ 1 ][ 2 ], - viewMatrix[ 2 ][ 2 ] ) );
+		} else {
+			cameraToVertex = normalize( worldPosition.xyz - cameraPosition );
+		}
+		vec3 worldNormal = transformNormalByInverseViewMatrix( transformedNormal, viewMatrix );
+		#ifdef ENVMAP_MODE_REFLECTION
+			vReflect = reflect( cameraToVertex, worldNormal );
+		#else
+			vReflect = refract( cameraToVertex, worldNormal, refractionRatio );
+		#endif
+	#endif
+#endif`,Jc=`#ifdef USE_FOG
+	vFogDepth = - mvPosition.z;
+#endif`,$c=`#ifdef USE_FOG
+	varying float vFogDepth;
+#endif`,Kc=`#ifdef USE_FOG
+	#ifdef FOG_EXP2
+		float fogFactor = 1.0 - exp( - fogDensity * fogDensity * vFogDepth * vFogDepth );
+	#else
+		float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );
+	#endif
+	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );
+#endif`,Qc=`#ifdef USE_FOG
+	uniform vec3 fogColor;
+	varying float vFogDepth;
+	#ifdef FOG_EXP2
+		uniform float fogDensity;
+	#else
+		uniform float fogNear;
+		uniform float fogFar;
+	#endif
+#endif`,jc=`#ifdef USE_GRADIENTMAP
+	uniform sampler2D gradientMap;
+#endif
+vec3 getGradientIrradiance( vec3 normal, vec3 lightDirection ) {
+	float dotNL = dot( normal, lightDirection );
+	vec2 coord = vec2( dotNL * 0.5 + 0.5, 0.0 );
+	#ifdef USE_GRADIENTMAP
+		return vec3( texture2D( gradientMap, coord ).r );
+	#else
+		vec2 fw = fwidth( coord ) * 0.5;
+		return mix( vec3( 0.7 ), vec3( 1.0 ), smoothstep( 0.7 - fw.x, 0.7 + fw.x, coord.x ) );
+	#endif
+}`,th=`#ifdef USE_LIGHTMAP
+	uniform sampler2D lightMap;
+	uniform float lightMapIntensity;
+#endif`,eh=`LambertMaterial material;
+material.diffuseColor = diffuseColor.rgb;
+material.specularStrength = specularStrength;`,ih=`varying vec3 vViewPosition;
+struct LambertMaterial {
+	vec3 diffuseColor;
+	float specularStrength;
+};
+void RE_Direct_Lambert( const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in LambertMaterial material, inout ReflectedLight reflectedLight ) {
+	float dotNL = saturate( dot( geometryNormal, directLight.direction ) );
+	vec3 irradiance = dotNL * directLight.color;
+	reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
+}
+void RE_IndirectDiffuse_Lambert( const in vec3 irradiance, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in LambertMaterial material, inout ReflectedLight reflectedLight ) {
+	reflectedLight.indirectDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
+}
+#define RE_Direct				RE_Direct_Lambert
+#define RE_IndirectDiffuse		RE_IndirectDiffuse_Lambert`,nh=`uniform bool receiveShadow;
+uniform vec3 ambientLightColor;
+#if defined( USE_LIGHT_PROBES )
+	uniform vec3 lightProbe[ 9 ];
+#endif
+vec3 shGetIrradianceAt( in vec3 normal, in vec3 shCoefficients[ 9 ] ) {
+	float x = normal.x, y = normal.y, z = normal.z;
+	vec3 result = shCoefficients[ 0 ] * 0.886227;
+	result += shCoefficients[ 1 ] * 2.0 * 0.511664 * y;
+	result += shCoefficients[ 2 ] * 2.0 * 0.511664 * z;
+	result += shCoefficients[ 3 ] * 2.0 * 0.511664 * x;
+	result += shCoefficients[ 4 ] * 2.0 * 0.429043 * x * y;
+	result += shCoefficients[ 5 ] * 2.0 * 0.429043 * y * z;
+	result += shCoefficients[ 6 ] * ( 0.743125 * z * z - 0.247708 );
+	result += shCoefficients[ 7 ] * 2.0 * 0.429043 * x * z;
+	result += shCoefficients[ 8 ] * 0.429043 * ( x * x - y * y );
+	return result;
+}
+vec3 getLightProbeIrradiance( const in vec3 lightProbe[ 9 ], const in vec3 normal ) {
+	vec3 worldNormal = transformNormalByInverseViewMatrix( normal, viewMatrix );
+	vec3 irradiance = shGetIrradianceAt( worldNormal, lightProbe );
+	return irradiance;
+}
+vec3 getAmbientLightIrradiance( const in vec3 ambientLightColor ) {
+	vec3 irradiance = ambientLightColor;
+	return irradiance;
+}
+float getDistanceAttenuation( const in float lightDistance, const in float cutoffDistance, const in float decayExponent ) {
+	float distanceFalloff = 1.0 / max( pow( lightDistance, decayExponent ), 0.01 );
+	if ( cutoffDistance > 0.0 ) {
+		distanceFalloff *= pow2( saturate( 1.0 - pow4( lightDistance / cutoffDistance ) ) );
+	}
+	return distanceFalloff;
+}
+float getSpotAttenuation( const in float coneCosine, const in float penumbraCosine, const in float angleCosine ) {
+	return smoothstep( coneCosine, penumbraCosine, angleCosine );
+}
+#if NUM_DIR_LIGHTS > 0
+	struct DirectionalLight {
+		vec3 direction;
+		vec3 color;
+	};
+	uniform DirectionalLight directionalLights[ NUM_DIR_LIGHTS ];
+	void getDirectionalLightInfo( const in DirectionalLight directionalLight, out IncidentLight light ) {
+		light.color = directionalLight.color;
+		light.direction = directionalLight.direction;
+		light.visible = true;
+	}
+#endif
+#if NUM_POINT_LIGHTS > 0
+	struct PointLight {
+		vec3 position;
+		vec3 color;
+		float distance;
+		float decay;
+	};
+	uniform PointLight pointLights[ NUM_POINT_LIGHTS ];
+	void getPointLightInfo( const in PointLight pointLight, const in vec3 geometryPosition, out IncidentLight light ) {
+		vec3 lVector = pointLight.position - geometryPosition;
+		light.direction = normalize( lVector );
+		float lightDistance = length( lVector );
+		light.color = pointLight.color;
+		light.color *= getDistanceAttenuation( lightDistance, pointLight.distance, pointLight.decay );
+		light.visible = ( light.color != vec3( 0.0 ) );
+	}
+#endif
+#if NUM_SPOT_LIGHTS > 0
+	struct SpotLight {
+		vec3 position;
+		vec3 direction;
+		vec3 color;
+		float distance;
+		float decay;
+		float coneCos;
+		float penumbraCos;
+	};
+	uniform SpotLight spotLights[ NUM_SPOT_LIGHTS ];
+	void getSpotLightInfo( const in SpotLight spotLight, const in vec3 geometryPosition, out IncidentLight light ) {
+		vec3 lVector = spotLight.position - geometryPosition;
+		light.direction = normalize( lVector );
+		float angleCos = dot( light.direction, spotLight.direction );
+		float spotAttenuation = getSpotAttenuation( spotLight.coneCos, spotLight.penumbraCos, angleCos );
+		if ( spotAttenuation > 0.0 ) {
+			float lightDistance = length( lVector );
+			light.color = spotLight.color * spotAttenuation;
+			light.color *= getDistanceAttenuation( lightDistance, spotLight.distance, spotLight.decay );
+			light.visible = ( light.color != vec3( 0.0 ) );
+		} else {
+			light.color = vec3( 0.0 );
+			light.visible = false;
+		}
+	}
+#endif
+#if NUM_RECT_AREA_LIGHTS > 0
+	struct RectAreaLight {
+		vec3 color;
+		vec3 position;
+		vec3 halfWidth;
+		vec3 halfHeight;
+	};
+	uniform sampler2D ltc_1;	uniform sampler2D ltc_2;
+	uniform RectAreaLight rectAreaLights[ NUM_RECT_AREA_LIGHTS ];
+#endif
+#if NUM_HEMI_LIGHTS > 0
+	struct HemisphereLight {
+		vec3 direction;
+		vec3 skyColor;
+		vec3 groundColor;
+	};
+	uniform HemisphereLight hemisphereLights[ NUM_HEMI_LIGHTS ];
+	vec3 getHemisphereLightIrradiance( const in HemisphereLight hemiLight, const in vec3 normal ) {
+		float dotNL = dot( normal, hemiLight.direction );
+		float hemiDiffuseWeight = 0.5 * dotNL + 0.5;
+		vec3 irradiance = mix( hemiLight.groundColor, hemiLight.skyColor, hemiDiffuseWeight );
+		return irradiance;
+	}
+#endif
+#include <lightprobes_pars_fragment>`,sh=`#ifdef USE_ENVMAP
+	vec3 getIBLIrradiance( const in vec3 normal ) {
+		#ifdef ENVMAP_TYPE_CUBE_UV
+			vec3 worldNormal = transformNormalByInverseViewMatrix( normal, viewMatrix );
+			vec4 envMapColor = textureCubeUV( envMap, envMapRotation * worldNormal, 1.0 );
+			return PI * envMapColor.rgb * envMapIntensity;
+		#else
+			return vec3( 0.0 );
+		#endif
+	}
+	vec3 getIBLRadiance( const in vec3 viewDir, const in vec3 normal, const in float roughness ) {
+		#ifdef ENVMAP_TYPE_CUBE_UV
+			vec3 reflectVec = reflect( - viewDir, normal );
+			reflectVec = normalize( mix( reflectVec, normal, pow4( roughness ) ) );
+			reflectVec = transformDirectionByInverseViewMatrix( reflectVec, viewMatrix );
+			vec4 envMapColor = textureCubeUV( envMap, envMapRotation * reflectVec, roughness );
+			return envMapColor.rgb * envMapIntensity;
+		#else
+			return vec3( 0.0 );
+		#endif
+	}
+	#ifdef USE_ANISOTROPY
+		vec3 getIBLAnisotropyRadiance( const in vec3 viewDir, const in vec3 normal, const in float roughness, const in vec3 bitangent, const in float anisotropy ) {
+			#ifdef ENVMAP_TYPE_CUBE_UV
+				vec3 bentNormal = cross( bitangent, viewDir );
+				bentNormal = normalize( cross( bentNormal, bitangent ) );
+				bentNormal = normalize( mix( bentNormal, normal, pow2( pow2( 1.0 - anisotropy * ( 1.0 - roughness ) ) ) ) );
+				return getIBLRadiance( viewDir, bentNormal, roughness );
+			#else
+				return vec3( 0.0 );
+			#endif
+		}
+	#endif
+#endif`,rh=`ToonMaterial material;
+material.diffuseColor = diffuseColor.rgb;`,ah=`varying vec3 vViewPosition;
+struct ToonMaterial {
+	vec3 diffuseColor;
+};
+void RE_Direct_Toon( const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in ToonMaterial material, inout ReflectedLight reflectedLight ) {
+	vec3 irradiance = getGradientIrradiance( geometryNormal, directLight.direction ) * directLight.color;
+	reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
+}
+void RE_IndirectDiffuse_Toon( const in vec3 irradiance, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in ToonMaterial material, inout ReflectedLight reflectedLight ) {
+	reflectedLight.indirectDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
+}
+#define RE_Direct				RE_Direct_Toon
+#define RE_IndirectDiffuse		RE_IndirectDiffuse_Toon`,oh=`BlinnPhongMaterial material;
+material.diffuseColor = diffuseColor.rgb;
+material.specularColor = specular;
+material.specularShininess = shininess;
+material.specularStrength = specularStrength;`,dh=`varying vec3 vViewPosition;
+struct BlinnPhongMaterial {
+	vec3 diffuseColor;
+	vec3 specularColor;
+	float specularShininess;
+	float specularStrength;
+};
+void RE_Direct_BlinnPhong( const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in BlinnPhongMaterial material, inout ReflectedLight reflectedLight ) {
+	float dotNL = saturate( dot( geometryNormal, directLight.direction ) );
+	vec3 irradiance = dotNL * directLight.color;
+	reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
+	reflectedLight.directSpecular += irradiance * BRDF_BlinnPhong( directLight.direction, geometryViewDir, geometryNormal, material.specularColor, material.specularShininess ) * material.specularStrength;
+}
+void RE_IndirectDiffuse_BlinnPhong( const in vec3 irradiance, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in BlinnPhongMaterial material, inout ReflectedLight reflectedLight ) {
+	reflectedLight.indirectDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
+}
+#define RE_Direct				RE_Direct_BlinnPhong
+#define RE_IndirectDiffuse		RE_IndirectDiffuse_BlinnPhong`,lh=`PhysicalMaterial material;
+material.diffuseColor = diffuseColor.rgb;
+material.diffuseContribution = diffuseColor.rgb * ( 1.0 - metalnessFactor );
+material.metalness = metalnessFactor;
+vec3 dxy = max( abs( dFdx( nonPerturbedNormal ) ), abs( dFdy( nonPerturbedNormal ) ) );
+float geometryRoughness = max( max( dxy.x, dxy.y ), dxy.z );
+material.roughness = max( roughnessFactor, 0.0525 );material.roughness += geometryRoughness;
+material.roughness = min( material.roughness, 1.0 );
+#ifdef IOR
+	material.ior = ior;
+	#ifdef USE_SPECULAR
+		float specularIntensityFactor = specularIntensity;
+		vec3 specularColorFactor = specularColor;
+		#ifdef USE_SPECULAR_COLORMAP
+			specularColorFactor *= texture2D( specularColorMap, vSpecularColorMapUv ).rgb;
+		#endif
+		#ifdef USE_SPECULAR_INTENSITYMAP
+			specularIntensityFactor *= texture2D( specularIntensityMap, vSpecularIntensityMapUv ).a;
+		#endif
+		material.specularF90 = mix( specularIntensityFactor, 1.0, metalnessFactor );
+	#else
+		float specularIntensityFactor = 1.0;
+		vec3 specularColorFactor = vec3( 1.0 );
+		material.specularF90 = 1.0;
+	#endif
+	material.specularColor = min( pow2( ( material.ior - 1.0 ) / ( material.ior + 1.0 ) ) * specularColorFactor, vec3( 1.0 ) ) * specularIntensityFactor;
+	material.specularColorBlended = mix( material.specularColor, diffuseColor.rgb, metalnessFactor );
+#else
+	material.specularColor = vec3( 0.04 );
+	material.specularColorBlended = mix( material.specularColor, diffuseColor.rgb, metalnessFactor );
+	material.specularF90 = 1.0;
+#endif
+#ifdef USE_CLEARCOAT
+	material.clearcoat = clearcoat;
+	material.clearcoatRoughness = clearcoatRoughness;
+	material.clearcoatF0 = vec3( 0.04 );
+	material.clearcoatF90 = 1.0;
+	#ifdef USE_CLEARCOATMAP
+		material.clearcoat *= texture2D( clearcoatMap, vClearcoatMapUv ).x;
+	#endif
+	#ifdef USE_CLEARCOAT_ROUGHNESSMAP
+		material.clearcoatRoughness *= texture2D( clearcoatRoughnessMap, vClearcoatRoughnessMapUv ).y;
+	#endif
+	material.clearcoat = saturate( material.clearcoat );	material.clearcoatRoughness = max( material.clearcoatRoughness, 0.0525 );
+	material.clearcoatRoughness += geometryRoughness;
+	material.clearcoatRoughness = min( material.clearcoatRoughness, 1.0 );
+#endif
+#ifdef USE_DISPERSION
+	material.dispersion = dispersion;
+#endif
+#ifdef USE_IRIDESCENCE
+	material.iridescence = iridescence;
+	material.iridescenceIOR = iridescenceIOR;
+	#ifdef USE_IRIDESCENCEMAP
+		material.iridescence *= texture2D( iridescenceMap, vIridescenceMapUv ).r;
+	#endif
+	#ifdef USE_IRIDESCENCE_THICKNESSMAP
+		material.iridescenceThickness = (iridescenceThicknessMaximum - iridescenceThicknessMinimum) * texture2D( iridescenceThicknessMap, vIridescenceThicknessMapUv ).g + iridescenceThicknessMinimum;
+	#else
+		material.iridescenceThickness = iridescenceThicknessMaximum;
+	#endif
+#endif
+#ifdef USE_SHEEN
+	material.sheenColor = sheenColor;
+	#ifdef USE_SHEEN_COLORMAP
+		material.sheenColor *= texture2D( sheenColorMap, vSheenColorMapUv ).rgb;
+	#endif
+	material.sheenRoughness = clamp( sheenRoughness, 0.0001, 1.0 );
+	#ifdef USE_SHEEN_ROUGHNESSMAP
+		material.sheenRoughness *= texture2D( sheenRoughnessMap, vSheenRoughnessMapUv ).a;
+	#endif
+#endif
+#ifdef USE_ANISOTROPY
+	#ifdef USE_ANISOTROPYMAP
+		mat2 anisotropyMat = mat2( anisotropyVector.x, anisotropyVector.y, - anisotropyVector.y, anisotropyVector.x );
+		vec3 anisotropyPolar = texture2D( anisotropyMap, vAnisotropyMapUv ).rgb;
+		vec2 anisotropyV = anisotropyMat * normalize( 2.0 * anisotropyPolar.rg - vec2( 1.0 ) ) * anisotropyPolar.b;
+	#else
+		vec2 anisotropyV = anisotropyVector;
+	#endif
+	material.anisotropy = length( anisotropyV );
+	if( material.anisotropy == 0.0 ) {
+		anisotropyV = vec2( 1.0, 0.0 );
+	} else {
+		anisotropyV /= material.anisotropy;
+		material.anisotropy = saturate( material.anisotropy );
+	}
+	material.alphaT = mix( pow2( material.roughness ), 1.0, pow2( material.anisotropy ) );
+	material.anisotropyT = tbn[ 0 ] * anisotropyV.x + tbn[ 1 ] * anisotropyV.y;
+	material.anisotropyB = tbn[ 1 ] * anisotropyV.x - tbn[ 0 ] * anisotropyV.y;
+#endif`,ch=`uniform sampler2D dfgLUT;
+struct PhysicalMaterial {
+	vec3 diffuseColor;
+	vec3 diffuseContribution;
+	vec3 specularColor;
+	vec3 specularColorBlended;
+	float roughness;
+	float metalness;
+	float specularF90;
+	float dispersion;
+	#ifdef USE_CLEARCOAT
+		float clearcoat;
+		float clearcoatRoughness;
+		vec3 clearcoatF0;
+		float clearcoatF90;
+	#endif
+	#ifdef USE_IRIDESCENCE
+		float iridescence;
+		float iridescenceIOR;
+		float iridescenceThickness;
+		vec3 iridescenceFresnel;
+		vec3 iridescenceF0;
+		vec3 iridescenceFresnelDielectric;
+		vec3 iridescenceFresnelMetallic;
+	#endif
+	#ifdef USE_SHEEN
+		vec3 sheenColor;
+		float sheenRoughness;
+	#endif
+	#ifdef IOR
+		float ior;
+	#endif
+	#ifdef USE_TRANSMISSION
+		float transmission;
+		float transmissionAlpha;
+		float thickness;
+		float attenuationDistance;
+		vec3 attenuationColor;
+	#endif
+	#ifdef USE_ANISOTROPY
+		float anisotropy;
+		float alphaT;
+		vec3 anisotropyT;
+		vec3 anisotropyB;
+	#endif
+};
+vec3 clearcoatSpecularDirect = vec3( 0.0 );
+vec3 clearcoatSpecularIndirect = vec3( 0.0 );
+vec3 sheenSpecularDirect = vec3( 0.0 );
+vec3 sheenSpecularIndirect = vec3(0.0 );
+vec3 Schlick_to_F0( const in vec3 f, const in float f90, const in float dotVH ) {
+    float x = clamp( 1.0 - dotVH, 0.0, 1.0 );
+    float x2 = x * x;
+    float x5 = clamp( x * x2 * x2, 0.0, 0.9999 );
+    return ( f - vec3( f90 ) * x5 ) / ( 1.0 - x5 );
+}
+float V_GGX_SmithCorrelated( const in float alpha, const in float dotNL, const in float dotNV ) {
+	float a2 = pow2( alpha );
+	float gv = dotNL * sqrt( a2 + ( 1.0 - a2 ) * pow2( dotNV ) );
+	float gl = dotNV * sqrt( a2 + ( 1.0 - a2 ) * pow2( dotNL ) );
+	return 0.5 / max( gv + gl, EPSILON );
+}
+float D_GGX( const in float alpha, const in float dotNH ) {
+	float a2 = pow2( alpha );
+	float denom = pow2( dotNH ) * ( a2 - 1.0 ) + 1.0;
+	return RECIPROCAL_PI * a2 / pow2( denom );
+}
+#ifdef USE_ANISOTROPY
+	float V_GGX_SmithCorrelated_Anisotropic( const in float alphaT, const in float alphaB, const in float dotTV, const in float dotBV, const in float dotTL, const in float dotBL, const in float dotNV, const in float dotNL ) {
+		float gv = dotNL * length( vec3( alphaT * dotTV, alphaB * dotBV, dotNV ) );
+		float gl = dotNV * length( vec3( alphaT * dotTL, alphaB * dotBL, dotNL ) );
+		return 0.5 / max( gv + gl, EPSILON );
+	}
+	float D_GGX_Anisotropic( const in float alphaT, const in float alphaB, const in float dotNH, const in float dotTH, const in float dotBH ) {
+		float a2 = alphaT * alphaB;
+		highp vec3 v = vec3( alphaB * dotTH, alphaT * dotBH, a2 * dotNH );
+		highp float v2 = dot( v, v );
+		float w2 = a2 / v2;
+		return RECIPROCAL_PI * a2 * pow2 ( w2 );
+	}
+#endif
+#ifdef USE_CLEARCOAT
+	vec3 BRDF_GGX_Clearcoat( const in vec3 lightDir, const in vec3 viewDir, const in vec3 normal, const in PhysicalMaterial material) {
+		vec3 f0 = material.clearcoatF0;
+		float f90 = material.clearcoatF90;
+		float roughness = material.clearcoatRoughness;
+		float alpha = pow2( roughness );
+		vec3 halfDir = normalize( lightDir + viewDir );
+		float dotNL = saturate( dot( normal, lightDir ) );
+		float dotNV = saturate( dot( normal, viewDir ) );
+		float dotNH = saturate( dot( normal, halfDir ) );
+		float dotVH = saturate( dot( viewDir, halfDir ) );
+		vec3 F = F_Schlick( f0, f90, dotVH );
+		float V = V_GGX_SmithCorrelated( alpha, dotNL, dotNV );
+		float D = D_GGX( alpha, dotNH );
+		return F * ( V * D );
+	}
+#endif
+vec3 BRDF_GGX( const in vec3 lightDir, const in vec3 viewDir, const in vec3 normal, const in PhysicalMaterial material ) {
+	vec3 f0 = material.specularColorBlended;
+	float f90 = material.specularF90;
+	float roughness = material.roughness;
+	float alpha = pow2( roughness );
+	vec3 halfDir = normalize( lightDir + viewDir );
+	float dotNL = saturate( dot( normal, lightDir ) );
+	float dotNV = saturate( dot( normal, viewDir ) );
+	float dotNH = saturate( dot( normal, halfDir ) );
+	float dotVH = saturate( dot( viewDir, halfDir ) );
+	vec3 F = F_Schlick( f0, f90, dotVH );
+	#ifdef USE_IRIDESCENCE
+		F = mix( F, material.iridescenceFresnel, material.iridescence );
+	#endif
+	#ifdef USE_ANISOTROPY
+		float dotTL = dot( material.anisotropyT, lightDir );
+		float dotTV = dot( material.anisotropyT, viewDir );
+		float dotTH = dot( material.anisotropyT, halfDir );
+		float dotBL = dot( material.anisotropyB, lightDir );
+		float dotBV = dot( material.anisotropyB, viewDir );
+		float dotBH = dot( material.anisotropyB, halfDir );
+		float V = V_GGX_SmithCorrelated_Anisotropic( material.alphaT, alpha, dotTV, dotBV, dotTL, dotBL, dotNV, dotNL );
+		float D = D_GGX_Anisotropic( material.alphaT, alpha, dotNH, dotTH, dotBH );
+	#else
+		float V = V_GGX_SmithCorrelated( alpha, dotNL, dotNV );
+		float D = D_GGX( alpha, dotNH );
+	#endif
+	return F * ( V * D );
+}
+vec2 LTC_Uv( const in vec3 N, const in vec3 V, const in float roughness ) {
+	const float LUT_SIZE = 64.0;
+	const float LUT_SCALE = ( LUT_SIZE - 1.0 ) / LUT_SIZE;
+	const float LUT_BIAS = 0.5 / LUT_SIZE;
+	float dotNV = saturate( dot( N, V ) );
+	vec2 uv = vec2( roughness, sqrt( 1.0 - dotNV ) );
+	uv = uv * LUT_SCALE + LUT_BIAS;
+	return uv;
+}
+float LTC_ClippedSphereFormFactor( const in vec3 f ) {
+	float l = length( f );
+	return max( ( l * l + f.z ) / ( l + 1.0 ), 0.0 );
+}
+vec3 LTC_EdgeVectorFormFactor( const in vec3 v1, const in vec3 v2 ) {
+	float x = dot( v1, v2 );
+	float y = abs( x );
+	float a = 0.8543985 + ( 0.4965155 + 0.0145206 * y ) * y;
+	float b = 3.4175940 + ( 4.1616724 + y ) * y;
+	float v = a / b;
+	float theta_sintheta = ( x > 0.0 ) ? v : 0.5 * inversesqrt( max( 1.0 - x * x, 1e-7 ) ) - v;
+	return cross( v1, v2 ) * theta_sintheta;
+}
+vec3 LTC_Evaluate( const in vec3 N, const in vec3 V, const in vec3 P, const in mat3 mInv, const in vec3 rectCoords[ 4 ] ) {
+	vec3 v1 = rectCoords[ 1 ] - rectCoords[ 0 ];
+	vec3 v2 = rectCoords[ 3 ] - rectCoords[ 0 ];
+	vec3 lightNormal = cross( v1, v2 );
+	if( dot( lightNormal, P - rectCoords[ 0 ] ) < 0.0 ) return vec3( 0.0 );
+	vec3 T1, T2;
+	T1 = normalize( V - N * dot( V, N ) );
+	T2 = - cross( N, T1 );
+	mat3 mat = mInv * transpose( mat3( T1, T2, N ) );
+	vec3 coords[ 4 ];
+	coords[ 0 ] = mat * ( rectCoords[ 0 ] - P );
+	coords[ 1 ] = mat * ( rectCoords[ 1 ] - P );
+	coords[ 2 ] = mat * ( rectCoords[ 2 ] - P );
+	coords[ 3 ] = mat * ( rectCoords[ 3 ] - P );
+	coords[ 0 ] = normalize( coords[ 0 ] );
+	coords[ 1 ] = normalize( coords[ 1 ] );
+	coords[ 2 ] = normalize( coords[ 2 ] );
+	coords[ 3 ] = normalize( coords[ 3 ] );
+	vec3 vectorFormFactor = vec3( 0.0 );
+	vectorFormFactor += LTC_EdgeVectorFormFactor( coords[ 0 ], coords[ 1 ] );
+	vectorFormFactor += LTC_EdgeVectorFormFactor( coords[ 1 ], coords[ 2 ] );
+	vectorFormFactor += LTC_EdgeVectorFormFactor( coords[ 2 ], coords[ 3 ] );
+	vectorFormFactor += LTC_EdgeVectorFormFactor( coords[ 3 ], coords[ 0 ] );
+	float result = LTC_ClippedSphereFormFactor( vectorFormFactor );
+	return vec3( result );
+}
+#if defined( USE_SHEEN )
+float D_Charlie( float roughness, float dotNH ) {
+	float alpha = pow2( roughness );
+	float invAlpha = 1.0 / alpha;
+	float cos2h = dotNH * dotNH;
+	float sin2h = max( 1.0 - cos2h, 0.0078125 );
+	return ( 2.0 + invAlpha ) * pow( sin2h, invAlpha * 0.5 ) / ( 2.0 * PI );
+}
+float V_Neubelt( float dotNV, float dotNL ) {
+	return saturate( 1.0 / ( 4.0 * ( dotNL + dotNV - dotNL * dotNV ) ) );
+}
+vec3 BRDF_Sheen( const in vec3 lightDir, const in vec3 viewDir, const in vec3 normal, vec3 sheenColor, const in float sheenRoughness ) {
+	vec3 halfDir = normalize( lightDir + viewDir );
+	float dotNL = saturate( dot( normal, lightDir ) );
+	float dotNV = saturate( dot( normal, viewDir ) );
+	float dotNH = saturate( dot( normal, halfDir ) );
+	float D = D_Charlie( sheenRoughness, dotNH );
+	float V = V_Neubelt( dotNV, dotNL );
+	return sheenColor * ( D * V );
+}
+#endif
+float IBLSheenBRDF( const in vec3 normal, const in vec3 viewDir, const in float roughness ) {
+	float dotNV = saturate( dot( normal, viewDir ) );
+	float r2 = roughness * roughness;
+	float rInv = 1.0 / ( roughness + 0.1 );
+	float a = -1.9362 + 1.0678 * roughness + 0.4573 * r2 - 0.8469 * rInv;
+	float b = -0.6014 + 0.5538 * roughness - 0.4670 * r2 - 0.1255 * rInv;
+	float DG = exp( a * dotNV + b );
+	return saturate( DG );
+}
+vec3 EnvironmentBRDF( const in vec3 normal, const in vec3 viewDir, const in vec3 specularColor, const in float specularF90, const in float roughness ) {
+	float dotNV = saturate( dot( normal, viewDir ) );
+	vec2 fab = texture2D( dfgLUT, vec2( roughness, dotNV ) ).rg;
+	return specularColor * fab.x + specularF90 * fab.y;
+}
+#ifdef USE_IRIDESCENCE
+void computeMultiscatteringIridescence( const in vec3 normal, const in vec3 viewDir, const in vec3 specularColor, const in float specularF90, const in float iridescence, const in vec3 iridescenceF0, const in float roughness, inout vec3 singleScatter, inout vec3 multiScatter ) {
+#else
+void computeMultiscattering( const in vec3 normal, const in vec3 viewDir, const in vec3 specularColor, const in float specularF90, const in float roughness, inout vec3 singleScatter, inout vec3 multiScatter ) {
+#endif
+	float dotNV = saturate( dot( normal, viewDir ) );
+	vec2 fab = texture2D( dfgLUT, vec2( roughness, dotNV ) ).rg;
+	#ifdef USE_IRIDESCENCE
+		vec3 Fr = mix( specularColor, iridescenceF0, iridescence );
+	#else
+		vec3 Fr = specularColor;
+	#endif
+	vec3 FssEss = Fr * fab.x + specularF90 * fab.y;
+	float Ess = fab.x + fab.y;
+	float Ems = 1.0 - Ess;
+	vec3 Favg = Fr + ( 1.0 - Fr ) * 0.047619;	vec3 Fms = FssEss * Favg / ( 1.0 - Ems * Favg );
+	singleScatter += FssEss;
+	multiScatter += Fms * Ems;
+}
+vec3 BRDF_GGX_Multiscatter( const in vec3 lightDir, const in vec3 viewDir, const in vec3 normal, const in PhysicalMaterial material ) {
+	vec3 singleScatter = BRDF_GGX( lightDir, viewDir, normal, material );
+	float dotNL = saturate( dot( normal, lightDir ) );
+	float dotNV = saturate( dot( normal, viewDir ) );
+	vec2 dfgV = texture2D( dfgLUT, vec2( material.roughness, dotNV ) ).rg;
+	vec2 dfgL = texture2D( dfgLUT, vec2( material.roughness, dotNL ) ).rg;
+	vec3 FssEss_V = material.specularColorBlended * dfgV.x + material.specularF90 * dfgV.y;
+	vec3 FssEss_L = material.specularColorBlended * dfgL.x + material.specularF90 * dfgL.y;
+	float Ess_V = dfgV.x + dfgV.y;
+	float Ess_L = dfgL.x + dfgL.y;
+	float Ems_V = 1.0 - Ess_V;
+	float Ems_L = 1.0 - Ess_L;
+	vec3 Favg = material.specularColorBlended + ( 1.0 - material.specularColorBlended ) * 0.047619;
+	vec3 Fms = FssEss_V * FssEss_L * Favg / ( 1.0 - Ems_V * Ems_L * Favg + EPSILON );
+	float compensationFactor = Ems_V * Ems_L;
+	vec3 multiScatter = Fms * compensationFactor;
+	return singleScatter + multiScatter;
+}
+#if NUM_RECT_AREA_LIGHTS > 0
+	void RE_Direct_RectArea_Physical( const in RectAreaLight rectAreaLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in PhysicalMaterial material, inout ReflectedLight reflectedLight ) {
+		vec3 normal = geometryNormal;
+		vec3 viewDir = geometryViewDir;
+		vec3 position = geometryPosition;
+		vec3 lightPos = rectAreaLight.position;
+		vec3 halfWidth = rectAreaLight.halfWidth;
+		vec3 halfHeight = rectAreaLight.halfHeight;
+		vec3 lightColor = rectAreaLight.color;
+		float roughness = material.roughness;
+		vec3 rectCoords[ 4 ];
+		rectCoords[ 0 ] = lightPos + halfWidth - halfHeight;		rectCoords[ 1 ] = lightPos - halfWidth - halfHeight;
+		rectCoords[ 2 ] = lightPos - halfWidth + halfHeight;
+		rectCoords[ 3 ] = lightPos + halfWidth + halfHeight;
+		vec2 uv = LTC_Uv( normal, viewDir, roughness );
+		vec4 t1 = texture2D( ltc_1, uv );
+		vec4 t2 = texture2D( ltc_2, uv );
+		mat3 mInv = mat3(
+			vec3( t1.x, 0, t1.y ),
+			vec3(    0, 1,    0 ),
+			vec3( t1.z, 0, t1.w )
+		);
+		vec3 fresnel = ( material.specularColorBlended * t2.x + ( material.specularF90 - material.specularColorBlended ) * t2.y );
+		reflectedLight.directSpecular += lightColor * fresnel * LTC_Evaluate( normal, viewDir, position, mInv, rectCoords );
+		reflectedLight.directDiffuse += lightColor * material.diffuseContribution * LTC_Evaluate( normal, viewDir, position, mat3( 1.0 ), rectCoords );
+		#ifdef USE_CLEARCOAT
+			vec3 Ncc = geometryClearcoatNormal;
+			vec2 uvClearcoat = LTC_Uv( Ncc, viewDir, material.clearcoatRoughness );
+			vec4 t1Clearcoat = texture2D( ltc_1, uvClearcoat );
+			vec4 t2Clearcoat = texture2D( ltc_2, uvClearcoat );
+			mat3 mInvClearcoat = mat3(
+				vec3( t1Clearcoat.x, 0, t1Clearcoat.y ),
+				vec3(             0, 1,             0 ),
+				vec3( t1Clearcoat.z, 0, t1Clearcoat.w )
+			);
+			vec3 fresnelClearcoat = material.clearcoatF0 * t2Clearcoat.x + ( material.clearcoatF90 - material.clearcoatF0 ) * t2Clearcoat.y;
+			clearcoatSpecularDirect += lightColor * fresnelClearcoat * LTC_Evaluate( Ncc, viewDir, position, mInvClearcoat, rectCoords );
+		#endif
+	}
+#endif
+void RE_Direct_Physical( const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in PhysicalMaterial material, inout ReflectedLight reflectedLight ) {
+	float dotNL = saturate( dot( geometryNormal, directLight.direction ) );
+	vec3 irradiance = dotNL * directLight.color;
+	#ifdef USE_CLEARCOAT
+		float dotNLcc = saturate( dot( geometryClearcoatNormal, directLight.direction ) );
+		vec3 ccIrradiance = dotNLcc * directLight.color;
+		clearcoatSpecularDirect += ccIrradiance * BRDF_GGX_Clearcoat( directLight.direction, geometryViewDir, geometryClearcoatNormal, material );
+	#endif
+	#ifdef USE_SHEEN
+ 
+ 		sheenSpecularDirect += irradiance * BRDF_Sheen( directLight.direction, geometryViewDir, geometryNormal, material.sheenColor, material.sheenRoughness );
+ 
+ 		float sheenAlbedoV = IBLSheenBRDF( geometryNormal, geometryViewDir, material.sheenRoughness );
+ 		float sheenAlbedoL = IBLSheenBRDF( geometryNormal, directLight.direction, material.sheenRoughness );
+ 
+ 		float sheenEnergyComp = 1.0 - max3( material.sheenColor ) * max( sheenAlbedoV, sheenAlbedoL );
+ 
+ 		irradiance *= sheenEnergyComp;
+ 
+ 	#endif
+	reflectedLight.directSpecular += irradiance * BRDF_GGX_Multiscatter( directLight.direction, geometryViewDir, geometryNormal, material );
+	reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseContribution );
+}
+void RE_IndirectDiffuse_Physical( const in vec3 irradiance, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in PhysicalMaterial material, inout ReflectedLight reflectedLight ) {
+	vec3 diffuse = irradiance * BRDF_Lambert( material.diffuseContribution );
+	#ifdef USE_SHEEN
+		float sheenAlbedo = IBLSheenBRDF( geometryNormal, geometryViewDir, material.sheenRoughness );
+		float sheenEnergyComp = 1.0 - max3( material.sheenColor ) * sheenAlbedo;
+		diffuse *= sheenEnergyComp;
+	#endif
+	reflectedLight.indirectDiffuse += diffuse;
+}
+void RE_IndirectSpecular_Physical( const in vec3 radiance, const in vec3 irradiance, const in vec3 clearcoatRadiance, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in PhysicalMaterial material, inout ReflectedLight reflectedLight) {
+	#ifdef USE_CLEARCOAT
+		clearcoatSpecularIndirect += clearcoatRadiance * EnvironmentBRDF( geometryClearcoatNormal, geometryViewDir, material.clearcoatF0, material.clearcoatF90, material.clearcoatRoughness );
+	#endif
+	#ifdef USE_SHEEN
+		sheenSpecularIndirect += irradiance * material.sheenColor * IBLSheenBRDF( geometryNormal, geometryViewDir, material.sheenRoughness ) * RECIPROCAL_PI;
+ 	#endif
+	vec3 singleScatteringDielectric = vec3( 0.0 );
+	vec3 multiScatteringDielectric = vec3( 0.0 );
+	vec3 singleScatteringMetallic = vec3( 0.0 );
+	vec3 multiScatteringMetallic = vec3( 0.0 );
+	#ifdef USE_IRIDESCENCE
+		computeMultiscatteringIridescence( geometryNormal, geometryViewDir, material.specularColor, material.specularF90, material.iridescence, material.iridescenceFresnelDielectric, material.roughness, singleScatteringDielectric, multiScatteringDielectric );
+		computeMultiscatteringIridescence( geometryNormal, geometryViewDir, material.diffuseColor, material.specularF90, material.iridescence, material.iridescenceFresnelMetallic, material.roughness, singleScatteringMetallic, multiScatteringMetallic );
+	#else
+		computeMultiscattering( geometryNormal, geometryViewDir, material.specularColor, material.specularF90, material.roughness, singleScatteringDielectric, multiScatteringDielectric );
+		computeMultiscattering( geometryNormal, geometryViewDir, material.diffuseColor, material.specularF90, material.roughness, singleScatteringMetallic, multiScatteringMetallic );
+	#endif
+	vec3 singleScattering = mix( singleScatteringDielectric, singleScatteringMetallic, material.metalness );
+	vec3 multiScattering = mix( multiScatteringDielectric, multiScatteringMetallic, material.metalness );
+	vec3 totalScatteringDielectric = singleScatteringDielectric + multiScatteringDielectric;
+	vec3 diffuse = material.diffuseContribution * ( 1.0 - totalScatteringDielectric );
+	vec3 cosineWeightedIrradiance = irradiance * RECIPROCAL_PI;
+	vec3 indirectSpecular = radiance * singleScattering;
+	indirectSpecular += multiScattering * cosineWeightedIrradiance;
+	vec3 indirectDiffuse = diffuse * cosineWeightedIrradiance;
+	#ifdef USE_SHEEN
+		float sheenAlbedo = IBLSheenBRDF( geometryNormal, geometryViewDir, material.sheenRoughness );
+		float sheenEnergyComp = 1.0 - max3( material.sheenColor ) * sheenAlbedo;
+		indirectSpecular *= sheenEnergyComp;
+		indirectDiffuse *= sheenEnergyComp;
+	#endif
+	reflectedLight.indirectSpecular += indirectSpecular;
+	reflectedLight.indirectDiffuse += indirectDiffuse;
+}
+#define RE_Direct				RE_Direct_Physical
+#define RE_Direct_RectArea		RE_Direct_RectArea_Physical
+#define RE_IndirectDiffuse		RE_IndirectDiffuse_Physical
+#define RE_IndirectSpecular		RE_IndirectSpecular_Physical
+float computeSpecularOcclusion( const in float dotNV, const in float ambientOcclusion, const in float roughness ) {
+	return saturate( pow( dotNV + ambientOcclusion, exp2( - 16.0 * roughness - 1.0 ) ) - 1.0 + ambientOcclusion );
+}`,hh=`
+vec3 geometryPosition = - vViewPosition;
+vec3 geometryNormal = normal;
+vec3 geometryViewDir = ( isOrthographic ) ? vec3( 0, 0, 1 ) : normalize( vViewPosition );
+vec3 geometryClearcoatNormal = vec3( 0.0 );
+#ifdef USE_CLEARCOAT
+	geometryClearcoatNormal = clearcoatNormal;
+#endif
+#ifdef USE_IRIDESCENCE
+	float dotNVi = saturate( dot( normal, geometryViewDir ) );
+	if ( material.iridescenceThickness == 0.0 ) {
+		material.iridescence = 0.0;
+	} else {
+		material.iridescence = saturate( material.iridescence );
+	}
+	if ( material.iridescence > 0.0 ) {
+		material.iridescenceFresnelDielectric = evalIridescence( 1.0, material.iridescenceIOR, dotNVi, material.iridescenceThickness, material.specularColor );
+		material.iridescenceFresnelMetallic = evalIridescence( 1.0, material.iridescenceIOR, dotNVi, material.iridescenceThickness, material.diffuseColor );
+		material.iridescenceFresnel = mix( material.iridescenceFresnelDielectric, material.iridescenceFresnelMetallic, material.metalness );
+		material.iridescenceF0 = Schlick_to_F0( material.iridescenceFresnel, 1.0, dotNVi );
+	}
+#endif
+IncidentLight directLight;
+#if ( NUM_POINT_LIGHTS > 0 ) && defined( RE_Direct )
+	PointLight pointLight;
+	#if defined( USE_SHADOWMAP ) && NUM_POINT_LIGHT_SHADOWS > 0
+	PointLightShadow pointLightShadow;
+	#endif
+	#pragma unroll_loop_start
+	for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
+		pointLight = pointLights[ i ];
+		getPointLightInfo( pointLight, geometryPosition, directLight );
+		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS ) && ( defined( SHADOWMAP_TYPE_PCF ) || defined( SHADOWMAP_TYPE_BASIC ) )
+		pointLightShadow = pointLightShadows[ i ];
+		directLight.color *= ( directLight.visible && receiveShadow ) ? getPointShadow( pointShadowMap[ i ], pointLightShadow.shadowMapSize, pointLightShadow.shadowIntensity, pointLightShadow.shadowBias, pointLightShadow.shadowRadius, vPointShadowCoord[ i ], pointLightShadow.shadowCameraNear, pointLightShadow.shadowCameraFar ) : 1.0;
+		#endif
+		RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+	}
+	#pragma unroll_loop_end
+#endif
+#if ( NUM_SPOT_LIGHTS > 0 ) && defined( RE_Direct )
+	SpotLight spotLight;
+	vec4 spotColor;
+	vec3 spotLightCoord;
+	bool inSpotLightMap;
+	#if defined( USE_SHADOWMAP ) && NUM_SPOT_LIGHT_SHADOWS > 0
+	SpotLightShadow spotLightShadow;
+	#endif
+	#pragma unroll_loop_start
+	for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) {
+		spotLight = spotLights[ i ];
+		getSpotLightInfo( spotLight, geometryPosition, directLight );
+		#if ( UNROLLED_LOOP_INDEX < NUM_SPOT_LIGHT_SHADOWS_WITH_MAPS )
+		#define SPOT_LIGHT_MAP_INDEX UNROLLED_LOOP_INDEX
+		#elif ( UNROLLED_LOOP_INDEX < NUM_SPOT_LIGHT_SHADOWS )
+		#define SPOT_LIGHT_MAP_INDEX NUM_SPOT_LIGHT_MAPS
+		#else
+		#define SPOT_LIGHT_MAP_INDEX ( UNROLLED_LOOP_INDEX - NUM_SPOT_LIGHT_SHADOWS + NUM_SPOT_LIGHT_SHADOWS_WITH_MAPS )
+		#endif
+		#if ( SPOT_LIGHT_MAP_INDEX < NUM_SPOT_LIGHT_MAPS )
+			spotLightCoord = vSpotLightCoord[ i ].xyz / vSpotLightCoord[ i ].w;
+			inSpotLightMap = all( lessThan( abs( spotLightCoord * 2. - 1. ), vec3( 1.0 ) ) );
+			spotColor = texture2D( spotLightMap[ SPOT_LIGHT_MAP_INDEX ], spotLightCoord.xy );
+			directLight.color = inSpotLightMap ? directLight.color * spotColor.rgb : directLight.color;
+		#endif
+		#undef SPOT_LIGHT_MAP_INDEX
+		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_SPOT_LIGHT_SHADOWS )
+		spotLightShadow = spotLightShadows[ i ];
+		directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( spotShadowMap[ i ], spotLightShadow.shadowMapSize, spotLightShadow.shadowIntensity, spotLightShadow.shadowBias, spotLightShadow.shadowRadius, vSpotLightCoord[ i ] ) : 1.0;
+		#endif
+		RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+	}
+	#pragma unroll_loop_end
+#endif
+#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )
+	DirectionalLight directionalLight;
+	#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+	DirectionalLightShadow directionalLightShadow;
+	#endif
+	#pragma unroll_loop_start
+	for ( int i = 0; i < NUM_DIR_LIGHTS; i ++ ) {
+		directionalLight = directionalLights[ i ];
+		getDirectionalLightInfo( directionalLight, directLight );
+		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_DIR_LIGHT_SHADOWS )
+		directionalLightShadow = directionalLightShadows[ i ];
+		directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] ) : 1.0;
+		#endif
+		RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+	}
+	#pragma unroll_loop_end
+#endif
+#if ( NUM_RECT_AREA_LIGHTS > 0 ) && defined( RE_Direct_RectArea )
+	RectAreaLight rectAreaLight;
+	#pragma unroll_loop_start
+	for ( int i = 0; i < NUM_RECT_AREA_LIGHTS; i ++ ) {
+		rectAreaLight = rectAreaLights[ i ];
+		RE_Direct_RectArea( rectAreaLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+	}
+	#pragma unroll_loop_end
+#endif
+#if defined( RE_IndirectDiffuse )
+	vec3 iblIrradiance = vec3( 0.0 );
+	vec3 irradiance = getAmbientLightIrradiance( ambientLightColor );
+	#if defined( USE_LIGHT_PROBES )
+		irradiance += getLightProbeIrradiance( lightProbe, geometryNormal );
+	#endif
+	#if ( NUM_HEMI_LIGHTS > 0 )
+		#pragma unroll_loop_start
+		for ( int i = 0; i < NUM_HEMI_LIGHTS; i ++ ) {
+			irradiance += getHemisphereLightIrradiance( hemisphereLights[ i ], geometryNormal );
+		}
+		#pragma unroll_loop_end
+	#endif
+	#ifdef USE_LIGHT_PROBES_GRID
+		vec3 probeWorldPos = ( ( vec4( geometryPosition, 1.0 ) - viewMatrix[ 3 ] ) * viewMatrix ).xyz;
+		vec3 probeWorldNormal = transformNormalByInverseViewMatrix( geometryNormal, viewMatrix );
+		irradiance += getLightProbeGridIrradiance( probeWorldPos, probeWorldNormal );
+	#endif
+#endif
+#if defined( RE_IndirectSpecular )
+	vec3 radiance = vec3( 0.0 );
+	vec3 clearcoatRadiance = vec3( 0.0 );
+#endif`,ph=`#if defined( RE_IndirectDiffuse )
+	#ifdef USE_LIGHTMAP
+		vec4 lightMapTexel = texture2D( lightMap, vLightMapUv );
+		vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;
+		irradiance += lightMapIrradiance;
+	#endif
+	#if defined( USE_ENVMAP ) && defined( ENVMAP_TYPE_CUBE_UV )
+		#if defined( STANDARD ) || defined( LAMBERT ) || defined( PHONG )
+			iblIrradiance += getIBLIrradiance( geometryNormal );
+		#endif
+	#endif
+#endif
+#if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
+	#ifdef USE_ANISOTROPY
+		radiance += getIBLAnisotropyRadiance( geometryViewDir, geometryNormal, material.roughness, material.anisotropyB, material.anisotropy );
+	#else
+		radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );
+	#endif
+	#ifdef USE_CLEARCOAT
+		clearcoatRadiance += getIBLRadiance( geometryViewDir, geometryClearcoatNormal, material.clearcoatRoughness );
+	#endif
+#endif`,uh=`#if defined( RE_IndirectDiffuse )
+	#if defined( LAMBERT ) || defined( PHONG )
+		irradiance += iblIrradiance;
+	#endif
+	RE_IndirectDiffuse( irradiance, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+#endif
+#if defined( RE_IndirectSpecular )
+	RE_IndirectSpecular( radiance, iblIrradiance, clearcoatRadiance, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+#endif`,fh=`#ifdef USE_LIGHT_PROBES_GRID
+uniform highp sampler3D probesSH;
+uniform vec3 probesMin;
+uniform vec3 probesMax;
+uniform vec3 probesResolution;
+vec3 getLightProbeGridIrradiance( vec3 worldPos, vec3 worldNormal ) {
+	vec3 res = probesResolution;
+	vec3 gridRange = probesMax - probesMin;
+	vec3 resMinusOne = res - 1.0;
+	vec3 probeSpacing = gridRange / resMinusOne;
+	vec3 samplePos = worldPos + worldNormal * probeSpacing * 0.5;
+	vec3 uvw = clamp( ( samplePos - probesMin ) / gridRange, 0.0, 1.0 );
+	uvw = uvw * resMinusOne / res + 0.5 / res;
+	float nz          = res.z;
+	float paddedSlices = nz + 2.0;
+	float atlasDepth  = 7.0 * paddedSlices;
+	float uvZBase     = uvw.z * nz + 1.0;
+	vec4 s0 = texture( probesSH, vec3( uvw.xy, ( uvZBase                       ) / atlasDepth ) );
+	vec4 s1 = texture( probesSH, vec3( uvw.xy, ( uvZBase +       paddedSlices   ) / atlasDepth ) );
+	vec4 s2 = texture( probesSH, vec3( uvw.xy, ( uvZBase + 2.0 * paddedSlices   ) / atlasDepth ) );
+	vec4 s3 = texture( probesSH, vec3( uvw.xy, ( uvZBase + 3.0 * paddedSlices   ) / atlasDepth ) );
+	vec4 s4 = texture( probesSH, vec3( uvw.xy, ( uvZBase + 4.0 * paddedSlices   ) / atlasDepth ) );
+	vec4 s5 = texture( probesSH, vec3( uvw.xy, ( uvZBase + 5.0 * paddedSlices   ) / atlasDepth ) );
+	vec4 s6 = texture( probesSH, vec3( uvw.xy, ( uvZBase + 6.0 * paddedSlices   ) / atlasDepth ) );
+	vec3 c0 = s0.xyz;
+	vec3 c1 = vec3( s0.w, s1.xy );
+	vec3 c2 = vec3( s1.zw, s2.x );
+	vec3 c3 = s2.yzw;
+	vec3 c4 = s3.xyz;
+	vec3 c5 = vec3( s3.w, s4.xy );
+	vec3 c6 = vec3( s4.zw, s5.x );
+	vec3 c7 = s5.yzw;
+	vec3 c8 = s6.xyz;
+	float x = worldNormal.x, y = worldNormal.y, z = worldNormal.z;
+	vec3 result = c0 * 0.886227;
+	result += c1 * 2.0 * 0.511664 * y;
+	result += c2 * 2.0 * 0.511664 * z;
+	result += c3 * 2.0 * 0.511664 * x;
+	result += c4 * 2.0 * 0.429043 * x * y;
+	result += c5 * 2.0 * 0.429043 * y * z;
+	result += c6 * ( 0.743125 * z * z - 0.247708 );
+	result += c7 * 2.0 * 0.429043 * x * z;
+	result += c8 * 0.429043 * ( x * x - y * y );
+	return max( result, vec3( 0.0 ) );
+}
+#endif`,mh=`#if defined( USE_LOGARITHMIC_DEPTH_BUFFER )
+	gl_FragDepth = vIsPerspective == 0.0 ? gl_FragCoord.z : log2( vFragDepth ) * logDepthBufFC * 0.5;
+#endif`,yh=`#if defined( USE_LOGARITHMIC_DEPTH_BUFFER )
+	uniform float logDepthBufFC;
+	varying float vFragDepth;
+	varying float vIsPerspective;
+#endif`,gh=`#ifdef USE_LOGARITHMIC_DEPTH_BUFFER
+	varying float vFragDepth;
+	varying float vIsPerspective;
+#endif`,_h=`#ifdef USE_LOGARITHMIC_DEPTH_BUFFER
+	vFragDepth = 1.0 + gl_Position.w;
+	vIsPerspective = float( isPerspectiveMatrix( projectionMatrix ) );
+#endif`,xh=`#ifdef USE_MAP
+	vec4 sampledDiffuseColor = texture2D( map, vMapUv );
+	#ifdef DECODE_VIDEO_TEXTURE
+		sampledDiffuseColor = sRGBTransferEOTF( sampledDiffuseColor );
+	#endif
+	diffuseColor *= sampledDiffuseColor;
+#endif`,wh=`#ifdef USE_MAP
+	uniform sampler2D map;
+#endif`,vh=`#if defined( USE_MAP ) || defined( USE_ALPHAMAP )
+	#if defined( USE_POINTS_UV )
+		vec2 uv = vUv;
+	#else
+		vec2 uv = ( uvTransform * vec3( gl_PointCoord.x, 1.0 - gl_PointCoord.y, 1 ) ).xy;
+	#endif
+#endif
+#ifdef USE_MAP
+	diffuseColor *= texture2D( map, uv );
+#endif
+#ifdef USE_ALPHAMAP
+	diffuseColor.a *= texture2D( alphaMap, uv ).g;
+#endif`,Mh=`#if defined( USE_POINTS_UV )
+	varying vec2 vUv;
+#else
+	#if defined( USE_MAP ) || defined( USE_ALPHAMAP )
+		uniform mat3 uvTransform;
+	#endif
+#endif
+#ifdef USE_MAP
+	uniform sampler2D map;
+#endif
+#ifdef USE_ALPHAMAP
+	uniform sampler2D alphaMap;
+#endif`,Sh=`float metalnessFactor = metalness;
+#ifdef USE_METALNESSMAP
+	vec4 texelMetalness = texture2D( metalnessMap, vMetalnessMapUv );
+	metalnessFactor *= texelMetalness.b;
+#endif`,bh=`#ifdef USE_METALNESSMAP
+	uniform sampler2D metalnessMap;
+#endif`,Eh=`#ifdef USE_INSTANCING_MORPH
+	float morphTargetInfluences[ MORPHTARGETS_COUNT ];
+	float morphTargetBaseInfluence = texelFetch( morphTexture, ivec2( 0, gl_InstanceID ), 0 ).r;
+	for ( int i = 0; i < MORPHTARGETS_COUNT; i ++ ) {
+		morphTargetInfluences[i] =  texelFetch( morphTexture, ivec2( i + 1, gl_InstanceID ), 0 ).r;
+	}
+#endif`,Th=`#if defined( USE_MORPHCOLORS )
+	vColor *= morphTargetBaseInfluence;
+	for ( int i = 0; i < MORPHTARGETS_COUNT; i ++ ) {
+		#if defined( USE_COLOR_ALPHA )
+			if ( morphTargetInfluences[ i ] != 0.0 ) vColor += getMorph( gl_VertexID, i, 2 ) * morphTargetInfluences[ i ];
+		#elif defined( USE_COLOR )
+			if ( morphTargetInfluences[ i ] != 0.0 ) vColor += getMorph( gl_VertexID, i, 2 ).rgb * morphTargetInfluences[ i ];
+		#endif
+	}
+#endif`,Ah=`#ifdef USE_MORPHNORMALS
+	objectNormal *= morphTargetBaseInfluence;
+	for ( int i = 0; i < MORPHTARGETS_COUNT; i ++ ) {
+		if ( morphTargetInfluences[ i ] != 0.0 ) objectNormal += getMorph( gl_VertexID, i, 1 ).xyz * morphTargetInfluences[ i ];
+	}
+#endif`,Ch=`#ifdef USE_MORPHTARGETS
+	#ifndef USE_INSTANCING_MORPH
+		uniform float morphTargetBaseInfluence;
+		uniform float morphTargetInfluences[ MORPHTARGETS_COUNT ];
+	#endif
+	uniform sampler2DArray morphTargetsTexture;
+	uniform ivec2 morphTargetsTextureSize;
+	vec4 getMorph( const in int vertexIndex, const in int morphTargetIndex, const in int offset ) {
+		int texelIndex = vertexIndex * MORPHTARGETS_TEXTURE_STRIDE + offset;
+		int y = texelIndex / morphTargetsTextureSize.x;
+		int x = texelIndex - y * morphTargetsTextureSize.x;
+		ivec3 morphUV = ivec3( x, y, morphTargetIndex );
+		return texelFetch( morphTargetsTexture, morphUV, 0 );
+	}
+#endif`,Rh=`#ifdef USE_MORPHTARGETS
+	transformed *= morphTargetBaseInfluence;
+	for ( int i = 0; i < MORPHTARGETS_COUNT; i ++ ) {
+		if ( morphTargetInfluences[ i ] != 0.0 ) transformed += getMorph( gl_VertexID, i, 0 ).xyz * morphTargetInfluences[ i ];
+	}
+#endif`,Ph=`float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;
+#ifdef FLAT_SHADED
+	vec3 fdx = dFdx( vViewPosition );
+	vec3 fdy = dFdy( vViewPosition );
+	vec3 normal = normalize( cross( fdx, fdy ) );
+#else
+	vec3 normal = normalize( vNormal );
+	#ifdef DOUBLE_SIDED
+		normal *= faceDirection;
+	#endif
+#endif
+#if defined( USE_NORMALMAP_TANGENTSPACE ) || defined( USE_CLEARCOAT_NORMALMAP ) || defined( USE_ANISOTROPY )
+	#ifdef USE_TANGENT
+		mat3 tbn = mat3( normalize( vTangent ), normalize( vBitangent ), normal );
+	#else
+		mat3 tbn = getTangentFrame( - vViewPosition, normal,
+		#if defined( USE_NORMALMAP )
+			vNormalMapUv
+		#elif defined( USE_CLEARCOAT_NORMALMAP )
+			vClearcoatNormalMapUv
+		#else
+			vUv
+		#endif
+		);
+	#endif
+	#ifdef DOUBLE_SIDED
+		tbn[0] *= faceDirection;
+		tbn[1] *= faceDirection;
+	#endif
+#endif
+#ifdef USE_CLEARCOAT_NORMALMAP
+	#ifdef USE_TANGENT
+		mat3 tbn2 = mat3( normalize( vTangent ), normalize( vBitangent ), normal );
+	#else
+		mat3 tbn2 = getTangentFrame( - vViewPosition, normal, vClearcoatNormalMapUv );
+	#endif
+	#ifdef DOUBLE_SIDED
+		tbn2[0] *= faceDirection;
+		tbn2[1] *= faceDirection;
+	#endif
+#endif
+vec3 nonPerturbedNormal = normal;`,Ih=`#ifdef USE_NORMALMAP_OBJECTSPACE
+	normal = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;
+	#ifdef FLIP_SIDED
+		normal = - normal;
+	#endif
+	#ifdef DOUBLE_SIDED
+		normal = normal * faceDirection;
+	#endif
+	normal = normalize( normalMatrix * normal );
+#elif defined( USE_NORMALMAP_TANGENTSPACE )
+	vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;
+	#if defined( USE_PACKED_NORMALMAP )
+		mapN = vec3( mapN.xy, sqrt( saturate( 1.0 - dot( mapN.xy, mapN.xy ) ) ) );
+	#endif
+	mapN.xy *= normalScale;
+	normal = normalize( tbn * mapN );
+#elif defined( USE_BUMPMAP )
+	normal = perturbNormalArb( - vViewPosition, normal, dHdxy_fwd(), faceDirection );
+#endif`,Lh=`#ifndef FLAT_SHADED
+	varying vec3 vNormal;
+	#ifdef USE_TANGENT
+		varying vec3 vTangent;
+		varying vec3 vBitangent;
+	#endif
+#endif`,Dh=`#ifndef FLAT_SHADED
+	varying vec3 vNormal;
+	#ifdef USE_TANGENT
+		varying vec3 vTangent;
+		varying vec3 vBitangent;
+	#endif
+#endif`,Uh=`#ifndef FLAT_SHADED
+	vNormal = normalize( transformedNormal );
+	#ifdef USE_TANGENT
+		vTangent = normalize( transformedTangent );
+		vBitangent = normalize( cross( vNormal, vTangent ) * tangent.w );
+		#ifdef FLIP_SIDED
+			vBitangent = - vBitangent;
+		#endif
+	#endif
+#endif`,Nh=`#ifdef USE_NORMALMAP
+	uniform sampler2D normalMap;
+	uniform vec2 normalScale;
+#endif
+#ifdef USE_NORMALMAP_OBJECTSPACE
+	uniform mat3 normalMatrix;
+#endif
+#if ! defined ( USE_TANGENT ) && ( defined ( USE_NORMALMAP_TANGENTSPACE ) || defined ( USE_CLEARCOAT_NORMALMAP ) || defined( USE_ANISOTROPY ) )
+	mat3 getTangentFrame( vec3 eye_pos, vec3 surf_norm, vec2 uv ) {
+		vec3 q0 = dFdx( eye_pos.xyz );
+		vec3 q1 = dFdy( eye_pos.xyz );
+		vec2 st0 = dFdx( uv.st );
+		vec2 st1 = dFdy( uv.st );
+		vec3 N = surf_norm;
+		vec3 q1perp = cross( q1, N );
+		vec3 q0perp = cross( N, q0 );
+		vec3 T = q1perp * st0.x + q0perp * st1.x;
+		vec3 B = q1perp * st0.y + q0perp * st1.y;
+		float det = max( dot( T, T ), dot( B, B ) );
+		float scale = ( det == 0.0 ) ? 0.0 : inversesqrt( det );
+		return mat3( T * scale, B * scale, N );
+	}
+#endif`,Fh=`#ifdef USE_CLEARCOAT
+	vec3 clearcoatNormal = nonPerturbedNormal;
+#endif`,Oh=`#ifdef USE_CLEARCOAT_NORMALMAP
+	vec3 clearcoatMapN = texture2D( clearcoatNormalMap, vClearcoatNormalMapUv ).xyz * 2.0 - 1.0;
+	clearcoatMapN.xy *= clearcoatNormalScale;
+	clearcoatNormal = normalize( tbn2 * clearcoatMapN );
+#endif`,Bh=`#ifdef USE_CLEARCOATMAP
+	uniform sampler2D clearcoatMap;
+#endif
+#ifdef USE_CLEARCOAT_NORMALMAP
+	uniform sampler2D clearcoatNormalMap;
+	uniform vec2 clearcoatNormalScale;
+#endif
+#ifdef USE_CLEARCOAT_ROUGHNESSMAP
+	uniform sampler2D clearcoatRoughnessMap;
+#endif`,zh=`#ifdef USE_IRIDESCENCEMAP
+	uniform sampler2D iridescenceMap;
+#endif
+#ifdef USE_IRIDESCENCE_THICKNESSMAP
+	uniform sampler2D iridescenceThicknessMap;
+#endif`,Vh=`#ifdef OPAQUE
+diffuseColor.a = 1.0;
+#endif
+#ifdef USE_TRANSMISSION
+diffuseColor.a *= material.transmissionAlpha;
+#endif
+gl_FragColor = vec4( outgoingLight, diffuseColor.a );`,kh=`vec3 packNormalToRGB( const in vec3 normal ) {
+	return normalize( normal ) * 0.5 + 0.5;
+}
+vec3 unpackRGBToNormal( const in vec3 rgb ) {
+	return 2.0 * rgb.xyz - 1.0;
+}
+const float PackUpscale = 256. / 255.;const float UnpackDownscale = 255. / 256.;const float ShiftRight8 = 1. / 256.;
+const float Inv255 = 1. / 255.;
+const vec4 PackFactors = vec4( 1.0, 256.0, 256.0 * 256.0, 256.0 * 256.0 * 256.0 );
+const vec2 UnpackFactors2 = vec2( UnpackDownscale, 1.0 / PackFactors.g );
+const vec3 UnpackFactors3 = vec3( UnpackDownscale / PackFactors.rg, 1.0 / PackFactors.b );
+const vec4 UnpackFactors4 = vec4( UnpackDownscale / PackFactors.rgb, 1.0 / PackFactors.a );
+vec4 packDepthToRGBA( const in float v ) {
+	if( v <= 0.0 )
+		return vec4( 0., 0., 0., 0. );
+	if( v >= 1.0 )
+		return vec4( 1., 1., 1., 1. );
+	float vuf;
+	float af = modf( v * PackFactors.a, vuf );
+	float bf = modf( vuf * ShiftRight8, vuf );
+	float gf = modf( vuf * ShiftRight8, vuf );
+	return vec4( vuf * Inv255, gf * PackUpscale, bf * PackUpscale, af );
+}
+vec3 packDepthToRGB( const in float v ) {
+	if( v <= 0.0 )
+		return vec3( 0., 0., 0. );
+	if( v >= 1.0 )
+		return vec3( 1., 1., 1. );
+	float vuf;
+	float bf = modf( v * PackFactors.b, vuf );
+	float gf = modf( vuf * ShiftRight8, vuf );
+	return vec3( vuf * Inv255, gf * PackUpscale, bf );
+}
+vec2 packDepthToRG( const in float v ) {
+	if( v <= 0.0 )
+		return vec2( 0., 0. );
+	if( v >= 1.0 )
+		return vec2( 1., 1. );
+	float vuf;
+	float gf = modf( v * 256., vuf );
+	return vec2( vuf * Inv255, gf );
+}
+float unpackRGBAToDepth( const in vec4 v ) {
+	return dot( v, UnpackFactors4 );
+}
+float unpackRGBToDepth( const in vec3 v ) {
+	return dot( v, UnpackFactors3 );
+}
+float unpackRGToDepth( const in vec2 v ) {
+	return v.r * UnpackFactors2.r + v.g * UnpackFactors2.g;
+}
+vec4 pack2HalfToRGBA( const in vec2 v ) {
+	vec4 r = vec4( v.x, fract( v.x * 255.0 ), v.y, fract( v.y * 255.0 ) );
+	return vec4( r.x - r.y / 255.0, r.y, r.z - r.w / 255.0, r.w );
+}
+vec2 unpackRGBATo2Half( const in vec4 v ) {
+	return vec2( v.x + ( v.y / 255.0 ), v.z + ( v.w / 255.0 ) );
+}
+float viewZToOrthographicDepth( const in float viewZ, const in float near, const in float far ) {
+	return ( viewZ + near ) / ( near - far );
+}
+float orthographicDepthToViewZ( const in float depth, const in float near, const in float far ) {
+	#ifdef USE_REVERSED_DEPTH_BUFFER
+	
+		return depth * ( far - near ) - far;
+	#else
+		return depth * ( near - far ) - near;
+	#endif
+}
+float viewZToPerspectiveDepth( const in float viewZ, const in float near, const in float far ) {
+	return ( ( near + viewZ ) * far ) / ( ( far - near ) * viewZ );
+}
+float perspectiveDepthToViewZ( const in float depth, const in float near, const in float far ) {
+	
+	#ifdef USE_REVERSED_DEPTH_BUFFER
+		return ( near * far ) / ( ( near - far ) * depth - near );
+	#else
+		return ( near * far ) / ( ( far - near ) * depth - far );
+	#endif
+}`,Hh=`#ifdef PREMULTIPLIED_ALPHA
+	gl_FragColor.rgb *= gl_FragColor.a;
+#endif`,Gh=`vec4 mvPosition = vec4( transformed, 1.0 );
+#ifdef USE_BATCHING
+	mvPosition = batchingMatrix * mvPosition;
+#endif
+#ifdef USE_INSTANCING
+	mvPosition = instanceMatrix * mvPosition;
+#endif
+mvPosition = modelViewMatrix * mvPosition;
+gl_Position = projectionMatrix * mvPosition;`,Wh=`#ifdef DITHERING
+	gl_FragColor.rgb = dithering( gl_FragColor.rgb );
+#endif`,Xh=`#ifdef DITHERING
+	vec3 dithering( vec3 color ) {
+		float grid_position = rand( gl_FragCoord.xy );
+		vec3 dither_shift_RGB = vec3( 0.25 / 255.0, -0.25 / 255.0, 0.25 / 255.0 );
+		dither_shift_RGB = mix( 2.0 * dither_shift_RGB, -2.0 * dither_shift_RGB, grid_position );
+		return color + dither_shift_RGB;
+	}
+#endif`,qh=`float roughnessFactor = roughness;
+#ifdef USE_ROUGHNESSMAP
+	vec4 texelRoughness = texture2D( roughnessMap, vRoughnessMapUv );
+	roughnessFactor *= texelRoughness.g;
+#endif`,Yh=`#ifdef USE_ROUGHNESSMAP
+	uniform sampler2D roughnessMap;
+#endif`,Zh=`#if NUM_SPOT_LIGHT_COORDS > 0
+	varying vec4 vSpotLightCoord[ NUM_SPOT_LIGHT_COORDS ];
+#endif
+#if NUM_SPOT_LIGHT_MAPS > 0
+	uniform sampler2D spotLightMap[ NUM_SPOT_LIGHT_MAPS ];
+#endif
+#ifdef USE_SHADOWMAP
+	#if NUM_DIR_LIGHT_SHADOWS > 0
+		#if defined( SHADOWMAP_TYPE_PCF )
+			uniform sampler2DShadow directionalShadowMap[ NUM_DIR_LIGHT_SHADOWS ];
+		#else
+			uniform sampler2D directionalShadowMap[ NUM_DIR_LIGHT_SHADOWS ];
+		#endif
+		varying vec4 vDirectionalShadowCoord[ NUM_DIR_LIGHT_SHADOWS ];
+		struct DirectionalLightShadow {
+			float shadowIntensity;
+			float shadowBias;
+			float shadowNormalBias;
+			float shadowRadius;
+			vec2 shadowMapSize;
+		};
+		uniform DirectionalLightShadow directionalLightShadows[ NUM_DIR_LIGHT_SHADOWS ];
+	#endif
+	#if NUM_SPOT_LIGHT_SHADOWS > 0
+		#if defined( SHADOWMAP_TYPE_PCF )
+			uniform sampler2DShadow spotShadowMap[ NUM_SPOT_LIGHT_SHADOWS ];
+		#else
+			uniform sampler2D spotShadowMap[ NUM_SPOT_LIGHT_SHADOWS ];
+		#endif
+		struct SpotLightShadow {
+			float shadowIntensity;
+			float shadowBias;
+			float shadowNormalBias;
+			float shadowRadius;
+			vec2 shadowMapSize;
+		};
+		uniform SpotLightShadow spotLightShadows[ NUM_SPOT_LIGHT_SHADOWS ];
+	#endif
+	#if NUM_POINT_LIGHT_SHADOWS > 0
+		#if defined( SHADOWMAP_TYPE_PCF )
+			uniform samplerCubeShadow pointShadowMap[ NUM_POINT_LIGHT_SHADOWS ];
+		#elif defined( SHADOWMAP_TYPE_BASIC )
+			uniform samplerCube pointShadowMap[ NUM_POINT_LIGHT_SHADOWS ];
+		#endif
+		varying vec4 vPointShadowCoord[ NUM_POINT_LIGHT_SHADOWS ];
+		struct PointLightShadow {
+			float shadowIntensity;
+			float shadowBias;
+			float shadowNormalBias;
+			float shadowRadius;
+			vec2 shadowMapSize;
+			float shadowCameraNear;
+			float shadowCameraFar;
+		};
+		uniform PointLightShadow pointLightShadows[ NUM_POINT_LIGHT_SHADOWS ];
+	#endif
+	#if defined( SHADOWMAP_TYPE_PCF )
+		float interleavedGradientNoise( vec2 position ) {
+			return fract( 52.9829189 * fract( dot( position, vec2( 0.06711056, 0.00583715 ) ) ) );
+		}
+		vec2 vogelDiskSample( int sampleIndex, int samplesCount, float phi ) {
+			const float goldenAngle = 2.399963229728653;
+			float r = sqrt( ( float( sampleIndex ) + 0.5 ) / float( samplesCount ) );
+			float theta = float( sampleIndex ) * goldenAngle + phi;
+			return vec2( cos( theta ), sin( theta ) ) * r;
+		}
+	#endif
+	#if defined( SHADOWMAP_TYPE_PCF )
+		float getShadow( sampler2DShadow shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
+			float shadow = 1.0;
+			shadowCoord.xyz /= shadowCoord.w;
+			shadowCoord.z += shadowBias;
+			bool inFrustum = shadowCoord.x >= 0.0 && shadowCoord.x <= 1.0 && shadowCoord.y >= 0.0 && shadowCoord.y <= 1.0;
+			bool frustumTest = inFrustum && shadowCoord.z <= 1.0;
+			if ( frustumTest ) {
+				vec2 texelSize = vec2( 1.0 ) / shadowMapSize;
+				float radius = shadowRadius * texelSize.x;
+				float phi = interleavedGradientNoise( gl_FragCoord.xy ) * PI2;
+				shadow = (
+					texture( shadowMap, vec3( shadowCoord.xy + vogelDiskSample( 0, 5, phi ) * radius, shadowCoord.z ) ) +
+					texture( shadowMap, vec3( shadowCoord.xy + vogelDiskSample( 1, 5, phi ) * radius, shadowCoord.z ) ) +
+					texture( shadowMap, vec3( shadowCoord.xy + vogelDiskSample( 2, 5, phi ) * radius, shadowCoord.z ) ) +
+					texture( shadowMap, vec3( shadowCoord.xy + vogelDiskSample( 3, 5, phi ) * radius, shadowCoord.z ) ) +
+					texture( shadowMap, vec3( shadowCoord.xy + vogelDiskSample( 4, 5, phi ) * radius, shadowCoord.z ) )
+				) * 0.2;
+			}
+			return mix( 1.0, shadow, shadowIntensity );
+		}
+	#elif defined( SHADOWMAP_TYPE_VSM )
+		float getShadow( sampler2D shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
+			float shadow = 1.0;
+			shadowCoord.xyz /= shadowCoord.w;
+			#ifdef USE_REVERSED_DEPTH_BUFFER
+				shadowCoord.z -= shadowBias;
+			#else
+				shadowCoord.z += shadowBias;
+			#endif
+			bool inFrustum = shadowCoord.x >= 0.0 && shadowCoord.x <= 1.0 && shadowCoord.y >= 0.0 && shadowCoord.y <= 1.0;
+			bool frustumTest = inFrustum && shadowCoord.z <= 1.0;
+			if ( frustumTest ) {
+				vec2 distribution = texture2D( shadowMap, shadowCoord.xy ).rg;
+				float mean = distribution.x;
+				float variance = distribution.y * distribution.y;
+				#ifdef USE_REVERSED_DEPTH_BUFFER
+					float hard_shadow = step( mean, shadowCoord.z );
+				#else
+					float hard_shadow = step( shadowCoord.z, mean );
+				#endif
+				
+				if ( hard_shadow == 1.0 ) {
+					shadow = 1.0;
+				} else {
+					variance = max( variance, 0.0000001 );
+					float d = shadowCoord.z - mean;
+					float p_max = variance / ( variance + d * d );
+					p_max = clamp( ( p_max - 0.3 ) / 0.65, 0.0, 1.0 );
+					shadow = max( hard_shadow, p_max );
+				}
+			}
+			return mix( 1.0, shadow, shadowIntensity );
+		}
+	#else
+		float getShadow( sampler2D shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
+			float shadow = 1.0;
+			shadowCoord.xyz /= shadowCoord.w;
+			#ifdef USE_REVERSED_DEPTH_BUFFER
+				shadowCoord.z -= shadowBias;
+			#else
+				shadowCoord.z += shadowBias;
+			#endif
+			bool inFrustum = shadowCoord.x >= 0.0 && shadowCoord.x <= 1.0 && shadowCoord.y >= 0.0 && shadowCoord.y <= 1.0;
+			bool frustumTest = inFrustum && shadowCoord.z <= 1.0;
+			if ( frustumTest ) {
+				float depth = texture2D( shadowMap, shadowCoord.xy ).r;
+				#ifdef USE_REVERSED_DEPTH_BUFFER
+					shadow = step( depth, shadowCoord.z );
+				#else
+					shadow = step( shadowCoord.z, depth );
+				#endif
+			}
+			return mix( 1.0, shadow, shadowIntensity );
+		}
+	#endif
+	#if NUM_POINT_LIGHT_SHADOWS > 0
+	#if defined( SHADOWMAP_TYPE_PCF )
+	float getPointShadow( samplerCubeShadow shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord, float shadowCameraNear, float shadowCameraFar ) {
+		float shadow = 1.0;
+		vec3 lightToPosition = shadowCoord.xyz;
+		vec3 bd3D = normalize( lightToPosition );
+		vec3 absVec = abs( lightToPosition );
+		float viewSpaceZ = max( max( absVec.x, absVec.y ), absVec.z );
+		if ( viewSpaceZ - shadowCameraFar <= 0.0 && viewSpaceZ - shadowCameraNear >= 0.0 ) {
+			#ifdef USE_REVERSED_DEPTH_BUFFER
+				float dp = ( shadowCameraNear * ( shadowCameraFar - viewSpaceZ ) ) / ( viewSpaceZ * ( shadowCameraFar - shadowCameraNear ) );
+				dp -= shadowBias;
+			#else
+				float dp = ( shadowCameraFar * ( viewSpaceZ - shadowCameraNear ) ) / ( viewSpaceZ * ( shadowCameraFar - shadowCameraNear ) );
+				dp += shadowBias;
+			#endif
+			float texelSize = shadowRadius / shadowMapSize.x;
+			vec3 absDir = abs( bd3D );
+			vec3 tangent = absDir.x > absDir.z ? vec3( 0.0, 1.0, 0.0 ) : vec3( 1.0, 0.0, 0.0 );
+			tangent = normalize( cross( bd3D, tangent ) );
+			vec3 bitangent = cross( bd3D, tangent );
+			float phi = interleavedGradientNoise( gl_FragCoord.xy ) * PI2;
+			vec2 sample0 = vogelDiskSample( 0, 5, phi );
+			vec2 sample1 = vogelDiskSample( 1, 5, phi );
+			vec2 sample2 = vogelDiskSample( 2, 5, phi );
+			vec2 sample3 = vogelDiskSample( 3, 5, phi );
+			vec2 sample4 = vogelDiskSample( 4, 5, phi );
+			shadow = (
+				texture( shadowMap, vec4( bd3D + ( tangent * sample0.x + bitangent * sample0.y ) * texelSize, dp ) ) +
+				texture( shadowMap, vec4( bd3D + ( tangent * sample1.x + bitangent * sample1.y ) * texelSize, dp ) ) +
+				texture( shadowMap, vec4( bd3D + ( tangent * sample2.x + bitangent * sample2.y ) * texelSize, dp ) ) +
+				texture( shadowMap, vec4( bd3D + ( tangent * sample3.x + bitangent * sample3.y ) * texelSize, dp ) ) +
+				texture( shadowMap, vec4( bd3D + ( tangent * sample4.x + bitangent * sample4.y ) * texelSize, dp ) )
+			) * 0.2;
+		}
+		return mix( 1.0, shadow, shadowIntensity );
+	}
+	#elif defined( SHADOWMAP_TYPE_BASIC )
+	float getPointShadow( samplerCube shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord, float shadowCameraNear, float shadowCameraFar ) {
+		float shadow = 1.0;
+		vec3 lightToPosition = shadowCoord.xyz;
+		vec3 absVec = abs( lightToPosition );
+		float viewSpaceZ = max( max( absVec.x, absVec.y ), absVec.z );
+		if ( viewSpaceZ - shadowCameraFar <= 0.0 && viewSpaceZ - shadowCameraNear >= 0.0 ) {
+			float dp = ( shadowCameraFar * ( viewSpaceZ - shadowCameraNear ) ) / ( viewSpaceZ * ( shadowCameraFar - shadowCameraNear ) );
+			dp += shadowBias;
+			vec3 bd3D = normalize( lightToPosition );
+			float depth = textureCube( shadowMap, bd3D ).r;
+			#ifdef USE_REVERSED_DEPTH_BUFFER
+				depth = 1.0 - depth;
+			#endif
+			shadow = step( dp, depth );
+		}
+		return mix( 1.0, shadow, shadowIntensity );
+	}
+	#endif
+	#endif
+#endif`,Jh=`#if NUM_SPOT_LIGHT_COORDS > 0
+	uniform mat4 spotLightMatrix[ NUM_SPOT_LIGHT_COORDS ];
+	varying vec4 vSpotLightCoord[ NUM_SPOT_LIGHT_COORDS ];
+#endif
+#ifdef USE_SHADOWMAP
+	#if NUM_DIR_LIGHT_SHADOWS > 0
+		uniform mat4 directionalShadowMatrix[ NUM_DIR_LIGHT_SHADOWS ];
+		varying vec4 vDirectionalShadowCoord[ NUM_DIR_LIGHT_SHADOWS ];
+		struct DirectionalLightShadow {
+			float shadowIntensity;
+			float shadowBias;
+			float shadowNormalBias;
+			float shadowRadius;
+			vec2 shadowMapSize;
+		};
+		uniform DirectionalLightShadow directionalLightShadows[ NUM_DIR_LIGHT_SHADOWS ];
+	#endif
+	#if NUM_SPOT_LIGHT_SHADOWS > 0
+		struct SpotLightShadow {
+			float shadowIntensity;
+			float shadowBias;
+			float shadowNormalBias;
+			float shadowRadius;
+			vec2 shadowMapSize;
+		};
+		uniform SpotLightShadow spotLightShadows[ NUM_SPOT_LIGHT_SHADOWS ];
+	#endif
+	#if NUM_POINT_LIGHT_SHADOWS > 0
+		uniform mat4 pointShadowMatrix[ NUM_POINT_LIGHT_SHADOWS ];
+		varying vec4 vPointShadowCoord[ NUM_POINT_LIGHT_SHADOWS ];
+		struct PointLightShadow {
+			float shadowIntensity;
+			float shadowBias;
+			float shadowNormalBias;
+			float shadowRadius;
+			vec2 shadowMapSize;
+			float shadowCameraNear;
+			float shadowCameraFar;
+		};
+		uniform PointLightShadow pointLightShadows[ NUM_POINT_LIGHT_SHADOWS ];
+	#endif
+#endif`,$h=`#if ( defined( USE_SHADOWMAP ) && ( NUM_DIR_LIGHT_SHADOWS > 0 || NUM_POINT_LIGHT_SHADOWS > 0 ) ) || ( NUM_SPOT_LIGHT_COORDS > 0 )
+	#ifdef HAS_NORMAL
+		vec3 shadowWorldNormal = transformNormalByInverseViewMatrix( transformedNormal, viewMatrix );
+	#else
+		vec3 shadowWorldNormal = vec3( 0.0 );
+	#endif
+	vec4 shadowWorldPosition;
+#endif
+#if defined( USE_SHADOWMAP )
+	#if NUM_DIR_LIGHT_SHADOWS > 0
+		#pragma unroll_loop_start
+		for ( int i = 0; i < NUM_DIR_LIGHT_SHADOWS; i ++ ) {
+			shadowWorldPosition = worldPosition + vec4( shadowWorldNormal * directionalLightShadows[ i ].shadowNormalBias, 0 );
+			vDirectionalShadowCoord[ i ] = directionalShadowMatrix[ i ] * shadowWorldPosition;
+		}
+		#pragma unroll_loop_end
+	#endif
+	#if NUM_POINT_LIGHT_SHADOWS > 0
+		#pragma unroll_loop_start
+		for ( int i = 0; i < NUM_POINT_LIGHT_SHADOWS; i ++ ) {
+			shadowWorldPosition = worldPosition + vec4( shadowWorldNormal * pointLightShadows[ i ].shadowNormalBias, 0 );
+			vPointShadowCoord[ i ] = pointShadowMatrix[ i ] * shadowWorldPosition;
+		}
+		#pragma unroll_loop_end
+	#endif
+#endif
+#if NUM_SPOT_LIGHT_COORDS > 0
+	#pragma unroll_loop_start
+	for ( int i = 0; i < NUM_SPOT_LIGHT_COORDS; i ++ ) {
+		shadowWorldPosition = worldPosition;
+		#if ( defined( USE_SHADOWMAP ) && UNROLLED_LOOP_INDEX < NUM_SPOT_LIGHT_SHADOWS )
+			shadowWorldPosition.xyz += shadowWorldNormal * spotLightShadows[ i ].shadowNormalBias;
+		#endif
+		vSpotLightCoord[ i ] = spotLightMatrix[ i ] * shadowWorldPosition;
+	}
+	#pragma unroll_loop_end
+#endif`,Kh=`float getShadowMask() {
+	float shadow = 1.0;
+	#ifdef USE_SHADOWMAP
+	#if NUM_DIR_LIGHT_SHADOWS > 0
+	DirectionalLightShadow directionalLight;
+	#pragma unroll_loop_start
+	for ( int i = 0; i < NUM_DIR_LIGHT_SHADOWS; i ++ ) {
+		directionalLight = directionalLightShadows[ i ];
+		shadow *= receiveShadow ? getShadow( directionalShadowMap[ i ], directionalLight.shadowMapSize, directionalLight.shadowIntensity, directionalLight.shadowBias, directionalLight.shadowRadius, vDirectionalShadowCoord[ i ] ) : 1.0;
+	}
+	#pragma unroll_loop_end
+	#endif
+	#if NUM_SPOT_LIGHT_SHADOWS > 0
+	SpotLightShadow spotLight;
+	#pragma unroll_loop_start
+	for ( int i = 0; i < NUM_SPOT_LIGHT_SHADOWS; i ++ ) {
+		spotLight = spotLightShadows[ i ];
+		shadow *= receiveShadow ? getShadow( spotShadowMap[ i ], spotLight.shadowMapSize, spotLight.shadowIntensity, spotLight.shadowBias, spotLight.shadowRadius, vSpotLightCoord[ i ] ) : 1.0;
+	}
+	#pragma unroll_loop_end
+	#endif
+	#if NUM_POINT_LIGHT_SHADOWS > 0 && ( defined( SHADOWMAP_TYPE_PCF ) || defined( SHADOWMAP_TYPE_BASIC ) )
+	PointLightShadow pointLight;
+	#pragma unroll_loop_start
+	for ( int i = 0; i < NUM_POINT_LIGHT_SHADOWS; i ++ ) {
+		pointLight = pointLightShadows[ i ];
+		shadow *= receiveShadow ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowIntensity, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
+	}
+	#pragma unroll_loop_end
+	#endif
+	#endif
+	return shadow;
+}`,Qh=`#ifdef USE_SKINNING
+	mat4 boneMatX = getBoneMatrix( skinIndex.x );
+	mat4 boneMatY = getBoneMatrix( skinIndex.y );
+	mat4 boneMatZ = getBoneMatrix( skinIndex.z );
+	mat4 boneMatW = getBoneMatrix( skinIndex.w );
+#endif`,jh=`#ifdef USE_SKINNING
+	uniform mat4 bindMatrix;
+	uniform mat4 bindMatrixInverse;
+	uniform highp sampler2D boneTexture;
+	mat4 getBoneMatrix( const in float i ) {
+		int size = textureSize( boneTexture, 0 ).x;
+		int j = int( i ) * 4;
+		int x = j % size;
+		int y = j / size;
+		vec4 v1 = texelFetch( boneTexture, ivec2( x, y ), 0 );
+		vec4 v2 = texelFetch( boneTexture, ivec2( x + 1, y ), 0 );
+		vec4 v3 = texelFetch( boneTexture, ivec2( x + 2, y ), 0 );
+		vec4 v4 = texelFetch( boneTexture, ivec2( x + 3, y ), 0 );
+		return mat4( v1, v2, v3, v4 );
+	}
+#endif`,tp=`#ifdef USE_SKINNING
+	vec4 skinVertex = bindMatrix * vec4( transformed, 1.0 );
+	vec4 skinned = vec4( 0.0 );
+	skinned += boneMatX * skinVertex * skinWeight.x;
+	skinned += boneMatY * skinVertex * skinWeight.y;
+	skinned += boneMatZ * skinVertex * skinWeight.z;
+	skinned += boneMatW * skinVertex * skinWeight.w;
+	transformed = ( bindMatrixInverse * skinned ).xyz;
+#endif`,ep=`#ifdef USE_SKINNING
+	mat4 skinMatrix = mat4( 0.0 );
+	skinMatrix += skinWeight.x * boneMatX;
+	skinMatrix += skinWeight.y * boneMatY;
+	skinMatrix += skinWeight.z * boneMatZ;
+	skinMatrix += skinWeight.w * boneMatW;
+	skinMatrix = bindMatrixInverse * skinMatrix * bindMatrix;
+	objectNormal = vec4( skinMatrix * vec4( objectNormal, 0.0 ) ).xyz;
+	#ifdef USE_TANGENT
+		objectTangent = vec4( skinMatrix * vec4( objectTangent, 0.0 ) ).xyz;
+	#endif
+#endif`,ip=`float specularStrength;
+#ifdef USE_SPECULARMAP
+	vec4 texelSpecular = texture2D( specularMap, vSpecularMapUv );
+	specularStrength = texelSpecular.r;
+#else
+	specularStrength = 1.0;
+#endif`,np=`#ifdef USE_SPECULARMAP
+	uniform sampler2D specularMap;
+#endif`,sp=`#if defined( TONE_MAPPING )
+	gl_FragColor.rgb = toneMapping( gl_FragColor.rgb );
+#endif`,rp=`#ifndef saturate
+#define saturate( a ) clamp( a, 0.0, 1.0 )
+#endif
+uniform float toneMappingExposure;
+vec3 LinearToneMapping( vec3 color ) {
+	return saturate( toneMappingExposure * color );
+}
+vec3 ReinhardToneMapping( vec3 color ) {
+	color *= toneMappingExposure;
+	return saturate( color / ( vec3( 1.0 ) + color ) );
+}
+vec3 CineonToneMapping( vec3 color ) {
+	color *= toneMappingExposure;
+	color = max( vec3( 0.0 ), color - 0.004 );
+	return pow( ( color * ( 6.2 * color + 0.5 ) ) / ( color * ( 6.2 * color + 1.7 ) + 0.06 ), vec3( 2.2 ) );
+}
+vec3 RRTAndODTFit( vec3 v ) {
+	vec3 a = v * ( v + 0.0245786 ) - 0.000090537;
+	vec3 b = v * ( 0.983729 * v + 0.4329510 ) + 0.238081;
+	return a / b;
+}
+vec3 ACESFilmicToneMapping( vec3 color ) {
+	const mat3 ACESInputMat = mat3(
+		vec3( 0.59719, 0.07600, 0.02840 ),		vec3( 0.35458, 0.90834, 0.13383 ),
+		vec3( 0.04823, 0.01566, 0.83777 )
+	);
+	const mat3 ACESOutputMat = mat3(
+		vec3(  1.60475, -0.10208, -0.00327 ),		vec3( -0.53108,  1.10813, -0.07276 ),
+		vec3( -0.07367, -0.00605,  1.07602 )
+	);
+	color *= toneMappingExposure / 0.6;
+	color = ACESInputMat * color;
+	color = RRTAndODTFit( color );
+	color = ACESOutputMat * color;
+	return saturate( color );
+}
+const mat3 LINEAR_REC2020_TO_LINEAR_SRGB = mat3(
+	vec3( 1.6605, - 0.1246, - 0.0182 ),
+	vec3( - 0.5876, 1.1329, - 0.1006 ),
+	vec3( - 0.0728, - 0.0083, 1.1187 )
+);
+const mat3 LINEAR_SRGB_TO_LINEAR_REC2020 = mat3(
+	vec3( 0.6274, 0.0691, 0.0164 ),
+	vec3( 0.3293, 0.9195, 0.0880 ),
+	vec3( 0.0433, 0.0113, 0.8956 )
+);
+vec3 agxDefaultContrastApprox( vec3 x ) {
+	vec3 x2 = x * x;
+	vec3 x4 = x2 * x2;
+	return + 15.5 * x4 * x2
+		- 40.14 * x4 * x
+		+ 31.96 * x4
+		- 6.868 * x2 * x
+		+ 0.4298 * x2
+		+ 0.1191 * x
+		- 0.00232;
+}
+vec3 AgXToneMapping( vec3 color ) {
+	const mat3 AgXInsetMatrix = mat3(
+		vec3( 0.856627153315983, 0.137318972929847, 0.11189821299995 ),
+		vec3( 0.0951212405381588, 0.761241990602591, 0.0767994186031903 ),
+		vec3( 0.0482516061458583, 0.101439036467562, 0.811302368396859 )
+	);
+	const mat3 AgXOutsetMatrix = mat3(
+		vec3( 1.1271005818144368, - 0.1413297634984383, - 0.14132976349843826 ),
+		vec3( - 0.11060664309660323, 1.157823702216272, - 0.11060664309660294 ),
+		vec3( - 0.016493938717834573, - 0.016493938717834257, 1.2519364065950405 )
+	);
+	const float AgxMinEv = - 12.47393;	const float AgxMaxEv = 4.026069;
+	color *= toneMappingExposure;
+	color = LINEAR_SRGB_TO_LINEAR_REC2020 * color;
+	color = AgXInsetMatrix * color;
+	color = max( color, 1e-10 );	color = log2( color );
+	color = ( color - AgxMinEv ) / ( AgxMaxEv - AgxMinEv );
+	color = clamp( color, 0.0, 1.0 );
+	color = agxDefaultContrastApprox( color );
+	color = AgXOutsetMatrix * color;
+	color = pow( max( vec3( 0.0 ), color ), vec3( 2.2 ) );
+	color = LINEAR_REC2020_TO_LINEAR_SRGB * color;
+	color = clamp( color, 0.0, 1.0 );
+	return color;
+}
+vec3 NeutralToneMapping( vec3 color ) {
+	const float StartCompression = 0.8 - 0.04;
+	const float Desaturation = 0.15;
+	color *= toneMappingExposure;
+	float x = min( color.r, min( color.g, color.b ) );
+	float offset = x < 0.08 ? x - 6.25 * x * x : 0.04;
+	color -= offset;
+	float peak = max( color.r, max( color.g, color.b ) );
+	if ( peak < StartCompression ) return color;
+	float d = 1. - StartCompression;
+	float newPeak = 1. - d * d / ( peak + d - StartCompression );
+	color *= newPeak / peak;
+	float g = 1. - 1. / ( Desaturation * ( peak - newPeak ) + 1. );
+	return mix( color, vec3( newPeak ), g );
+}
+vec3 CustomToneMapping( vec3 color ) { return color; }`,ap=`#ifdef USE_TRANSMISSION
+	material.transmission = transmission;
+	material.transmissionAlpha = 1.0;
+	material.thickness = thickness;
+	material.attenuationDistance = attenuationDistance;
+	material.attenuationColor = attenuationColor;
+	#ifdef USE_TRANSMISSIONMAP
+		material.transmission *= texture2D( transmissionMap, vTransmissionMapUv ).r;
+	#endif
+	#ifdef USE_THICKNESSMAP
+		material.thickness *= texture2D( thicknessMap, vThicknessMapUv ).g;
+	#endif
+	vec3 pos = vWorldPosition;
+	vec3 v = normalize( cameraPosition - pos );
+	vec3 n = transformNormalByInverseViewMatrix( normal, viewMatrix );
+	vec4 transmitted = getIBLVolumeRefraction(
+		n, v, material.roughness, material.diffuseContribution, material.specularColorBlended, material.specularF90,
+		pos, modelMatrix, viewMatrix, projectionMatrix, material.dispersion, material.ior, material.thickness,
+		material.attenuationColor, material.attenuationDistance );
+	material.transmissionAlpha = mix( material.transmissionAlpha, transmitted.a, material.transmission );
+	totalDiffuse = mix( totalDiffuse, transmitted.rgb, material.transmission );
+#endif`,op=`#ifdef USE_TRANSMISSION
+	uniform float transmission;
+	uniform float thickness;
+	uniform float attenuationDistance;
+	uniform vec3 attenuationColor;
+	#ifdef USE_TRANSMISSIONMAP
+		uniform sampler2D transmissionMap;
+	#endif
+	#ifdef USE_THICKNESSMAP
+		uniform sampler2D thicknessMap;
+	#endif
+	uniform vec2 transmissionSamplerSize;
+	uniform sampler2D transmissionSamplerMap;
+	uniform mat4 modelMatrix;
+	uniform mat4 projectionMatrix;
+	varying vec3 vWorldPosition;
+	float w0( float a ) {
+		return ( 1.0 / 6.0 ) * ( a * ( a * ( - a + 3.0 ) - 3.0 ) + 1.0 );
+	}
+	float w1( float a ) {
+		return ( 1.0 / 6.0 ) * ( a *  a * ( 3.0 * a - 6.0 ) + 4.0 );
+	}
+	float w2( float a ){
+		return ( 1.0 / 6.0 ) * ( a * ( a * ( - 3.0 * a + 3.0 ) + 3.0 ) + 1.0 );
+	}
+	float w3( float a ) {
+		return ( 1.0 / 6.0 ) * ( a * a * a );
+	}
+	float g0( float a ) {
+		return w0( a ) + w1( a );
+	}
+	float g1( float a ) {
+		return w2( a ) + w3( a );
+	}
+	float h0( float a ) {
+		return - 1.0 + w1( a ) / ( w0( a ) + w1( a ) );
+	}
+	float h1( float a ) {
+		return 1.0 + w3( a ) / ( w2( a ) + w3( a ) );
+	}
+	vec4 bicubic( sampler2D tex, vec2 uv, vec4 texelSize, float lod ) {
+		uv = uv * texelSize.zw + 0.5;
+		vec2 iuv = floor( uv );
+		vec2 fuv = fract( uv );
+		float g0x = g0( fuv.x );
+		float g1x = g1( fuv.x );
+		float h0x = h0( fuv.x );
+		float h1x = h1( fuv.x );
+		float h0y = h0( fuv.y );
+		float h1y = h1( fuv.y );
+		vec2 p0 = ( vec2( iuv.x + h0x, iuv.y + h0y ) - 0.5 ) * texelSize.xy;
+		vec2 p1 = ( vec2( iuv.x + h1x, iuv.y + h0y ) - 0.5 ) * texelSize.xy;
+		vec2 p2 = ( vec2( iuv.x + h0x, iuv.y + h1y ) - 0.5 ) * texelSize.xy;
+		vec2 p3 = ( vec2( iuv.x + h1x, iuv.y + h1y ) - 0.5 ) * texelSize.xy;
+		return g0( fuv.y ) * ( g0x * textureLod( tex, p0, lod ) + g1x * textureLod( tex, p1, lod ) ) +
+			g1( fuv.y ) * ( g0x * textureLod( tex, p2, lod ) + g1x * textureLod( tex, p3, lod ) );
+	}
+	vec4 textureBicubic( sampler2D sampler, vec2 uv, float lod ) {
+		vec2 fLodSize = vec2( textureSize( sampler, int( lod ) ) );
+		vec2 cLodSize = vec2( textureSize( sampler, int( lod + 1.0 ) ) );
+		vec2 fLodSizeInv = 1.0 / fLodSize;
+		vec2 cLodSizeInv = 1.0 / cLodSize;
+		vec4 fSample = bicubic( sampler, uv, vec4( fLodSizeInv, fLodSize ), floor( lod ) );
+		vec4 cSample = bicubic( sampler, uv, vec4( cLodSizeInv, cLodSize ), ceil( lod ) );
+		return mix( fSample, cSample, fract( lod ) );
+	}
+	vec3 getVolumeTransmissionRay( const in vec3 n, const in vec3 v, const in float thickness, const in float ior, const in mat4 modelMatrix ) {
+		vec3 refractionVector = refract( - v, normalize( n ), 1.0 / ior );
+		vec3 modelScale;
+		modelScale.x = length( vec3( modelMatrix[ 0 ].xyz ) );
+		modelScale.y = length( vec3( modelMatrix[ 1 ].xyz ) );
+		modelScale.z = length( vec3( modelMatrix[ 2 ].xyz ) );
+		return normalize( refractionVector ) * thickness * modelScale;
+	}
+	float applyIorToRoughness( const in float roughness, const in float ior ) {
+		return roughness * clamp( ior * 2.0 - 2.0, 0.0, 1.0 );
+	}
+	vec4 getTransmissionSample( const in vec2 fragCoord, const in float roughness, const in float ior ) {
+		float lod = log2( transmissionSamplerSize.x ) * applyIorToRoughness( roughness, ior );
+		return textureBicubic( transmissionSamplerMap, fragCoord.xy, lod );
+	}
+	vec3 volumeAttenuation( const in float transmissionDistance, const in vec3 attenuationColor, const in float attenuationDistance ) {
+		if ( isinf( attenuationDistance ) ) {
+			return vec3( 1.0 );
+		} else {
+			vec3 attenuationCoefficient = -log( attenuationColor ) / attenuationDistance;
+			vec3 transmittance = exp( - attenuationCoefficient * transmissionDistance );			return transmittance;
+		}
+	}
+	vec4 getIBLVolumeRefraction( const in vec3 n, const in vec3 v, const in float roughness, const in vec3 diffuseColor,
+		const in vec3 specularColor, const in float specularF90, const in vec3 position, const in mat4 modelMatrix,
+		const in mat4 viewMatrix, const in mat4 projMatrix, const in float dispersion, const in float ior, const in float thickness,
+		const in vec3 attenuationColor, const in float attenuationDistance ) {
+		vec4 transmittedLight;
+		vec3 transmittance;
+		#ifdef USE_DISPERSION
+			float halfSpread = ( ior - 1.0 ) * 0.025 * dispersion;
+			vec3 iors = vec3( ior - halfSpread, ior, ior + halfSpread );
+			for ( int i = 0; i < 3; i ++ ) {
+				vec3 transmissionRay = getVolumeTransmissionRay( n, v, thickness, iors[ i ], modelMatrix );
+				vec3 refractedRayExit = position + transmissionRay;
+				vec4 ndcPos = projMatrix * viewMatrix * vec4( refractedRayExit, 1.0 );
+				vec2 refractionCoords = ndcPos.xy / ndcPos.w;
+				refractionCoords += 1.0;
+				refractionCoords /= 2.0;
+				vec4 transmissionSample = getTransmissionSample( refractionCoords, roughness, iors[ i ] );
+				transmittedLight[ i ] = transmissionSample[ i ];
+				transmittedLight.a += transmissionSample.a;
+				transmittance[ i ] = diffuseColor[ i ] * volumeAttenuation( length( transmissionRay ), attenuationColor, attenuationDistance )[ i ];
+			}
+			transmittedLight.a /= 3.0;
+		#else
+			vec3 transmissionRay = getVolumeTransmissionRay( n, v, thickness, ior, modelMatrix );
+			vec3 refractedRayExit = position + transmissionRay;
+			vec4 ndcPos = projMatrix * viewMatrix * vec4( refractedRayExit, 1.0 );
+			vec2 refractionCoords = ndcPos.xy / ndcPos.w;
+			refractionCoords += 1.0;
+			refractionCoords /= 2.0;
+			transmittedLight = getTransmissionSample( refractionCoords, roughness, ior );
+			transmittance = diffuseColor * volumeAttenuation( length( transmissionRay ), attenuationColor, attenuationDistance );
+		#endif
+		vec3 attenuatedColor = transmittance * transmittedLight.rgb;
+		vec3 F = EnvironmentBRDF( n, v, specularColor, specularF90, roughness );
+		float transmittanceFactor = ( transmittance.r + transmittance.g + transmittance.b ) / 3.0;
+		return vec4( ( 1.0 - F ) * attenuatedColor, 1.0 - ( 1.0 - transmittedLight.a ) * transmittanceFactor );
+	}
+#endif`,dp=`#if defined( USE_UV ) || defined( USE_ANISOTROPY )
+	varying vec2 vUv;
+#endif
+#ifdef USE_MAP
+	varying vec2 vMapUv;
+#endif
+#ifdef USE_ALPHAMAP
+	varying vec2 vAlphaMapUv;
+#endif
+#ifdef USE_LIGHTMAP
+	varying vec2 vLightMapUv;
+#endif
+#ifdef USE_AOMAP
+	varying vec2 vAoMapUv;
+#endif
+#ifdef USE_BUMPMAP
+	varying vec2 vBumpMapUv;
+#endif
+#ifdef USE_NORMALMAP
+	varying vec2 vNormalMapUv;
+#endif
+#ifdef USE_EMISSIVEMAP
+	varying vec2 vEmissiveMapUv;
+#endif
+#ifdef USE_METALNESSMAP
+	varying vec2 vMetalnessMapUv;
+#endif
+#ifdef USE_ROUGHNESSMAP
+	varying vec2 vRoughnessMapUv;
+#endif
+#ifdef USE_ANISOTROPYMAP
+	varying vec2 vAnisotropyMapUv;
+#endif
+#ifdef USE_CLEARCOATMAP
+	varying vec2 vClearcoatMapUv;
+#endif
+#ifdef USE_CLEARCOAT_NORMALMAP
+	varying vec2 vClearcoatNormalMapUv;
+#endif
+#ifdef USE_CLEARCOAT_ROUGHNESSMAP
+	varying vec2 vClearcoatRoughnessMapUv;
+#endif
+#ifdef USE_IRIDESCENCEMAP
+	varying vec2 vIridescenceMapUv;
+#endif
+#ifdef USE_IRIDESCENCE_THICKNESSMAP
+	varying vec2 vIridescenceThicknessMapUv;
+#endif
+#ifdef USE_SHEEN_COLORMAP
+	varying vec2 vSheenColorMapUv;
+#endif
+#ifdef USE_SHEEN_ROUGHNESSMAP
+	varying vec2 vSheenRoughnessMapUv;
+#endif
+#ifdef USE_SPECULARMAP
+	varying vec2 vSpecularMapUv;
+#endif
+#ifdef USE_SPECULAR_COLORMAP
+	varying vec2 vSpecularColorMapUv;
+#endif
+#ifdef USE_SPECULAR_INTENSITYMAP
+	varying vec2 vSpecularIntensityMapUv;
+#endif
+#ifdef USE_TRANSMISSIONMAP
+	uniform mat3 transmissionMapTransform;
+	varying vec2 vTransmissionMapUv;
+#endif
+#ifdef USE_THICKNESSMAP
+	uniform mat3 thicknessMapTransform;
+	varying vec2 vThicknessMapUv;
+#endif`,lp=`#if defined( USE_UV ) || defined( USE_ANISOTROPY )
+	varying vec2 vUv;
+#endif
+#ifdef USE_MAP
+	uniform mat3 mapTransform;
+	varying vec2 vMapUv;
+#endif
+#ifdef USE_ALPHAMAP
+	uniform mat3 alphaMapTransform;
+	varying vec2 vAlphaMapUv;
+#endif
+#ifdef USE_LIGHTMAP
+	uniform mat3 lightMapTransform;
+	varying vec2 vLightMapUv;
+#endif
+#ifdef USE_AOMAP
+	uniform mat3 aoMapTransform;
+	varying vec2 vAoMapUv;
+#endif
+#ifdef USE_BUMPMAP
+	uniform mat3 bumpMapTransform;
+	varying vec2 vBumpMapUv;
+#endif
+#ifdef USE_NORMALMAP
+	uniform mat3 normalMapTransform;
+	varying vec2 vNormalMapUv;
+#endif
+#ifdef USE_DISPLACEMENTMAP
+	uniform mat3 displacementMapTransform;
+	varying vec2 vDisplacementMapUv;
+#endif
+#ifdef USE_EMISSIVEMAP
+	uniform mat3 emissiveMapTransform;
+	varying vec2 vEmissiveMapUv;
+#endif
+#ifdef USE_METALNESSMAP
+	uniform mat3 metalnessMapTransform;
+	varying vec2 vMetalnessMapUv;
+#endif
+#ifdef USE_ROUGHNESSMAP
+	uniform mat3 roughnessMapTransform;
+	varying vec2 vRoughnessMapUv;
+#endif
+#ifdef USE_ANISOTROPYMAP
+	uniform mat3 anisotropyMapTransform;
+	varying vec2 vAnisotropyMapUv;
+#endif
+#ifdef USE_CLEARCOATMAP
+	uniform mat3 clearcoatMapTransform;
+	varying vec2 vClearcoatMapUv;
+#endif
+#ifdef USE_CLEARCOAT_NORMALMAP
+	uniform mat3 clearcoatNormalMapTransform;
+	varying vec2 vClearcoatNormalMapUv;
+#endif
+#ifdef USE_CLEARCOAT_ROUGHNESSMAP
+	uniform mat3 clearcoatRoughnessMapTransform;
+	varying vec2 vClearcoatRoughnessMapUv;
+#endif
+#ifdef USE_SHEEN_COLORMAP
+	uniform mat3 sheenColorMapTransform;
+	varying vec2 vSheenColorMapUv;
+#endif
+#ifdef USE_SHEEN_ROUGHNESSMAP
+	uniform mat3 sheenRoughnessMapTransform;
+	varying vec2 vSheenRoughnessMapUv;
+#endif
+#ifdef USE_IRIDESCENCEMAP
+	uniform mat3 iridescenceMapTransform;
+	varying vec2 vIridescenceMapUv;
+#endif
+#ifdef USE_IRIDESCENCE_THICKNESSMAP
+	uniform mat3 iridescenceThicknessMapTransform;
+	varying vec2 vIridescenceThicknessMapUv;
+#endif
+#ifdef USE_SPECULARMAP
+	uniform mat3 specularMapTransform;
+	varying vec2 vSpecularMapUv;
+#endif
+#ifdef USE_SPECULAR_COLORMAP
+	uniform mat3 specularColorMapTransform;
+	varying vec2 vSpecularColorMapUv;
+#endif
+#ifdef USE_SPECULAR_INTENSITYMAP
+	uniform mat3 specularIntensityMapTransform;
+	varying vec2 vSpecularIntensityMapUv;
+#endif
+#ifdef USE_TRANSMISSIONMAP
+	uniform mat3 transmissionMapTransform;
+	varying vec2 vTransmissionMapUv;
+#endif
+#ifdef USE_THICKNESSMAP
+	uniform mat3 thicknessMapTransform;
+	varying vec2 vThicknessMapUv;
+#endif`,cp=`#if defined( USE_UV ) || defined( USE_ANISOTROPY )
+	vUv = vec3( uv, 1 ).xy;
+#endif
+#ifdef USE_MAP
+	vMapUv = ( mapTransform * vec3( MAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_ALPHAMAP
+	vAlphaMapUv = ( alphaMapTransform * vec3( ALPHAMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_LIGHTMAP
+	vLightMapUv = ( lightMapTransform * vec3( LIGHTMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_AOMAP
+	vAoMapUv = ( aoMapTransform * vec3( AOMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_BUMPMAP
+	vBumpMapUv = ( bumpMapTransform * vec3( BUMPMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_NORMALMAP
+	vNormalMapUv = ( normalMapTransform * vec3( NORMALMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_DISPLACEMENTMAP
+	vDisplacementMapUv = ( displacementMapTransform * vec3( DISPLACEMENTMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_EMISSIVEMAP
+	vEmissiveMapUv = ( emissiveMapTransform * vec3( EMISSIVEMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_METALNESSMAP
+	vMetalnessMapUv = ( metalnessMapTransform * vec3( METALNESSMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_ROUGHNESSMAP
+	vRoughnessMapUv = ( roughnessMapTransform * vec3( ROUGHNESSMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_ANISOTROPYMAP
+	vAnisotropyMapUv = ( anisotropyMapTransform * vec3( ANISOTROPYMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_CLEARCOATMAP
+	vClearcoatMapUv = ( clearcoatMapTransform * vec3( CLEARCOATMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_CLEARCOAT_NORMALMAP
+	vClearcoatNormalMapUv = ( clearcoatNormalMapTransform * vec3( CLEARCOAT_NORMALMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_CLEARCOAT_ROUGHNESSMAP
+	vClearcoatRoughnessMapUv = ( clearcoatRoughnessMapTransform * vec3( CLEARCOAT_ROUGHNESSMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_IRIDESCENCEMAP
+	vIridescenceMapUv = ( iridescenceMapTransform * vec3( IRIDESCENCEMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_IRIDESCENCE_THICKNESSMAP
+	vIridescenceThicknessMapUv = ( iridescenceThicknessMapTransform * vec3( IRIDESCENCE_THICKNESSMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_SHEEN_COLORMAP
+	vSheenColorMapUv = ( sheenColorMapTransform * vec3( SHEEN_COLORMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_SHEEN_ROUGHNESSMAP
+	vSheenRoughnessMapUv = ( sheenRoughnessMapTransform * vec3( SHEEN_ROUGHNESSMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_SPECULARMAP
+	vSpecularMapUv = ( specularMapTransform * vec3( SPECULARMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_SPECULAR_COLORMAP
+	vSpecularColorMapUv = ( specularColorMapTransform * vec3( SPECULAR_COLORMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_SPECULAR_INTENSITYMAP
+	vSpecularIntensityMapUv = ( specularIntensityMapTransform * vec3( SPECULAR_INTENSITYMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_TRANSMISSIONMAP
+	vTransmissionMapUv = ( transmissionMapTransform * vec3( TRANSMISSIONMAP_UV, 1 ) ).xy;
+#endif
+#ifdef USE_THICKNESSMAP
+	vThicknessMapUv = ( thicknessMapTransform * vec3( THICKNESSMAP_UV, 1 ) ).xy;
+#endif`,hp=`#if defined( USE_ENVMAP ) || defined( DISTANCE ) || defined ( USE_SHADOWMAP ) || defined ( USE_TRANSMISSION ) || NUM_SPOT_LIGHT_COORDS > 0
+	vec4 worldPosition = vec4( transformed, 1.0 );
+	#ifdef USE_BATCHING
+		worldPosition = batchingMatrix * worldPosition;
+	#endif
+	#ifdef USE_INSTANCING
+		worldPosition = instanceMatrix * worldPosition;
+	#endif
+	worldPosition = modelMatrix * worldPosition;
+#endif`,pp=`varying vec2 vUv;
+uniform mat3 uvTransform;
+void main() {
+	vUv = ( uvTransform * vec3( uv, 1 ) ).xy;
+	gl_Position = vec4( position.xy, 1.0, 1.0 );
+}`,up=`uniform sampler2D t2D;
+uniform float backgroundIntensity;
+varying vec2 vUv;
+void main() {
+	vec4 texColor = texture2D( t2D, vUv );
+	#ifdef DECODE_VIDEO_TEXTURE
+		texColor = vec4( mix( pow( texColor.rgb * 0.9478672986 + vec3( 0.0521327014 ), vec3( 2.4 ) ), texColor.rgb * 0.0773993808, vec3( lessThanEqual( texColor.rgb, vec3( 0.04045 ) ) ) ), texColor.w );
+	#endif
+	texColor.rgb *= backgroundIntensity;
+	gl_FragColor = texColor;
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+}`,fp=`varying vec3 vWorldDirection;
+#include <common>
+void main() {
+	vWorldDirection = transformDirection( position, modelMatrix );
+	#include <begin_vertex>
+	#include <project_vertex>
+	gl_Position.z = gl_Position.w;
+}`,mp=`#ifdef ENVMAP_TYPE_CUBE
+	uniform samplerCube envMap;
+#elif defined( ENVMAP_TYPE_CUBE_UV )
+	uniform sampler2D envMap;
+#endif
+uniform float backgroundBlurriness;
+uniform float backgroundIntensity;
+uniform mat3 backgroundRotation;
+varying vec3 vWorldDirection;
+#include <cube_uv_reflection_fragment>
+void main() {
+	#ifdef ENVMAP_TYPE_CUBE
+		vec4 texColor = textureCube( envMap, backgroundRotation * vWorldDirection );
+	#elif defined( ENVMAP_TYPE_CUBE_UV )
+		vec4 texColor = textureCubeUV( envMap, backgroundRotation * vWorldDirection, backgroundBlurriness );
+	#else
+		vec4 texColor = vec4( 0.0, 0.0, 0.0, 1.0 );
+	#endif
+	texColor.rgb *= backgroundIntensity;
+	gl_FragColor = texColor;
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+}`,yp=`varying vec3 vWorldDirection;
+#include <common>
+void main() {
+	vWorldDirection = transformDirection( position, modelMatrix );
+	#include <begin_vertex>
+	#include <project_vertex>
+	gl_Position.z = gl_Position.w;
+}`,gp=`uniform samplerCube tCube;
+uniform float tFlip;
+uniform float opacity;
+varying vec3 vWorldDirection;
+void main() {
+	vec4 texColor = textureCube( tCube, vec3( tFlip * vWorldDirection.x, vWorldDirection.yz ) );
+	gl_FragColor = texColor;
+	gl_FragColor.a *= opacity;
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+}`,_p=`#include <common>
+#include <batching_pars_vertex>
+#include <uv_pars_vertex>
+#include <displacementmap_pars_vertex>
+#include <morphtarget_pars_vertex>
+#include <skinning_pars_vertex>
+#include <logdepthbuf_pars_vertex>
+#include <clipping_planes_pars_vertex>
+varying vec2 vHighPrecisionZW;
+void main() {
+	#include <uv_vertex>
+	#include <batching_vertex>
+	#include <skinbase_vertex>
+	#include <morphinstance_vertex>
+	#ifdef USE_DISPLACEMENTMAP
+		#include <beginnormal_vertex>
+		#include <morphnormal_vertex>
+		#include <skinnormal_vertex>
+	#endif
+	#include <begin_vertex>
+	#include <morphtarget_vertex>
+	#include <skinning_vertex>
+	#include <displacementmap_vertex>
+	#include <project_vertex>
+	#include <logdepthbuf_vertex>
+	#include <clipping_planes_vertex>
+	vHighPrecisionZW = gl_Position.zw;
+}`,xp=`#if DEPTH_PACKING == 3200
+	uniform float opacity;
+#endif
+#include <common>
+#include <packing>
+#include <uv_pars_fragment>
+#include <map_pars_fragment>
+#include <alphamap_pars_fragment>
+#include <alphatest_pars_fragment>
+#include <alphahash_pars_fragment>
+#include <logdepthbuf_pars_fragment>
+#include <clipping_planes_pars_fragment>
+varying vec2 vHighPrecisionZW;
+void main() {
+	vec4 diffuseColor = vec4( 1.0 );
+	#include <clipping_planes_fragment>
+	#if DEPTH_PACKING == 3200
+		diffuseColor.a = opacity;
+	#endif
+	#include <map_fragment>
+	#include <alphamap_fragment>
+	#include <alphatest_fragment>
+	#include <alphahash_fragment>
+	#include <logdepthbuf_fragment>
+	#ifdef USE_REVERSED_DEPTH_BUFFER
+		float fragCoordZ = vHighPrecisionZW[ 0 ] / vHighPrecisionZW[ 1 ];
+	#else
+		float fragCoordZ = 0.5 * vHighPrecisionZW[ 0 ] / vHighPrecisionZW[ 1 ] + 0.5;
+	#endif
+	#if DEPTH_PACKING == 3200
+		gl_FragColor = vec4( vec3( 1.0 - fragCoordZ ), opacity );
+	#elif DEPTH_PACKING == 3201
+		gl_FragColor = packDepthToRGBA( fragCoordZ );
+	#elif DEPTH_PACKING == 3202
+		gl_FragColor = vec4( packDepthToRGB( fragCoordZ ), 1.0 );
+	#elif DEPTH_PACKING == 3203
+		gl_FragColor = vec4( packDepthToRG( fragCoordZ ), 0.0, 1.0 );
+	#endif
+}`,wp=`#define DISTANCE
+varying vec3 vWorldPosition;
+#include <common>
+#include <batching_pars_vertex>
+#include <uv_pars_vertex>
+#include <displacementmap_pars_vertex>
+#include <morphtarget_pars_vertex>
+#include <skinning_pars_vertex>
+#include <clipping_planes_pars_vertex>
+void main() {
+	#include <uv_vertex>
+	#include <batching_vertex>
+	#include <skinbase_vertex>
+	#include <morphinstance_vertex>
+	#ifdef USE_DISPLACEMENTMAP
+		#include <beginnormal_vertex>
+		#include <morphnormal_vertex>
+		#include <skinnormal_vertex>
+	#endif
+	#include <begin_vertex>
+	#include <morphtarget_vertex>
+	#include <skinning_vertex>
+	#include <displacementmap_vertex>
+	#include <project_vertex>
+	#include <worldpos_vertex>
+	#include <clipping_planes_vertex>
+	vWorldPosition = worldPosition.xyz;
+}`,vp=`#define DISTANCE
+uniform vec3 referencePosition;
+uniform float nearDistance;
+uniform float farDistance;
+varying vec3 vWorldPosition;
+#include <common>
+#include <uv_pars_fragment>
+#include <map_pars_fragment>
+#include <alphamap_pars_fragment>
+#include <alphatest_pars_fragment>
+#include <alphahash_pars_fragment>
+#include <clipping_planes_pars_fragment>
+void main() {
+	vec4 diffuseColor = vec4( 1.0 );
+	#include <clipping_planes_fragment>
+	#include <map_fragment>
+	#include <alphamap_fragment>
+	#include <alphatest_fragment>
+	#include <alphahash_fragment>
+	float dist = length( vWorldPosition - referencePosition );
+	dist = ( dist - nearDistance ) / ( farDistance - nearDistance );
+	dist = saturate( dist );
+	gl_FragColor = vec4( dist, 0.0, 0.0, 1.0 );
+}`,Mp=`varying vec3 vWorldDirection;
+#include <common>
+void main() {
+	vWorldDirection = transformDirection( position, modelMatrix );
+	#include <begin_vertex>
+	#include <project_vertex>
+}`,Sp=`uniform sampler2D tEquirect;
+varying vec3 vWorldDirection;
+#include <common>
+void main() {
+	vec3 direction = normalize( vWorldDirection );
+	vec2 sampleUV = equirectUv( direction );
+	gl_FragColor = texture2D( tEquirect, sampleUV );
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+}`,bp=`uniform float scale;
+attribute float lineDistance;
+varying float vLineDistance;
+#include <common>
+#include <uv_pars_vertex>
+#include <color_pars_vertex>
+#include <fog_pars_vertex>
+#include <morphtarget_pars_vertex>
+#include <logdepthbuf_pars_vertex>
+#include <clipping_planes_pars_vertex>
+void main() {
+	vLineDistance = scale * lineDistance;
+	#include <uv_vertex>
+	#include <color_vertex>
+	#include <morphinstance_vertex>
+	#include <morphcolor_vertex>
+	#include <begin_vertex>
+	#include <morphtarget_vertex>
+	#include <project_vertex>
+	#include <logdepthbuf_vertex>
+	#include <clipping_planes_vertex>
+	#include <fog_vertex>
+}`,Ep=`uniform vec3 diffuse;
+uniform float opacity;
+uniform float dashSize;
+uniform float totalSize;
+varying float vLineDistance;
+#include <common>
+#include <color_pars_fragment>
+#include <uv_pars_fragment>
+#include <map_pars_fragment>
+#include <fog_pars_fragment>
+#include <logdepthbuf_pars_fragment>
+#include <clipping_planes_pars_fragment>
+void main() {
+	vec4 diffuseColor = vec4( diffuse, opacity );
+	#include <clipping_planes_fragment>
+	if ( mod( vLineDistance, totalSize ) > dashSize ) {
+		discard;
+	}
+	vec3 outgoingLight = vec3( 0.0 );
+	#include <logdepthbuf_fragment>
+	#include <map_fragment>
+	#include <color_fragment>
+	outgoingLight = diffuseColor.rgb;
+	#include <opaque_fragment>
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+	#include <fog_fragment>
+	#include <premultiplied_alpha_fragment>
+}`,Tp=`#include <common>
+#include <batching_pars_vertex>
+#include <uv_pars_vertex>
+#include <envmap_pars_vertex>
+#include <color_pars_vertex>
+#include <fog_pars_vertex>
+#include <morphtarget_pars_vertex>
+#include <skinning_pars_vertex>
+#include <logdepthbuf_pars_vertex>
+#include <clipping_planes_pars_vertex>
+void main() {
+	#include <uv_vertex>
+	#include <color_vertex>
+	#include <morphinstance_vertex>
+	#include <morphcolor_vertex>
+	#include <batching_vertex>
+	#if defined ( USE_ENVMAP ) || defined ( USE_SKINNING )
+		#include <beginnormal_vertex>
+		#include <morphnormal_vertex>
+		#include <skinbase_vertex>
+		#include <skinnormal_vertex>
+		#include <defaultnormal_vertex>
+	#endif
+	#include <begin_vertex>
+	#include <morphtarget_vertex>
+	#include <skinning_vertex>
+	#include <project_vertex>
+	#include <logdepthbuf_vertex>
+	#include <clipping_planes_vertex>
+	#include <worldpos_vertex>
+	#include <envmap_vertex>
+	#include <fog_vertex>
+}`,Ap=`uniform vec3 diffuse;
+uniform float opacity;
+#ifndef FLAT_SHADED
+	varying vec3 vNormal;
+#endif
+#include <common>
+#include <dithering_pars_fragment>
+#include <color_pars_fragment>
+#include <uv_pars_fragment>
+#include <map_pars_fragment>
+#include <alphamap_pars_fragment>
+#include <alphatest_pars_fragment>
+#include <alphahash_pars_fragment>
+#include <aomap_pars_fragment>
+#include <lightmap_pars_fragment>
+#include <envmap_common_pars_fragment>
+#include <envmap_pars_fragment>
+#include <fog_pars_fragment>
+#include <specularmap_pars_fragment>
+#include <logdepthbuf_pars_fragment>
+#include <clipping_planes_pars_fragment>
+void main() {
+	vec4 diffuseColor = vec4( diffuse, opacity );
+	#include <clipping_planes_fragment>
+	#include <logdepthbuf_fragment>
+	#include <map_fragment>
+	#include <color_fragment>
+	#include <alphamap_fragment>
+	#include <alphatest_fragment>
+	#include <alphahash_fragment>
+	#include <specularmap_fragment>
+	ReflectedLight reflectedLight = ReflectedLight( vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ) );
+	#ifdef USE_LIGHTMAP
+		vec4 lightMapTexel = texture2D( lightMap, vLightMapUv );
+		reflectedLight.indirectDiffuse += lightMapTexel.rgb * lightMapIntensity * RECIPROCAL_PI;
+	#else
+		reflectedLight.indirectDiffuse += vec3( 1.0 );
+	#endif
+	#include <aomap_fragment>
+	reflectedLight.indirectDiffuse *= diffuseColor.rgb;
+	vec3 outgoingLight = reflectedLight.indirectDiffuse;
+	#include <envmap_fragment>
+	#include <opaque_fragment>
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+	#include <fog_fragment>
+	#include <premultiplied_alpha_fragment>
+	#include <dithering_fragment>
+}`,Cp=`#define LAMBERT
+varying vec3 vViewPosition;
+#include <common>
+#include <batching_pars_vertex>
+#include <uv_pars_vertex>
+#include <displacementmap_pars_vertex>
+#include <envmap_pars_vertex>
+#include <color_pars_vertex>
+#include <fog_pars_vertex>
+#include <normal_pars_vertex>
+#include <morphtarget_pars_vertex>
+#include <skinning_pars_vertex>
+#include <shadowmap_pars_vertex>
+#include <logdepthbuf_pars_vertex>
+#include <clipping_planes_pars_vertex>
+void main() {
+	#include <uv_vertex>
+	#include <color_vertex>
+	#include <morphinstance_vertex>
+	#include <morphcolor_vertex>
+	#include <batching_vertex>
+	#include <beginnormal_vertex>
+	#include <morphnormal_vertex>
+	#include <skinbase_vertex>
+	#include <skinnormal_vertex>
+	#include <defaultnormal_vertex>
+	#include <normal_vertex>
+	#include <begin_vertex>
+	#include <morphtarget_vertex>
+	#include <skinning_vertex>
+	#include <displacementmap_vertex>
+	#include <project_vertex>
+	#include <logdepthbuf_vertex>
+	#include <clipping_planes_vertex>
+	vViewPosition = - mvPosition.xyz;
+	#include <worldpos_vertex>
+	#include <envmap_vertex>
+	#include <shadowmap_vertex>
+	#include <fog_vertex>
+}`,Rp=`#define LAMBERT
+uniform vec3 diffuse;
+uniform vec3 emissive;
+uniform float opacity;
+#include <common>
+#include <dithering_pars_fragment>
+#include <color_pars_fragment>
+#include <uv_pars_fragment>
+#include <map_pars_fragment>
+#include <alphamap_pars_fragment>
+#include <alphatest_pars_fragment>
+#include <alphahash_pars_fragment>
+#include <aomap_pars_fragment>
+#include <lightmap_pars_fragment>
+#include <emissivemap_pars_fragment>
+#include <cube_uv_reflection_fragment>
+#include <envmap_common_pars_fragment>
+#include <envmap_pars_fragment>
+#include <envmap_physical_pars_fragment>
+#include <fog_pars_fragment>
+#include <bsdfs>
+#include <lights_pars_begin>
+#include <normal_pars_fragment>
+#include <lights_lambert_pars_fragment>
+#include <shadowmap_pars_fragment>
+#include <bumpmap_pars_fragment>
+#include <normalmap_pars_fragment>
+#include <specularmap_pars_fragment>
+#include <logdepthbuf_pars_fragment>
+#include <clipping_planes_pars_fragment>
+void main() {
+	vec4 diffuseColor = vec4( diffuse, opacity );
+	#include <clipping_planes_fragment>
+	ReflectedLight reflectedLight = ReflectedLight( vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ) );
+	vec3 totalEmissiveRadiance = emissive;
+	#include <logdepthbuf_fragment>
+	#include <map_fragment>
+	#include <color_fragment>
+	#include <alphamap_fragment>
+	#include <alphatest_fragment>
+	#include <alphahash_fragment>
+	#include <specularmap_fragment>
+	#include <normal_fragment_begin>
+	#include <normal_fragment_maps>
+	#include <emissivemap_fragment>
+	#include <lights_lambert_fragment>
+	#include <lights_fragment_begin>
+	#include <lights_fragment_maps>
+	#include <lights_fragment_end>
+	#include <aomap_fragment>
+	vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;
+	#include <envmap_fragment>
+	#include <opaque_fragment>
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+	#include <fog_fragment>
+	#include <premultiplied_alpha_fragment>
+	#include <dithering_fragment>
+}`,Pp=`#define MATCAP
+varying vec3 vViewPosition;
+#include <common>
+#include <batching_pars_vertex>
+#include <uv_pars_vertex>
+#include <color_pars_vertex>
+#include <displacementmap_pars_vertex>
+#include <fog_pars_vertex>
+#include <normal_pars_vertex>
+#include <morphtarget_pars_vertex>
+#include <skinning_pars_vertex>
+#include <logdepthbuf_pars_vertex>
+#include <clipping_planes_pars_vertex>
+void main() {
+	#include <uv_vertex>
+	#include <color_vertex>
+	#include <morphinstance_vertex>
+	#include <morphcolor_vertex>
+	#include <batching_vertex>
+	#include <beginnormal_vertex>
+	#include <morphnormal_vertex>
+	#include <skinbase_vertex>
+	#include <skinnormal_vertex>
+	#include <defaultnormal_vertex>
+	#include <normal_vertex>
+	#include <begin_vertex>
+	#include <morphtarget_vertex>
+	#include <skinning_vertex>
+	#include <displacementmap_vertex>
+	#include <project_vertex>
+	#include <logdepthbuf_vertex>
+	#include <clipping_planes_vertex>
+	#include <fog_vertex>
+	vViewPosition = - mvPosition.xyz;
+}`,Ip=`#define MATCAP
+uniform vec3 diffuse;
+uniform float opacity;
+uniform sampler2D matcap;
+varying vec3 vViewPosition;
+#include <common>
+#include <dithering_pars_fragment>
+#include <color_pars_fragment>
+#include <uv_pars_fragment>
+#include <map_pars_fragment>
+#include <alphamap_pars_fragment>
+#include <alphatest_pars_fragment>
+#include <alphahash_pars_fragment>
+#include <fog_pars_fragment>
+#include <normal_pars_fragment>
+#include <bumpmap_pars_fragment>
+#include <normalmap_pars_fragment>
+#include <logdepthbuf_pars_fragment>
+#include <clipping_planes_pars_fragment>
+void main() {
+	vec4 diffuseColor = vec4( diffuse, opacity );
+	#include <clipping_planes_fragment>
+	#include <logdepthbuf_fragment>
+	#include <map_fragment>
+	#include <color_fragment>
+	#include <alphamap_fragment>
+	#include <alphatest_fragment>
+	#include <alphahash_fragment>
+	#include <normal_fragment_begin>
+	#include <normal_fragment_maps>
+	vec3 viewDir = normalize( vViewPosition );
+	vec3 x = normalize( vec3( viewDir.z, 0.0, - viewDir.x ) );
+	vec3 y = cross( viewDir, x );
+	vec2 uv = vec2( dot( x, normal ), dot( y, normal ) ) * 0.495 + 0.5;
+	#ifdef USE_MATCAP
+		vec4 matcapColor = texture2D( matcap, uv );
+	#else
+		vec4 matcapColor = vec4( vec3( mix( 0.2, 0.8, uv.y ) ), 1.0 );
+	#endif
+	vec3 outgoingLight = diffuseColor.rgb * matcapColor.rgb;
+	#include <opaque_fragment>
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+	#include <fog_fragment>
+	#include <premultiplied_alpha_fragment>
+	#include <dithering_fragment>
+}`,Lp=`#define NORMAL
+#if defined( FLAT_SHADED ) || defined( USE_BUMPMAP ) || defined( USE_NORMALMAP_TANGENTSPACE )
+	varying vec3 vViewPosition;
+#endif
+#include <common>
+#include <batching_pars_vertex>
+#include <uv_pars_vertex>
+#include <displacementmap_pars_vertex>
+#include <normal_pars_vertex>
+#include <morphtarget_pars_vertex>
+#include <skinning_pars_vertex>
+#include <logdepthbuf_pars_vertex>
+#include <clipping_planes_pars_vertex>
+void main() {
+	#include <uv_vertex>
+	#include <batching_vertex>
+	#include <beginnormal_vertex>
+	#include <morphinstance_vertex>
+	#include <morphnormal_vertex>
+	#include <skinbase_vertex>
+	#include <skinnormal_vertex>
+	#include <defaultnormal_vertex>
+	#include <normal_vertex>
+	#include <begin_vertex>
+	#include <morphtarget_vertex>
+	#include <skinning_vertex>
+	#include <displacementmap_vertex>
+	#include <project_vertex>
+	#include <logdepthbuf_vertex>
+	#include <clipping_planes_vertex>
+#if defined( FLAT_SHADED ) || defined( USE_BUMPMAP ) || defined( USE_NORMALMAP_TANGENTSPACE )
+	vViewPosition = - mvPosition.xyz;
+#endif
+}`,Dp=`#define NORMAL
+uniform float opacity;
+#if defined( FLAT_SHADED ) || defined( USE_BUMPMAP ) || defined( USE_NORMALMAP_TANGENTSPACE )
+	varying vec3 vViewPosition;
+#endif
+#include <uv_pars_fragment>
+#include <normal_pars_fragment>
+#include <bumpmap_pars_fragment>
+#include <normalmap_pars_fragment>
+#include <logdepthbuf_pars_fragment>
+#include <clipping_planes_pars_fragment>
+void main() {
+	vec4 diffuseColor = vec4( 0.0, 0.0, 0.0, opacity );
+	#include <clipping_planes_fragment>
+	#include <logdepthbuf_fragment>
+	#include <normal_fragment_begin>
+	#include <normal_fragment_maps>
+	gl_FragColor = vec4( normalize( normal ) * 0.5 + 0.5, diffuseColor.a );
+	#ifdef OPAQUE
+		gl_FragColor.a = 1.0;
+	#endif
+}`,Up=`#define PHONG
+varying vec3 vViewPosition;
+#include <common>
+#include <batching_pars_vertex>
+#include <uv_pars_vertex>
+#include <displacementmap_pars_vertex>
+#include <envmap_pars_vertex>
+#include <color_pars_vertex>
+#include <fog_pars_vertex>
+#include <normal_pars_vertex>
+#include <morphtarget_pars_vertex>
+#include <skinning_pars_vertex>
+#include <shadowmap_pars_vertex>
+#include <logdepthbuf_pars_vertex>
+#include <clipping_planes_pars_vertex>
+void main() {
+	#include <uv_vertex>
+	#include <color_vertex>
+	#include <morphcolor_vertex>
+	#include <batching_vertex>
+	#include <beginnormal_vertex>
+	#include <morphinstance_vertex>
+	#include <morphnormal_vertex>
+	#include <skinbase_vertex>
+	#include <skinnormal_vertex>
+	#include <defaultnormal_vertex>
+	#include <normal_vertex>
+	#include <begin_vertex>
+	#include <morphtarget_vertex>
+	#include <skinning_vertex>
+	#include <displacementmap_vertex>
+	#include <project_vertex>
+	#include <logdepthbuf_vertex>
+	#include <clipping_planes_vertex>
+	vViewPosition = - mvPosition.xyz;
+	#include <worldpos_vertex>
+	#include <envmap_vertex>
+	#include <shadowmap_vertex>
+	#include <fog_vertex>
+}`,Np=`#define PHONG
+uniform vec3 diffuse;
+uniform vec3 emissive;
+uniform vec3 specular;
+uniform float shininess;
+uniform float opacity;
+#include <common>
+#include <dithering_pars_fragment>
+#include <color_pars_fragment>
+#include <uv_pars_fragment>
+#include <map_pars_fragment>
+#include <alphamap_pars_fragment>
+#include <alphatest_pars_fragment>
+#include <alphahash_pars_fragment>
+#include <aomap_pars_fragment>
+#include <lightmap_pars_fragment>
+#include <emissivemap_pars_fragment>
+#include <cube_uv_reflection_fragment>
+#include <envmap_common_pars_fragment>
+#include <envmap_pars_fragment>
+#include <envmap_physical_pars_fragment>
+#include <fog_pars_fragment>
+#include <bsdfs>
+#include <lights_pars_begin>
+#include <normal_pars_fragment>
+#include <lights_phong_pars_fragment>
+#include <shadowmap_pars_fragment>
+#include <bumpmap_pars_fragment>
+#include <normalmap_pars_fragment>
+#include <specularmap_pars_fragment>
+#include <logdepthbuf_pars_fragment>
+#include <clipping_planes_pars_fragment>
+void main() {
+	vec4 diffuseColor = vec4( diffuse, opacity );
+	#include <clipping_planes_fragment>
+	ReflectedLight reflectedLight = ReflectedLight( vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ) );
+	vec3 totalEmissiveRadiance = emissive;
+	#include <logdepthbuf_fragment>
+	#include <map_fragment>
+	#include <color_fragment>
+	#include <alphamap_fragment>
+	#include <alphatest_fragment>
+	#include <alphahash_fragment>
+	#include <specularmap_fragment>
+	#include <normal_fragment_begin>
+	#include <normal_fragment_maps>
+	#include <emissivemap_fragment>
+	#include <lights_phong_fragment>
+	#include <lights_fragment_begin>
+	#include <lights_fragment_maps>
+	#include <lights_fragment_end>
+	#include <aomap_fragment>
+	vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.directSpecular + reflectedLight.indirectSpecular + totalEmissiveRadiance;
+	#include <envmap_fragment>
+	#include <opaque_fragment>
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+	#include <fog_fragment>
+	#include <premultiplied_alpha_fragment>
+	#include <dithering_fragment>
+}`,Fp=`#define STANDARD
+varying vec3 vViewPosition;
+#ifdef USE_TRANSMISSION
+	varying vec3 vWorldPosition;
+#endif
+#include <common>
+#include <batching_pars_vertex>
+#include <uv_pars_vertex>
+#include <displacementmap_pars_vertex>
+#include <color_pars_vertex>
+#include <fog_pars_vertex>
+#include <normal_pars_vertex>
+#include <morphtarget_pars_vertex>
+#include <skinning_pars_vertex>
+#include <shadowmap_pars_vertex>
+#include <logdepthbuf_pars_vertex>
+#include <clipping_planes_pars_vertex>
+void main() {
+	#include <uv_vertex>
+	#include <color_vertex>
+	#include <morphinstance_vertex>
+	#include <morphcolor_vertex>
+	#include <batching_vertex>
+	#include <beginnormal_vertex>
+	#include <morphnormal_vertex>
+	#include <skinbase_vertex>
+	#include <skinnormal_vertex>
+	#include <defaultnormal_vertex>
+	#include <normal_vertex>
+	#include <begin_vertex>
+	#include <morphtarget_vertex>
+	#include <skinning_vertex>
+	#include <displacementmap_vertex>
+	#include <project_vertex>
+	#include <logdepthbuf_vertex>
+	#include <clipping_planes_vertex>
+	vViewPosition = - mvPosition.xyz;
+	#include <worldpos_vertex>
+	#include <shadowmap_vertex>
+	#include <fog_vertex>
+#ifdef USE_TRANSMISSION
+	vWorldPosition = worldPosition.xyz;
+#endif
+}`,Op=`#define STANDARD
+#ifdef PHYSICAL
+	#define IOR
+	#define USE_SPECULAR
+#endif
+uniform vec3 diffuse;
+uniform vec3 emissive;
+uniform float roughness;
+uniform float metalness;
+uniform float opacity;
+#ifdef IOR
+	uniform float ior;
+#endif
+#ifdef USE_SPECULAR
+	uniform float specularIntensity;
+	uniform vec3 specularColor;
+	#ifdef USE_SPECULAR_COLORMAP
+		uniform sampler2D specularColorMap;
+	#endif
+	#ifdef USE_SPECULAR_INTENSITYMAP
+		uniform sampler2D specularIntensityMap;
+	#endif
+#endif
+#ifdef USE_CLEARCOAT
+	uniform float clearcoat;
+	uniform float clearcoatRoughness;
+#endif
+#ifdef USE_DISPERSION
+	uniform float dispersion;
+#endif
+#ifdef USE_IRIDESCENCE
+	uniform float iridescence;
+	uniform float iridescenceIOR;
+	uniform float iridescenceThicknessMinimum;
+	uniform float iridescenceThicknessMaximum;
+#endif
+#ifdef USE_SHEEN
+	uniform vec3 sheenColor;
+	uniform float sheenRoughness;
+	#ifdef USE_SHEEN_COLORMAP
+		uniform sampler2D sheenColorMap;
+	#endif
+	#ifdef USE_SHEEN_ROUGHNESSMAP
+		uniform sampler2D sheenRoughnessMap;
+	#endif
+#endif
+#ifdef USE_ANISOTROPY
+	uniform vec2 anisotropyVector;
+	#ifdef USE_ANISOTROPYMAP
+		uniform sampler2D anisotropyMap;
+	#endif
+#endif
+varying vec3 vViewPosition;
+#include <common>
+#include <dithering_pars_fragment>
+#include <color_pars_fragment>
+#include <uv_pars_fragment>
+#include <map_pars_fragment>
+#include <alphamap_pars_fragment>
+#include <alphatest_pars_fragment>
+#include <alphahash_pars_fragment>
+#include <aomap_pars_fragment>
+#include <lightmap_pars_fragment>
+#include <emissivemap_pars_fragment>
+#include <iridescence_fragment>
+#include <cube_uv_reflection_fragment>
+#include <envmap_common_pars_fragment>
+#include <envmap_physical_pars_fragment>
+#include <fog_pars_fragment>
+#include <lights_pars_begin>
+#include <normal_pars_fragment>
+#include <lights_physical_pars_fragment>
+#include <transmission_pars_fragment>
+#include <shadowmap_pars_fragment>
+#include <bumpmap_pars_fragment>
+#include <normalmap_pars_fragment>
+#include <clearcoat_pars_fragment>
+#include <iridescence_pars_fragment>
+#include <roughnessmap_pars_fragment>
+#include <metalnessmap_pars_fragment>
+#include <logdepthbuf_pars_fragment>
+#include <clipping_planes_pars_fragment>
+void main() {
+	vec4 diffuseColor = vec4( diffuse, opacity );
+	#include <clipping_planes_fragment>
+	ReflectedLight reflectedLight = ReflectedLight( vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ) );
+	vec3 totalEmissiveRadiance = emissive;
+	#include <logdepthbuf_fragment>
+	#include <map_fragment>
+	#include <color_fragment>
+	#include <alphamap_fragment>
+	#include <alphatest_fragment>
+	#include <alphahash_fragment>
+	#include <roughnessmap_fragment>
+	#include <metalnessmap_fragment>
+	#include <normal_fragment_begin>
+	#include <normal_fragment_maps>
+	#include <clearcoat_normal_fragment_begin>
+	#include <clearcoat_normal_fragment_maps>
+	#include <emissivemap_fragment>
+	#include <lights_physical_fragment>
+	#include <lights_fragment_begin>
+	#include <lights_fragment_maps>
+	#include <lights_fragment_end>
+	#include <aomap_fragment>
+	vec3 totalDiffuse = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
+	vec3 totalSpecular = reflectedLight.directSpecular + reflectedLight.indirectSpecular;
+	#include <transmission_fragment>
+	vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;
+	#ifdef USE_SHEEN
+ 
+		outgoingLight = outgoingLight + sheenSpecularDirect + sheenSpecularIndirect;
+ 
+ 	#endif
+	#ifdef USE_CLEARCOAT
+		float dotNVcc = saturate( dot( geometryClearcoatNormal, geometryViewDir ) );
+		vec3 Fcc = F_Schlick( material.clearcoatF0, material.clearcoatF90, dotNVcc );
+		outgoingLight = outgoingLight * ( 1.0 - material.clearcoat * Fcc ) + ( clearcoatSpecularDirect + clearcoatSpecularIndirect ) * material.clearcoat;
+	#endif
+	#include <opaque_fragment>
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+	#include <fog_fragment>
+	#include <premultiplied_alpha_fragment>
+	#include <dithering_fragment>
+}`,Bp=`#define TOON
+varying vec3 vViewPosition;
+#include <common>
+#include <batching_pars_vertex>
+#include <uv_pars_vertex>
+#include <displacementmap_pars_vertex>
+#include <color_pars_vertex>
+#include <fog_pars_vertex>
+#include <normal_pars_vertex>
+#include <morphtarget_pars_vertex>
+#include <skinning_pars_vertex>
+#include <shadowmap_pars_vertex>
+#include <logdepthbuf_pars_vertex>
+#include <clipping_planes_pars_vertex>
+void main() {
+	#include <uv_vertex>
+	#include <color_vertex>
+	#include <morphinstance_vertex>
+	#include <morphcolor_vertex>
+	#include <batching_vertex>
+	#include <beginnormal_vertex>
+	#include <morphnormal_vertex>
+	#include <skinbase_vertex>
+	#include <skinnormal_vertex>
+	#include <defaultnormal_vertex>
+	#include <normal_vertex>
+	#include <begin_vertex>
+	#include <morphtarget_vertex>
+	#include <skinning_vertex>
+	#include <displacementmap_vertex>
+	#include <project_vertex>
+	#include <logdepthbuf_vertex>
+	#include <clipping_planes_vertex>
+	vViewPosition = - mvPosition.xyz;
+	#include <worldpos_vertex>
+	#include <shadowmap_vertex>
+	#include <fog_vertex>
+}`,zp=`#define TOON
+uniform vec3 diffuse;
+uniform vec3 emissive;
+uniform float opacity;
+#include <common>
+#include <dithering_pars_fragment>
+#include <color_pars_fragment>
+#include <uv_pars_fragment>
+#include <map_pars_fragment>
+#include <alphamap_pars_fragment>
+#include <alphatest_pars_fragment>
+#include <alphahash_pars_fragment>
+#include <aomap_pars_fragment>
+#include <lightmap_pars_fragment>
+#include <emissivemap_pars_fragment>
+#include <gradientmap_pars_fragment>
+#include <fog_pars_fragment>
+#include <bsdfs>
+#include <lights_pars_begin>
+#include <normal_pars_fragment>
+#include <lights_toon_pars_fragment>
+#include <shadowmap_pars_fragment>
+#include <bumpmap_pars_fragment>
+#include <normalmap_pars_fragment>
+#include <logdepthbuf_pars_fragment>
+#include <clipping_planes_pars_fragment>
+void main() {
+	vec4 diffuseColor = vec4( diffuse, opacity );
+	#include <clipping_planes_fragment>
+	ReflectedLight reflectedLight = ReflectedLight( vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ) );
+	vec3 totalEmissiveRadiance = emissive;
+	#include <logdepthbuf_fragment>
+	#include <map_fragment>
+	#include <color_fragment>
+	#include <alphamap_fragment>
+	#include <alphatest_fragment>
+	#include <alphahash_fragment>
+	#include <normal_fragment_begin>
+	#include <normal_fragment_maps>
+	#include <emissivemap_fragment>
+	#include <lights_toon_fragment>
+	#include <lights_fragment_begin>
+	#include <lights_fragment_maps>
+	#include <lights_fragment_end>
+	#include <aomap_fragment>
+	vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;
+	#include <opaque_fragment>
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+	#include <fog_fragment>
+	#include <premultiplied_alpha_fragment>
+	#include <dithering_fragment>
+}`,Vp=`uniform float size;
+uniform float scale;
+#include <common>
+#include <color_pars_vertex>
+#include <fog_pars_vertex>
+#include <morphtarget_pars_vertex>
+#include <logdepthbuf_pars_vertex>
+#include <clipping_planes_pars_vertex>
+#ifdef USE_POINTS_UV
+	varying vec2 vUv;
+	uniform mat3 uvTransform;
+#endif
+void main() {
+	#ifdef USE_POINTS_UV
+		vUv = ( uvTransform * vec3( uv, 1 ) ).xy;
+	#endif
+	#include <color_vertex>
+	#include <morphinstance_vertex>
+	#include <morphcolor_vertex>
+	#include <begin_vertex>
+	#include <morphtarget_vertex>
+	#include <project_vertex>
+	gl_PointSize = size;
+	#ifdef USE_SIZEATTENUATION
+		bool isPerspective = isPerspectiveMatrix( projectionMatrix );
+		if ( isPerspective ) gl_PointSize *= ( scale / - mvPosition.z );
+	#endif
+	#include <logdepthbuf_vertex>
+	#include <clipping_planes_vertex>
+	#include <worldpos_vertex>
+	#include <fog_vertex>
+}`,kp=`uniform vec3 diffuse;
+uniform float opacity;
+#include <common>
+#include <color_pars_fragment>
+#include <map_particle_pars_fragment>
+#include <alphatest_pars_fragment>
+#include <alphahash_pars_fragment>
+#include <fog_pars_fragment>
+#include <logdepthbuf_pars_fragment>
+#include <clipping_planes_pars_fragment>
+void main() {
+	vec4 diffuseColor = vec4( diffuse, opacity );
+	#include <clipping_planes_fragment>
+	vec3 outgoingLight = vec3( 0.0 );
+	#include <logdepthbuf_fragment>
+	#include <map_particle_fragment>
+	#include <color_fragment>
+	#include <alphatest_fragment>
+	#include <alphahash_fragment>
+	outgoingLight = diffuseColor.rgb;
+	#include <opaque_fragment>
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+	#include <fog_fragment>
+	#include <premultiplied_alpha_fragment>
+}`,Hp=`#include <common>
+#include <batching_pars_vertex>
+#include <fog_pars_vertex>
+#include <morphtarget_pars_vertex>
+#include <skinning_pars_vertex>
+#include <logdepthbuf_pars_vertex>
+#include <shadowmap_pars_vertex>
+void main() {
+	#include <batching_vertex>
+	#include <beginnormal_vertex>
+	#include <morphinstance_vertex>
+	#include <morphnormal_vertex>
+	#include <skinbase_vertex>
+	#include <skinnormal_vertex>
+	#include <defaultnormal_vertex>
+	#include <begin_vertex>
+	#include <morphtarget_vertex>
+	#include <skinning_vertex>
+	#include <project_vertex>
+	#include <logdepthbuf_vertex>
+	#include <worldpos_vertex>
+	#include <shadowmap_vertex>
+	#include <fog_vertex>
+}`,Gp=`uniform vec3 color;
+uniform float opacity;
+#include <common>
+#include <fog_pars_fragment>
+#include <bsdfs>
+#include <lights_pars_begin>
+#include <logdepthbuf_pars_fragment>
+#include <shadowmap_pars_fragment>
+#include <shadowmask_pars_fragment>
+void main() {
+	#include <logdepthbuf_fragment>
+	gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+	#include <fog_fragment>
+	#include <premultiplied_alpha_fragment>
+}`,Wp=`uniform float rotation;
+uniform vec2 center;
+#include <common>
+#include <uv_pars_vertex>
+#include <fog_pars_vertex>
+#include <logdepthbuf_pars_vertex>
+#include <clipping_planes_pars_vertex>
+void main() {
+	#include <uv_vertex>
+	vec4 mvPosition = modelViewMatrix[ 3 ];
+	vec2 scale = vec2( length( modelMatrix[ 0 ].xyz ), length( modelMatrix[ 1 ].xyz ) );
+	#ifndef USE_SIZEATTENUATION
+		bool isPerspective = isPerspectiveMatrix( projectionMatrix );
+		if ( isPerspective ) scale *= - mvPosition.z;
+	#endif
+	vec2 alignedPosition = ( position.xy - ( center - vec2( 0.5 ) ) ) * scale;
+	vec2 rotatedPosition;
+	rotatedPosition.x = cos( rotation ) * alignedPosition.x - sin( rotation ) * alignedPosition.y;
+	rotatedPosition.y = sin( rotation ) * alignedPosition.x + cos( rotation ) * alignedPosition.y;
+	mvPosition.xy += rotatedPosition;
+	gl_Position = projectionMatrix * mvPosition;
+	#include <logdepthbuf_vertex>
+	#include <clipping_planes_vertex>
+	#include <fog_vertex>
+}`,Xp=`uniform vec3 diffuse;
+uniform float opacity;
+#include <common>
+#include <uv_pars_fragment>
+#include <map_pars_fragment>
+#include <alphamap_pars_fragment>
+#include <alphatest_pars_fragment>
+#include <alphahash_pars_fragment>
+#include <fog_pars_fragment>
+#include <logdepthbuf_pars_fragment>
+#include <clipping_planes_pars_fragment>
+void main() {
+	vec4 diffuseColor = vec4( diffuse, opacity );
+	#include <clipping_planes_fragment>
+	vec3 outgoingLight = vec3( 0.0 );
+	#include <logdepthbuf_fragment>
+	#include <map_fragment>
+	#include <alphamap_fragment>
+	#include <alphatest_fragment>
+	#include <alphahash_fragment>
+	outgoingLight = diffuseColor.rgb;
+	#include <opaque_fragment>
+	#include <tonemapping_fragment>
+	#include <colorspace_fragment>
+	#include <fog_fragment>
+}`,Ot={alphahash_fragment:pc,alphahash_pars_fragment:uc,alphamap_fragment:fc,alphamap_pars_fragment:mc,alphatest_fragment:yc,alphatest_pars_fragment:gc,aomap_fragment:_c,aomap_pars_fragment:xc,batching_pars_vertex:wc,batching_vertex:vc,begin_vertex:Mc,beginnormal_vertex:Sc,bsdfs:bc,iridescence_fragment:Ec,bumpmap_pars_fragment:Tc,clipping_planes_fragment:Ac,clipping_planes_pars_fragment:Cc,clipping_planes_pars_vertex:Rc,clipping_planes_vertex:Pc,color_fragment:Ic,color_pars_fragment:Lc,color_pars_vertex:Dc,color_vertex:Uc,common:Nc,cube_uv_reflection_fragment:Fc,defaultnormal_vertex:Oc,displacementmap_pars_vertex:Bc,displacementmap_vertex:zc,emissivemap_fragment:Vc,emissivemap_pars_fragment:kc,colorspace_fragment:Hc,colorspace_pars_fragment:Gc,envmap_fragment:Wc,envmap_common_pars_fragment:Xc,envmap_pars_fragment:qc,envmap_pars_vertex:Yc,envmap_physical_pars_fragment:sh,envmap_vertex:Zc,fog_vertex:Jc,fog_pars_vertex:$c,fog_fragment:Kc,fog_pars_fragment:Qc,gradientmap_pars_fragment:jc,lightmap_pars_fragment:th,lights_lambert_fragment:eh,lights_lambert_pars_fragment:ih,lights_pars_begin:nh,lights_toon_fragment:rh,lights_toon_pars_fragment:ah,lights_phong_fragment:oh,lights_phong_pars_fragment:dh,lights_physical_fragment:lh,lights_physical_pars_fragment:ch,lights_fragment_begin:hh,lights_fragment_maps:ph,lights_fragment_end:uh,lightprobes_pars_fragment:fh,logdepthbuf_fragment:mh,logdepthbuf_pars_fragment:yh,logdepthbuf_pars_vertex:gh,logdepthbuf_vertex:_h,map_fragment:xh,map_pars_fragment:wh,map_particle_fragment:vh,map_particle_pars_fragment:Mh,metalnessmap_fragment:Sh,metalnessmap_pars_fragment:bh,morphinstance_vertex:Eh,morphcolor_vertex:Th,morphnormal_vertex:Ah,morphtarget_pars_vertex:Ch,morphtarget_vertex:Rh,normal_fragment_begin:Ph,normal_fragment_maps:Ih,normal_pars_fragment:Lh,normal_pars_vertex:Dh,normal_vertex:Uh,normalmap_pars_fragment:Nh,clearcoat_normal_fragment_begin:Fh,clearcoat_normal_fragment_maps:Oh,clearcoat_pars_fragment:Bh,iridescence_pars_fragment:zh,opaque_fragment:Vh,packing:kh,premultiplied_alpha_fragment:Hh,project_vertex:Gh,dithering_fragment:Wh,dithering_pars_fragment:Xh,roughnessmap_fragment:qh,roughnessmap_pars_fragment:Yh,shadowmap_pars_fragment:Zh,shadowmap_pars_vertex:Jh,shadowmap_vertex:$h,shadowmask_pars_fragment:Kh,skinbase_vertex:Qh,skinning_pars_vertex:jh,skinning_vertex:tp,skinnormal_vertex:ep,specularmap_fragment:ip,specularmap_pars_fragment:np,tonemapping_fragment:sp,tonemapping_pars_fragment:rp,transmission_fragment:ap,transmission_pars_fragment:op,uv_pars_fragment:dp,uv_pars_vertex:lp,uv_vertex:cp,worldpos_vertex:hp,background_vert:pp,background_frag:up,backgroundCube_vert:fp,backgroundCube_frag:mp,cube_vert:yp,cube_frag:gp,depth_vert:_p,depth_frag:xp,distance_vert:wp,distance_frag:vp,equirect_vert:Mp,equirect_frag:Sp,linedashed_vert:bp,linedashed_frag:Ep,meshbasic_vert:Tp,meshbasic_frag:Ap,meshlambert_vert:Cp,meshlambert_frag:Rp,meshmatcap_vert:Pp,meshmatcap_frag:Ip,meshnormal_vert:Lp,meshnormal_frag:Dp,meshphong_vert:Up,meshphong_frag:Np,meshphysical_vert:Fp,meshphysical_frag:Op,meshtoon_vert:Bp,meshtoon_frag:zp,points_vert:Vp,points_frag:kp,shadow_vert:Hp,shadow_frag:Gp,sprite_vert:Wp,sprite_frag:Xp},lt={common:{diffuse:{value:new It(16777215)},opacity:{value:1},map:{value:null},mapTransform:{value:new Lt},alphaMap:{value:null},alphaMapTransform:{value:new Lt},alphaTest:{value:0}},specularmap:{specularMap:{value:null},specularMapTransform:{value:new Lt}},envmap:{envMap:{value:null},envMapRotation:{value:new Lt},reflectivity:{value:1},ior:{value:1.5},refractionRatio:{value:.98},dfgLUT:{value:null}},aomap:{aoMap:{value:null},aoMapIntensity:{value:1},aoMapTransform:{value:new Lt}},lightmap:{lightMap:{value:null},lightMapIntensity:{value:1},lightMapTransform:{value:new Lt}},bumpmap:{bumpMap:{value:null},bumpMapTransform:{value:new Lt},bumpScale:{value:1}},normalmap:{normalMap:{value:null},normalMapTransform:{value:new Lt},normalScale:{value:new Rt(1,1)}},displacementmap:{displacementMap:{value:null},displacementMapTransform:{value:new Lt},displacementScale:{value:1},displacementBias:{value:0}},emissivemap:{emissiveMap:{value:null},emissiveMapTransform:{value:new Lt}},metalnessmap:{metalnessMap:{value:null},metalnessMapTransform:{value:new Lt}},roughnessmap:{roughnessMap:{value:null},roughnessMapTransform:{value:new Lt}},gradientmap:{gradientMap:{value:null}},fog:{fogDensity:{value:25e-5},fogNear:{value:1},fogFar:{value:2e3},fogColor:{value:new It(16777215)}},lights:{ambientLightColor:{value:[]},lightProbe:{value:[]},directionalLights:{value:[],properties:{direction:{},color:{}}},directionalLightShadows:{value:[],properties:{shadowIntensity:1,shadowBias:{},shadowNormalBias:{},shadowRadius:{},shadowMapSize:{}}},directionalShadowMatrix:{value:[]},spotLights:{value:[],properties:{color:{},position:{},direction:{},distance:{},coneCos:{},penumbraCos:{},decay:{}}},spotLightShadows:{value:[],properties:{shadowIntensity:1,shadowBias:{},shadowNormalBias:{},shadowRadius:{},shadowMapSize:{}}},spotLightMap:{value:[]},spotLightMatrix:{value:[]},pointLights:{value:[],properties:{color:{},position:{},decay:{},distance:{}}},pointLightShadows:{value:[],properties:{shadowIntensity:1,shadowBias:{},shadowNormalBias:{},shadowRadius:{},shadowMapSize:{},shadowCameraNear:{},shadowCameraFar:{}}},pointShadowMatrix:{value:[]},hemisphereLights:{value:[],properties:{direction:{},skyColor:{},groundColor:{}}},rectAreaLights:{value:[],properties:{color:{},position:{},width:{},height:{}}},ltc_1:{value:null},ltc_2:{value:null},probesSH:{value:null},probesMin:{value:new I},probesMax:{value:new I},probesResolution:{value:new I}},points:{diffuse:{value:new It(16777215)},opacity:{value:1},size:{value:1},scale:{value:1},map:{value:null},alphaMap:{value:null},alphaMapTransform:{value:new Lt},alphaTest:{value:0},uvTransform:{value:new Lt}},sprite:{diffuse:{value:new It(16777215)},opacity:{value:1},center:{value:new Rt(.5,.5)},rotation:{value:0},map:{value:null},mapTransform:{value:new Lt},alphaMap:{value:null},alphaMapTransform:{value:new Lt},alphaTest:{value:0}}},Ci={basic:{uniforms:Oe([lt.common,lt.specularmap,lt.envmap,lt.aomap,lt.lightmap,lt.fog]),vertexShader:Ot.meshbasic_vert,fragmentShader:Ot.meshbasic_frag},lambert:{uniforms:Oe([lt.common,lt.specularmap,lt.envmap,lt.aomap,lt.lightmap,lt.emissivemap,lt.bumpmap,lt.normalmap,lt.displacementmap,lt.fog,lt.lights,{emissive:{value:new It(0)},envMapIntensity:{value:1}}]),vertexShader:Ot.meshlambert_vert,fragmentShader:Ot.meshlambert_frag},phong:{uniforms:Oe([lt.common,lt.specularmap,lt.envmap,lt.aomap,lt.lightmap,lt.emissivemap,lt.bumpmap,lt.normalmap,lt.displacementmap,lt.fog,lt.lights,{emissive:{value:new It(0)},specular:{value:new It(1118481)},shininess:{value:30},envMapIntensity:{value:1}}]),vertexShader:Ot.meshphong_vert,fragmentShader:Ot.meshphong_frag},standard:{uniforms:Oe([lt.common,lt.envmap,lt.aomap,lt.lightmap,lt.emissivemap,lt.bumpmap,lt.normalmap,lt.displacementmap,lt.roughnessmap,lt.metalnessmap,lt.fog,lt.lights,{emissive:{value:new It(0)},roughness:{value:1},metalness:{value:0},envMapIntensity:{value:1}}]),vertexShader:Ot.meshphysical_vert,fragmentShader:Ot.meshphysical_frag},toon:{uniforms:Oe([lt.common,lt.aomap,lt.lightmap,lt.emissivemap,lt.bumpmap,lt.normalmap,lt.displacementmap,lt.gradientmap,lt.fog,lt.lights,{emissive:{value:new It(0)}}]),vertexShader:Ot.meshtoon_vert,fragmentShader:Ot.meshtoon_frag},matcap:{uniforms:Oe([lt.common,lt.bumpmap,lt.normalmap,lt.displacementmap,lt.fog,{matcap:{value:null}}]),vertexShader:Ot.meshmatcap_vert,fragmentShader:Ot.meshmatcap_frag},points:{uniforms:Oe([lt.points,lt.fog]),vertexShader:Ot.points_vert,fragmentShader:Ot.points_frag},dashed:{uniforms:Oe([lt.common,lt.fog,{scale:{value:1},dashSize:{value:1},totalSize:{value:2}}]),vertexShader:Ot.linedashed_vert,fragmentShader:Ot.linedashed_frag},depth:{uniforms:Oe([lt.common,lt.displacementmap]),vertexShader:Ot.depth_vert,fragmentShader:Ot.depth_frag},normal:{uniforms:Oe([lt.common,lt.bumpmap,lt.normalmap,lt.displacementmap,{opacity:{value:1}}]),vertexShader:Ot.meshnormal_vert,fragmentShader:Ot.meshnormal_frag},sprite:{uniforms:Oe([lt.sprite,lt.fog]),vertexShader:Ot.sprite_vert,fragmentShader:Ot.sprite_frag},background:{uniforms:{uvTransform:{value:new Lt},t2D:{value:null},backgroundIntensity:{value:1}},vertexShader:Ot.background_vert,fragmentShader:Ot.background_frag},backgroundCube:{uniforms:{envMap:{value:null},backgroundBlurriness:{value:0},backgroundIntensity:{value:1},backgroundRotation:{value:new Lt}},vertexShader:Ot.backgroundCube_vert,fragmentShader:Ot.backgroundCube_frag},cube:{uniforms:{tCube:{value:null},tFlip:{value:-1},opacity:{value:1}},vertexShader:Ot.cube_vert,fragmentShader:Ot.cube_frag},equirect:{uniforms:{tEquirect:{value:null}},vertexShader:Ot.equirect_vert,fragmentShader:Ot.equirect_frag},distance:{uniforms:Oe([lt.common,lt.displacementmap,{referencePosition:{value:new I},nearDistance:{value:1},farDistance:{value:1e3}}]),vertexShader:Ot.distance_vert,fragmentShader:Ot.distance_frag},shadow:{uniforms:Oe([lt.lights,lt.fog,{color:{value:new It(0)},opacity:{value:1}}]),vertexShader:Ot.shadow_vert,fragmentShader:Ot.shadow_frag}};Ci.physical={uniforms:Oe([Ci.standard.uniforms,{clearcoat:{value:0},clearcoatMap:{value:null},clearcoatMapTransform:{value:new Lt},clearcoatNormalMap:{value:null},clearcoatNormalMapTransform:{value:new Lt},clearcoatNormalScale:{value:new Rt(1,1)},clearcoatRoughness:{value:0},clearcoatRoughnessMap:{value:null},clearcoatRoughnessMapTransform:{value:new Lt},dispersion:{value:0},iridescence:{value:0},iridescenceMap:{value:null},iridescenceMapTransform:{value:new Lt},iridescenceIOR:{value:1.3},iridescenceThicknessMinimum:{value:100},iridescenceThicknessMaximum:{value:400},iridescenceThicknessMap:{value:null},iridescenceThicknessMapTransform:{value:new Lt},sheen:{value:0},sheenColor:{value:new It(0)},sheenColorMap:{value:null},sheenColorMapTransform:{value:new Lt},sheenRoughness:{value:1},sheenRoughnessMap:{value:null},sheenRoughnessMapTransform:{value:new Lt},transmission:{value:0},transmissionMap:{value:null},transmissionMapTransform:{value:new Lt},transmissionSamplerSize:{value:new Rt},transmissionSamplerMap:{value:null},thickness:{value:0},thicknessMap:{value:null},thicknessMapTransform:{value:new Lt},attenuationDistance:{value:0},attenuationColor:{value:new It(0)},specularColor:{value:new It(1,1,1)},specularColorMap:{value:null},specularColorMapTransform:{value:new Lt},specularIntensity:{value:1},specularIntensityMap:{value:null},specularIntensityMapTransform:{value:new Lt},anisotropyVector:{value:new Rt},anisotropyMap:{value:null},anisotropyMapTransform:{value:new Lt}}]),vertexShader:Ot.meshphysical_vert,fragmentShader:Ot.meshphysical_frag};var uo={r:0,b:0,g:0},qp=new Jt,Vd=new Lt;Vd.set(-1,0,0,0,1,0,0,0,1);function Yp(n,t,e,i,s,r){let a=new It(0),o=s===!0?0:1,d,l,h=null,u=0,c=null;function m(M){let A=M.isScene===!0?M.background:null;if(A&&A.isTexture){let w=M.backgroundBlurriness>0;A=t.get(A,w)}return A}function _(M){let A=!1,w=m(M);w===null?f(a,o):w&&w.isColor&&(f(w,1),A=!0);let E=n.xr.getEnvironmentBlendMode();E==="additive"?e.buffers.color.setClear(0,0,0,1,r):E==="alpha-blend"&&e.buffers.color.setClear(0,0,0,0,r),(n.autoClear||A)&&(e.buffers.depth.setTest(!0),e.buffers.depth.setMask(!0),e.buffers.color.setMask(!0),n.clear(n.autoClearColor,n.autoClearDepth,n.autoClearStencil))}function v(M,A){let w=m(A);w&&(w.isCubeTexture||w.mapping===ir)?(l===void 0&&(l=new Gt(new si(1,1,1),new je({name:"BackgroundCubeMaterial",uniforms:An(Ci.backgroundCube.uniforms),vertexShader:Ci.backgroundCube.vertexShader,fragmentShader:Ci.backgroundCube.fragmentShader,side:Ge,depthTest:!1,depthWrite:!1,fog:!1,allowOverride:!1})),l.geometry.deleteAttribute("normal"),l.geometry.deleteAttribute("uv"),l.onBeforeRender=function(E,b,C){this.matrixWorld.copyPosition(C.matrixWorld)},Object.defineProperty(l.material,"envMap",{get:function(){return this.uniforms.envMap.value}}),i.update(l)),l.material.uniforms.envMap.value=w,l.material.uniforms.backgroundBlurriness.value=A.backgroundBlurriness,l.material.uniforms.backgroundIntensity.value=A.backgroundIntensity,l.material.uniforms.backgroundRotation.value.setFromMatrix4(qp.makeRotationFromEuler(A.backgroundRotation)).transpose(),w.isCubeTexture&&w.isRenderTargetTexture===!1&&l.material.uniforms.backgroundRotation.value.premultiply(Vd),l.material.toneMapped=kt.getTransfer(w.colorSpace)!==$t,(h!==w||u!==w.version||c!==n.toneMapping)&&(l.material.needsUpdate=!0,h=w,u=w.version,c=n.toneMapping),l.layers.enableAll(),M.unshift(l,l.geometry,l.material,0,0,null)):w&&w.isTexture&&(d===void 0&&(d=new Gt(new rn(2,2),new je({name:"BackgroundMaterial",uniforms:An(Ci.background.uniforms),vertexShader:Ci.background.vertexShader,fragmentShader:Ci.background.fragmentShader,side:zi,depthTest:!1,depthWrite:!1,fog:!1,allowOverride:!1})),d.geometry.deleteAttribute("normal"),Object.defineProperty(d.material,"map",{get:function(){return this.uniforms.t2D.value}}),i.update(d)),d.material.uniforms.t2D.value=w,d.material.uniforms.backgroundIntensity.value=A.backgroundIntensity,d.material.toneMapped=kt.getTransfer(w.colorSpace)!==$t,w.matrixAutoUpdate===!0&&w.updateMatrix(),d.material.uniforms.uvTransform.value.copy(w.matrix),(h!==w||u!==w.version||c!==n.toneMapping)&&(d.material.needsUpdate=!0,h=w,u=w.version,c=n.toneMapping),d.layers.enableAll(),M.unshift(d,d.geometry,d.material,0,0,null))}function f(M,A){M.getRGB(uo,b1(n)),e.buffers.color.setClear(uo.r,uo.g,uo.b,A,r)}function p(){l!==void 0&&(l.geometry.dispose(),l.material.dispose(),l=void 0),d!==void 0&&(d.geometry.dispose(),d.material.dispose(),d=void 0)}return{getClearColor:function(){return a},setClearColor:function(M,A=1){a.set(M),o=A,f(a,o)},getClearAlpha:function(){return o},setClearAlpha:function(M){o=M,f(a,o)},render:_,addToRenderList:v,dispose:p}}function Zp(n,t){let e=n.getParameter(n.MAX_VERTEX_ATTRIBS),i={},s=c(null),r=s,a=!1;function o(P,D,H,X,O){let W=!1,G=u(P,X,H,D);r!==G&&(r=G,l(r.object)),W=m(P,X,H,O),W&&_(P,X,H,O),O!==null&&t.update(O,n.ELEMENT_ARRAY_BUFFER),(W||a)&&(a=!1,w(P,D,H,X),O!==null&&n.bindBuffer(n.ELEMENT_ARRAY_BUFFER,t.get(O).buffer))}function d(){return n.createVertexArray()}function l(P){return n.bindVertexArray(P)}function h(P){return n.deleteVertexArray(P)}function u(P,D,H,X){let O=X.wireframe===!0,W=i[D.id];W===void 0&&(W={},i[D.id]=W);let G=P.isInstancedMesh===!0?P.id:0,K=W[G];K===void 0&&(K={},W[G]=K);let j=K[H.id];j===void 0&&(j={},K[H.id]=j);let ct=j[O];return ct===void 0&&(ct=c(d()),j[O]=ct),ct}function c(P){let D=[],H=[],X=[];for(let O=0;O<e;O++)D[O]=0,H[O]=0,X[O]=0;return{geometry:null,program:null,wireframe:!1,newAttributes:D,enabledAttributes:H,attributeDivisors:X,object:P,attributes:{},index:null}}function m(P,D,H,X){let O=r.attributes,W=D.attributes,G=0,K=H.getAttributes();for(let j in K)if(K[j].location>=0){let ft=O[j],gt=W[j];if(gt===void 0&&(j==="instanceMatrix"&&P.instanceMatrix&&(gt=P.instanceMatrix),j==="instanceColor"&&P.instanceColor&&(gt=P.instanceColor)),ft===void 0||ft.attribute!==gt||gt&&ft.data!==gt.data)return!0;G++}return r.attributesNum!==G||r.index!==X}function _(P,D,H,X){let O={},W=D.attributes,G=0,K=H.getAttributes();for(let j in K)if(K[j].location>=0){let ft=W[j];ft===void 0&&(j==="instanceMatrix"&&P.instanceMatrix&&(ft=P.instanceMatrix),j==="instanceColor"&&P.instanceColor&&(ft=P.instanceColor));let gt={};gt.attribute=ft,ft&&ft.data&&(gt.data=ft.data),O[j]=gt,G++}r.attributes=O,r.attributesNum=G,r.index=X}function v(){let P=r.newAttributes;for(let D=0,H=P.length;D<H;D++)P[D]=0}function f(P){p(P,0)}function p(P,D){let H=r.newAttributes,X=r.enabledAttributes,O=r.attributeDivisors;H[P]=1,X[P]===0&&(n.enableVertexAttribArray(P),X[P]=1),O[P]!==D&&(n.vertexAttribDivisor(P,D),O[P]=D)}function M(){let P=r.newAttributes,D=r.enabledAttributes;for(let H=0,X=D.length;H<X;H++)D[H]!==P[H]&&(n.disableVertexAttribArray(H),D[H]=0)}function A(P,D,H,X,O,W,G){G===!0?n.vertexAttribIPointer(P,D,H,O,W):n.vertexAttribPointer(P,D,H,X,O,W)}function w(P,D,H,X){v();let O=X.attributes,W=H.getAttributes(),G=D.defaultAttributeValues;for(let K in W){let j=W[K];if(j.location>=0){let ct=O[K];if(ct===void 0&&(K==="instanceMatrix"&&P.instanceMatrix&&(ct=P.instanceMatrix),K==="instanceColor"&&P.instanceColor&&(ct=P.instanceColor)),ct!==void 0){let ft=ct.normalized,gt=ct.itemSize,qt=t.get(ct);if(qt===void 0)continue;let le=qt.buffer,Yt=qt.type,$=qt.bytesPerElement,nt=Yt===n.INT||Yt===n.UNSIGNED_INT||ct.gpuType===Ta;if(ct.isInterleavedBufferAttribute){let tt=ct.data,Pt=tt.stride,Dt=ct.offset;if(tt.isInstancedInterleavedBuffer){for(let Tt=0;Tt<j.locationSize;Tt++)p(j.location+Tt,tt.meshPerAttribute);P.isInstancedMesh!==!0&&X._maxInstanceCount===void 0&&(X._maxInstanceCount=tt.meshPerAttribute*tt.count)}else for(let Tt=0;Tt<j.locationSize;Tt++)f(j.location+Tt);n.bindBuffer(n.ARRAY_BUFFER,le);for(let Tt=0;Tt<j.locationSize;Tt++)A(j.location+Tt,gt/j.locationSize,Yt,ft,Pt*$,(Dt+gt/j.locationSize*Tt)*$,nt)}else{if(ct.isInstancedBufferAttribute){for(let tt=0;tt<j.locationSize;tt++)p(j.location+tt,ct.meshPerAttribute);P.isInstancedMesh!==!0&&X._maxInstanceCount===void 0&&(X._maxInstanceCount=ct.meshPerAttribute*ct.count)}else for(let tt=0;tt<j.locationSize;tt++)f(j.location+tt);n.bindBuffer(n.ARRAY_BUFFER,le);for(let tt=0;tt<j.locationSize;tt++)A(j.location+tt,gt/j.locationSize,Yt,ft,gt*$,gt/j.locationSize*tt*$,nt)}}else if(G!==void 0){let ft=G[K];if(ft!==void 0)switch(ft.length){case 2:n.vertexAttrib2fv(j.location,ft);break;case 3:n.vertexAttrib3fv(j.location,ft);break;case 4:n.vertexAttrib4fv(j.location,ft);break;default:n.vertexAttrib1fv(j.location,ft)}}}}M()}function E(){S();for(let P in i){let D=i[P];for(let H in D){let X=D[H];for(let O in X){let W=X[O];for(let G in W)h(W[G].object),delete W[G];delete X[O]}}delete i[P]}}function b(P){if(i[P.id]===void 0)return;let D=i[P.id];for(let H in D){let X=D[H];for(let O in X){let W=X[O];for(let G in W)h(W[G].object),delete W[G];delete X[O]}}delete i[P.id]}function C(P){for(let D in i){let H=i[D];for(let X in H){let O=H[X];if(O[P.id]===void 0)continue;let W=O[P.id];for(let G in W)h(W[G].object),delete W[G];delete O[P.id]}}}function g(P){for(let D in i){let H=i[D],X=P.isInstancedMesh===!0?P.id:0,O=H[X];if(O!==void 0){for(let W in O){let G=O[W];for(let K in G)h(G[K].object),delete G[K];delete O[W]}delete H[X],Object.keys(H).length===0&&delete i[D]}}}function S(){R(),a=!0,r!==s&&(r=s,l(r.object))}function R(){s.geometry=null,s.program=null,s.wireframe=!1}return{setup:o,reset:S,resetDefaultState:R,dispose:E,releaseStatesOfGeometry:b,releaseStatesOfObject:g,releaseStatesOfProgram:C,initAttributes:v,enableAttribute:f,disableUnusedAttributes:M}}function Jp(n,t,e){let i;function s(d){i=d}function r(d,l){n.drawArrays(i,d,l),e.update(l,i,1)}function a(d,l,h){h!==0&&(n.drawArraysInstanced(i,d,l,h),e.update(l,i,h))}function o(d,l,h){if(h===0)return;t.get("WEBGL_multi_draw").multiDrawArraysWEBGL(i,d,0,l,0,h);let c=0;for(let m=0;m<h;m++)c+=l[m];e.update(c,i,1)}this.setMode=s,this.render=r,this.renderInstances=a,this.renderMultiDraw=o}function $p(n,t,e,i){let s;function r(){if(s!==void 0)return s;if(t.has("EXT_texture_filter_anisotropic")===!0){let C=t.get("EXT_texture_filter_anisotropic");s=n.getParameter(C.MAX_TEXTURE_MAX_ANISOTROPY_EXT)}else s=0;return s}function a(C){return!(C!==ai&&i.convert(C)!==n.getParameter(n.IMPLEMENTATION_COLOR_READ_FORMAT))}function o(C){let g=C===Ti&&(t.has("EXT_color_buffer_half_float")||t.has("EXT_color_buffer_float"));return!(C!==qe&&i.convert(C)!==n.getParameter(n.IMPLEMENTATION_COLOR_READ_TYPE)&&C!==ri&&!g)}function d(C){if(C==="highp"){if(n.getShaderPrecisionFormat(n.VERTEX_SHADER,n.HIGH_FLOAT).precision>0&&n.getShaderPrecisionFormat(n.FRAGMENT_SHADER,n.HIGH_FLOAT).precision>0)return"highp";C="mediump"}return C==="mediump"&&n.getShaderPrecisionFormat(n.VERTEX_SHADER,n.MEDIUM_FLOAT).precision>0&&n.getShaderPrecisionFormat(n.FRAGMENT_SHADER,n.MEDIUM_FLOAT).precision>0?"mediump":"lowp"}let l=e.precision!==void 0?e.precision:"highp",h=d(l);h!==l&&(Et("WebGLRenderer:",l,"not supported, using",h,"instead."),l=h);let u=e.logarithmicDepthBuffer===!0,c=e.reversedDepthBuffer===!0&&t.has("EXT_clip_control");e.reversedDepthBuffer===!0&&c===!1&&Et("WebGLRenderer: Unable to use reversed depth buffer due to missing EXT_clip_control extension. Fallback to default depth buffer.");let m=n.getParameter(n.MAX_TEXTURE_IMAGE_UNITS),_=n.getParameter(n.MAX_VERTEX_TEXTURE_IMAGE_UNITS),v=n.getParameter(n.MAX_TEXTURE_SIZE),f=n.getParameter(n.MAX_CUBE_MAP_TEXTURE_SIZE),p=n.getParameter(n.MAX_VERTEX_ATTRIBS),M=n.getParameter(n.MAX_VERTEX_UNIFORM_VECTORS),A=n.getParameter(n.MAX_VARYING_VECTORS),w=n.getParameter(n.MAX_FRAGMENT_UNIFORM_VECTORS),E=n.getParameter(n.MAX_SAMPLES),b=n.getParameter(n.SAMPLES);return{isWebGL2:!0,getMaxAnisotropy:r,getMaxPrecision:d,textureFormatReadable:a,textureTypeReadable:o,precision:l,logarithmicDepthBuffer:u,reversedDepthBuffer:c,maxTextures:m,maxVertexTextures:_,maxTextureSize:v,maxCubemapSize:f,maxAttributes:p,maxVertexUniforms:M,maxVaryings:A,maxFragmentUniforms:w,maxSamples:E,samples:b}}function Kp(n){let t=this,e=null,i=0,s=!1,r=!1,a=new xi,o=new Lt,d={value:null,needsUpdate:!1};this.uniform=d,this.numPlanes=0,this.numIntersection=0,this.init=function(u,c){let m=u.length!==0||c||i!==0||s;return s=c,i=u.length,m},this.beginShadows=function(){r=!0,h(null)},this.endShadows=function(){r=!1},this.setGlobalState=function(u,c){e=h(u,c,0)},this.setState=function(u,c,m){let _=u.clippingPlanes,v=u.clipIntersection,f=u.clipShadows,p=n.get(u);if(!s||_===null||_.length===0||r&&!f)r?h(null):l();else{let M=r?0:i,A=M*4,w=p.clippingState||null;d.value=w,w=h(_,c,A,m);for(let E=0;E!==A;++E)w[E]=e[E];p.clippingState=w,this.numIntersection=v?this.numPlanes:0,this.numPlanes+=M}};function l(){d.value!==e&&(d.value=e,d.needsUpdate=i>0),t.numPlanes=i,t.numIntersection=0}function h(u,c,m,_){let v=u!==null?u.length:0,f=null;if(v!==0){if(f=d.value,_!==!0||f===null){let p=m+v*4,M=c.matrixWorldInverse;o.getNormalMatrix(M),(f===null||f.length<p)&&(f=new Float32Array(p));for(let A=0,w=m;A!==v;++A,w+=4)a.copy(u[A]).applyMatrix4(M,o),a.normal.toArray(f,w),f[w+3]=a.constant}d.value=f,d.needsUpdate=!0}return t.numPlanes=v,t.numIntersection=0,f}}var un=4,gd=[.125,.215,.35,.446,.526,.582],Cn=20,Qp=256,cr=new as,_d=new It,D1=null,U1=0,N1=0,F1=!1,jp=new I,mo=class{constructor(t){this._renderer=t,this._pingPongRenderTarget=null,this._lodMax=0,this._cubeSize=0,this._sizeLods=[],this._sigmas=[],this._lodMeshes=[],this._backgroundBox=null,this._cubemapMaterial=null,this._equirectMaterial=null,this._blurMaterial=null,this._ggxMaterial=null}fromScene(t,e=0,i=.1,s=100,r={}){let{size:a=256,position:o=jp}=r;D1=this._renderer.getRenderTarget(),U1=this._renderer.getActiveCubeFace(),N1=this._renderer.getActiveMipmapLevel(),F1=this._renderer.xr.enabled,this._renderer.xr.enabled=!1,this._setSize(a);let d=this._allocateTargets();return d.depthBuffer=!0,this._sceneToCubeUV(t,i,s,d,o),e>0&&this._blur(d,0,0,e),this._applyPMREM(d),this._cleanup(d),d}fromEquirectangular(t,e=null){return this._fromTexture(t,e)}fromCubemap(t,e=null){return this._fromTexture(t,e)}compileCubemapShader(){this._cubemapMaterial===null&&(this._cubemapMaterial=vd(),this._compileMaterial(this._cubemapMaterial))}compileEquirectangularShader(){this._equirectMaterial===null&&(this._equirectMaterial=wd(),this._compileMaterial(this._equirectMaterial))}dispose(){this._dispose(),this._cubemapMaterial!==null&&this._cubemapMaterial.dispose(),this._equirectMaterial!==null&&this._equirectMaterial.dispose(),this._backgroundBox!==null&&(this._backgroundBox.geometry.dispose(),this._backgroundBox.material.dispose())}_setSize(t){this._lodMax=Math.floor(Math.log2(t)),this._cubeSize=Math.pow(2,this._lodMax)}_dispose(){this._blurMaterial!==null&&this._blurMaterial.dispose(),this._ggxMaterial!==null&&this._ggxMaterial.dispose(),this._pingPongRenderTarget!==null&&this._pingPongRenderTarget.dispose();for(let t=0;t<this._lodMeshes.length;t++)this._lodMeshes[t].geometry.dispose()}_cleanup(t){this._renderer.setRenderTarget(D1,U1,N1),this._renderer.xr.enabled=F1,t.scissorTest=!1,cs(t,0,0,t.width,t.height)}_fromTexture(t,e){t.mapping===ln||t.mapping===Tn?this._setSize(t.image.length===0?16:t.image[0].width||t.image[0].image.width):this._setSize(t.image.width/4),D1=this._renderer.getRenderTarget(),U1=this._renderer.getActiveCubeFace(),N1=this._renderer.getActiveMipmapLevel(),F1=this._renderer.xr.enabled,this._renderer.xr.enabled=!1;let i=e||this._allocateTargets();return this._textureToCubeUV(t,i),this._applyPMREM(i),this._cleanup(i),i}_allocateTargets(){let t=3*Math.max(this._cubeSize,112),e=4*this._cubeSize,i={magFilter:Pe,minFilter:Pe,generateMipmaps:!1,type:Ti,format:ai,colorSpace:Cs,depthBuffer:!1},s=xd(t,e,i);if(this._pingPongRenderTarget===null||this._pingPongRenderTarget.width!==t||this._pingPongRenderTarget.height!==e){this._pingPongRenderTarget!==null&&this._dispose(),this._pingPongRenderTarget=xd(t,e,i);let{_lodMax:r}=this;({lodMeshes:this._lodMeshes,sizeLods:this._sizeLods,sigmas:this._sigmas}=tu(r)),this._blurMaterial=iu(r,t,e),this._ggxMaterial=eu(r,t,e)}return s}_compileMaterial(t){let e=new Gt(new ye,t);this._renderer.compile(e,cr)}_sceneToCubeUV(t,e,i,s,r){let d=new Fe(90,1,e,i),l=[1,-1,1,1,1,1],h=[1,1,1,-1,-1,-1],u=this._renderer,c=u.autoClear,m=u.toneMapping;u.getClearColor(_d),u.toneMapping=ui,u.autoClear=!1,u.state.buffers.depth.getReversed()&&(u.setRenderTarget(s),u.clearDepth(),u.setRenderTarget(null)),this._backgroundBox===null&&(this._backgroundBox=new Gt(new si,new nn({name:"PMREM.Background",side:Ge,depthWrite:!1,depthTest:!1})));let v=this._backgroundBox,f=v.material,p=!1,M=t.background;M?M.isColor&&(f.color.copy(M),t.background=null,p=!0):(f.color.copy(_d),p=!0);for(let A=0;A<6;A++){let w=A%3;w===0?(d.up.set(0,l[A],0),d.position.set(r.x,r.y,r.z),d.lookAt(r.x+h[A],r.y,r.z)):w===1?(d.up.set(0,0,l[A]),d.position.set(r.x,r.y,r.z),d.lookAt(r.x,r.y+h[A],r.z)):(d.up.set(0,l[A],0),d.position.set(r.x,r.y,r.z),d.lookAt(r.x,r.y,r.z+h[A]));let E=this._cubeSize;cs(s,w*E,A>2?E:0,E,E),u.setRenderTarget(s),p&&u.render(v,d),u.render(t,d)}u.toneMapping=m,u.autoClear=c,t.background=M}_textureToCubeUV(t,e){let i=this._renderer,s=t.mapping===ln||t.mapping===Tn;s?(this._cubemapMaterial===null&&(this._cubemapMaterial=vd()),this._cubemapMaterial.uniforms.flipEnvMap.value=t.isRenderTargetTexture===!1?-1:1):this._equirectMaterial===null&&(this._equirectMaterial=wd());let r=s?this._cubemapMaterial:this._equirectMaterial,a=this._lodMeshes[0];a.material=r;let o=r.uniforms;o.envMap.value=t;let d=this._cubeSize;cs(e,0,0,3*d,2*d),i.setRenderTarget(e),i.render(a,cr)}_applyPMREM(t){let e=this._renderer,i=e.autoClear;e.autoClear=!1;let s=this._lodMeshes.length;for(let r=1;r<s;r++)this._applyGGXFilter(t,r-1,r);e.autoClear=i}_applyGGXFilter(t,e,i){let s=this._renderer,r=this._pingPongRenderTarget,a=this._ggxMaterial,o=this._lodMeshes[i];o.material=a;let d=a.uniforms,l=i/(this._lodMeshes.length-1),h=e/(this._lodMeshes.length-1),u=Math.sqrt(l*l-h*h),c=0+l*1.25,m=u*c,{_lodMax:_}=this,v=this._sizeLods[i],f=3*v*(i>_-un?i-_+un:0),p=4*(this._cubeSize-v);d.envMap.value=t.texture,d.roughness.value=m,d.mipInt.value=_-e,cs(r,f,p,3*v,2*v),s.setRenderTarget(r),s.render(o,cr),d.envMap.value=r.texture,d.roughness.value=0,d.mipInt.value=_-i,cs(t,f,p,3*v,2*v),s.setRenderTarget(t),s.render(o,cr)}_blur(t,e,i,s,r){let a=this._pingPongRenderTarget;this._halfBlur(t,a,e,i,s,"latitudinal",r),this._halfBlur(a,t,i,i,s,"longitudinal",r)}_halfBlur(t,e,i,s,r,a,o){let d=this._renderer,l=this._blurMaterial;a!=="latitudinal"&&a!=="longitudinal"&&Ct("blur direction must be either latitudinal or longitudinal!");let h=3,u=this._lodMeshes[s];u.material=l;let c=l.uniforms,m=this._sizeLods[i]-1,_=isFinite(r)?Math.PI/(2*m):2*Math.PI/(2*Cn-1),v=r/_,f=isFinite(r)?1+Math.floor(h*v):Cn;f>Cn&&Et(`sigmaRadians, ${r}, is too large and will clip, as it requested ${f} samples when the maximum is set to ${Cn}`);let p=[],M=0;for(let C=0;C<Cn;++C){let g=C/v,S=Math.exp(-g*g/2);p.push(S),C===0?M+=S:C<f&&(M+=2*S)}for(let C=0;C<p.length;C++)p[C]=p[C]/M;c.envMap.value=t.texture,c.samples.value=f,c.weights.value=p,c.latitudinal.value=a==="latitudinal",o&&(c.poleAxis.value=o);let{_lodMax:A}=this;c.dTheta.value=_,c.mipInt.value=A-i;let w=this._sizeLods[s],E=3*w*(s>A-un?s-A+un:0),b=4*(this._cubeSize-w);cs(e,E,b,3*w,2*w),d.setRenderTarget(e),d.render(u,cr)}};function tu(n){let t=[],e=[],i=[],s=n,r=n-un+1+gd.length;for(let a=0;a<r;a++){let o=Math.pow(2,s);t.push(o);let d=1/o;a>n-un?d=gd[a-n+un-1]:a===0&&(d=0),e.push(d);let l=1/(o-2),h=-l,u=1+l,c=[h,h,u,h,u,u,h,h,u,u,h,u],m=6,_=6,v=3,f=2,p=1,M=new Float32Array(v*_*m),A=new Float32Array(f*_*m),w=new Float32Array(p*_*m);for(let b=0;b<m;b++){let C=b%3*2/3-1,g=b>2?0:-1,S=[C,g,0,C+2/3,g,0,C+2/3,g+1,0,C,g,0,C+2/3,g+1,0,C,g+1,0];M.set(S,v*_*b),A.set(c,f*_*b);let R=[b,b,b,b,b,b];w.set(R,p*_*b)}let E=new ye;E.setAttribute("position",new ke(M,v)),E.setAttribute("uv",new ke(A,f)),E.setAttribute("faceIndex",new ke(w,p)),i.push(new Gt(E,null)),s>un&&s--}return{lodMeshes:i,sizeLods:t,sigmas:e}}function xd(n,t,e){let i=new Qe(n,t,e);return i.texture.mapping=ir,i.texture.name="PMREM.cubeUv",i.scissorTest=!0,i}function cs(n,t,e,i,s){n.viewport.set(t,e,i,s),n.scissor.set(t,e,i,s)}function eu(n,t,e){return new je({name:"PMREMGGXConvolution",defines:{GGX_SAMPLES:Qp,CUBEUV_TEXEL_WIDTH:1/t,CUBEUV_TEXEL_HEIGHT:1/e,CUBEUV_MAX_MIP:`${n}.0`},uniforms:{envMap:{value:null},roughness:{value:0},mipInt:{value:0}},vertexShader:_o(),fragmentShader:`
 
-  const canvas = document.getElementById("gameCanvas");
-  const ctx = canvas.getContext("2d");
-  const ui = {
-    start: document.getElementById("startScreen"),
-    over: document.getElementById("gameOverScreen"),
-    hud: document.getElementById("hud"),
-    distance: document.getElementById("distance"),
-    sector: document.getElementById("sector"),
-    coins: document.getElementById("coins"),
-    finalDistance: document.getElementById("finalDistance"),
-    finalCoins: document.getElementById("finalCoins"),
-    bestDistance: document.getElementById("bestDistance"),
-    overTitle: document.getElementById("gameOverTitle"),
-    sound: document.getElementById("soundButton"),
-    route: document.getElementById("routeScreen"),
-    junction: document.getElementById("junctionName"),
-    routeLeft: document.getElementById("routeLeft"),
-    routeRight: document.getElementById("routeRight"),
-    routeLeftName: document.getElementById("routeLeftName"),
-    routeRightName: document.getElementById("routeRightName"),
-    routeLeftRoad: document.getElementById("routeLeftRoad"),
-    routeRightRoad: document.getElementById("routeRightRoad")
-  };
+			precision highp float;
+			precision highp int;
 
-  const W = canvas.width;
-  const H = canvas.height;
-  const HORIZON = 170;
-  const ROAD_BOTTOM = 880;
-  const LOCATIONS = {
-    sukhna: {
-      name: "SUKHNA LAKE", landmark: "LAKE PROMENADE", tint: "#f0b96c",
-      junction: "OLD BARRICADE CHOWK",
-      choices: [
-        { id: "rock", name: "ROCK GARDEN", road: "via Uttar Marg" },
-        { id: "sector8", name: "SECTOR 8", road: "via Sarovar Path" }
-      ]
-    },
-    rock: {
-      name: "ROCK GARDEN", landmark: "NEK CHAND'S GARDEN", tint: "#d98961",
-      junction: "UTTAR MARG ROTARY",
-      choices: [
-        { id: "capitol", name: "CAPITOL COMPLEX", road: "toward Sector 1" },
-        { id: "sector17", name: "SECTOR 17", road: "toward Jan Marg" }
-      ]
-    },
-    sector8: {
-      name: "SECTOR 8", landmark: "MADHYA MARG", tint: "#80bd8b",
-      junction: "HIRA SINGH CHOWK",
-      choices: [
-        { id: "sector17", name: "SECTOR 17", road: "toward city centre" },
-        { id: "itpark", name: "IT PARK", road: "toward Kishangarh" }
-      ]
-    },
-    capitol: {
-      name: "CAPITOL COMPLEX", landmark: "OPEN HAND", tint: "#bca3dc",
-      junction: "JAN MARG ROUNDABOUT",
-      choices: [
-        { id: "rock", name: "ROCK GARDEN", road: "back via Uttar Marg" },
-        { id: "sector17", name: "SECTOR 17", road: "south on Jan Marg" }
-      ]
-    },
-    sector17: {
-      name: "SECTOR 17", landmark: "PLAZA", tint: "#ed9a55",
-      junction: "MATTKA CHOWK",
-      choices: [
-        { id: "rose", name: "ROSE GARDEN", road: "toward Sector 16" },
-        { id: "sector22", name: "SECTOR 22", road: "toward Himalaya Marg" }
-      ]
-    },
-    itpark: {
-      name: "IT PARK", landmark: "RAJIV GANDHI PARK", tint: "#69a7d5",
-      junction: "KISHANGARH CHOWK",
-      choices: [
-        { id: "sukhna", name: "SUKHNA LAKE", road: "return to the lake" },
-        { id: "sector8", name: "SECTOR 8", road: "via Madhya Marg" }
-      ]
-    },
-    rose: {
-      name: "ROSE GARDEN", landmark: "LEISURE VALLEY", tint: "#dd8ea0",
-      junction: "SECTOR 16 ROUNDABOUT",
-      choices: [
-        { id: "sector17", name: "SECTOR 17", road: "toward the plaza" },
-        { id: "sector22", name: "SECTOR 22", road: "toward Aroma" }
-      ]
-    },
-    sector22: {
-      name: "SECTOR 22", landmark: "MARKET", tint: "#e4a45e",
-      junction: "AROMA LIGHT POINT",
-      choices: [
-        { id: "sector17", name: "SECTOR 17", road: "north to the plaza" },
-        { id: "sukhna", name: "SUKHNA LAKE", road: "return via Madhya Marg" }
-      ]
-    }
-  };
+			varying vec3 vOutputDirection;
 
-  const backdrop = new Image();
-  backdrop.src = "assets/sukhna-lake-runner.png";
+			uniform sampler2D envMap;
+			uniform float roughness;
+			uniform float mipInt;
 
-  let state = "menu";
-  let lastTime = 0;
-  let distance = 0;
-  let coinCount = 0;
-  let speed = 310;
-  let spawnTimer = 0;
-  let coinTimer = 0;
-  let stripeOffset = 0;
-  let locationId = "sukhna";
-  let soundOn = true;
-  let obstacles = [];
-  let coins = [];
-  let particles = [];
-  let touchStart = null;
-  let obstacleGroupId = 0;
-  let clearedGroups = 0;
-  let nextJunctionAt = 5;
-  let passedGroups = new Set();
+			#define ENVMAP_TYPE_CUBE_UV
+			#include <cube_uv_reflection_fragment>
 
-  const player = {
-    lane: 1, x: W / 2, targetX: W / 2, y: 442,
-    jumpY: 0, velocityY: 0, runPhase: 0
-  };
+			#define PI 3.14159265359
 
-  function laneX(lane, y = H) {
-    const t = (y - HORIZON) / (H - HORIZON);
-    return W / 2 + (lane - 1) * (64 + 170 * t);
-  }
+			// Van der Corput radical inverse
+			float radicalInverse_VdC(uint bits) {
+				bits = (bits << 16u) | (bits >> 16u);
+				bits = ((bits & 0x55555555u) << 1u) | ((bits & 0xAAAAAAAAu) >> 1u);
+				bits = ((bits & 0x33333333u) << 2u) | ((bits & 0xCCCCCCCCu) >> 2u);
+				bits = ((bits & 0x0F0F0F0Fu) << 4u) | ((bits & 0xF0F0F0F0u) >> 4u);
+				bits = ((bits & 0x00FF00FFu) << 8u) | ((bits & 0xFF00FF00u) >> 8u);
+				return float(bits) * 2.3283064365386963e-10; // / 0x100000000
+			}
 
-  function resetGame() {
-    distance = 0;
-    coinCount = 0;
-    speed = 310;
-    spawnTimer = .7;
-    coinTimer = 1.1;
-    stripeOffset = 0;
-    locationId = "sukhna";
-    obstacles = [];
-    coins = [];
-    particles = [];
-    obstacleGroupId = 0;
-    clearedGroups = 0;
-    nextJunctionAt = 5;
-    passedGroups = new Set();
-    Object.assign(player, {
-      lane: 1, x: W / 2, targetX: W / 2,
-      y: 442, jumpY: 0, velocityY: 0, runPhase: 0
-    });
-    ui.route.classList.add("hidden");
-    updateHud();
-  }
+			// Hammersley sequence
+			vec2 hammersley(uint i, uint N) {
+				return vec2(float(i) / float(N), radicalInverse_VdC(i));
+			}
 
-  function startGame() {
-    resetGame();
-    state = "playing";
-    ui.start.classList.add("hidden");
-    ui.over.classList.add("hidden");
-    ui.hud.classList.remove("hidden");
-    lastTime = performance.now();
-    beep(310, .06, "square");
-  }
+			// GGX VNDF importance sampling (Eric Heitz 2018)
+			// "Sampling the GGX Distribution of Visible Normals"
+			// https://jcgt.org/published/0007/04/01/
+			vec3 importanceSampleGGX_VNDF(vec2 Xi, vec3 V, float roughness) {
+				float alpha = roughness * roughness;
 
-  function endGame(title = "Naka encountered!") {
-    if (state !== "playing") return;
-    state = "over";
-    ui.hud.classList.add("hidden");
-    ui.over.classList.remove("hidden");
-    const meters = Math.floor(distance);
-    const best = Math.max(meters, Number(localStorage.getItem("sectorSprintBest") || 0));
-    localStorage.setItem("sectorSprintBest", best);
-    ui.overTitle.textContent = title;
-    ui.finalDistance.textContent = `${meters} m`;
-    ui.finalCoins.textContent = coinCount;
-    ui.bestDistance.textContent = `${best} m`;
-    beep(120, .22, "sawtooth");
-  }
+				// Section 4.1: Orthonormal basis
+				vec3 T1 = vec3(1.0, 0.0, 0.0);
+				vec3 T2 = cross(V, T1);
 
-  function updateHud() {
-    ui.distance.textContent = `${Math.floor(distance)} m`;
-    ui.coins.textContent = coinCount;
-    ui.sector.textContent = LOCATIONS[locationId].name;
-  }
+				// Section 4.2: Parameterization of projected area
+				float r = sqrt(Xi.x);
+				float phi = 2.0 * PI * Xi.y;
+				float t1 = r * cos(phi);
+				float t2 = r * sin(phi);
+				float s = 0.5 * (1.0 + V.z);
+				t2 = (1.0 - s) * sqrt(1.0 - t1 * t1) + s * t2;
 
-  function move(direction) {
-    if (state === "route") {
-      chooseRoute(direction < 0 ? 0 : 1);
-      return;
-    }
-    if (state !== "playing") return;
-    player.lane = Math.max(0, Math.min(2, player.lane + direction));
-    player.targetX = laneX(player.lane);
-    beep(210 + player.lane * 45, .035, "sine", .025);
-  }
+				// Section 4.3: Reprojection onto hemisphere
+				vec3 Nh = t1 * T1 + t2 * T2 + sqrt(max(0.0, 1.0 - t1 * t1 - t2 * t2)) * V;
 
-  function jump() {
-    if (state !== "playing" || player.jumpY < -2) return;
-    player.velocityY = -720;
-    beep(430, .07, "square", .035);
-  }
+				// Section 3.4: Transform back to ellipsoid configuration
+				return normalize(vec3(alpha * Nh.x, alpha * Nh.y, max(0.0, Nh.z)));
+			}
 
-  function beep(frequency, duration, type = "sine", volume = .04) {
-    if (!soundOn) return;
-    try {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      beep.context ||= new AudioContext();
-      const oscillator = beep.context.createOscillator();
-      const gain = beep.context.createGain();
-      oscillator.type = type;
-      oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(volume, beep.context.currentTime);
-      gain.gain.exponentialRampToValueAtTime(.001, beep.context.currentTime + duration);
-      oscillator.connect(gain).connect(beep.context.destination);
-      oscillator.start();
-      oscillator.stop(beep.context.currentTime + duration);
-    } catch (_) {
-      // Sound is optional.
-    }
-  }
+			void main() {
+				vec3 N = normalize(vOutputDirection);
+				vec3 V = N; // Assume view direction equals normal for pre-filtering
 
-  function spawnObstacle() {
-    obstacleGroupId++;
-    const openLane = Math.floor(Math.random() * 3);
-    const blockedCount = Math.random() < .34 ? 2 : 1;
-    const choices = [0, 1, 2].filter(lane => lane !== openLane);
-    for (let i = 0; i < blockedCount; i++) {
-      const lane = blockedCount === 1 ? Math.floor(Math.random() * 3) : choices[i];
-      obstacles.push({
-        lane, z: 0, groupId: obstacleGroupId,
-        type: Math.random() < .72 ? "naka" : "cone", checked: false
-      });
-    }
-  }
+				vec3 prefilteredColor = vec3(0.0);
+				float totalWeight = 0.0;
 
-  function spawnCoinLine() {
-    const lane = Math.floor(Math.random() * 3);
-    for (let i = 0; i < 5; i++) coins.push({ lane, z: -i * .12, collected: false });
-  }
+				// For very low roughness, just sample the environment directly
+				if (roughness < 0.001) {
+					gl_FragColor = vec4(bilinearCubeUV(envMap, N, mipInt), 1.0);
+					return;
+				}
 
-  function showRouteChoice() {
-    if (state !== "playing") return;
-    state = "route";
-    obstacles = [];
-    coins = [];
-    const location = LOCATIONS[locationId];
-    const [left, right] = location.choices;
-    ui.junction.textContent = location.junction;
-    ui.routeLeftName.textContent = left.name;
-    ui.routeLeftRoad.textContent = left.road;
-    ui.routeRightName.textContent = right.name;
-    ui.routeRightRoad.textContent = right.road;
-    ui.route.classList.remove("hidden");
-    beep(520, .1, "sine", .045);
-    setTimeout(() => beep(680, .12, "sine", .04), 110);
-  }
+				// Tangent space basis for VNDF sampling
+				vec3 up = abs(N.z) < 0.999 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
+				vec3 tangent = normalize(cross(up, N));
+				vec3 bitangent = cross(N, tangent);
 
-  function chooseRoute(index) {
-    if (state !== "route") return;
-    const choice = LOCATIONS[locationId].choices[index];
-    locationId = choice.id;
-    nextJunctionAt = clearedGroups + 5;
-    spawnTimer = .75;
-    coinTimer = .9;
-    state = "playing";
-    ui.route.classList.add("hidden");
-    updateHud();
-    beep(index === 0 ? 420 : 560, .12, "triangle", .05);
-  }
+				for(uint i = 0u; i < uint(GGX_SAMPLES); i++) {
+					vec2 Xi = hammersley(i, uint(GGX_SAMPLES));
 
-  function update(dt) {
-    if (state !== "playing") return;
-    speed = Math.min(650, 310 + distance * .095);
-    distance += speed * dt * .055;
-    stripeOffset = (stripeOffset + speed * dt) % 110;
+					// For PMREM, V = N, so in tangent space V is always (0, 0, 1)
+					vec3 H_tangent = importanceSampleGGX_VNDF(Xi, vec3(0.0, 0.0, 1.0), roughness);
 
-    player.x += (player.targetX - player.x) * Math.min(1, dt * 14);
-    player.velocityY += 1900 * dt;
-    player.jumpY += player.velocityY * dt;
-    if (player.jumpY > 0) {
-      player.jumpY = 0;
-      player.velocityY = 0;
-    }
-    player.runPhase += dt * (8 + speed / 80);
+					// Transform H back to world space
+					vec3 H = normalize(tangent * H_tangent.x + bitangent * H_tangent.y + N * H_tangent.z);
+					vec3 L = normalize(2.0 * dot(V, H) * H - V);
 
-    spawnTimer -= dt;
-    if (spawnTimer <= 0) {
-      spawnObstacle();
-      spawnTimer = Math.max(.62, 1.18 - speed / 1000) + Math.random() * .38;
-    }
-    coinTimer -= dt;
-    if (coinTimer <= 0) {
-      spawnCoinLine();
-      coinTimer = 1.45 + Math.random() * 1.2;
-    }
+					float NdotL = max(dot(N, L), 0.0);
 
-    const travel = dt * speed / 370;
-    obstacles.forEach(item => {
-      item.z += travel;
-      if (!item.checked && item.z > .86) {
-        item.checked = true;
-        if (item.lane === player.lane && player.jumpY > -55) endGame();
-      }
-      if (item.z > 1.1 && !passedGroups.has(item.groupId)) {
-        passedGroups.add(item.groupId);
-        clearedGroups++;
-      }
-    });
+					if(NdotL > 0.0) {
+						// Sample environment at fixed mip level
+						// VNDF importance sampling handles the distribution filtering
+						vec3 sampleColor = bilinearCubeUV(envMap, L, mipInt);
 
-    coins.forEach(coin => {
-      coin.z += travel;
-      if (!coin.collected && coin.z > .83 && coin.z < 1.08 && coin.lane === player.lane) {
-        coin.collected = true;
-        coinCount++;
-        for (let i = 0; i < 7; i++) {
-          particles.push({
-            x: player.x, y: player.y + player.jumpY - 70,
-            vx: (Math.random() - .5) * 170,
-            vy: -Math.random() * 150, life: .45
-          });
-        }
-        beep(720 + coinCount % 4 * 80, .06, "sine", .045);
-      }
-    });
+						// Weight by NdotL for the split-sum approximation
+						// VNDF PDF naturally accounts for the visible microfacet distribution
+						prefilteredColor += sampleColor * NdotL;
+						totalWeight += NdotL;
+					}
+				}
 
-    obstacles = obstacles.filter(item => item.z < 1.2);
-    coins = coins.filter(coin => coin.z < 1.2 && !coin.collected);
-    particles.forEach(p => {
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      p.vy += 300 * dt;
-      p.life -= dt;
-    });
-    particles = particles.filter(p => p.life > 0);
-    updateHud();
-    if (state === "playing" && clearedGroups >= nextJunctionAt) showRouteChoice();
-  }
+				if (totalWeight > 0.0) {
+					prefilteredColor = prefilteredColor / totalWeight;
+				}
 
-  function project(z, lane) {
-    const eased = z * z;
-    const y = HORIZON + eased * (H - HORIZON + 70);
-    return { x: laneX(lane, y), y, scale: .18 + eased * 1.04 };
-  }
+				gl_FragColor = vec4(prefilteredColor, 1.0);
+			}
+		`,blending:Ei,depthTest:!1,depthWrite:!1})}function iu(n,t,e){let i=new Float32Array(Cn),s=new I(0,1,0);return new je({name:"SphericalGaussianBlur",defines:{n:Cn,CUBEUV_TEXEL_WIDTH:1/t,CUBEUV_TEXEL_HEIGHT:1/e,CUBEUV_MAX_MIP:`${n}.0`},uniforms:{envMap:{value:null},samples:{value:1},weights:{value:i},latitudinal:{value:!1},dTheta:{value:0},mipInt:{value:0},poleAxis:{value:s}},vertexShader:_o(),fragmentShader:`
 
-  function drawBackground() {
-    const location = LOCATIONS[locationId];
-    if (backdrop.complete && backdrop.naturalWidth) {
-      const drift = Math.sin(distance * .006) * 8;
-      ctx.drawImage(backdrop, drift - 8, 0, W + 16, H);
-      ctx.fillStyle = `${location.tint}20`;
-      ctx.fillRect(0, 0, W, H);
-    } else {
-      const gradient = ctx.createLinearGradient(0, 0, 0, H);
-      gradient.addColorStop(0, "#79b9e6");
-      gradient.addColorStop(1, "#e8bd75");
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, W, H);
-    }
+			precision mediump float;
+			precision mediump int;
 
-    ctx.fillStyle = "rgba(20,28,38,.12)";
-    ctx.beginPath();
-    ctx.moveTo(390, HORIZON);
-    ctx.lineTo(570, HORIZON);
-    ctx.lineTo(ROAD_BOTTOM, H);
-    ctx.lineTo(W - ROAD_BOTTOM, H);
-    ctx.closePath();
-    ctx.fill();
-    drawLaneMarkers();
-    drawLocationSign(location);
-  }
+			varying vec3 vOutputDirection;
 
-  function drawLaneMarkers() {
-    ctx.strokeStyle = "rgba(255,255,255,.74)";
-    ctx.lineWidth = 5;
-    ctx.setLineDash([36, 38]);
-    ctx.lineDashOffset = stripeOffset;
-    for (const lane of [.5, 1.5]) {
-      ctx.beginPath();
-      ctx.moveTo(laneX(lane, HORIZON), HORIZON);
-      ctx.lineTo(laneX(lane, H + 80), H + 80);
-      ctx.stroke();
-    }
-    ctx.setLineDash([]);
-  }
+			uniform sampler2D envMap;
+			uniform int samples;
+			uniform float weights[ n ];
+			uniform bool latitudinal;
+			uniform float dTheta;
+			uniform float mipInt;
+			uniform vec3 poleAxis;
 
-  function drawLocationSign(location) {
-    ctx.save();
-    ctx.translate(91, 151);
-    ctx.shadowColor = "rgba(0,0,0,.35)";
-    ctx.shadowBlur = 12;
-    ctx.fillStyle = "rgba(22,87,66,.94)";
-    roundRect(-69, -34, 166, 58, 9);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = "#f4f0d9";
-    ctx.lineWidth = 3;
-    ctx.stroke();
-    ctx.fillStyle = "#fff";
-    ctx.font = "900 15px Segoe UI";
-    ctx.textAlign = "center";
-    ctx.fillText(location.name, 14, -10);
-    ctx.font = "700 10px Segoe UI";
-    ctx.fillText(location.landmark, 14, 8);
-    ctx.fillStyle = "#5d554c";
-    ctx.fillRect(10, 24, 8, 44);
-    ctx.restore();
-  }
+			#define ENVMAP_TYPE_CUBE_UV
+			#include <cube_uv_reflection_fragment>
 
-  function drawRoundabout() {
-    if (state !== "route") return;
-    const circleY = 150;
-    ctx.save();
-    ctx.fillStyle = "rgba(26,30,37,.78)";
-    ctx.beginPath();
-    ctx.ellipse(W / 2, circleY, 165, 67, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "#f1ead3";
-    ctx.lineWidth = 9;
-    ctx.stroke();
-    ctx.fillStyle = "#487d48";
-    ctx.beginPath();
-    ctx.ellipse(W / 2, circleY, 82, 36, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "#ded5b8";
-    ctx.lineWidth = 8;
-    ctx.stroke();
-    ctx.fillStyle = "#2e663d";
-    ctx.beginPath();
-    ctx.arc(W / 2, circleY - 20, 21, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#fff";
-    ctx.font = "900 45px Segoe UI";
-    ctx.textAlign = "center";
-    ctx.fillText("↙", 350, circleY + 8);
-    ctx.fillText("↘", 610, circleY + 8);
-    ctx.restore();
-  }
+			vec3 getSample( float theta, vec3 axis ) {
 
-  function drawShadow(x, y, width, alpha = .28) {
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = "#05080d";
-    ctx.beginPath();
-    ctx.ellipse(x, y, width, width * .23, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
+				float cosTheta = cos( theta );
+				// Rodrigues' axis-angle rotation
+				vec3 sampleDirection = vOutputDirection * cosTheta
+					+ cross( axis, vOutputDirection ) * sin( theta )
+					+ axis * dot( axis, vOutputDirection ) * ( 1.0 - cosTheta );
 
-  function drawPolice() {
-    const chase = Math.sin(player.runPhase * .7) * 3;
-    const px = W / 2 - 104;
-    drawShadow(px, 483, 28);
-    ctx.save();
-    ctx.translate(px, 463 + chase);
-    ctx.lineCap = "round";
-    ctx.strokeStyle = "#151b29";
-    ctx.lineWidth = 12;
-    ctx.beginPath();
-    ctx.moveTo(-8, -18);
-    ctx.lineTo(-13 - chase, 22);
-    ctx.moveTo(8, -18);
-    ctx.lineTo(13 + chase, 22);
-    ctx.stroke();
-    const shirt = ctx.createLinearGradient(-20, -70, 20, -20);
-    shirt.addColorStop(0, "#255fa4");
-    shirt.addColorStop(1, "#112e5d");
-    ctx.fillStyle = shirt;
-    roundRect(-21, -72, 42, 56, 9);
-    ctx.fill();
-    ctx.fillStyle = "#e0a777";
-    ctx.beginPath();
-    ctx.arc(0, -83, 16, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#17345d";
-    ctx.beginPath();
-    ctx.arc(0, -88, 18, Math.PI, 0);
-    ctx.fill();
-    ctx.fillRect(-19, -91, 38, 7);
-    ctx.fillStyle = "#f2f6ff";
-    ctx.font = "800 8px Segoe UI";
-    ctx.textAlign = "center";
-    ctx.fillText("POLICE", 0, -42);
-    ctx.restore();
-  }
+				return bilinearCubeUV( envMap, sampleDirection, mipInt );
 
-  function drawPlayer() {
-    const bob = Math.sin(player.runPhase) * 4;
-    const y = player.y + player.jumpY + bob;
-    const leg = Math.sin(player.runPhase) * 13;
-    drawShadow(player.x, player.y + 23, Math.max(20, 42 + player.jumpY * .1), .3);
-    ctx.save();
-    ctx.translate(player.x, y);
-    ctx.rotate((player.targetX - player.x) * -.0018);
-    ctx.lineCap = "round";
+			}
 
-    ctx.strokeStyle = "#17213b";
-    ctx.lineWidth = 13;
-    ctx.beginPath();
-    ctx.moveTo(-8, -22);
-    ctx.lineTo(-13 - leg, 19);
-    ctx.moveTo(8, -22);
-    ctx.lineTo(13 + leg, 19);
-    ctx.stroke();
+			void main() {
 
-    ctx.strokeStyle = "#ce8b43";
-    ctx.lineWidth = 11;
-    ctx.beginPath();
-    ctx.moveTo(-19, -58);
-    ctx.lineTo(-29 + leg * .4, -27);
-    ctx.moveTo(19, -58);
-    ctx.lineTo(29 - leg * .4, -27);
-    ctx.stroke();
+				vec3 axis = latitudinal ? poleAxis : cross( poleAxis, vOutputDirection );
 
-    const jersey = ctx.createLinearGradient(-25, -84, 25, -18);
-    jersey.addColorStop(0, "#ff7654");
-    jersey.addColorStop(1, "#b72f36");
-    ctx.fillStyle = jersey;
-    roundRect(-25, -84, 50, 67, 15);
-    ctx.fill();
-    ctx.fillStyle = "#f4c08f";
-    ctx.beginPath();
-    ctx.arc(0, -99, 20, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#17223d";
-    ctx.beginPath();
-    ctx.arc(0, -105, 21, Math.PI, 0);
-    ctx.fill();
-    ctx.fillStyle = "#f4cc49";
-    roundRect(-18, -70, 36, 11, 3);
-    ctx.fill();
-    ctx.fillStyle = "#a52b33";
-    roundRect(-15, -53, 30, 30, 7);
-    ctx.fill();
-    ctx.strokeStyle = "#ffd85b";
-    ctx.lineWidth = 3;
-    ctx.stroke();
-    ctx.restore();
-  }
+				if ( all( equal( axis, vec3( 0.0 ) ) ) ) {
 
-  function drawObstacle(item) {
-    const p = project(item.z, item.lane);
-    if (p.y < HORIZON) return;
-    drawShadow(p.x, p.y + 7 * p.scale, 54 * p.scale, .2);
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.scale(p.scale, p.scale);
-    ctx.shadowColor = "rgba(0,0,0,.3)";
-    ctx.shadowBlur = 9;
-    if (item.type === "naka") {
-      const barrier = ctx.createLinearGradient(0, -55, 0, 0);
-      barrier.addColorStop(0, "#fffdf4");
-      barrier.addColorStop(1, "#c9c5b9");
-      ctx.fillStyle = barrier;
-      roundRect(-58, -53, 116, 39, 6);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = "#d9483c";
-      for (let x = -52; x < 52; x += 34) {
-        ctx.save();
-        ctx.translate(x, -34);
-        ctx.rotate(-.55);
-        ctx.fillRect(-7, -22, 14, 44);
-        ctx.restore();
-      }
-      ctx.fillStyle = "#343b49";
-      ctx.fillRect(-50, -14, 9, 26);
-      ctx.fillRect(41, -14, 9, 26);
-      ctx.fillStyle = "#ffc935";
-      ctx.beginPath();
-      ctx.arc(-48, -58, 7, 0, Math.PI * 2);
-      ctx.arc(48, -58, 7, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      ctx.fillStyle = "#ef742e";
-      ctx.beginPath();
-      ctx.moveTo(0, -58);
-      ctx.lineTo(31, 5);
-      ctx.lineTo(-31, 5);
-      ctx.closePath();
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = "#fff2d6";
-      ctx.fillRect(-17, -24, 34, 10);
-      ctx.fillStyle = "#343943";
-      ctx.fillRect(-40, 5, 80, 10);
-    }
-    ctx.restore();
-  }
+					axis = vec3( vOutputDirection.z, 0.0, - vOutputDirection.x );
 
-  function drawCoin(coin) {
-    const p = project(coin.z, coin.lane);
-    ctx.save();
-    ctx.translate(p.x, p.y - 46 * p.scale);
-    ctx.scale(p.scale, p.scale);
-    ctx.shadowColor = "#ffdc4e";
-    ctx.shadowBlur = 13;
-    ctx.fillStyle = "#ffd847";
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 13, 19, Math.sin(distance * .07) * .4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = "#d98918";
-    ctx.lineWidth = 3;
-    ctx.stroke();
-    ctx.fillStyle = "#a86312";
-    ctx.font = "900 16px Segoe UI";
-    ctx.textAlign = "center";
-    ctx.fillText("₹", 0, 6);
-    ctx.restore();
-  }
+				}
 
-  function drawParticles() {
-    particles.forEach(p => {
-      ctx.globalAlpha = Math.max(0, p.life * 2);
-      ctx.fillStyle = "#ffd847";
-      ctx.fillRect(p.x, p.y, 6, 6);
-    });
-    ctx.globalAlpha = 1;
-  }
+				axis = normalize( axis );
 
-  function roundRect(x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.roundRect(x, y, w, h, r);
-  }
+				gl_FragColor = vec4( 0.0, 0.0, 0.0, 1.0 );
+				gl_FragColor.rgb += weights[ 0 ] * getSample( 0.0, axis );
 
-  function draw() {
-    drawBackground();
-    drawRoundabout();
-    const objects = [
-      ...obstacles.map(item => ({ z: item.z, draw: () => drawObstacle(item) })),
-      ...coins.map(item => ({ z: item.z, draw: () => drawCoin(item) }))
-    ].sort((a, b) => a.z - b.z);
-    objects.forEach(item => item.draw());
-    drawPolice();
-    drawPlayer();
-    drawParticles();
-  }
+				for ( int i = 1; i < n; i++ ) {
 
-  function loop(now) {
-    const elapsed = (now - lastTime) / 1000;
-    const dt = Math.max(0, Math.min(.034, Number.isFinite(elapsed) ? elapsed : 0));
-    lastTime = now;
-    update(dt);
-    draw();
-    requestAnimationFrame(loop);
-  }
+					if ( i >= samples ) {
 
-  document.getElementById("startButton").addEventListener("click", startGame);
-  document.getElementById("restartButton").addEventListener("click", startGame);
-  document.getElementById("leftButton").addEventListener("pointerdown", () => move(-1));
-  document.getElementById("rightButton").addEventListener("pointerdown", () => move(1));
-  document.getElementById("jumpButton").addEventListener("pointerdown", jump);
-  ui.routeLeft.addEventListener("click", () => chooseRoute(0));
-  ui.routeRight.addEventListener("click", () => chooseRoute(1));
-  ui.sound.addEventListener("click", () => {
-    soundOn = !soundOn;
-    ui.sound.textContent = soundOn ? "🔊" : "🔇";
-    ui.sound.setAttribute("aria-label", soundOn ? "Mute sound" : "Enable sound");
-  });
+						break;
 
-  window.addEventListener("keydown", event => {
-    if (["ArrowLeft", "ArrowRight", "ArrowUp", " ", "a", "d", "w"].includes(event.key)) {
-      event.preventDefault();
-    }
-    if ((state === "menu" || state === "over") && (event.key === "Enter" || event.key === " ")) {
-      startGame();
-    } else if (event.key === "ArrowLeft" || event.key === "a") {
-      move(-1);
-    } else if (event.key === "ArrowRight" || event.key === "d") {
-      move(1);
-    } else if (event.key === "ArrowUp" || event.key === "w" || event.key === " ") {
-      jump();
-    }
-  });
+					}
 
-  canvas.addEventListener("pointerdown", event => {
-    touchStart = { x: event.clientX, y: event.clientY };
-  });
-  canvas.addEventListener("pointerup", event => {
-    if (!touchStart) return;
-    const dx = event.clientX - touchStart.x;
-    const dy = event.clientY - touchStart.y;
-    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 26) move(dx > 0 ? 1 : -1);
-    else if (dy < -22 || Math.abs(dx) < 15) jump();
-    touchStart = null;
-  });
+					float theta = dTheta * float( i );
+					gl_FragColor.rgb += weights[ i ] * getSample( -1.0 * theta, axis );
+					gl_FragColor.rgb += weights[ i ] * getSample( theta, axis );
 
-  backdrop.addEventListener("load", draw, { once: true });
-  draw();
-  requestAnimationFrame(loop);
-})();
+				}
+
+			}
+		`,blending:Ei,depthTest:!1,depthWrite:!1})}function wd(){return new je({name:"EquirectangularToCubeUV",uniforms:{envMap:{value:null}},vertexShader:_o(),fragmentShader:`
+
+			precision mediump float;
+			precision mediump int;
+
+			varying vec3 vOutputDirection;
+
+			uniform sampler2D envMap;
+
+			#include <common>
+
+			void main() {
+
+				vec3 outputDirection = normalize( vOutputDirection );
+				vec2 uv = equirectUv( outputDirection );
+
+				gl_FragColor = vec4( texture2D ( envMap, uv ).rgb, 1.0 );
+
+			}
+		`,blending:Ei,depthTest:!1,depthWrite:!1})}function vd(){return new je({name:"CubemapToCubeUV",uniforms:{envMap:{value:null},flipEnvMap:{value:-1}},vertexShader:_o(),fragmentShader:`
+
+			precision mediump float;
+			precision mediump int;
+
+			uniform float flipEnvMap;
+
+			varying vec3 vOutputDirection;
+
+			uniform samplerCube envMap;
+
+			void main() {
+
+				gl_FragColor = textureCube( envMap, vec3( flipEnvMap * vOutputDirection.x, vOutputDirection.yz ) );
+
+			}
+		`,blending:Ei,depthTest:!1,depthWrite:!1})}function _o(){return`
+
+		precision mediump float;
+		precision mediump int;
+
+		attribute float faceIndex;
+
+		varying vec3 vOutputDirection;
+
+		// RH coordinate system; PMREM face-indexing convention
+		vec3 getDirection( vec2 uv, float face ) {
+
+			uv = 2.0 * uv - 1.0;
+
+			vec3 direction = vec3( uv, 1.0 );
+
+			if ( face == 0.0 ) {
+
+				direction = direction.zyx; // ( 1, v, u ) pos x
+
+			} else if ( face == 1.0 ) {
+
+				direction = direction.xzy;
+				direction.xz *= -1.0; // ( -u, 1, -v ) pos y
+
+			} else if ( face == 2.0 ) {
+
+				direction.x *= -1.0; // ( -u, v, 1 ) pos z
+
+			} else if ( face == 3.0 ) {
+
+				direction = direction.zyx;
+				direction.xz *= -1.0; // ( -1, v, -u ) neg x
+
+			} else if ( face == 4.0 ) {
+
+				direction = direction.xzy;
+				direction.xy *= -1.0; // ( -u, -1, v ) neg y
+
+			} else if ( face == 5.0 ) {
+
+				direction.z *= -1.0; // ( u, v, -1 ) neg z
+
+			}
+
+			return direction;
+
+		}
+
+		void main() {
+
+			vOutputDirection = getDirection( uv, faceIndex );
+			gl_Position = vec4( position, 1.0 );
+
+		}
+	`}var yo=class extends Qe{constructor(t=1,e={}){super(t,t,e),this.isWebGLCubeRenderTarget=!0;let i={width:t,height:t,depth:1},s=[i,i,i,i,i,i];this.texture=new Hs(s),this._setTextureOptions(e),this.texture.isRenderTargetTexture=!0}fromEquirectangularTexture(t,e){this.texture.type=e.type,this.texture.colorSpace=e.colorSpace,this.texture.generateMipmaps=e.generateMipmaps,this.texture.minFilter=e.minFilter,this.texture.magFilter=e.magFilter;let i={uniforms:{tEquirect:{value:null}},vertexShader:`
+
+				varying vec3 vWorldDirection;
+
+				vec3 transformDirection( in vec3 dir, in mat4 matrix ) {
+
+					return normalize( ( matrix * vec4( dir, 0.0 ) ).xyz );
+
+				}
+
+				void main() {
+
+					vWorldDirection = transformDirection( position, modelMatrix );
+
+					#include <begin_vertex>
+					#include <project_vertex>
+
+				}
+			`,fragmentShader:`
+
+				uniform sampler2D tEquirect;
+
+				varying vec3 vWorldDirection;
+
+				#include <common>
+
+				void main() {
+
+					vec3 direction = normalize( vWorldDirection );
+
+					vec2 sampleUV = equirectUv( direction );
+
+					gl_FragColor = texture2D( tEquirect, sampleUV );
+
+				}
+			`},s=new si(5,5,5),r=new je({name:"CubemapFromEquirect",uniforms:An(i.uniforms),vertexShader:i.vertexShader,fragmentShader:i.fragmentShader,side:Ge,blending:Ei});r.uniforms.tEquirect.value=e;let a=new Gt(s,r),o=e.minFilter;return e.minFilter===cn&&(e.minFilter=Pe),new wa(1,10,this).update(t,a),e.minFilter=o,a.geometry.dispose(),a.material.dispose(),this}clear(t,e=!0,i=!0,s=!0){let r=t.getRenderTarget();for(let a=0;a<6;a++)t.setRenderTarget(this,a),t.clear(e,i,s);t.setRenderTarget(r)}};function nu(n){let t=new WeakMap,e=new WeakMap,i=null;function s(c,m=!1){return c==null?null:m?a(c):r(c)}function r(c){if(c&&c.isTexture){let m=c.mapping;if(m===Sa||m===ba)if(t.has(c)){let _=t.get(c).texture;return o(_,c.mapping)}else{let _=c.image;if(_&&_.height>0){let v=new yo(_.height);return v.fromEquirectangularTexture(n,c),t.set(c,v),c.addEventListener("dispose",l),o(v.texture,c.mapping)}else return null}}return c}function a(c){if(c&&c.isTexture){let m=c.mapping,_=m===Sa||m===ba,v=m===ln||m===Tn;if(_||v){let f=e.get(c),p=f!==void 0?f.texture.pmremVersion:0;if(c.isRenderTargetTexture&&c.pmremVersion!==p)return i===null&&(i=new mo(n)),f=_?i.fromEquirectangular(c,f):i.fromCubemap(c,f),f.texture.pmremVersion=c.pmremVersion,e.set(c,f),f.texture;if(f!==void 0)return f.texture;{let M=c.image;return _&&M&&M.height>0||v&&M&&d(M)?(i===null&&(i=new mo(n)),f=_?i.fromEquirectangular(c):i.fromCubemap(c),f.texture.pmremVersion=c.pmremVersion,e.set(c,f),c.addEventListener("dispose",h),f.texture):null}}}return c}function o(c,m){return m===Sa?c.mapping=ln:m===ba&&(c.mapping=Tn),c}function d(c){let m=0,_=6;for(let v=0;v<_;v++)c[v]!==void 0&&m++;return m===_}function l(c){let m=c.target;m.removeEventListener("dispose",l);let _=t.get(m);_!==void 0&&(t.delete(m),_.dispose())}function h(c){let m=c.target;m.removeEventListener("dispose",h);let _=e.get(m);_!==void 0&&(e.delete(m),_.dispose())}function u(){t=new WeakMap,e=new WeakMap,i!==null&&(i.dispose(),i=null)}return{get:s,dispose:u}}function su(n){let t={};function e(i){if(t[i]!==void 0)return t[i];let s=n.getExtension(i);return t[i]=s,s}return{has:function(i){return e(i)!==null},init:function(){e("EXT_color_buffer_float"),e("WEBGL_clip_cull_distance"),e("OES_texture_float_linear"),e("EXT_color_buffer_half_float"),e("WEBGL_multisampled_render_to_texture"),e("WEBGL_render_shared_exponent")},get:function(i){let s=e(i);return s===null&&wn("WebGLRenderer: "+i+" extension not supported."),s}}}function ru(n,t,e,i){let s={},r=new WeakMap;function a(u){let c=u.target;c.index!==null&&t.remove(c.index);for(let _ in c.attributes)t.remove(c.attributes[_]);c.removeEventListener("dispose",a),delete s[c.id];let m=r.get(c);m&&(t.remove(m),r.delete(c)),i.releaseStatesOfGeometry(c),c.isInstancedBufferGeometry===!0&&delete c._maxInstanceCount,e.memory.geometries--}function o(u,c){return s[c.id]===!0||(c.addEventListener("dispose",a),s[c.id]=!0,e.memory.geometries++),c}function d(u){let c=u.attributes;for(let m in c)t.update(c[m],n.ARRAY_BUFFER)}function l(u){let c=[],m=u.index,_=u.attributes.position,v=0;if(_===void 0)return;if(m!==null){let M=m.array;v=m.version;for(let A=0,w=M.length;A<w;A+=3){let E=M[A+0],b=M[A+1],C=M[A+2];c.push(E,b,b,C,C,E)}}else{let M=_.array;v=_.version;for(let A=0,w=M.length/3-1;A<w;A+=3){let E=A+0,b=A+1,C=A+2;c.push(E,b,b,C,C,E)}}let f=new(_.count>=65535?Os:Fs)(c,1);f.version=v;let p=r.get(u);p&&t.remove(p),r.set(u,f)}function h(u){let c=r.get(u);if(c){let m=u.index;m!==null&&c.version<m.version&&l(u)}else l(u);return r.get(u)}return{get:o,update:d,getWireframeAttribute:h}}function au(n,t,e){let i;function s(u){i=u}let r,a;function o(u){r=u.type,a=u.bytesPerElement}function d(u,c){n.drawElements(i,c,r,u*a),e.update(c,i,1)}function l(u,c,m){m!==0&&(n.drawElementsInstanced(i,c,r,u*a,m),e.update(c,i,m))}function h(u,c,m){if(m===0)return;t.get("WEBGL_multi_draw").multiDrawElementsWEBGL(i,c,0,r,u,0,m);let v=0;for(let f=0;f<m;f++)v+=c[f];e.update(v,i,1)}this.setMode=s,this.setIndex=o,this.render=d,this.renderInstances=l,this.renderMultiDraw=h}function ou(n){let t={geometries:0,textures:0},e={frame:0,calls:0,triangles:0,points:0,lines:0};function i(r,a,o){switch(e.calls++,a){case n.TRIANGLES:e.triangles+=o*(r/3);break;case n.LINES:e.lines+=o*(r/2);break;case n.LINE_STRIP:e.lines+=o*(r-1);break;case n.LINE_LOOP:e.lines+=o*r;break;case n.POINTS:e.points+=o*r;break;default:Ct("WebGLInfo: Unknown draw mode:",a);break}}function s(){e.calls=0,e.triangles=0,e.points=0,e.lines=0}return{memory:t,render:e,programs:null,autoReset:!0,reset:s,update:i}}function du(n,t,e){let i=new WeakMap,s=new oe;function r(a,o,d){let l=a.morphTargetInfluences,h=o.morphAttributes.position||o.morphAttributes.normal||o.morphAttributes.color,u=h!==void 0?h.length:0,c=i.get(o);if(c===void 0||c.count!==u){let S=function(){C.dispose(),i.delete(o),o.removeEventListener("dispose",S)};c!==void 0&&c.texture.dispose();let m=o.morphAttributes.position!==void 0,_=o.morphAttributes.normal!==void 0,v=o.morphAttributes.color!==void 0,f=o.morphAttributes.position||[],p=o.morphAttributes.normal||[],M=o.morphAttributes.color||[],A=0;m===!0&&(A=1),_===!0&&(A=2),v===!0&&(A=3);let w=o.attributes.position.count*A,E=1;w>t.maxTextureSize&&(E=Math.ceil(w/t.maxTextureSize),w=t.maxTextureSize);let b=new Float32Array(w*E*4*u),C=new Ls(b,w,E,u);C.type=ri,C.needsUpdate=!0;let g=A*4;for(let R=0;R<u;R++){let P=f[R],D=p[R],H=M[R],X=w*E*4*R;for(let O=0;O<P.count;O++){let W=O*g;m===!0&&(s.fromBufferAttribute(P,O),b[X+W+0]=s.x,b[X+W+1]=s.y,b[X+W+2]=s.z,b[X+W+3]=0),_===!0&&(s.fromBufferAttribute(D,O),b[X+W+4]=s.x,b[X+W+5]=s.y,b[X+W+6]=s.z,b[X+W+7]=0),v===!0&&(s.fromBufferAttribute(H,O),b[X+W+8]=s.x,b[X+W+9]=s.y,b[X+W+10]=s.z,b[X+W+11]=H.itemSize===4?s.w:1)}}c={count:u,texture:C,size:new Rt(w,E)},i.set(o,c),o.addEventListener("dispose",S)}if(a.isInstancedMesh===!0&&a.morphTexture!==null)d.getUniforms().setValue(n,"morphTexture",a.morphTexture,e);else{let m=0;for(let v=0;v<l.length;v++)m+=l[v];let _=o.morphTargetsRelative?1:1-m;d.getUniforms().setValue(n,"morphTargetBaseInfluence",_),d.getUniforms().setValue(n,"morphTargetInfluences",l)}d.getUniforms().setValue(n,"morphTargetsTexture",c.texture,e),d.getUniforms().setValue(n,"morphTargetsTextureSize",c.size)}return{update:r}}function lu(n,t,e,i,s){let r=new WeakMap;function a(l){let h=s.render.frame,u=l.geometry,c=t.get(l,u);if(r.get(c)!==h&&(t.update(c),r.set(c,h)),l.isInstancedMesh&&(l.hasEventListener("dispose",d)===!1&&l.addEventListener("dispose",d),r.get(l)!==h&&(e.update(l.instanceMatrix,n.ARRAY_BUFFER),l.instanceColor!==null&&e.update(l.instanceColor,n.ARRAY_BUFFER),r.set(l,h))),l.isSkinnedMesh){let m=l.skeleton;r.get(m)!==h&&(m.update(),r.set(m,h))}return c}function o(){r=new WeakMap}function d(l){let h=l.target;h.removeEventListener("dispose",d),i.releaseStatesOfObject(h),e.remove(h.instanceMatrix),h.instanceColor!==null&&e.remove(h.instanceColor)}return{update:a,dispose:o}}var cu={[d1]:"LINEAR_TONE_MAPPING",[l1]:"REINHARD_TONE_MAPPING",[c1]:"CINEON_TONE_MAPPING",[er]:"ACES_FILMIC_TONE_MAPPING",[p1]:"AGX_TONE_MAPPING",[u1]:"NEUTRAL_TONE_MAPPING",[h1]:"CUSTOM_TONE_MAPPING"};function hu(n,t,e,i,s,r){let a=new Qe(t,e,{type:n,depthBuffer:s,stencilBuffer:r,samples:i?4:0,depthTexture:s?new Gi(t,e):void 0}),o=new Qe(t,e,{type:Ti,depthBuffer:!1,stencilBuffer:!1}),d=new ye;d.setAttribute("position",new Ht([-1,3,0,-1,-1,0,3,-1,0],3)),d.setAttribute("uv",new Ht([0,2,0,0,2,0],2));let l=new oa({uniforms:{tDiffuse:{value:null}},vertexShader:`
+			precision highp float;
+
+			uniform mat4 modelViewMatrix;
+			uniform mat4 projectionMatrix;
+
+			attribute vec3 position;
+			attribute vec2 uv;
+
+			varying vec2 vUv;
+
+			void main() {
+				vUv = uv;
+				gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+			}`,fragmentShader:`
+			precision highp float;
+
+			uniform sampler2D tDiffuse;
+
+			varying vec2 vUv;
+
+			#include <tonemapping_pars_fragment>
+			#include <colorspace_pars_fragment>
+
+			void main() {
+				gl_FragColor = texture2D( tDiffuse, vUv );
+
+				#ifdef LINEAR_TONE_MAPPING
+					gl_FragColor.rgb = LinearToneMapping( gl_FragColor.rgb );
+				#elif defined( REINHARD_TONE_MAPPING )
+					gl_FragColor.rgb = ReinhardToneMapping( gl_FragColor.rgb );
+				#elif defined( CINEON_TONE_MAPPING )
+					gl_FragColor.rgb = CineonToneMapping( gl_FragColor.rgb );
+				#elif defined( ACES_FILMIC_TONE_MAPPING )
+					gl_FragColor.rgb = ACESFilmicToneMapping( gl_FragColor.rgb );
+				#elif defined( AGX_TONE_MAPPING )
+					gl_FragColor.rgb = AgXToneMapping( gl_FragColor.rgb );
+				#elif defined( NEUTRAL_TONE_MAPPING )
+					gl_FragColor.rgb = NeutralToneMapping( gl_FragColor.rgb );
+				#elif defined( CUSTOM_TONE_MAPPING )
+					gl_FragColor.rgb = CustomToneMapping( gl_FragColor.rgb );
+				#endif
+
+				#ifdef SRGB_TRANSFER
+					gl_FragColor = sRGBTransferOETF( gl_FragColor );
+				#endif
+			}`,depthTest:!1,depthWrite:!1}),h=new Gt(d,l),u=new as(-1,1,1,-1,0,1),c=null,m=null,_=!1,v,f=null,p=[],M=!1;this.setSize=function(A,w){a.setSize(A,w),o.setSize(A,w);for(let E=0;E<p.length;E++){let b=p[E];b.setSize&&b.setSize(A,w)}},this.setEffects=function(A){p=A,M=p.length>0&&p[0].isRenderPass===!0;let w=a.width,E=a.height;for(let b=0;b<p.length;b++){let C=p[b];C.setSize&&C.setSize(w,E)}},this.begin=function(A,w){if(_||A.toneMapping===ui&&p.length===0)return!1;if(f=w,w!==null){let E=w.width,b=w.height;(a.width!==E||a.height!==b)&&this.setSize(E,b)}return M===!1&&A.setRenderTarget(a),v=A.toneMapping,A.toneMapping=ui,!0},this.hasRenderPass=function(){return M},this.end=function(A,w){A.toneMapping=v,_=!0;let E=a,b=o;for(let C=0;C<p.length;C++){let g=p[C];if(g.enabled!==!1&&(g.render(A,b,E,w),g.needsSwap!==!1)){let S=E;E=b,b=S}}if(c!==A.outputColorSpace||m!==A.toneMapping){c=A.outputColorSpace,m=A.toneMapping,l.defines={},kt.getTransfer(c)===$t&&(l.defines.SRGB_TRANSFER="");let C=cu[m];C&&(l.defines[C]=""),l.needsUpdate=!0}l.uniforms.tDiffuse.value=E.texture,A.setRenderTarget(f),A.render(h,u),f=null,_=!1},this.isCompositing=function(){return _},this.dispose=function(){a.depthTexture&&a.depthTexture.dispose(),a.dispose(),o.dispose(),d.dispose(),l.dispose()}}var kd=new He,z1=new Gi(1,1),Hd=new Ls,Gd=new ia,Wd=new Hs,Md=[],Sd=[],bd=new Float32Array(16),Ed=new Float32Array(9),Td=new Float32Array(4);function ps(n,t,e){let i=n[0];if(i<=0||i>0)return n;let s=t*e,r=Md[s];if(r===void 0&&(r=new Float32Array(s),Md[s]=r),t!==0){i.toArray(r,0);for(let a=1,o=0;a!==t;++a)o+=e,n[a].toArray(r,o)}return r}function Se(n,t){if(n.length!==t.length)return!1;for(let e=0,i=n.length;e<i;e++)if(n[e]!==t[e])return!1;return!0}function be(n,t){for(let e=0,i=t.length;e<i;e++)n[e]=t[e]}function xo(n,t){let e=Sd[t];e===void 0&&(e=new Int32Array(t),Sd[t]=e);for(let i=0;i!==t;++i)e[i]=n.allocateTextureUnit();return e}function pu(n,t){let e=this.cache;e[0]!==t&&(n.uniform1f(this.addr,t),e[0]=t)}function uu(n,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y)&&(n.uniform2f(this.addr,t.x,t.y),e[0]=t.x,e[1]=t.y);else{if(Se(e,t))return;n.uniform2fv(this.addr,t),be(e,t)}}function fu(n,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y||e[2]!==t.z)&&(n.uniform3f(this.addr,t.x,t.y,t.z),e[0]=t.x,e[1]=t.y,e[2]=t.z);else if(t.r!==void 0)(e[0]!==t.r||e[1]!==t.g||e[2]!==t.b)&&(n.uniform3f(this.addr,t.r,t.g,t.b),e[0]=t.r,e[1]=t.g,e[2]=t.b);else{if(Se(e,t))return;n.uniform3fv(this.addr,t),be(e,t)}}function mu(n,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y||e[2]!==t.z||e[3]!==t.w)&&(n.uniform4f(this.addr,t.x,t.y,t.z,t.w),e[0]=t.x,e[1]=t.y,e[2]=t.z,e[3]=t.w);else{if(Se(e,t))return;n.uniform4fv(this.addr,t),be(e,t)}}function yu(n,t){let e=this.cache,i=t.elements;if(i===void 0){if(Se(e,t))return;n.uniformMatrix2fv(this.addr,!1,t),be(e,t)}else{if(Se(e,i))return;Td.set(i),n.uniformMatrix2fv(this.addr,!1,Td),be(e,i)}}function gu(n,t){let e=this.cache,i=t.elements;if(i===void 0){if(Se(e,t))return;n.uniformMatrix3fv(this.addr,!1,t),be(e,t)}else{if(Se(e,i))return;Ed.set(i),n.uniformMatrix3fv(this.addr,!1,Ed),be(e,i)}}function _u(n,t){let e=this.cache,i=t.elements;if(i===void 0){if(Se(e,t))return;n.uniformMatrix4fv(this.addr,!1,t),be(e,t)}else{if(Se(e,i))return;bd.set(i),n.uniformMatrix4fv(this.addr,!1,bd),be(e,i)}}function xu(n,t){let e=this.cache;e[0]!==t&&(n.uniform1i(this.addr,t),e[0]=t)}function wu(n,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y)&&(n.uniform2i(this.addr,t.x,t.y),e[0]=t.x,e[1]=t.y);else{if(Se(e,t))return;n.uniform2iv(this.addr,t),be(e,t)}}function vu(n,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y||e[2]!==t.z)&&(n.uniform3i(this.addr,t.x,t.y,t.z),e[0]=t.x,e[1]=t.y,e[2]=t.z);else{if(Se(e,t))return;n.uniform3iv(this.addr,t),be(e,t)}}function Mu(n,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y||e[2]!==t.z||e[3]!==t.w)&&(n.uniform4i(this.addr,t.x,t.y,t.z,t.w),e[0]=t.x,e[1]=t.y,e[2]=t.z,e[3]=t.w);else{if(Se(e,t))return;n.uniform4iv(this.addr,t),be(e,t)}}function Su(n,t){let e=this.cache;e[0]!==t&&(n.uniform1ui(this.addr,t),e[0]=t)}function bu(n,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y)&&(n.uniform2ui(this.addr,t.x,t.y),e[0]=t.x,e[1]=t.y);else{if(Se(e,t))return;n.uniform2uiv(this.addr,t),be(e,t)}}function Eu(n,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y||e[2]!==t.z)&&(n.uniform3ui(this.addr,t.x,t.y,t.z),e[0]=t.x,e[1]=t.y,e[2]=t.z);else{if(Se(e,t))return;n.uniform3uiv(this.addr,t),be(e,t)}}function Tu(n,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y||e[2]!==t.z||e[3]!==t.w)&&(n.uniform4ui(this.addr,t.x,t.y,t.z,t.w),e[0]=t.x,e[1]=t.y,e[2]=t.z,e[3]=t.w);else{if(Se(e,t))return;n.uniform4uiv(this.addr,t),be(e,t)}}function Au(n,t,e){let i=this.cache,s=e.allocateTextureUnit();i[0]!==s&&(n.uniform1i(this.addr,s),i[0]=s);let r;this.type===n.SAMPLER_2D_SHADOW?(z1.compareFunction=e.isReversedDepthBuffer()?po:ho,r=z1):r=kd,e.setTexture2D(t||r,s)}function Cu(n,t,e){let i=this.cache,s=e.allocateTextureUnit();i[0]!==s&&(n.uniform1i(this.addr,s),i[0]=s),e.setTexture3D(t||Gd,s)}function Ru(n,t,e){let i=this.cache,s=e.allocateTextureUnit();i[0]!==s&&(n.uniform1i(this.addr,s),i[0]=s),e.setTextureCube(t||Wd,s)}function Pu(n,t,e){let i=this.cache,s=e.allocateTextureUnit();i[0]!==s&&(n.uniform1i(this.addr,s),i[0]=s),e.setTexture2DArray(t||Hd,s)}function Iu(n){switch(n){case 5126:return pu;case 35664:return uu;case 35665:return fu;case 35666:return mu;case 35674:return yu;case 35675:return gu;case 35676:return _u;case 5124:case 35670:return xu;case 35667:case 35671:return wu;case 35668:case 35672:return vu;case 35669:case 35673:return Mu;case 5125:return Su;case 36294:return bu;case 36295:return Eu;case 36296:return Tu;case 35678:case 36198:case 36298:case 36306:case 35682:return Au;case 35679:case 36299:case 36307:return Cu;case 35680:case 36300:case 36308:case 36293:return Ru;case 36289:case 36303:case 36311:case 36292:return Pu}}function Lu(n,t){n.uniform1fv(this.addr,t)}function Du(n,t){let e=ps(t,this.size,2);n.uniform2fv(this.addr,e)}function Uu(n,t){let e=ps(t,this.size,3);n.uniform3fv(this.addr,e)}function Nu(n,t){let e=ps(t,this.size,4);n.uniform4fv(this.addr,e)}function Fu(n,t){let e=ps(t,this.size,4);n.uniformMatrix2fv(this.addr,!1,e)}function Ou(n,t){let e=ps(t,this.size,9);n.uniformMatrix3fv(this.addr,!1,e)}function Bu(n,t){let e=ps(t,this.size,16);n.uniformMatrix4fv(this.addr,!1,e)}function zu(n,t){n.uniform1iv(this.addr,t)}function Vu(n,t){n.uniform2iv(this.addr,t)}function ku(n,t){n.uniform3iv(this.addr,t)}function Hu(n,t){n.uniform4iv(this.addr,t)}function Gu(n,t){n.uniform1uiv(this.addr,t)}function Wu(n,t){n.uniform2uiv(this.addr,t)}function Xu(n,t){n.uniform3uiv(this.addr,t)}function qu(n,t){n.uniform4uiv(this.addr,t)}function Yu(n,t,e){let i=this.cache,s=t.length,r=xo(e,s);Se(i,r)||(n.uniform1iv(this.addr,r),be(i,r));let a;this.type===n.SAMPLER_2D_SHADOW?a=z1:a=kd;for(let o=0;o!==s;++o)e.setTexture2D(t[o]||a,r[o])}function Zu(n,t,e){let i=this.cache,s=t.length,r=xo(e,s);Se(i,r)||(n.uniform1iv(this.addr,r),be(i,r));for(let a=0;a!==s;++a)e.setTexture3D(t[a]||Gd,r[a])}function Ju(n,t,e){let i=this.cache,s=t.length,r=xo(e,s);Se(i,r)||(n.uniform1iv(this.addr,r),be(i,r));for(let a=0;a!==s;++a)e.setTextureCube(t[a]||Wd,r[a])}function $u(n,t,e){let i=this.cache,s=t.length,r=xo(e,s);Se(i,r)||(n.uniform1iv(this.addr,r),be(i,r));for(let a=0;a!==s;++a)e.setTexture2DArray(t[a]||Hd,r[a])}function Ku(n){switch(n){case 5126:return Lu;case 35664:return Du;case 35665:return Uu;case 35666:return Nu;case 35674:return Fu;case 35675:return Ou;case 35676:return Bu;case 5124:case 35670:return zu;case 35667:case 35671:return Vu;case 35668:case 35672:return ku;case 35669:case 35673:return Hu;case 5125:return Gu;case 36294:return Wu;case 36295:return Xu;case 36296:return qu;case 35678:case 36198:case 36298:case 36306:case 35682:return Yu;case 35679:case 36299:case 36307:return Zu;case 35680:case 36300:case 36308:case 36293:return Ju;case 36289:case 36303:case 36311:case 36292:return $u}}var V1=class{constructor(t,e,i){this.id=t,this.addr=i,this.cache=[],this.type=e.type,this.setValue=Iu(e.type)}},k1=class{constructor(t,e,i){this.id=t,this.addr=i,this.cache=[],this.type=e.type,this.size=e.size,this.setValue=Ku(e.type)}},H1=class{constructor(t){this.id=t,this.seq=[],this.map={}}setValue(t,e,i){let s=this.seq;for(let r=0,a=s.length;r!==a;++r){let o=s[r];o.setValue(t,e[o.id],i)}}},O1=/(\w+)(\])?(\[|\.)?/g;function Ad(n,t){n.seq.push(t),n.map[t.id]=t}function Qu(n,t,e){let i=n.name,s=i.length;for(O1.lastIndex=0;;){let r=O1.exec(i),a=O1.lastIndex,o=r[1],d=r[2]==="]",l=r[3];if(d&&(o=o|0),l===void 0||l==="["&&a+2===s){Ad(e,l===void 0?new V1(o,n,t):new k1(o,n,t));break}else{let u=e.map[o];u===void 0&&(u=new H1(o),Ad(e,u)),e=u}}}var hs=class{constructor(t,e){this.seq=[],this.map={};let i=t.getProgramParameter(e,t.ACTIVE_UNIFORMS);for(let a=0;a<i;++a){let o=t.getActiveUniform(e,a),d=t.getUniformLocation(e,o.name);Qu(o,d,this)}let s=[],r=[];for(let a of this.seq)a.type===t.SAMPLER_2D_SHADOW||a.type===t.SAMPLER_CUBE_SHADOW||a.type===t.SAMPLER_2D_ARRAY_SHADOW?s.push(a):r.push(a);s.length>0&&(this.seq=s.concat(r))}setValue(t,e,i,s){let r=this.map[e];r!==void 0&&r.setValue(t,i,s)}setOptional(t,e,i){let s=e[i];s!==void 0&&this.setValue(t,i,s)}static upload(t,e,i,s){for(let r=0,a=e.length;r!==a;++r){let o=e[r],d=i[o.id];d.needsUpdate!==!1&&o.setValue(t,d.value,s)}}static seqWithValue(t,e){let i=[];for(let s=0,r=t.length;s!==r;++s){let a=t[s];a.id in e&&i.push(a)}return i}};function Cd(n,t,e){let i=n.createShader(t);return n.shaderSource(i,e),n.compileShader(i),i}var ju=37297,t0=0;function e0(n,t){let e=n.split(`
+`),i=[],s=Math.max(t-6,0),r=Math.min(t+6,e.length);for(let a=s;a<r;a++){let o=a+1;i.push(`${o===t?">":" "} ${o}: ${e[a]}`)}return i.join(`
+`)}var Rd=new Lt;function i0(n){kt._getMatrix(Rd,kt.workingColorSpace,n);let t=`mat3( ${Rd.elements.map(e=>e.toFixed(4))} )`;switch(kt.getTransfer(n)){case Rs:return[t,"LinearTransferOETF"];case $t:return[t,"sRGBTransferOETF"];default:return Et("WebGLProgram: Unsupported color space: ",n),[t,"LinearTransferOETF"]}}function Pd(n,t,e){let i=n.getShaderParameter(t,n.COMPILE_STATUS),r=(n.getShaderInfoLog(t)||"").trim();if(i&&r==="")return"";let a=/ERROR: 0:(\d+)/.exec(r);if(a){let o=parseInt(a[1]);return e.toUpperCase()+`
+
+`+r+`
+
+`+e0(n.getShaderSource(t),o)}else return r}function n0(n,t){let e=i0(t);return[`vec4 ${n}( vec4 value ) {`,`	return ${e[1]}( vec4( value.rgb * ${e[0]}, value.a ) );`,"}"].join(`
+`)}var s0={[d1]:"Linear",[l1]:"Reinhard",[c1]:"Cineon",[er]:"ACESFilmic",[p1]:"AgX",[u1]:"Neutral",[h1]:"Custom"};function r0(n,t){let e=s0[t];return e===void 0?(Et("WebGLProgram: Unsupported toneMapping:",t),"vec3 "+n+"( vec3 color ) { return LinearToneMapping( color ); }"):"vec3 "+n+"( vec3 color ) { return "+e+"ToneMapping( color ); }"}var fo=new I;function a0(){kt.getLuminanceCoefficients(fo);let n=fo.x.toFixed(4),t=fo.y.toFixed(4),e=fo.z.toFixed(4);return["float luminance( const in vec3 rgb ) {",`	const vec3 weights = vec3( ${n}, ${t}, ${e} );`,"	return dot( weights, rgb );","}"].join(`
+`)}function o0(n){return[n.extensionClipCullDistance?"#extension GL_ANGLE_clip_cull_distance : require":"",n.extensionMultiDraw?"#extension GL_ANGLE_multi_draw : require":""].filter(pr).join(`
+`)}function d0(n){let t=[];for(let e in n){let i=n[e];i!==!1&&t.push("#define "+e+" "+i)}return t.join(`
+`)}function l0(n,t){let e={},i=n.getProgramParameter(t,n.ACTIVE_ATTRIBUTES);for(let s=0;s<i;s++){let r=n.getActiveAttrib(t,s),a=r.name,o=1;r.type===n.FLOAT_MAT2&&(o=2),r.type===n.FLOAT_MAT3&&(o=3),r.type===n.FLOAT_MAT4&&(o=4),e[a]={type:r.type,location:n.getAttribLocation(t,a),locationSize:o}}return e}function pr(n){return n!==""}function Id(n,t){let e=t.numSpotLightShadows+t.numSpotLightMaps-t.numSpotLightShadowsWithMaps;return n.replace(/NUM_DIR_LIGHTS/g,t.numDirLights).replace(/NUM_SPOT_LIGHTS/g,t.numSpotLights).replace(/NUM_SPOT_LIGHT_MAPS/g,t.numSpotLightMaps).replace(/NUM_SPOT_LIGHT_COORDS/g,e).replace(/NUM_RECT_AREA_LIGHTS/g,t.numRectAreaLights).replace(/NUM_POINT_LIGHTS/g,t.numPointLights).replace(/NUM_HEMI_LIGHTS/g,t.numHemiLights).replace(/NUM_DIR_LIGHT_SHADOWS/g,t.numDirLightShadows).replace(/NUM_SPOT_LIGHT_SHADOWS_WITH_MAPS/g,t.numSpotLightShadowsWithMaps).replace(/NUM_SPOT_LIGHT_SHADOWS/g,t.numSpotLightShadows).replace(/NUM_POINT_LIGHT_SHADOWS/g,t.numPointLightShadows)}function Ld(n,t){return n.replace(/NUM_CLIPPING_PLANES/g,t.numClippingPlanes).replace(/UNION_CLIPPING_PLANES/g,t.numClippingPlanes-t.numClipIntersection)}var c0=/^[ \t]*#include +<([\w\d./]+)>/gm;function G1(n){return n.replace(c0,p0)}var h0=new Map;function p0(n,t){let e=Ot[t];if(e===void 0){let i=h0.get(t);if(i!==void 0)e=Ot[i],Et('WebGLRenderer: Shader chunk "%s" has been deprecated. Use "%s" instead.',t,i);else throw new Error("THREE.WebGLProgram: Can not resolve #include <"+t+">")}return G1(e)}var u0=/#pragma unroll_loop_start\s+for\s*\(\s*int\s+i\s*=\s*(\d+)\s*;\s*i\s*<\s*(\d+)\s*;\s*i\s*\+\+\s*\)\s*{([\s\S]+?)}\s+#pragma unroll_loop_end/g;function Dd(n){return n.replace(u0,f0)}function f0(n,t,e,i){let s="";for(let r=parseInt(t);r<parseInt(e);r++)s+=i.replace(/\[\s*i\s*\]/g,"[ "+r+" ]").replace(/UNROLLED_LOOP_INDEX/g,r);return s}function Ud(n){let t=`precision ${n.precision} float;
+	precision ${n.precision} int;
+	precision ${n.precision} sampler2D;
+	precision ${n.precision} samplerCube;
+	precision ${n.precision} sampler3D;
+	precision ${n.precision} sampler2DArray;
+	precision ${n.precision} sampler2DShadow;
+	precision ${n.precision} samplerCubeShadow;
+	precision ${n.precision} sampler2DArrayShadow;
+	precision ${n.precision} isampler2D;
+	precision ${n.precision} isampler3D;
+	precision ${n.precision} isamplerCube;
+	precision ${n.precision} isampler2DArray;
+	precision ${n.precision} usampler2D;
+	precision ${n.precision} usampler3D;
+	precision ${n.precision} usamplerCube;
+	precision ${n.precision} usampler2DArray;
+	`;return n.precision==="highp"?t+=`
+#define HIGH_PRECISION`:n.precision==="mediump"?t+=`
+#define MEDIUM_PRECISION`:n.precision==="lowp"&&(t+=`
+#define LOW_PRECISION`),t}var m0={[En]:"SHADOWMAP_TYPE_PCF",[os]:"SHADOWMAP_TYPE_VSM"};function y0(n){return m0[n.shadowMapType]||"SHADOWMAP_TYPE_BASIC"}var g0={[ln]:"ENVMAP_TYPE_CUBE",[Tn]:"ENVMAP_TYPE_CUBE",[ir]:"ENVMAP_TYPE_CUBE_UV"};function _0(n){return n.envMap===!1?"ENVMAP_TYPE_CUBE":g0[n.envMapMode]||"ENVMAP_TYPE_CUBE"}var x0={[Tn]:"ENVMAP_MODE_REFRACTION"};function w0(n){return n.envMap===!1?"ENVMAP_MODE_REFLECTION":x0[n.envMapMode]||"ENVMAP_MODE_REFLECTION"}var v0={[o1]:"ENVMAP_BLENDING_MULTIPLY",[Q2]:"ENVMAP_BLENDING_MIX",[j2]:"ENVMAP_BLENDING_ADD"};function M0(n){return n.envMap===!1?"ENVMAP_BLENDING_NONE":v0[n.combine]||"ENVMAP_BLENDING_NONE"}function S0(n){let t=n.envMapCubeUVHeight;if(t===null)return null;let e=Math.log2(t)-2,i=1/t;return{texelWidth:1/(3*Math.max(Math.pow(2,e),112)),texelHeight:i,maxMip:e}}function b0(n,t,e,i){let s=n.getContext(),r=e.defines,a=e.vertexShader,o=e.fragmentShader,d=y0(e),l=_0(e),h=w0(e),u=M0(e),c=S0(e),m=o0(e),_=d0(r),v=s.createProgram(),f,p,M=e.glslVersion?"#version "+e.glslVersion+`
+`:"";e.isRawShaderMaterial?(f=["#define SHADER_TYPE "+e.shaderType,"#define SHADER_NAME "+e.shaderName,_].filter(pr).join(`
+`),f.length>0&&(f+=`
+`),p=["#define SHADER_TYPE "+e.shaderType,"#define SHADER_NAME "+e.shaderName,_].filter(pr).join(`
+`),p.length>0&&(p+=`
+`)):(f=[Ud(e),"#define SHADER_TYPE "+e.shaderType,"#define SHADER_NAME "+e.shaderName,_,e.extensionClipCullDistance?"#define USE_CLIP_DISTANCE":"",e.batching?"#define USE_BATCHING":"",e.batchingColor?"#define USE_BATCHING_COLOR":"",e.instancing?"#define USE_INSTANCING":"",e.instancingColor?"#define USE_INSTANCING_COLOR":"",e.instancingMorph?"#define USE_INSTANCING_MORPH":"",e.useFog&&e.fog?"#define USE_FOG":"",e.useFog&&e.fogExp2?"#define FOG_EXP2":"",e.map?"#define USE_MAP":"",e.envMap?"#define USE_ENVMAP":"",e.envMap?"#define "+h:"",e.lightMap?"#define USE_LIGHTMAP":"",e.aoMap?"#define USE_AOMAP":"",e.bumpMap?"#define USE_BUMPMAP":"",e.normalMap?"#define USE_NORMALMAP":"",e.normalMapObjectSpace?"#define USE_NORMALMAP_OBJECTSPACE":"",e.normalMapTangentSpace?"#define USE_NORMALMAP_TANGENTSPACE":"",e.displacementMap?"#define USE_DISPLACEMENTMAP":"",e.emissiveMap?"#define USE_EMISSIVEMAP":"",e.anisotropy?"#define USE_ANISOTROPY":"",e.anisotropyMap?"#define USE_ANISOTROPYMAP":"",e.clearcoatMap?"#define USE_CLEARCOATMAP":"",e.clearcoatRoughnessMap?"#define USE_CLEARCOAT_ROUGHNESSMAP":"",e.clearcoatNormalMap?"#define USE_CLEARCOAT_NORMALMAP":"",e.iridescenceMap?"#define USE_IRIDESCENCEMAP":"",e.iridescenceThicknessMap?"#define USE_IRIDESCENCE_THICKNESSMAP":"",e.specularMap?"#define USE_SPECULARMAP":"",e.specularColorMap?"#define USE_SPECULAR_COLORMAP":"",e.specularIntensityMap?"#define USE_SPECULAR_INTENSITYMAP":"",e.roughnessMap?"#define USE_ROUGHNESSMAP":"",e.metalnessMap?"#define USE_METALNESSMAP":"",e.alphaMap?"#define USE_ALPHAMAP":"",e.alphaHash?"#define USE_ALPHAHASH":"",e.transmission?"#define USE_TRANSMISSION":"",e.transmissionMap?"#define USE_TRANSMISSIONMAP":"",e.thicknessMap?"#define USE_THICKNESSMAP":"",e.sheenColorMap?"#define USE_SHEEN_COLORMAP":"",e.sheenRoughnessMap?"#define USE_SHEEN_ROUGHNESSMAP":"",e.mapUv?"#define MAP_UV "+e.mapUv:"",e.alphaMapUv?"#define ALPHAMAP_UV "+e.alphaMapUv:"",e.lightMapUv?"#define LIGHTMAP_UV "+e.lightMapUv:"",e.aoMapUv?"#define AOMAP_UV "+e.aoMapUv:"",e.emissiveMapUv?"#define EMISSIVEMAP_UV "+e.emissiveMapUv:"",e.bumpMapUv?"#define BUMPMAP_UV "+e.bumpMapUv:"",e.normalMapUv?"#define NORMALMAP_UV "+e.normalMapUv:"",e.displacementMapUv?"#define DISPLACEMENTMAP_UV "+e.displacementMapUv:"",e.metalnessMapUv?"#define METALNESSMAP_UV "+e.metalnessMapUv:"",e.roughnessMapUv?"#define ROUGHNESSMAP_UV "+e.roughnessMapUv:"",e.anisotropyMapUv?"#define ANISOTROPYMAP_UV "+e.anisotropyMapUv:"",e.clearcoatMapUv?"#define CLEARCOATMAP_UV "+e.clearcoatMapUv:"",e.clearcoatNormalMapUv?"#define CLEARCOAT_NORMALMAP_UV "+e.clearcoatNormalMapUv:"",e.clearcoatRoughnessMapUv?"#define CLEARCOAT_ROUGHNESSMAP_UV "+e.clearcoatRoughnessMapUv:"",e.iridescenceMapUv?"#define IRIDESCENCEMAP_UV "+e.iridescenceMapUv:"",e.iridescenceThicknessMapUv?"#define IRIDESCENCE_THICKNESSMAP_UV "+e.iridescenceThicknessMapUv:"",e.sheenColorMapUv?"#define SHEEN_COLORMAP_UV "+e.sheenColorMapUv:"",e.sheenRoughnessMapUv?"#define SHEEN_ROUGHNESSMAP_UV "+e.sheenRoughnessMapUv:"",e.specularMapUv?"#define SPECULARMAP_UV "+e.specularMapUv:"",e.specularColorMapUv?"#define SPECULAR_COLORMAP_UV "+e.specularColorMapUv:"",e.specularIntensityMapUv?"#define SPECULAR_INTENSITYMAP_UV "+e.specularIntensityMapUv:"",e.transmissionMapUv?"#define TRANSMISSIONMAP_UV "+e.transmissionMapUv:"",e.thicknessMapUv?"#define THICKNESSMAP_UV "+e.thicknessMapUv:"",e.vertexTangents&&e.flatShading===!1?"#define USE_TANGENT":"",e.vertexNormals?"#define HAS_NORMAL":"",e.vertexColors?"#define USE_COLOR":"",e.vertexAlphas?"#define USE_COLOR_ALPHA":"",e.vertexUv1s?"#define USE_UV1":"",e.vertexUv2s?"#define USE_UV2":"",e.vertexUv3s?"#define USE_UV3":"",e.pointsUvs?"#define USE_POINTS_UV":"",e.flatShading?"#define FLAT_SHADED":"",e.skinning?"#define USE_SKINNING":"",e.morphTargets?"#define USE_MORPHTARGETS":"",e.morphNormals&&e.flatShading===!1?"#define USE_MORPHNORMALS":"",e.morphColors?"#define USE_MORPHCOLORS":"",e.morphTargetsCount>0?"#define MORPHTARGETS_TEXTURE_STRIDE "+e.morphTextureStride:"",e.morphTargetsCount>0?"#define MORPHTARGETS_COUNT "+e.morphTargetsCount:"",e.doubleSided?"#define DOUBLE_SIDED":"",e.flipSided?"#define FLIP_SIDED":"",e.shadowMapEnabled?"#define USE_SHADOWMAP":"",e.shadowMapEnabled?"#define "+d:"",e.sizeAttenuation?"#define USE_SIZEATTENUATION":"",e.numLightProbes>0?"#define USE_LIGHT_PROBES":"",e.logarithmicDepthBuffer?"#define USE_LOGARITHMIC_DEPTH_BUFFER":"",e.reversedDepthBuffer?"#define USE_REVERSED_DEPTH_BUFFER":"","uniform mat4 modelMatrix;","uniform mat4 modelViewMatrix;","uniform mat4 projectionMatrix;","uniform mat4 viewMatrix;","uniform mat3 normalMatrix;","uniform vec3 cameraPosition;","uniform bool isOrthographic;","#ifdef USE_INSTANCING","	attribute mat4 instanceMatrix;","#endif","#ifdef USE_INSTANCING_COLOR","	attribute vec3 instanceColor;","#endif","#ifdef USE_INSTANCING_MORPH","	uniform sampler2D morphTexture;","#endif","attribute vec3 position;","attribute vec3 normal;","attribute vec2 uv;","#ifdef USE_UV1","	attribute vec2 uv1;","#endif","#ifdef USE_UV2","	attribute vec2 uv2;","#endif","#ifdef USE_UV3","	attribute vec2 uv3;","#endif","#ifdef USE_TANGENT","	attribute vec4 tangent;","#endif","#if defined( USE_COLOR_ALPHA )","	attribute vec4 color;","#elif defined( USE_COLOR )","	attribute vec3 color;","#endif","#ifdef USE_SKINNING","	attribute vec4 skinIndex;","	attribute vec4 skinWeight;","#endif",`
+`].filter(pr).join(`
+`),p=[Ud(e),"#define SHADER_TYPE "+e.shaderType,"#define SHADER_NAME "+e.shaderName,_,e.useFog&&e.fog?"#define USE_FOG":"",e.useFog&&e.fogExp2?"#define FOG_EXP2":"",e.alphaToCoverage?"#define ALPHA_TO_COVERAGE":"",e.map?"#define USE_MAP":"",e.matcap?"#define USE_MATCAP":"",e.envMap?"#define USE_ENVMAP":"",e.envMap?"#define "+l:"",e.envMap?"#define "+h:"",e.envMap?"#define "+u:"",c?"#define CUBEUV_TEXEL_WIDTH "+c.texelWidth:"",c?"#define CUBEUV_TEXEL_HEIGHT "+c.texelHeight:"",c?"#define CUBEUV_MAX_MIP "+c.maxMip+".0":"",e.lightMap?"#define USE_LIGHTMAP":"",e.aoMap?"#define USE_AOMAP":"",e.bumpMap?"#define USE_BUMPMAP":"",e.normalMap?"#define USE_NORMALMAP":"",e.normalMapObjectSpace?"#define USE_NORMALMAP_OBJECTSPACE":"",e.normalMapTangentSpace?"#define USE_NORMALMAP_TANGENTSPACE":"",e.packedNormalMap?"#define USE_PACKED_NORMALMAP":"",e.emissiveMap?"#define USE_EMISSIVEMAP":"",e.anisotropy?"#define USE_ANISOTROPY":"",e.anisotropyMap?"#define USE_ANISOTROPYMAP":"",e.clearcoat?"#define USE_CLEARCOAT":"",e.clearcoatMap?"#define USE_CLEARCOATMAP":"",e.clearcoatRoughnessMap?"#define USE_CLEARCOAT_ROUGHNESSMAP":"",e.clearcoatNormalMap?"#define USE_CLEARCOAT_NORMALMAP":"",e.dispersion?"#define USE_DISPERSION":"",e.iridescence?"#define USE_IRIDESCENCE":"",e.iridescenceMap?"#define USE_IRIDESCENCEMAP":"",e.iridescenceThicknessMap?"#define USE_IRIDESCENCE_THICKNESSMAP":"",e.specularMap?"#define USE_SPECULARMAP":"",e.specularColorMap?"#define USE_SPECULAR_COLORMAP":"",e.specularIntensityMap?"#define USE_SPECULAR_INTENSITYMAP":"",e.roughnessMap?"#define USE_ROUGHNESSMAP":"",e.metalnessMap?"#define USE_METALNESSMAP":"",e.alphaMap?"#define USE_ALPHAMAP":"",e.alphaTest?"#define USE_ALPHATEST":"",e.alphaHash?"#define USE_ALPHAHASH":"",e.sheen?"#define USE_SHEEN":"",e.sheenColorMap?"#define USE_SHEEN_COLORMAP":"",e.sheenRoughnessMap?"#define USE_SHEEN_ROUGHNESSMAP":"",e.transmission?"#define USE_TRANSMISSION":"",e.transmissionMap?"#define USE_TRANSMISSIONMAP":"",e.thicknessMap?"#define USE_THICKNESSMAP":"",e.vertexTangents&&e.flatShading===!1?"#define USE_TANGENT":"",e.vertexColors||e.instancingColor?"#define USE_COLOR":"",e.vertexAlphas||e.batchingColor?"#define USE_COLOR_ALPHA":"",e.vertexUv1s?"#define USE_UV1":"",e.vertexUv2s?"#define USE_UV2":"",e.vertexUv3s?"#define USE_UV3":"",e.pointsUvs?"#define USE_POINTS_UV":"",e.gradientMap?"#define USE_GRADIENTMAP":"",e.flatShading?"#define FLAT_SHADED":"",e.doubleSided?"#define DOUBLE_SIDED":"",e.flipSided?"#define FLIP_SIDED":"",e.shadowMapEnabled?"#define USE_SHADOWMAP":"",e.shadowMapEnabled?"#define "+d:"",e.premultipliedAlpha?"#define PREMULTIPLIED_ALPHA":"",e.numLightProbes>0?"#define USE_LIGHT_PROBES":"",e.numLightProbeGrids>0?"#define USE_LIGHT_PROBES_GRID":"",e.decodeVideoTexture?"#define DECODE_VIDEO_TEXTURE":"",e.decodeVideoTextureEmissive?"#define DECODE_VIDEO_TEXTURE_EMISSIVE":"",e.logarithmicDepthBuffer?"#define USE_LOGARITHMIC_DEPTH_BUFFER":"",e.reversedDepthBuffer?"#define USE_REVERSED_DEPTH_BUFFER":"","uniform mat4 viewMatrix;","uniform vec3 cameraPosition;","uniform bool isOrthographic;",e.toneMapping!==ui?"#define TONE_MAPPING":"",e.toneMapping!==ui?Ot.tonemapping_pars_fragment:"",e.toneMapping!==ui?r0("toneMapping",e.toneMapping):"",e.dithering?"#define DITHERING":"",e.opaque?"#define OPAQUE":"",Ot.colorspace_pars_fragment,n0("linearToOutputTexel",e.outputColorSpace),a0(),e.useDepthPacking?"#define DEPTH_PACKING "+e.depthPacking:"",`
+`].filter(pr).join(`
+`)),a=G1(a),a=Id(a,e),a=Ld(a,e),o=G1(o),o=Id(o,e),o=Ld(o,e),a=Dd(a),o=Dd(o),e.isRawShaderMaterial!==!0&&(M=`#version 300 es
+`,f=[m,"#define attribute in","#define varying out","#define texture2D texture"].join(`
+`)+`
+`+f,p=["#define varying in",e.glslVersion===v1?"":"layout(location = 0) out highp vec4 pc_fragColor;",e.glslVersion===v1?"":"#define gl_FragColor pc_fragColor","#define gl_FragDepthEXT gl_FragDepth","#define texture2D texture","#define textureCube texture","#define texture2DProj textureProj","#define texture2DLodEXT textureLod","#define texture2DProjLodEXT textureProjLod","#define textureCubeLodEXT textureLod","#define texture2DGradEXT textureGrad","#define texture2DProjGradEXT textureProjGrad","#define textureCubeGradEXT textureGrad"].join(`
+`)+`
+`+p);let A=M+f+a,w=M+p+o,E=Cd(s,s.VERTEX_SHADER,A),b=Cd(s,s.FRAGMENT_SHADER,w);s.attachShader(v,E),s.attachShader(v,b),e.index0AttributeName!==void 0?s.bindAttribLocation(v,0,e.index0AttributeName):e.hasPositionAttribute===!0&&s.bindAttribLocation(v,0,"position"),s.linkProgram(v);function C(P){if(n.debug.checkShaderErrors){let D=s.getProgramInfoLog(v)||"",H=s.getShaderInfoLog(E)||"",X=s.getShaderInfoLog(b)||"",O=D.trim(),W=H.trim(),G=X.trim(),K=!0,j=!0;if(s.getProgramParameter(v,s.LINK_STATUS)===!1)if(K=!1,typeof n.debug.onShaderError=="function")n.debug.onShaderError(s,v,E,b);else{let ct=Pd(s,E,"vertex"),ft=Pd(s,b,"fragment");Ct("WebGLProgram: Shader Error "+s.getError()+" - VALIDATE_STATUS "+s.getProgramParameter(v,s.VALIDATE_STATUS)+`
+
+Material Name: `+P.name+`
+Material Type: `+P.type+`
+
+Program Info Log: `+O+`
+`+ct+`
+`+ft)}else O!==""?Et("WebGLProgram: Program Info Log:",O):(W===""||G==="")&&(j=!1);j&&(P.diagnostics={runnable:K,programLog:O,vertexShader:{log:W,prefix:f},fragmentShader:{log:G,prefix:p}})}s.deleteShader(E),s.deleteShader(b),g=new hs(s,v),S=l0(s,v)}let g;this.getUniforms=function(){return g===void 0&&C(this),g};let S;this.getAttributes=function(){return S===void 0&&C(this),S};let R=e.rendererExtensionParallelShaderCompile===!1;return this.isReady=function(){return R===!1&&(R=s.getProgramParameter(v,ju)),R},this.destroy=function(){i.releaseStatesOfProgram(this),s.deleteProgram(v),this.program=void 0},this.type=e.shaderType,this.name=e.shaderName,this.id=t0++,this.cacheKey=t,this.usedTimes=1,this.program=v,this.vertexShader=E,this.fragmentShader=b,this}var E0=0,W1=class{constructor(){this.shaderCache=new Map,this.materialCache=new Map}update(t,e,i){let s=this._getShaderCacheForMaterial(t);return s.has(e)===!1&&(s.add(e),e.usedTimes++),s.has(i)===!1&&(s.add(i),i.usedTimes++),this}remove(t){let e=this.materialCache.get(t);for(let i of e)i.usedTimes--,i.usedTimes===0&&this.shaderCache.delete(i.code);return this.materialCache.delete(t),this}getVertexShaderStage(t){return this._getShaderStage(t.vertexShader)}getFragmentShaderStage(t){return this._getShaderStage(t.fragmentShader)}dispose(){this.shaderCache.clear(),this.materialCache.clear()}_getShaderCacheForMaterial(t){let e=this.materialCache,i=e.get(t);return i===void 0&&(i=new Set,e.set(t,i)),i}_getShaderStage(t){let e=this.shaderCache,i=e.get(t);return i===void 0&&(i=new X1(t),e.set(t,i)),i}},X1=class{constructor(t){this.id=E0++,this.code=t,this.usedTimes=0}};function T0(n){return n===pn||n===dr||n===lr}function A0(n,t,e,i,s,r){let a=new Ds,o=new W1,d=new Set,l=[],h=new Map,u=i.logarithmicDepthBuffer,c=i.precision,m={MeshDepthMaterial:"depth",MeshDistanceMaterial:"distance",MeshNormalMaterial:"normal",MeshBasicMaterial:"basic",MeshLambertMaterial:"lambert",MeshPhongMaterial:"phong",MeshToonMaterial:"toon",MeshStandardMaterial:"physical",MeshPhysicalMaterial:"physical",MeshMatcapMaterial:"matcap",LineBasicMaterial:"basic",LineDashedMaterial:"dashed",PointsMaterial:"points",ShadowMaterial:"shadow",SpriteMaterial:"sprite"};function _(g){return d.add(g),g===0?"uv":`uv${g}`}function v(g,S,R,P,D,H){let X=P.fog,O=D.geometry,W=g.isMeshStandardMaterial||g.isMeshLambertMaterial||g.isMeshPhongMaterial?P.environment:null,G=g.isMeshStandardMaterial||g.isMeshLambertMaterial&&!g.envMap||g.isMeshPhongMaterial&&!g.envMap,K=t.get(g.envMap||W,G),j=K&&K.mapping===ir?K.image.height:null,ct=m[g.type];g.precision!==null&&(c=i.getMaxPrecision(g.precision),c!==g.precision&&Et("WebGLProgram.getParameters:",g.precision,"not supported, using",c,"instead."));let ft=O.morphAttributes.position||O.morphAttributes.normal||O.morphAttributes.color,gt=ft!==void 0?ft.length:0,qt=0;O.morphAttributes.position!==void 0&&(qt=1),O.morphAttributes.normal!==void 0&&(qt=2),O.morphAttributes.color!==void 0&&(qt=3);let le,Yt,$,nt;if(ct){let _t=Ci[ct];le=_t.vertexShader,Yt=_t.fragmentShader}else{le=g.vertexShader,Yt=g.fragmentShader;let _t=o.getVertexShaderStage(g),he=o.getFragmentShaderStage(g);o.update(g,_t,he),$=_t.id,nt=he.id}let tt=n.getRenderTarget(),Pt=n.state.buffers.depth.getReversed(),Dt=D.isInstancedMesh===!0,Tt=D.isBatchedMesh===!0,ue=!!g.map,Vt=!!g.matcap,te=!!K,Zt=!!g.aoMap,Wt=!!g.lightMap,xe=!!g.bumpMap&&g.wireframe===!1,Me=!!g.normalMap,Te=!!g.displacementMap,Re=!!g.emissiveMap,ce=!!g.metalnessMap,we=!!g.roughnessMap,U=g.anisotropy>0,We=g.clearcoat>0,Kt=g.dispersion>0,T=g.iridescence>0,y=g.sheen>0,F=g.transmission>0,V=U&&!!g.anisotropyMap,q=We&&!!g.clearcoatMap,et=We&&!!g.clearcoatNormalMap,st=We&&!!g.clearcoatRoughnessMap,Y=T&&!!g.iridescenceMap,J=T&&!!g.iridescenceThicknessMap,rt=y&&!!g.sheenColorMap,vt=y&&!!g.sheenRoughnessMap,dt=!!g.specularMap,at=!!g.specularColorMap,bt=!!g.specularIntensityMap,At=F&&!!g.transmissionMap,Ut=F&&!!g.thicknessMap,L=!!g.gradientMap,it=!!g.alphaMap,Z=g.alphaTest>0,ot=!!g.alphaHash,ut=!!g.extensions,Q=ui;g.toneMapped&&(tt===null||tt.isXRRenderTarget===!0)&&(Q=n.toneMapping);let wt={shaderID:ct,shaderType:g.type,shaderName:g.name,vertexShader:le,fragmentShader:Yt,defines:g.defines,customVertexShaderID:$,customFragmentShaderID:nt,isRawShaderMaterial:g.isRawShaderMaterial===!0,glslVersion:g.glslVersion,precision:c,batching:Tt,batchingColor:Tt&&D._colorsTexture!==null,instancing:Dt,instancingColor:Dt&&D.instanceColor!==null,instancingMorph:Dt&&D.morphTexture!==null,outputColorSpace:tt===null?n.outputColorSpace:tt.isXRRenderTarget===!0?tt.texture.colorSpace:kt.workingColorSpace,alphaToCoverage:!!g.alphaToCoverage,map:ue,matcap:Vt,envMap:te,envMapMode:te&&K.mapping,envMapCubeUVHeight:j,aoMap:Zt,lightMap:Wt,bumpMap:xe,normalMap:Me,displacementMap:Te,emissiveMap:Re,normalMapObjectSpace:Me&&g.normalMapType===id,normalMapTangentSpace:Me&&g.normalMapType===co,packedNormalMap:Me&&g.normalMapType===co&&T0(g.normalMap.format),metalnessMap:ce,roughnessMap:we,anisotropy:U,anisotropyMap:V,clearcoat:We,clearcoatMap:q,clearcoatNormalMap:et,clearcoatRoughnessMap:st,dispersion:Kt,iridescence:T,iridescenceMap:Y,iridescenceThicknessMap:J,sheen:y,sheenColorMap:rt,sheenRoughnessMap:vt,specularMap:dt,specularColorMap:at,specularIntensityMap:bt,transmission:F,transmissionMap:At,thicknessMap:Ut,gradientMap:L,opaque:g.transparent===!1&&g.blending===vn&&g.alphaToCoverage===!1,alphaMap:it,alphaTest:Z,alphaHash:ot,combine:g.combine,mapUv:ue&&_(g.map.channel),aoMapUv:Zt&&_(g.aoMap.channel),lightMapUv:Wt&&_(g.lightMap.channel),bumpMapUv:xe&&_(g.bumpMap.channel),normalMapUv:Me&&_(g.normalMap.channel),displacementMapUv:Te&&_(g.displacementMap.channel),emissiveMapUv:Re&&_(g.emissiveMap.channel),metalnessMapUv:ce&&_(g.metalnessMap.channel),roughnessMapUv:we&&_(g.roughnessMap.channel),anisotropyMapUv:V&&_(g.anisotropyMap.channel),clearcoatMapUv:q&&_(g.clearcoatMap.channel),clearcoatNormalMapUv:et&&_(g.clearcoatNormalMap.channel),clearcoatRoughnessMapUv:st&&_(g.clearcoatRoughnessMap.channel),iridescenceMapUv:Y&&_(g.iridescenceMap.channel),iridescenceThicknessMapUv:J&&_(g.iridescenceThicknessMap.channel),sheenColorMapUv:rt&&_(g.sheenColorMap.channel),sheenRoughnessMapUv:vt&&_(g.sheenRoughnessMap.channel),specularMapUv:dt&&_(g.specularMap.channel),specularColorMapUv:at&&_(g.specularColorMap.channel),specularIntensityMapUv:bt&&_(g.specularIntensityMap.channel),transmissionMapUv:At&&_(g.transmissionMap.channel),thicknessMapUv:Ut&&_(g.thicknessMap.channel),alphaMapUv:it&&_(g.alphaMap.channel),vertexTangents:!!O.attributes.tangent&&(Me||U),vertexNormals:!!O.attributes.normal,vertexColors:g.vertexColors,vertexAlphas:g.vertexColors===!0&&!!O.attributes.color&&O.attributes.color.itemSize===4,pointsUvs:D.isPoints===!0&&!!O.attributes.uv&&(ue||it),fog:!!X,useFog:g.fog===!0,fogExp2:!!X&&X.isFogExp2,flatShading:g.wireframe===!1&&(g.flatShading===!0||O.attributes.normal===void 0&&Me===!1&&(g.isMeshLambertMaterial||g.isMeshPhongMaterial||g.isMeshStandardMaterial||g.isMeshPhysicalMaterial)),sizeAttenuation:g.sizeAttenuation===!0,logarithmicDepthBuffer:u,reversedDepthBuffer:Pt,skinning:D.isSkinnedMesh===!0,hasPositionAttribute:O.attributes.position!==void 0,morphTargets:O.morphAttributes.position!==void 0,morphNormals:O.morphAttributes.normal!==void 0,morphColors:O.morphAttributes.color!==void 0,morphTargetsCount:gt,morphTextureStride:qt,numDirLights:S.directional.length,numPointLights:S.point.length,numSpotLights:S.spot.length,numSpotLightMaps:S.spotLightMap.length,numRectAreaLights:S.rectArea.length,numHemiLights:S.hemi.length,numDirLightShadows:S.directionalShadowMap.length,numPointLightShadows:S.pointShadowMap.length,numSpotLightShadows:S.spotShadowMap.length,numSpotLightShadowsWithMaps:S.numSpotLightShadowsWithMaps,numLightProbes:S.numLightProbes,numLightProbeGrids:H.length,numClippingPlanes:r.numPlanes,numClipIntersection:r.numIntersection,dithering:g.dithering,shadowMapEnabled:n.shadowMap.enabled&&R.length>0,shadowMapType:n.shadowMap.type,toneMapping:Q,decodeVideoTexture:ue&&g.map.isVideoTexture===!0&&kt.getTransfer(g.map.colorSpace)===$t,decodeVideoTextureEmissive:Re&&g.emissiveMap.isVideoTexture===!0&&kt.getTransfer(g.emissiveMap.colorSpace)===$t,premultipliedAlpha:g.premultipliedAlpha,doubleSided:g.side===bi,flipSided:g.side===Ge,useDepthPacking:g.depthPacking>=0,depthPacking:g.depthPacking||0,index0AttributeName:g.index0AttributeName,extensionClipCullDistance:ut&&g.extensions.clipCullDistance===!0&&e.has("WEBGL_clip_cull_distance"),extensionMultiDraw:(ut&&g.extensions.multiDraw===!0||Tt)&&e.has("WEBGL_multi_draw"),rendererExtensionParallelShaderCompile:e.has("KHR_parallel_shader_compile"),customProgramCacheKey:g.customProgramCacheKey()};return wt.vertexUv1s=d.has(1),wt.vertexUv2s=d.has(2),wt.vertexUv3s=d.has(3),d.clear(),wt}function f(g){let S=[];if(g.shaderID?S.push(g.shaderID):(S.push(g.customVertexShaderID),S.push(g.customFragmentShaderID)),g.defines!==void 0)for(let R in g.defines)S.push(R),S.push(g.defines[R]);return g.isRawShaderMaterial===!1&&(p(S,g),M(S,g),S.push(n.outputColorSpace)),S.push(g.customProgramCacheKey),S.join()}function p(g,S){g.push(S.precision),g.push(S.outputColorSpace),g.push(S.envMapMode),g.push(S.envMapCubeUVHeight),g.push(S.mapUv),g.push(S.alphaMapUv),g.push(S.lightMapUv),g.push(S.aoMapUv),g.push(S.bumpMapUv),g.push(S.normalMapUv),g.push(S.displacementMapUv),g.push(S.emissiveMapUv),g.push(S.metalnessMapUv),g.push(S.roughnessMapUv),g.push(S.anisotropyMapUv),g.push(S.clearcoatMapUv),g.push(S.clearcoatNormalMapUv),g.push(S.clearcoatRoughnessMapUv),g.push(S.iridescenceMapUv),g.push(S.iridescenceThicknessMapUv),g.push(S.sheenColorMapUv),g.push(S.sheenRoughnessMapUv),g.push(S.specularMapUv),g.push(S.specularColorMapUv),g.push(S.specularIntensityMapUv),g.push(S.transmissionMapUv),g.push(S.thicknessMapUv),g.push(S.combine),g.push(S.fogExp2),g.push(S.sizeAttenuation),g.push(S.morphTargetsCount),g.push(S.morphAttributeCount),g.push(S.numDirLights),g.push(S.numPointLights),g.push(S.numSpotLights),g.push(S.numSpotLightMaps),g.push(S.numHemiLights),g.push(S.numRectAreaLights),g.push(S.numDirLightShadows),g.push(S.numPointLightShadows),g.push(S.numSpotLightShadows),g.push(S.numSpotLightShadowsWithMaps),g.push(S.numLightProbes),g.push(S.shadowMapType),g.push(S.toneMapping),g.push(S.numClippingPlanes),g.push(S.numClipIntersection),g.push(S.depthPacking)}function M(g,S){a.disableAll(),S.instancing&&a.enable(0),S.instancingColor&&a.enable(1),S.instancingMorph&&a.enable(2),S.matcap&&a.enable(3),S.envMap&&a.enable(4),S.normalMapObjectSpace&&a.enable(5),S.normalMapTangentSpace&&a.enable(6),S.clearcoat&&a.enable(7),S.iridescence&&a.enable(8),S.alphaTest&&a.enable(9),S.vertexColors&&a.enable(10),S.vertexAlphas&&a.enable(11),S.vertexUv1s&&a.enable(12),S.vertexUv2s&&a.enable(13),S.vertexUv3s&&a.enable(14),S.vertexTangents&&a.enable(15),S.anisotropy&&a.enable(16),S.alphaHash&&a.enable(17),S.batching&&a.enable(18),S.dispersion&&a.enable(19),S.batchingColor&&a.enable(20),S.gradientMap&&a.enable(21),S.packedNormalMap&&a.enable(22),S.vertexNormals&&a.enable(23),g.push(a.mask),a.disableAll(),S.fog&&a.enable(0),S.useFog&&a.enable(1),S.flatShading&&a.enable(2),S.logarithmicDepthBuffer&&a.enable(3),S.reversedDepthBuffer&&a.enable(4),S.skinning&&a.enable(5),S.morphTargets&&a.enable(6),S.morphNormals&&a.enable(7),S.morphColors&&a.enable(8),S.premultipliedAlpha&&a.enable(9),S.shadowMapEnabled&&a.enable(10),S.doubleSided&&a.enable(11),S.flipSided&&a.enable(12),S.useDepthPacking&&a.enable(13),S.dithering&&a.enable(14),S.transmission&&a.enable(15),S.sheen&&a.enable(16),S.opaque&&a.enable(17),S.pointsUvs&&a.enable(18),S.decodeVideoTexture&&a.enable(19),S.decodeVideoTextureEmissive&&a.enable(20),S.alphaToCoverage&&a.enable(21),S.numLightProbeGrids>0&&a.enable(22),S.hasPositionAttribute&&a.enable(23),g.push(a.mask)}function A(g){let S=m[g.type],R;if(S){let P=Ci[S];R=md.clone(P.uniforms)}else R=g.uniforms;return R}function w(g,S){let R=h.get(S);return R!==void 0?++R.usedTimes:(R=new b0(n,S,g,s),l.push(R),h.set(S,R)),R}function E(g){if(--g.usedTimes===0){let S=l.indexOf(g);l[S]=l[l.length-1],l.pop(),h.delete(g.cacheKey),g.destroy()}}function b(g){o.remove(g)}function C(){o.dispose()}return{getParameters:v,getProgramCacheKey:f,getUniforms:A,acquireProgram:w,releaseProgram:E,releaseShaderCache:b,programs:l,dispose:C}}function C0(){let n=new WeakMap;function t(a){return n.has(a)}function e(a){let o=n.get(a);return o===void 0&&(o={},n.set(a,o)),o}function i(a){n.delete(a)}function s(a,o,d){n.get(a)[o]=d}function r(){n=new WeakMap}return{has:t,get:e,remove:i,update:s,dispose:r}}function R0(n,t){return n.groupOrder!==t.groupOrder?n.groupOrder-t.groupOrder:n.renderOrder!==t.renderOrder?n.renderOrder-t.renderOrder:n.material.id!==t.material.id?n.material.id-t.material.id:n.materialVariant!==t.materialVariant?n.materialVariant-t.materialVariant:n.z!==t.z?n.z-t.z:n.id-t.id}function Nd(n,t){return n.groupOrder!==t.groupOrder?n.groupOrder-t.groupOrder:n.renderOrder!==t.renderOrder?n.renderOrder-t.renderOrder:n.z!==t.z?t.z-n.z:n.id-t.id}function Fd(){let n=[],t=0,e=[],i=[],s=[];function r(){t=0,e.length=0,i.length=0,s.length=0}function a(c){let m=0;return c.isInstancedMesh&&(m+=2),c.isSkinnedMesh&&(m+=1),m}function o(c,m,_,v,f,p){let M=n[t];return M===void 0?(M={id:c.id,object:c,geometry:m,material:_,materialVariant:a(c),groupOrder:v,renderOrder:c.renderOrder,z:f,group:p},n[t]=M):(M.id=c.id,M.object=c,M.geometry=m,M.material=_,M.materialVariant=a(c),M.groupOrder=v,M.renderOrder=c.renderOrder,M.z=f,M.group=p),t++,M}function d(c,m,_,v,f,p){let M=o(c,m,_,v,f,p);_.transmission>0?i.push(M):_.transparent===!0?s.push(M):e.push(M)}function l(c,m,_,v,f,p){let M=o(c,m,_,v,f,p);_.transmission>0?i.unshift(M):_.transparent===!0?s.unshift(M):e.unshift(M)}function h(c,m,_){e.length>1&&e.sort(c||R0),i.length>1&&i.sort(m||Nd),s.length>1&&s.sort(m||Nd),_&&(e.reverse(),i.reverse(),s.reverse())}function u(){for(let c=t,m=n.length;c<m;c++){let _=n[c];if(_.id===null)break;_.id=null,_.object=null,_.geometry=null,_.material=null,_.group=null}}return{opaque:e,transmissive:i,transparent:s,init:r,push:d,unshift:l,finish:u,sort:h}}function P0(){let n=new WeakMap;function t(i,s){let r=n.get(i),a;return r===void 0?(a=new Fd,n.set(i,[a])):s>=r.length?(a=new Fd,r.push(a)):a=r[s],a}function e(){n=new WeakMap}return{get:t,dispose:e}}function I0(){let n={};return{get:function(t){if(n[t.id]!==void 0)return n[t.id];let e;switch(t.type){case"DirectionalLight":e={direction:new I,color:new It};break;case"SpotLight":e={position:new I,direction:new I,color:new It,distance:0,coneCos:0,penumbraCos:0,decay:0};break;case"PointLight":e={position:new I,color:new It,distance:0,decay:0};break;case"HemisphereLight":e={direction:new I,skyColor:new It,groundColor:new It};break;case"RectAreaLight":e={color:new It,position:new I,halfWidth:new I,halfHeight:new I};break}return n[t.id]=e,e}}}function L0(){let n={};return{get:function(t){if(n[t.id]!==void 0)return n[t.id];let e;switch(t.type){case"DirectionalLight":e={shadowIntensity:1,shadowBias:0,shadowNormalBias:0,shadowRadius:1,shadowMapSize:new Rt};break;case"SpotLight":e={shadowIntensity:1,shadowBias:0,shadowNormalBias:0,shadowRadius:1,shadowMapSize:new Rt};break;case"PointLight":e={shadowIntensity:1,shadowBias:0,shadowNormalBias:0,shadowRadius:1,shadowMapSize:new Rt,shadowCameraNear:1,shadowCameraFar:1e3};break}return n[t.id]=e,e}}}var D0=0;function U0(n,t){return(t.castShadow?2:0)-(n.castShadow?2:0)+(t.map?1:0)-(n.map?1:0)}function N0(n){let t=new I0,e=L0(),i={version:0,hash:{directionalLength:-1,pointLength:-1,spotLength:-1,rectAreaLength:-1,hemiLength:-1,numDirectionalShadows:-1,numPointShadows:-1,numSpotShadows:-1,numSpotMaps:-1,numLightProbes:-1},ambient:[0,0,0],probe:[],directional:[],directionalShadow:[],directionalShadowMap:[],directionalShadowMatrix:[],spot:[],spotLightMap:[],spotShadow:[],spotShadowMap:[],spotLightMatrix:[],rectArea:[],rectAreaLTC1:null,rectAreaLTC2:null,point:[],pointShadow:[],pointShadowMap:[],pointShadowMatrix:[],hemi:[],numSpotLightShadowsWithMaps:0,numLightProbes:0};for(let l=0;l<9;l++)i.probe.push(new I);let s=new I,r=new Jt,a=new Jt;function o(l){let h=0,u=0,c=0;for(let S=0;S<9;S++)i.probe[S].set(0,0,0);let m=0,_=0,v=0,f=0,p=0,M=0,A=0,w=0,E=0,b=0,C=0;l.sort(U0);for(let S=0,R=l.length;S<R;S++){let P=l[S],D=P.color,H=P.intensity,X=P.distance,O=null;if(P.shadow&&P.shadow.map&&(P.shadow.map.texture.format===pn?O=P.shadow.map.texture:O=P.shadow.map.depthTexture||P.shadow.map.texture),P.isAmbientLight)h+=D.r*H,u+=D.g*H,c+=D.b*H;else if(P.isLightProbe){for(let W=0;W<9;W++)i.probe[W].addScaledVector(P.sh.coefficients[W],H);C++}else if(P.isDirectionalLight){let W=t.get(P);if(W.color.copy(P.color).multiplyScalar(P.intensity),P.castShadow){let G=P.shadow,K=e.get(P);K.shadowIntensity=G.intensity,K.shadowBias=G.bias,K.shadowNormalBias=G.normalBias,K.shadowRadius=G.radius,K.shadowMapSize=G.mapSize,i.directionalShadow[m]=K,i.directionalShadowMap[m]=O,i.directionalShadowMatrix[m]=P.shadow.matrix,M++}i.directional[m]=W,m++}else if(P.isSpotLight){let W=t.get(P);W.position.setFromMatrixPosition(P.matrixWorld),W.color.copy(D).multiplyScalar(H),W.distance=X,W.coneCos=Math.cos(P.angle),W.penumbraCos=Math.cos(P.angle*(1-P.penumbra)),W.decay=P.decay,i.spot[v]=W;let G=P.shadow;if(P.map&&(i.spotLightMap[E]=P.map,E++,G.updateMatrices(P),P.castShadow&&b++),i.spotLightMatrix[v]=G.matrix,P.castShadow){let K=e.get(P);K.shadowIntensity=G.intensity,K.shadowBias=G.bias,K.shadowNormalBias=G.normalBias,K.shadowRadius=G.radius,K.shadowMapSize=G.mapSize,i.spotShadow[v]=K,i.spotShadowMap[v]=O,w++}v++}else if(P.isRectAreaLight){let W=t.get(P);W.color.copy(D).multiplyScalar(H),W.halfWidth.set(P.width*.5,0,0),W.halfHeight.set(0,P.height*.5,0),i.rectArea[f]=W,f++}else if(P.isPointLight){let W=t.get(P);if(W.color.copy(P.color).multiplyScalar(P.intensity),W.distance=P.distance,W.decay=P.decay,P.castShadow){let G=P.shadow,K=e.get(P);K.shadowIntensity=G.intensity,K.shadowBias=G.bias,K.shadowNormalBias=G.normalBias,K.shadowRadius=G.radius,K.shadowMapSize=G.mapSize,K.shadowCameraNear=G.camera.near,K.shadowCameraFar=G.camera.far,i.pointShadow[_]=K,i.pointShadowMap[_]=O,i.pointShadowMatrix[_]=P.shadow.matrix,A++}i.point[_]=W,_++}else if(P.isHemisphereLight){let W=t.get(P);W.skyColor.copy(P.color).multiplyScalar(H),W.groundColor.copy(P.groundColor).multiplyScalar(H),i.hemi[p]=W,p++}}f>0&&(n.has("OES_texture_float_linear")===!0?(i.rectAreaLTC1=lt.LTC_FLOAT_1,i.rectAreaLTC2=lt.LTC_FLOAT_2):(i.rectAreaLTC1=lt.LTC_HALF_1,i.rectAreaLTC2=lt.LTC_HALF_2)),i.ambient[0]=h,i.ambient[1]=u,i.ambient[2]=c;let g=i.hash;(g.directionalLength!==m||g.pointLength!==_||g.spotLength!==v||g.rectAreaLength!==f||g.hemiLength!==p||g.numDirectionalShadows!==M||g.numPointShadows!==A||g.numSpotShadows!==w||g.numSpotMaps!==E||g.numLightProbes!==C)&&(i.directional.length=m,i.spot.length=v,i.rectArea.length=f,i.point.length=_,i.hemi.length=p,i.directionalShadow.length=M,i.directionalShadowMap.length=M,i.pointShadow.length=A,i.pointShadowMap.length=A,i.spotShadow.length=w,i.spotShadowMap.length=w,i.directionalShadowMatrix.length=M,i.pointShadowMatrix.length=A,i.spotLightMatrix.length=w+E-b,i.spotLightMap.length=E,i.numSpotLightShadowsWithMaps=b,i.numLightProbes=C,g.directionalLength=m,g.pointLength=_,g.spotLength=v,g.rectAreaLength=f,g.hemiLength=p,g.numDirectionalShadows=M,g.numPointShadows=A,g.numSpotShadows=w,g.numSpotMaps=E,g.numLightProbes=C,i.version=D0++)}function d(l,h){let u=0,c=0,m=0,_=0,v=0,f=h.matrixWorldInverse;for(let p=0,M=l.length;p<M;p++){let A=l[p];if(A.isDirectionalLight){let w=i.directional[u];w.direction.setFromMatrixPosition(A.matrixWorld),s.setFromMatrixPosition(A.target.matrixWorld),w.direction.sub(s),w.direction.transformDirection(f),u++}else if(A.isSpotLight){let w=i.spot[m];w.position.setFromMatrixPosition(A.matrixWorld),w.position.applyMatrix4(f),w.direction.setFromMatrixPosition(A.matrixWorld),s.setFromMatrixPosition(A.target.matrixWorld),w.direction.sub(s),w.direction.transformDirection(f),m++}else if(A.isRectAreaLight){let w=i.rectArea[_];w.position.setFromMatrixPosition(A.matrixWorld),w.position.applyMatrix4(f),a.identity(),r.copy(A.matrixWorld),r.premultiply(f),a.extractRotation(r),w.halfWidth.set(A.width*.5,0,0),w.halfHeight.set(0,A.height*.5,0),w.halfWidth.applyMatrix4(a),w.halfHeight.applyMatrix4(a),_++}else if(A.isPointLight){let w=i.point[c];w.position.setFromMatrixPosition(A.matrixWorld),w.position.applyMatrix4(f),c++}else if(A.isHemisphereLight){let w=i.hemi[v];w.direction.setFromMatrixPosition(A.matrixWorld),w.direction.transformDirection(f),v++}}}return{setup:o,setupView:d,state:i}}function Od(n){let t=new N0(n),e=[],i=[],s=[];function r(c){u.camera=c,e.length=0,i.length=0,s.length=0}function a(c){e.push(c)}function o(c){i.push(c)}function d(c){s.push(c)}function l(){t.setup(e)}function h(c){t.setupView(e,c)}let u={lightsArray:e,shadowsArray:i,lightProbeGridArray:s,camera:null,lights:t,transmissionRenderTarget:{},textureUnits:0};return{init:r,state:u,setupLights:l,setupLightsView:h,pushLight:a,pushShadow:o,pushLightProbeGrid:d}}function F0(n){let t=new WeakMap;function e(s,r=0){let a=t.get(s),o;return a===void 0?(o=new Od(n),t.set(s,[o])):r>=a.length?(o=new Od(n),a.push(o)):o=a[r],o}function i(){t=new WeakMap}return{get:e,dispose:i}}var O0=`void main() {
+	gl_Position = vec4( position, 1.0 );
+}`,B0=`uniform sampler2D shadow_pass;
+uniform vec2 resolution;
+uniform float radius;
+void main() {
+	const float samples = float( VSM_SAMPLES );
+	float mean = 0.0;
+	float squared_mean = 0.0;
+	float uvStride = samples <= 1.0 ? 0.0 : 2.0 / ( samples - 1.0 );
+	float uvStart = samples <= 1.0 ? 0.0 : - 1.0;
+	for ( float i = 0.0; i < samples; i ++ ) {
+		float uvOffset = uvStart + i * uvStride;
+		#ifdef HORIZONTAL_PASS
+			vec2 distribution = texture2D( shadow_pass, ( gl_FragCoord.xy + vec2( uvOffset, 0.0 ) * radius ) / resolution ).rg;
+			mean += distribution.x;
+			squared_mean += distribution.y * distribution.y + distribution.x * distribution.x;
+		#else
+			float depth = texture2D( shadow_pass, ( gl_FragCoord.xy + vec2( 0.0, uvOffset ) * radius ) / resolution ).r;
+			mean += depth;
+			squared_mean += depth * depth;
+		#endif
+	}
+	mean = mean / samples;
+	squared_mean = squared_mean / samples;
+	float std_dev = sqrt( max( 0.0, squared_mean - mean * mean ) );
+	gl_FragColor = vec4( mean, std_dev, 0.0, 1.0 );
+}`,z0=[new I(1,0,0),new I(-1,0,0),new I(0,1,0),new I(0,-1,0),new I(0,0,1),new I(0,0,-1)],V0=[new I(0,-1,0),new I(0,-1,0),new I(0,0,1),new I(0,0,-1),new I(0,-1,0),new I(0,-1,0)],Bd=new Jt,hr=new I,B1=new I;function k0(n,t,e){let i=new ns,s=new Rt,r=new Rt,a=new oe,o=new da,d=new la,l={},h=e.maxTextureSize,u={[zi]:Ge,[Ge]:zi,[bi]:bi},c=new je({defines:{VSM_SAMPLES:8},uniforms:{shadow_pass:{value:null},resolution:{value:new Rt},radius:{value:4}},vertexShader:O0,fragmentShader:B0}),m=c.clone();m.defines.HORIZONTAL_PASS=1;let _=new ye;_.setAttribute("position",new ke(new Float32Array([-1,-1,.5,3,-1,.5,-1,3,.5]),3));let v=new Gt(_,c),f=this;this.enabled=!1,this.autoUpdate=!0,this.needsUpdate=!1,this.type=En;let p=this.type;this.render=function(b,C,g){if(f.enabled===!1||f.autoUpdate===!1&&f.needsUpdate===!1||b.length===0)return;this.type===D2&&(Et("WebGLShadowMap: PCFSoftShadowMap has been deprecated. Using PCFShadowMap instead."),this.type=En);let S=n.getRenderTarget(),R=n.getActiveCubeFace(),P=n.getActiveMipmapLevel(),D=n.state;D.setBlending(Ei),D.buffers.depth.getReversed()===!0?D.buffers.color.setClear(0,0,0,0):D.buffers.color.setClear(1,1,1,1),D.buffers.depth.setTest(!0),D.setScissorTest(!1);let H=p!==this.type;H&&C.traverse(function(X){X.material&&(Array.isArray(X.material)?X.material.forEach(O=>O.needsUpdate=!0):X.material.needsUpdate=!0)});for(let X=0,O=b.length;X<O;X++){let W=b[X],G=W.shadow;if(G===void 0){Et("WebGLShadowMap:",W,"has no shadow.");continue}if(G.autoUpdate===!1&&G.needsUpdate===!1)continue;s.copy(G.mapSize);let K=G.getFrameExtents();s.multiply(K),r.copy(G.mapSize),(s.x>h||s.y>h)&&(s.x>h&&(r.x=Math.floor(h/K.x),s.x=r.x*K.x,G.mapSize.x=r.x),s.y>h&&(r.y=Math.floor(h/K.y),s.y=r.y*K.y,G.mapSize.y=r.y));let j=n.state.buffers.depth.getReversed();if(G.camera._reversedDepth=j,G.map===null||H===!0){if(G.map!==null&&(G.map.depthTexture!==null&&(G.map.depthTexture.dispose(),G.map.depthTexture=null),G.map.dispose()),this.type===os){if(W.isPointLight){Et("WebGLShadowMap: VSM shadow maps are not supported for PointLights. Use PCF or BasicShadowMap instead.");continue}G.map=new Qe(s.x,s.y,{format:pn,type:Ti,minFilter:Pe,magFilter:Pe,generateMipmaps:!1}),G.map.texture.name=W.name+".shadowMap",G.map.depthTexture=new Gi(s.x,s.y,ri),G.map.depthTexture.name=W.name+".shadowMapDepth",G.map.depthTexture.format=vi,G.map.depthTexture.compareFunction=null,G.map.depthTexture.minFilter=Ce,G.map.depthTexture.magFilter=Ce}else W.isPointLight?(G.map=new yo(s.x),G.map.depthTexture=new ra(s.x,fi)):(G.map=new Qe(s.x,s.y),G.map.depthTexture=new Gi(s.x,s.y,fi)),G.map.depthTexture.name=W.name+".shadowMap",G.map.depthTexture.format=vi,this.type===En?(G.map.depthTexture.compareFunction=j?po:ho,G.map.depthTexture.minFilter=Pe,G.map.depthTexture.magFilter=Pe):(G.map.depthTexture.compareFunction=null,G.map.depthTexture.minFilter=Ce,G.map.depthTexture.magFilter=Ce);G.camera.updateProjectionMatrix()}let ct=G.map.isWebGLCubeRenderTarget?6:1;for(let ft=0;ft<ct;ft++){if(G.map.isWebGLCubeRenderTarget)n.setRenderTarget(G.map,ft),n.clear();else{ft===0&&(n.setRenderTarget(G.map),n.clear());let gt=G.getViewport(ft);a.set(r.x*gt.x,r.y*gt.y,r.x*gt.z,r.y*gt.w),D.viewport(a)}if(W.isPointLight){let gt=G.camera,qt=G.matrix,le=W.distance||gt.far;le!==gt.far&&(gt.far=le,gt.updateProjectionMatrix()),hr.setFromMatrixPosition(W.matrixWorld),gt.position.copy(hr),B1.copy(gt.position),B1.add(z0[ft]),gt.up.copy(V0[ft]),gt.lookAt(B1),gt.updateMatrixWorld(),qt.makeTranslation(-hr.x,-hr.y,-hr.z),Bd.multiplyMatrices(gt.projectionMatrix,gt.matrixWorldInverse),G._frustum.setFromProjectionMatrix(Bd,gt.coordinateSystem,gt.reversedDepth)}else G.updateMatrices(W);i=G.getFrustum(),w(C,g,G.camera,W,this.type)}G.isPointLightShadow!==!0&&this.type===os&&M(G,g),G.needsUpdate=!1}p=this.type,f.needsUpdate=!1,n.setRenderTarget(S,R,P)};function M(b,C){let g=t.update(v);c.defines.VSM_SAMPLES!==b.blurSamples&&(c.defines.VSM_SAMPLES=b.blurSamples,m.defines.VSM_SAMPLES=b.blurSamples,c.needsUpdate=!0,m.needsUpdate=!0),b.mapPass===null&&(b.mapPass=new Qe(s.x,s.y,{format:pn,type:Ti})),c.uniforms.shadow_pass.value=b.map.depthTexture,c.uniforms.resolution.value=b.mapSize,c.uniforms.radius.value=b.radius,n.setRenderTarget(b.mapPass),n.clear(),n.renderBufferDirect(C,null,g,c,v,null),m.uniforms.shadow_pass.value=b.mapPass.texture,m.uniforms.resolution.value=b.mapSize,m.uniforms.radius.value=b.radius,n.setRenderTarget(b.map),n.clear(),n.renderBufferDirect(C,null,g,m,v,null)}function A(b,C,g,S){let R=null,P=g.isPointLight===!0?b.customDistanceMaterial:b.customDepthMaterial;if(P!==void 0)R=P;else if(R=g.isPointLight===!0?d:o,n.localClippingEnabled&&C.clipShadows===!0&&Array.isArray(C.clippingPlanes)&&C.clippingPlanes.length!==0||C.displacementMap&&C.displacementScale!==0||C.alphaMap&&C.alphaTest>0||C.map&&C.alphaTest>0||C.alphaToCoverage===!0){let D=R.uuid,H=C.uuid,X=l[D];X===void 0&&(X={},l[D]=X);let O=X[H];O===void 0&&(O=R.clone(),X[H]=O,C.addEventListener("dispose",E)),R=O}if(R.visible=C.visible,R.wireframe=C.wireframe,S===os?R.side=C.shadowSide!==null?C.shadowSide:C.side:R.side=C.shadowSide!==null?C.shadowSide:u[C.side],R.alphaMap=C.alphaMap,R.alphaTest=C.alphaToCoverage===!0?.5:C.alphaTest,R.map=C.map,R.clipShadows=C.clipShadows,R.clippingPlanes=C.clippingPlanes,R.clipIntersection=C.clipIntersection,R.displacementMap=C.displacementMap,R.displacementScale=C.displacementScale,R.displacementBias=C.displacementBias,R.wireframeLinewidth=C.wireframeLinewidth,R.linewidth=C.linewidth,g.isPointLight===!0&&R.isMeshDistanceMaterial===!0){let D=n.properties.get(R);D.light=g}return R}function w(b,C,g,S,R){if(b.visible===!1)return;if(b.layers.test(C.layers)&&(b.isMesh||b.isLine||b.isPoints)&&(b.castShadow||b.receiveShadow&&R===os)&&(!b.frustumCulled||i.intersectsObject(b))){b.modelViewMatrix.multiplyMatrices(g.matrixWorldInverse,b.matrixWorld);let H=t.update(b),X=b.material;if(Array.isArray(X)){let O=H.groups;for(let W=0,G=O.length;W<G;W++){let K=O[W],j=X[K.materialIndex];if(j&&j.visible){let ct=A(b,j,S,R);b.onBeforeShadow(n,b,C,g,H,ct,K),n.renderBufferDirect(g,null,H,ct,b,K),b.onAfterShadow(n,b,C,g,H,ct,K)}}}else if(X.visible){let O=A(b,X,S,R);b.onBeforeShadow(n,b,C,g,H,O,null),n.renderBufferDirect(g,null,H,O,b,null),b.onAfterShadow(n,b,C,g,H,O,null)}}let D=b.children;for(let H=0,X=D.length;H<X;H++)w(D[H],C,g,S,R)}function E(b){b.target.removeEventListener("dispose",E);for(let g in l){let S=l[g],R=b.target.uuid;R in S&&(S[R].dispose(),delete S[R])}}}function H0(n,t){function e(){let L=!1,it=new oe,Z=null,ot=new oe(0,0,0,0);return{setMask:function(ut){Z!==ut&&!L&&(n.colorMask(ut,ut,ut,ut),Z=ut)},setLocked:function(ut){L=ut},setClear:function(ut,Q,wt,_t,he){he===!0&&(ut*=_t,Q*=_t,wt*=_t),it.set(ut,Q,wt,_t),ot.equals(it)===!1&&(n.clearColor(ut,Q,wt,_t),ot.copy(it))},reset:function(){L=!1,Z=null,ot.set(-1,0,0,0)}}}function i(){let L=!1,it=!1,Z=null,ot=null,ut=null;return{setReversed:function(Q){if(it!==Q){let wt=t.get("EXT_clip_control");Q?wt.clipControlEXT(wt.LOWER_LEFT_EXT,wt.ZERO_TO_ONE_EXT):wt.clipControlEXT(wt.LOWER_LEFT_EXT,wt.NEGATIVE_ONE_TO_ONE_EXT),it=Q;let _t=ut;ut=null,this.setClear(_t)}},getReversed:function(){return it},setTest:function(Q){Q?tt(n.DEPTH_TEST):Pt(n.DEPTH_TEST)},setMask:function(Q){Z!==Q&&!L&&(n.depthMask(Q),Z=Q)},setFunc:function(Q){if(it&&(Q=pd[Q]),ot!==Q){switch(Q){case Gr:n.depthFunc(n.NEVER);break;case Wr:n.depthFunc(n.ALWAYS);break;case Xr:n.depthFunc(n.LESS);break;case Mn:n.depthFunc(n.LEQUAL);break;case qr:n.depthFunc(n.EQUAL);break;case Yr:n.depthFunc(n.GEQUAL);break;case Zr:n.depthFunc(n.GREATER);break;case Jr:n.depthFunc(n.NOTEQUAL);break;default:n.depthFunc(n.LEQUAL)}ot=Q}},setLocked:function(Q){L=Q},setClear:function(Q){ut!==Q&&(ut=Q,it&&(Q=1-Q),n.clearDepth(Q))},reset:function(){L=!1,Z=null,ot=null,ut=null,it=!1}}}function s(){let L=!1,it=null,Z=null,ot=null,ut=null,Q=null,wt=null,_t=null,he=null;return{setTest:function(ne){L||(ne?tt(n.STENCIL_TEST):Pt(n.STENCIL_TEST))},setMask:function(ne){it!==ne&&!L&&(n.stencilMask(ne),it=ne)},setFunc:function(ne,mi,yi){(Z!==ne||ot!==mi||ut!==yi)&&(n.stencilFunc(ne,mi,yi),Z=ne,ot=mi,ut=yi)},setOp:function(ne,mi,yi){(Q!==ne||wt!==mi||_t!==yi)&&(n.stencilOp(ne,mi,yi),Q=ne,wt=mi,_t=yi)},setLocked:function(ne){L=ne},setClear:function(ne){he!==ne&&(n.clearStencil(ne),he=ne)},reset:function(){L=!1,it=null,Z=null,ot=null,ut=null,Q=null,wt=null,_t=null,he=null}}}let r=new e,a=new i,o=new s,d=new WeakMap,l=new WeakMap,h={},u={},c={},m=new WeakMap,_=[],v=null,f=!1,p=null,M=null,A=null,w=null,E=null,b=null,C=null,g=new It(0,0,0),S=0,R=!1,P=null,D=null,H=null,X=null,O=null,W=n.getParameter(n.MAX_COMBINED_TEXTURE_IMAGE_UNITS),G=!1,K=0,j=n.getParameter(n.VERSION);j.indexOf("WebGL")!==-1?(K=parseFloat(/^WebGL (\d)/.exec(j)[1]),G=K>=1):j.indexOf("OpenGL ES")!==-1&&(K=parseFloat(/^OpenGL ES (\d)/.exec(j)[1]),G=K>=2);let ct=null,ft={},gt=n.getParameter(n.SCISSOR_BOX),qt=n.getParameter(n.VIEWPORT),le=new oe().fromArray(gt),Yt=new oe().fromArray(qt);function $(L,it,Z,ot){let ut=new Uint8Array(4),Q=n.createTexture();n.bindTexture(L,Q),n.texParameteri(L,n.TEXTURE_MIN_FILTER,n.NEAREST),n.texParameteri(L,n.TEXTURE_MAG_FILTER,n.NEAREST);for(let wt=0;wt<Z;wt++)L===n.TEXTURE_3D||L===n.TEXTURE_2D_ARRAY?n.texImage3D(it,0,n.RGBA,1,1,ot,0,n.RGBA,n.UNSIGNED_BYTE,ut):n.texImage2D(it+wt,0,n.RGBA,1,1,0,n.RGBA,n.UNSIGNED_BYTE,ut);return Q}let nt={};nt[n.TEXTURE_2D]=$(n.TEXTURE_2D,n.TEXTURE_2D,1),nt[n.TEXTURE_CUBE_MAP]=$(n.TEXTURE_CUBE_MAP,n.TEXTURE_CUBE_MAP_POSITIVE_X,6),nt[n.TEXTURE_2D_ARRAY]=$(n.TEXTURE_2D_ARRAY,n.TEXTURE_2D_ARRAY,1,1),nt[n.TEXTURE_3D]=$(n.TEXTURE_3D,n.TEXTURE_3D,1,1),r.setClear(0,0,0,1),a.setClear(1),o.setClear(0),tt(n.DEPTH_TEST),a.setFunc(Mn),xe(!1),Me(n1),tt(n.CULL_FACE),Zt(Ei);function tt(L){h[L]!==!0&&(n.enable(L),h[L]=!0)}function Pt(L){h[L]!==!1&&(n.disable(L),h[L]=!1)}function Dt(L,it){return c[L]!==it?(n.bindFramebuffer(L,it),c[L]=it,L===n.DRAW_FRAMEBUFFER&&(c[n.FRAMEBUFFER]=it),L===n.FRAMEBUFFER&&(c[n.DRAW_FRAMEBUFFER]=it),!0):!1}function Tt(L,it){let Z=_,ot=!1;if(L){Z=m.get(it),Z===void 0&&(Z=[],m.set(it,Z));let ut=L.textures;if(Z.length!==ut.length||Z[0]!==n.COLOR_ATTACHMENT0){for(let Q=0,wt=ut.length;Q<wt;Q++)Z[Q]=n.COLOR_ATTACHMENT0+Q;Z.length=ut.length,ot=!0}}else Z[0]!==n.BACK&&(Z[0]=n.BACK,ot=!0);ot&&n.drawBuffers(Z)}function ue(L){return v!==L?(n.useProgram(L),v=L,!0):!1}let Vt={[tn]:n.FUNC_ADD,[N2]:n.FUNC_SUBTRACT,[F2]:n.FUNC_REVERSE_SUBTRACT};Vt[O2]=n.MIN,Vt[B2]=n.MAX;let te={[z2]:n.ZERO,[V2]:n.ONE,[k2]:n.SRC_COLOR,[kr]:n.SRC_ALPHA,[Y2]:n.SRC_ALPHA_SATURATE,[X2]:n.DST_COLOR,[G2]:n.DST_ALPHA,[H2]:n.ONE_MINUS_SRC_COLOR,[Hr]:n.ONE_MINUS_SRC_ALPHA,[q2]:n.ONE_MINUS_DST_COLOR,[W2]:n.ONE_MINUS_DST_ALPHA,[Z2]:n.CONSTANT_COLOR,[J2]:n.ONE_MINUS_CONSTANT_COLOR,[$2]:n.CONSTANT_ALPHA,[K2]:n.ONE_MINUS_CONSTANT_ALPHA};function Zt(L,it,Z,ot,ut,Q,wt,_t,he,ne){if(L===Ei){f===!0&&(Pt(n.BLEND),f=!1);return}if(f===!1&&(tt(n.BLEND),f=!0),L!==U2){if(L!==p||ne!==R){if((M!==tn||E!==tn)&&(n.blendEquation(n.FUNC_ADD),M=tn,E=tn),ne)switch(L){case vn:n.blendFuncSeparate(n.ONE,n.ONE_MINUS_SRC_ALPHA,n.ONE,n.ONE_MINUS_SRC_ALPHA);break;case s1:n.blendFunc(n.ONE,n.ONE);break;case r1:n.blendFuncSeparate(n.ZERO,n.ONE_MINUS_SRC_COLOR,n.ZERO,n.ONE);break;case a1:n.blendFuncSeparate(n.DST_COLOR,n.ONE_MINUS_SRC_ALPHA,n.ZERO,n.ONE);break;default:Ct("WebGLState: Invalid blending: ",L);break}else switch(L){case vn:n.blendFuncSeparate(n.SRC_ALPHA,n.ONE_MINUS_SRC_ALPHA,n.ONE,n.ONE_MINUS_SRC_ALPHA);break;case s1:n.blendFuncSeparate(n.SRC_ALPHA,n.ONE,n.ONE,n.ONE);break;case r1:Ct("WebGLState: SubtractiveBlending requires material.premultipliedAlpha = true");break;case a1:Ct("WebGLState: MultiplyBlending requires material.premultipliedAlpha = true");break;default:Ct("WebGLState: Invalid blending: ",L);break}A=null,w=null,b=null,C=null,g.set(0,0,0),S=0,p=L,R=ne}return}ut=ut||it,Q=Q||Z,wt=wt||ot,(it!==M||ut!==E)&&(n.blendEquationSeparate(Vt[it],Vt[ut]),M=it,E=ut),(Z!==A||ot!==w||Q!==b||wt!==C)&&(n.blendFuncSeparate(te[Z],te[ot],te[Q],te[wt]),A=Z,w=ot,b=Q,C=wt),(_t.equals(g)===!1||he!==S)&&(n.blendColor(_t.r,_t.g,_t.b,he),g.copy(_t),S=he),p=L,R=!1}function Wt(L,it){L.side===bi?Pt(n.CULL_FACE):tt(n.CULL_FACE);let Z=L.side===Ge;it&&(Z=!Z),xe(Z),L.blending===vn&&L.transparent===!1?Zt(Ei):Zt(L.blending,L.blendEquation,L.blendSrc,L.blendDst,L.blendEquationAlpha,L.blendSrcAlpha,L.blendDstAlpha,L.blendColor,L.blendAlpha,L.premultipliedAlpha),a.setFunc(L.depthFunc),a.setTest(L.depthTest),a.setMask(L.depthWrite),r.setMask(L.colorWrite);let ot=L.stencilWrite;o.setTest(ot),ot&&(o.setMask(L.stencilWriteMask),o.setFunc(L.stencilFunc,L.stencilRef,L.stencilFuncMask),o.setOp(L.stencilFail,L.stencilZFail,L.stencilZPass)),Re(L.polygonOffset,L.polygonOffsetFactor,L.polygonOffsetUnits),L.alphaToCoverage===!0?tt(n.SAMPLE_ALPHA_TO_COVERAGE):Pt(n.SAMPLE_ALPHA_TO_COVERAGE)}function xe(L){P!==L&&(L?n.frontFace(n.CW):n.frontFace(n.CCW),P=L)}function Me(L){L!==I2?(tt(n.CULL_FACE),L!==D&&(L===n1?n.cullFace(n.BACK):L===L2?n.cullFace(n.FRONT):n.cullFace(n.FRONT_AND_BACK))):Pt(n.CULL_FACE),D=L}function Te(L){L!==H&&(G&&n.lineWidth(L),H=L)}function Re(L,it,Z){L?(tt(n.POLYGON_OFFSET_FILL),(X!==it||O!==Z)&&(X=it,O=Z,a.getReversed()&&(it=-it),n.polygonOffset(it,Z))):Pt(n.POLYGON_OFFSET_FILL)}function ce(L){L?tt(n.SCISSOR_TEST):Pt(n.SCISSOR_TEST)}function we(L){L===void 0&&(L=n.TEXTURE0+W-1),ct!==L&&(n.activeTexture(L),ct=L)}function U(L,it,Z){Z===void 0&&(ct===null?Z=n.TEXTURE0+W-1:Z=ct);let ot=ft[Z];ot===void 0&&(ot={type:void 0,texture:void 0},ft[Z]=ot),(ot.type!==L||ot.texture!==it)&&(ct!==Z&&(n.activeTexture(Z),ct=Z),n.bindTexture(L,it||nt[L]),ot.type=L,ot.texture=it)}function We(){let L=ft[ct];L!==void 0&&L.type!==void 0&&(n.bindTexture(L.type,null),L.type=void 0,L.texture=void 0)}function Kt(){try{n.compressedTexImage2D(...arguments)}catch(L){Ct("WebGLState:",L)}}function T(){try{n.compressedTexImage3D(...arguments)}catch(L){Ct("WebGLState:",L)}}function y(){try{n.texSubImage2D(...arguments)}catch(L){Ct("WebGLState:",L)}}function F(){try{n.texSubImage3D(...arguments)}catch(L){Ct("WebGLState:",L)}}function V(){try{n.compressedTexSubImage2D(...arguments)}catch(L){Ct("WebGLState:",L)}}function q(){try{n.compressedTexSubImage3D(...arguments)}catch(L){Ct("WebGLState:",L)}}function et(){try{n.texStorage2D(...arguments)}catch(L){Ct("WebGLState:",L)}}function st(){try{n.texStorage3D(...arguments)}catch(L){Ct("WebGLState:",L)}}function Y(){try{n.texImage2D(...arguments)}catch(L){Ct("WebGLState:",L)}}function J(){try{n.texImage3D(...arguments)}catch(L){Ct("WebGLState:",L)}}function rt(L){return u[L]!==void 0?u[L]:n.getParameter(L)}function vt(L,it){u[L]!==it&&(n.pixelStorei(L,it),u[L]=it)}function dt(L){le.equals(L)===!1&&(n.scissor(L.x,L.y,L.z,L.w),le.copy(L))}function at(L){Yt.equals(L)===!1&&(n.viewport(L.x,L.y,L.z,L.w),Yt.copy(L))}function bt(L,it){let Z=l.get(it);Z===void 0&&(Z=new WeakMap,l.set(it,Z));let ot=Z.get(L);ot===void 0&&(ot=n.getUniformBlockIndex(it,L.name),Z.set(L,ot))}function At(L,it){let ot=l.get(it).get(L);d.get(it)!==ot&&(n.uniformBlockBinding(it,ot,L.__bindingPointIndex),d.set(it,ot))}function Ut(){n.disable(n.BLEND),n.disable(n.CULL_FACE),n.disable(n.DEPTH_TEST),n.disable(n.POLYGON_OFFSET_FILL),n.disable(n.SCISSOR_TEST),n.disable(n.STENCIL_TEST),n.disable(n.SAMPLE_ALPHA_TO_COVERAGE),n.blendEquation(n.FUNC_ADD),n.blendFunc(n.ONE,n.ZERO),n.blendFuncSeparate(n.ONE,n.ZERO,n.ONE,n.ZERO),n.blendColor(0,0,0,0),n.colorMask(!0,!0,!0,!0),n.clearColor(0,0,0,0),n.depthMask(!0),n.depthFunc(n.LESS),a.setReversed(!1),n.clearDepth(1),n.stencilMask(4294967295),n.stencilFunc(n.ALWAYS,0,4294967295),n.stencilOp(n.KEEP,n.KEEP,n.KEEP),n.clearStencil(0),n.cullFace(n.BACK),n.frontFace(n.CCW),n.polygonOffset(0,0),n.activeTexture(n.TEXTURE0),n.bindFramebuffer(n.FRAMEBUFFER,null),n.bindFramebuffer(n.DRAW_FRAMEBUFFER,null),n.bindFramebuffer(n.READ_FRAMEBUFFER,null),n.useProgram(null),n.lineWidth(1),n.scissor(0,0,n.canvas.width,n.canvas.height),n.viewport(0,0,n.canvas.width,n.canvas.height),n.pixelStorei(n.PACK_ALIGNMENT,4),n.pixelStorei(n.UNPACK_ALIGNMENT,4),n.pixelStorei(n.UNPACK_FLIP_Y_WEBGL,!1),n.pixelStorei(n.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!1),n.pixelStorei(n.UNPACK_COLORSPACE_CONVERSION_WEBGL,n.BROWSER_DEFAULT_WEBGL),n.pixelStorei(n.PACK_ROW_LENGTH,0),n.pixelStorei(n.PACK_SKIP_PIXELS,0),n.pixelStorei(n.PACK_SKIP_ROWS,0),n.pixelStorei(n.UNPACK_ROW_LENGTH,0),n.pixelStorei(n.UNPACK_IMAGE_HEIGHT,0),n.pixelStorei(n.UNPACK_SKIP_PIXELS,0),n.pixelStorei(n.UNPACK_SKIP_ROWS,0),n.pixelStorei(n.UNPACK_SKIP_IMAGES,0),h={},u={},ct=null,ft={},c={},m=new WeakMap,_=[],v=null,f=!1,p=null,M=null,A=null,w=null,E=null,b=null,C=null,g=new It(0,0,0),S=0,R=!1,P=null,D=null,H=null,X=null,O=null,le.set(0,0,n.canvas.width,n.canvas.height),Yt.set(0,0,n.canvas.width,n.canvas.height),r.reset(),a.reset(),o.reset()}return{buffers:{color:r,depth:a,stencil:o},enable:tt,disable:Pt,bindFramebuffer:Dt,drawBuffers:Tt,useProgram:ue,setBlending:Zt,setMaterial:Wt,setFlipSided:xe,setCullFace:Me,setLineWidth:Te,setPolygonOffset:Re,setScissorTest:ce,activeTexture:we,bindTexture:U,unbindTexture:We,compressedTexImage2D:Kt,compressedTexImage3D:T,texImage2D:Y,texImage3D:J,pixelStorei:vt,getParameter:rt,updateUBOMapping:bt,uniformBlockBinding:At,texStorage2D:et,texStorage3D:st,texSubImage2D:y,texSubImage3D:F,compressedTexSubImage2D:V,compressedTexSubImage3D:q,scissor:dt,viewport:at,reset:Ut}}function G0(n,t,e,i,s,r,a){let o=t.has("WEBGL_multisampled_render_to_texture")?t.get("WEBGL_multisampled_render_to_texture"):null,d=typeof navigator>"u"?!1:/OculusBrowser/g.test(navigator.userAgent),l=new Rt,h=new WeakMap,u=new Set,c,m=new WeakMap,_=!1;try{_=typeof OffscreenCanvas<"u"&&new OffscreenCanvas(1,1).getContext("2d")!==null}catch{}function v(T,y){return _?new OffscreenCanvas(T,y):Ps("canvas")}function f(T,y,F){let V=1,q=Kt(T);if((q.width>F||q.height>F)&&(V=F/Math.max(q.width,q.height)),V<1)if(typeof HTMLImageElement<"u"&&T instanceof HTMLImageElement||typeof HTMLCanvasElement<"u"&&T instanceof HTMLCanvasElement||typeof ImageBitmap<"u"&&T instanceof ImageBitmap||typeof VideoFrame<"u"&&T instanceof VideoFrame){let et=Math.floor(V*q.width),st=Math.floor(V*q.height);c===void 0&&(c=v(et,st));let Y=y?v(et,st):c;return Y.width=et,Y.height=st,Y.getContext("2d").drawImage(T,0,0,et,st),Et("WebGLRenderer: Texture has been resized from ("+q.width+"x"+q.height+") to ("+et+"x"+st+")."),Y}else return"data"in T&&Et("WebGLRenderer: Image in DataTexture is too big ("+q.width+"x"+q.height+")."),T;return T}function p(T){return T.generateMipmaps}function M(T){n.generateMipmap(T)}function A(T){return T.isWebGLCubeRenderTarget?n.TEXTURE_CUBE_MAP:T.isWebGL3DRenderTarget?n.TEXTURE_3D:T.isWebGLArrayRenderTarget||T.isCompressedArrayTexture?n.TEXTURE_2D_ARRAY:n.TEXTURE_2D}function w(T,y,F,V,q,et=!1){if(T!==null){if(n[T]!==void 0)return n[T];Et("WebGLRenderer: Attempt to use non-existing WebGL internal format '"+T+"'")}let st;V&&(st=t.get("EXT_texture_norm16"),st||Et("WebGLRenderer: Unable to use normalized textures without EXT_texture_norm16 extension"));let Y=y;if(y===n.RED&&(F===n.FLOAT&&(Y=n.R32F),F===n.HALF_FLOAT&&(Y=n.R16F),F===n.UNSIGNED_BYTE&&(Y=n.R8),F===n.UNSIGNED_SHORT&&st&&(Y=st.R16_EXT),F===n.SHORT&&st&&(Y=st.R16_SNORM_EXT)),y===n.RED_INTEGER&&(F===n.UNSIGNED_BYTE&&(Y=n.R8UI),F===n.UNSIGNED_SHORT&&(Y=n.R16UI),F===n.UNSIGNED_INT&&(Y=n.R32UI),F===n.BYTE&&(Y=n.R8I),F===n.SHORT&&(Y=n.R16I),F===n.INT&&(Y=n.R32I)),y===n.RG&&(F===n.FLOAT&&(Y=n.RG32F),F===n.HALF_FLOAT&&(Y=n.RG16F),F===n.UNSIGNED_BYTE&&(Y=n.RG8),F===n.UNSIGNED_SHORT&&st&&(Y=st.RG16_EXT),F===n.SHORT&&st&&(Y=st.RG16_SNORM_EXT)),y===n.RG_INTEGER&&(F===n.UNSIGNED_BYTE&&(Y=n.RG8UI),F===n.UNSIGNED_SHORT&&(Y=n.RG16UI),F===n.UNSIGNED_INT&&(Y=n.RG32UI),F===n.BYTE&&(Y=n.RG8I),F===n.SHORT&&(Y=n.RG16I),F===n.INT&&(Y=n.RG32I)),y===n.RGB_INTEGER&&(F===n.UNSIGNED_BYTE&&(Y=n.RGB8UI),F===n.UNSIGNED_SHORT&&(Y=n.RGB16UI),F===n.UNSIGNED_INT&&(Y=n.RGB32UI),F===n.BYTE&&(Y=n.RGB8I),F===n.SHORT&&(Y=n.RGB16I),F===n.INT&&(Y=n.RGB32I)),y===n.RGBA_INTEGER&&(F===n.UNSIGNED_BYTE&&(Y=n.RGBA8UI),F===n.UNSIGNED_SHORT&&(Y=n.RGBA16UI),F===n.UNSIGNED_INT&&(Y=n.RGBA32UI),F===n.BYTE&&(Y=n.RGBA8I),F===n.SHORT&&(Y=n.RGBA16I),F===n.INT&&(Y=n.RGBA32I)),y===n.RGB&&(F===n.UNSIGNED_SHORT&&st&&(Y=st.RGB16_EXT),F===n.SHORT&&st&&(Y=st.RGB16_SNORM_EXT),F===n.UNSIGNED_INT_5_9_9_9_REV&&(Y=n.RGB9_E5),F===n.UNSIGNED_INT_10F_11F_11F_REV&&(Y=n.R11F_G11F_B10F)),y===n.RGBA){let J=et?Rs:kt.getTransfer(q);F===n.FLOAT&&(Y=n.RGBA32F),F===n.HALF_FLOAT&&(Y=n.RGBA16F),F===n.UNSIGNED_BYTE&&(Y=J===$t?n.SRGB8_ALPHA8:n.RGBA8),F===n.UNSIGNED_SHORT&&st&&(Y=st.RGBA16_EXT),F===n.SHORT&&st&&(Y=st.RGBA16_SNORM_EXT),F===n.UNSIGNED_SHORT_4_4_4_4&&(Y=n.RGBA4),F===n.UNSIGNED_SHORT_5_5_5_1&&(Y=n.RGB5_A1)}return(Y===n.R16F||Y===n.R32F||Y===n.RG16F||Y===n.RG32F||Y===n.RGBA16F||Y===n.RGBA32F)&&t.get("EXT_color_buffer_float"),Y}function E(T,y){let F;return T?y===null||y===fi||y===ls?F=n.DEPTH24_STENCIL8:y===ri?F=n.DEPTH32F_STENCIL8:y===ds&&(F=n.DEPTH24_STENCIL8,Et("DepthTexture: 16 bit depth attachment is not supported with stencil. Using 24-bit attachment.")):y===null||y===fi||y===ls?F=n.DEPTH_COMPONENT24:y===ri?F=n.DEPTH_COMPONENT32F:y===ds&&(F=n.DEPTH_COMPONENT16),F}function b(T,y){return p(T)===!0||T.isFramebufferTexture&&T.minFilter!==Ce&&T.minFilter!==Pe?Math.log2(Math.max(y.width,y.height))+1:T.mipmaps!==void 0&&T.mipmaps.length>0?T.mipmaps.length:T.isCompressedTexture&&Array.isArray(T.image)?y.mipmaps.length:1}function C(T){let y=T.target;y.removeEventListener("dispose",C),S(y),y.isVideoTexture&&h.delete(y),y.isHTMLTexture&&u.delete(y)}function g(T){let y=T.target;y.removeEventListener("dispose",g),P(y)}function S(T){let y=i.get(T);if(y.__webglInit===void 0)return;let F=T.source,V=m.get(F);if(V){let q=V[y.__cacheKey];q.usedTimes--,q.usedTimes===0&&R(T),Object.keys(V).length===0&&m.delete(F)}i.remove(T)}function R(T){let y=i.get(T);n.deleteTexture(y.__webglTexture);let F=T.source,V=m.get(F);delete V[y.__cacheKey],a.memory.textures--}function P(T){let y=i.get(T);if(T.depthTexture&&(T.depthTexture.dispose(),i.remove(T.depthTexture)),T.isWebGLCubeRenderTarget)for(let V=0;V<6;V++){if(Array.isArray(y.__webglFramebuffer[V]))for(let q=0;q<y.__webglFramebuffer[V].length;q++)n.deleteFramebuffer(y.__webglFramebuffer[V][q]);else n.deleteFramebuffer(y.__webglFramebuffer[V]);y.__webglDepthbuffer&&n.deleteRenderbuffer(y.__webglDepthbuffer[V])}else{if(Array.isArray(y.__webglFramebuffer))for(let V=0;V<y.__webglFramebuffer.length;V++)n.deleteFramebuffer(y.__webglFramebuffer[V]);else n.deleteFramebuffer(y.__webglFramebuffer);if(y.__webglDepthbuffer&&n.deleteRenderbuffer(y.__webglDepthbuffer),y.__webglMultisampledFramebuffer&&n.deleteFramebuffer(y.__webglMultisampledFramebuffer),y.__webglColorRenderbuffer)for(let V=0;V<y.__webglColorRenderbuffer.length;V++)y.__webglColorRenderbuffer[V]&&n.deleteRenderbuffer(y.__webglColorRenderbuffer[V]);y.__webglDepthRenderbuffer&&n.deleteRenderbuffer(y.__webglDepthRenderbuffer)}let F=T.textures;for(let V=0,q=F.length;V<q;V++){let et=i.get(F[V]);et.__webglTexture&&(n.deleteTexture(et.__webglTexture),a.memory.textures--),i.remove(F[V])}i.remove(T)}let D=0;function H(){D=0}function X(){return D}function O(T){D=T}function W(){let T=D;return T>=s.maxTextures&&Et("WebGLTextures: Trying to use "+T+" texture units while this GPU supports only "+s.maxTextures),D+=1,T}function G(T){let y=[];return y.push(T.wrapS),y.push(T.wrapT),y.push(T.wrapR||0),y.push(T.magFilter),y.push(T.minFilter),y.push(T.anisotropy),y.push(T.internalFormat),y.push(T.format),y.push(T.type),y.push(T.generateMipmaps),y.push(T.premultiplyAlpha),y.push(T.flipY),y.push(T.unpackAlignment),y.push(T.colorSpace),y.join()}function K(T,y){let F=i.get(T);if(T.isVideoTexture&&U(T),T.isRenderTargetTexture===!1&&T.isExternalTexture!==!0&&T.version>0&&F.__version!==T.version){let V=T.image;if(V===null)Et("WebGLRenderer: Texture marked for update but no image data found.");else if(V.complete===!1)Et("WebGLRenderer: Texture marked for update but image is incomplete");else{Pt(F,T,y);return}}else T.isExternalTexture&&(F.__webglTexture=T.sourceTexture?T.sourceTexture:null);e.bindTexture(n.TEXTURE_2D,F.__webglTexture,n.TEXTURE0+y)}function j(T,y){let F=i.get(T);if(T.isRenderTargetTexture===!1&&T.version>0&&F.__version!==T.version){Pt(F,T,y);return}else T.isExternalTexture&&(F.__webglTexture=T.sourceTexture?T.sourceTexture:null);e.bindTexture(n.TEXTURE_2D_ARRAY,F.__webglTexture,n.TEXTURE0+y)}function ct(T,y){let F=i.get(T);if(T.isRenderTargetTexture===!1&&T.version>0&&F.__version!==T.version){Pt(F,T,y);return}e.bindTexture(n.TEXTURE_3D,F.__webglTexture,n.TEXTURE0+y)}function ft(T,y){let F=i.get(T);if(T.isCubeDepthTexture!==!0&&T.version>0&&F.__version!==T.version){Dt(F,T,y);return}e.bindTexture(n.TEXTURE_CUBE_MAP,F.__webglTexture,n.TEXTURE0+y)}let gt={[$r]:n.REPEAT,[wi]:n.CLAMP_TO_EDGE,[Kr]:n.MIRRORED_REPEAT},qt={[Ce]:n.NEAREST,[td]:n.NEAREST_MIPMAP_NEAREST,[nr]:n.NEAREST_MIPMAP_LINEAR,[Pe]:n.LINEAR,[Ea]:n.LINEAR_MIPMAP_NEAREST,[cn]:n.LINEAR_MIPMAP_LINEAR},le={[nd]:n.NEVER,[dd]:n.ALWAYS,[sd]:n.LESS,[ho]:n.LEQUAL,[rd]:n.EQUAL,[po]:n.GEQUAL,[ad]:n.GREATER,[od]:n.NOTEQUAL};function Yt(T,y){if(y.type===ri&&t.has("OES_texture_float_linear")===!1&&(y.magFilter===Pe||y.magFilter===Ea||y.magFilter===nr||y.magFilter===cn||y.minFilter===Pe||y.minFilter===Ea||y.minFilter===nr||y.minFilter===cn)&&Et("WebGLRenderer: Unable to use linear filtering with floating point textures. OES_texture_float_linear not supported on this device."),n.texParameteri(T,n.TEXTURE_WRAP_S,gt[y.wrapS]),n.texParameteri(T,n.TEXTURE_WRAP_T,gt[y.wrapT]),(T===n.TEXTURE_3D||T===n.TEXTURE_2D_ARRAY)&&n.texParameteri(T,n.TEXTURE_WRAP_R,gt[y.wrapR]),n.texParameteri(T,n.TEXTURE_MAG_FILTER,qt[y.magFilter]),n.texParameteri(T,n.TEXTURE_MIN_FILTER,qt[y.minFilter]),y.compareFunction&&(n.texParameteri(T,n.TEXTURE_COMPARE_MODE,n.COMPARE_REF_TO_TEXTURE),n.texParameteri(T,n.TEXTURE_COMPARE_FUNC,le[y.compareFunction])),t.has("EXT_texture_filter_anisotropic")===!0){if(y.magFilter===Ce||y.minFilter!==nr&&y.minFilter!==cn||y.type===ri&&t.has("OES_texture_float_linear")===!1)return;if(y.anisotropy>1||i.get(y).__currentAnisotropy){let F=t.get("EXT_texture_filter_anisotropic");n.texParameterf(T,F.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(y.anisotropy,s.getMaxAnisotropy())),i.get(y).__currentAnisotropy=y.anisotropy}}}function $(T,y){let F=!1;T.__webglInit===void 0&&(T.__webglInit=!0,y.addEventListener("dispose",C));let V=y.source,q=m.get(V);q===void 0&&(q={},m.set(V,q));let et=G(y);if(et!==T.__cacheKey){q[et]===void 0&&(q[et]={texture:n.createTexture(),usedTimes:0},a.memory.textures++,F=!0),q[et].usedTimes++;let st=q[T.__cacheKey];st!==void 0&&(q[T.__cacheKey].usedTimes--,st.usedTimes===0&&R(y)),T.__cacheKey=et,T.__webglTexture=q[et].texture}return F}function nt(T,y,F){return Math.floor(Math.floor(T/F)/y)}function tt(T,y,F,V){let et=T.updateRanges;if(et.length===0)e.texSubImage2D(n.TEXTURE_2D,0,0,0,y.width,y.height,F,V,y.data);else{et.sort((vt,dt)=>vt.start-dt.start);let st=0;for(let vt=1;vt<et.length;vt++){let dt=et[st],at=et[vt],bt=dt.start+dt.count,At=nt(at.start,y.width,4),Ut=nt(dt.start,y.width,4);at.start<=bt+1&&At===Ut&&nt(at.start+at.count-1,y.width,4)===At?dt.count=Math.max(dt.count,at.start+at.count-dt.start):(++st,et[st]=at)}et.length=st+1;let Y=e.getParameter(n.UNPACK_ROW_LENGTH),J=e.getParameter(n.UNPACK_SKIP_PIXELS),rt=e.getParameter(n.UNPACK_SKIP_ROWS);e.pixelStorei(n.UNPACK_ROW_LENGTH,y.width);for(let vt=0,dt=et.length;vt<dt;vt++){let at=et[vt],bt=Math.floor(at.start/4),At=Math.ceil(at.count/4),Ut=bt%y.width,L=Math.floor(bt/y.width),it=At,Z=1;e.pixelStorei(n.UNPACK_SKIP_PIXELS,Ut),e.pixelStorei(n.UNPACK_SKIP_ROWS,L),e.texSubImage2D(n.TEXTURE_2D,0,Ut,L,it,Z,F,V,y.data)}T.clearUpdateRanges(),e.pixelStorei(n.UNPACK_ROW_LENGTH,Y),e.pixelStorei(n.UNPACK_SKIP_PIXELS,J),e.pixelStorei(n.UNPACK_SKIP_ROWS,rt)}}function Pt(T,y,F){let V=n.TEXTURE_2D;(y.isDataArrayTexture||y.isCompressedArrayTexture)&&(V=n.TEXTURE_2D_ARRAY),y.isData3DTexture&&(V=n.TEXTURE_3D);let q=$(T,y),et=y.source;e.bindTexture(V,T.__webglTexture,n.TEXTURE0+F);let st=i.get(et);if(et.version!==st.__version||q===!0){if(e.activeTexture(n.TEXTURE0+F),(typeof ImageBitmap<"u"&&y.image instanceof ImageBitmap)===!1){let Z=kt.getPrimaries(kt.workingColorSpace),ot=y.colorSpace===Wi?null:kt.getPrimaries(y.colorSpace),ut=y.colorSpace===Wi||Z===ot?n.NONE:n.BROWSER_DEFAULT_WEBGL;e.pixelStorei(n.UNPACK_FLIP_Y_WEBGL,y.flipY),e.pixelStorei(n.UNPACK_PREMULTIPLY_ALPHA_WEBGL,y.premultiplyAlpha),e.pixelStorei(n.UNPACK_COLORSPACE_CONVERSION_WEBGL,ut)}e.pixelStorei(n.UNPACK_ALIGNMENT,y.unpackAlignment);let J=f(y.image,!1,s.maxTextureSize);J=We(y,J);let rt=r.convert(y.format,y.colorSpace),vt=r.convert(y.type),dt=w(y.internalFormat,rt,vt,y.normalized,y.colorSpace,y.isVideoTexture);Yt(V,y);let at,bt=y.mipmaps,At=y.isVideoTexture!==!0,Ut=st.__version===void 0||q===!0,L=et.dataReady,it=b(y,J);if(y.isDepthTexture)dt=E(y.format===hn,y.type),Ut&&(At?e.texStorage2D(n.TEXTURE_2D,1,dt,J.width,J.height):e.texImage2D(n.TEXTURE_2D,0,dt,J.width,J.height,0,rt,vt,null));else if(y.isDataTexture)if(bt.length>0){At&&Ut&&e.texStorage2D(n.TEXTURE_2D,it,dt,bt[0].width,bt[0].height);for(let Z=0,ot=bt.length;Z<ot;Z++)at=bt[Z],At?L&&e.texSubImage2D(n.TEXTURE_2D,Z,0,0,at.width,at.height,rt,vt,at.data):e.texImage2D(n.TEXTURE_2D,Z,dt,at.width,at.height,0,rt,vt,at.data);y.generateMipmaps=!1}else At?(Ut&&e.texStorage2D(n.TEXTURE_2D,it,dt,J.width,J.height),L&&tt(y,J,rt,vt)):e.texImage2D(n.TEXTURE_2D,0,dt,J.width,J.height,0,rt,vt,J.data);else if(y.isCompressedTexture)if(y.isCompressedArrayTexture){At&&Ut&&e.texStorage3D(n.TEXTURE_2D_ARRAY,it,dt,bt[0].width,bt[0].height,J.depth);for(let Z=0,ot=bt.length;Z<ot;Z++)if(at=bt[Z],y.format!==ai)if(rt!==null)if(At){if(L)if(y.layerUpdates.size>0){let ut=A1(at.width,at.height,y.format,y.type);for(let Q of y.layerUpdates){let wt=at.data.subarray(Q*ut/at.data.BYTES_PER_ELEMENT,(Q+1)*ut/at.data.BYTES_PER_ELEMENT);e.compressedTexSubImage3D(n.TEXTURE_2D_ARRAY,Z,0,0,Q,at.width,at.height,1,rt,wt)}y.clearLayerUpdates()}else e.compressedTexSubImage3D(n.TEXTURE_2D_ARRAY,Z,0,0,0,at.width,at.height,J.depth,rt,at.data)}else e.compressedTexImage3D(n.TEXTURE_2D_ARRAY,Z,dt,at.width,at.height,J.depth,0,at.data,0,0);else Et("WebGLRenderer: Attempt to load unsupported compressed texture format in .uploadTexture()");else At?L&&e.texSubImage3D(n.TEXTURE_2D_ARRAY,Z,0,0,0,at.width,at.height,J.depth,rt,vt,at.data):e.texImage3D(n.TEXTURE_2D_ARRAY,Z,dt,at.width,at.height,J.depth,0,rt,vt,at.data)}else{At&&Ut&&e.texStorage2D(n.TEXTURE_2D,it,dt,bt[0].width,bt[0].height);for(let Z=0,ot=bt.length;Z<ot;Z++)at=bt[Z],y.format!==ai?rt!==null?At?L&&e.compressedTexSubImage2D(n.TEXTURE_2D,Z,0,0,at.width,at.height,rt,at.data):e.compressedTexImage2D(n.TEXTURE_2D,Z,dt,at.width,at.height,0,at.data):Et("WebGLRenderer: Attempt to load unsupported compressed texture format in .uploadTexture()"):At?L&&e.texSubImage2D(n.TEXTURE_2D,Z,0,0,at.width,at.height,rt,vt,at.data):e.texImage2D(n.TEXTURE_2D,Z,dt,at.width,at.height,0,rt,vt,at.data)}else if(y.isDataArrayTexture)if(At){if(Ut&&e.texStorage3D(n.TEXTURE_2D_ARRAY,it,dt,J.width,J.height,J.depth),L)if(y.layerUpdates.size>0){let Z=A1(J.width,J.height,y.format,y.type);for(let ot of y.layerUpdates){let ut=J.data.subarray(ot*Z/J.data.BYTES_PER_ELEMENT,(ot+1)*Z/J.data.BYTES_PER_ELEMENT);e.texSubImage3D(n.TEXTURE_2D_ARRAY,0,0,0,ot,J.width,J.height,1,rt,vt,ut)}y.clearLayerUpdates()}else e.texSubImage3D(n.TEXTURE_2D_ARRAY,0,0,0,0,J.width,J.height,J.depth,rt,vt,J.data)}else e.texImage3D(n.TEXTURE_2D_ARRAY,0,dt,J.width,J.height,J.depth,0,rt,vt,J.data);else if(y.isData3DTexture)At?(Ut&&e.texStorage3D(n.TEXTURE_3D,it,dt,J.width,J.height,J.depth),L&&e.texSubImage3D(n.TEXTURE_3D,0,0,0,0,J.width,J.height,J.depth,rt,vt,J.data)):e.texImage3D(n.TEXTURE_3D,0,dt,J.width,J.height,J.depth,0,rt,vt,J.data);else if(y.isFramebufferTexture){if(Ut)if(At)e.texStorage2D(n.TEXTURE_2D,it,dt,J.width,J.height);else{let Z=J.width,ot=J.height;for(let ut=0;ut<it;ut++)e.texImage2D(n.TEXTURE_2D,ut,dt,Z,ot,0,rt,vt,null),Z>>=1,ot>>=1}}else if(y.isHTMLTexture){if("texElementImage2D"in n){let Z=n.canvas;if(Z.hasAttribute("layoutsubtree")||Z.setAttribute("layoutsubtree","true"),J.parentNode!==Z){Z.appendChild(J),u.add(y),Z.onpaint=ot=>{let ut=ot.changedElements;for(let Q of u)ut.includes(Q.image)&&(Q.needsUpdate=!0)},Z.requestPaint();return}if(n.texElementImage2D.length===3)n.texElementImage2D(n.TEXTURE_2D,n.RGBA8,J);else{let ut=n.RGBA,Q=n.RGBA,wt=n.UNSIGNED_BYTE;n.texElementImage2D(n.TEXTURE_2D,0,ut,Q,wt,J)}n.texParameteri(n.TEXTURE_2D,n.TEXTURE_MIN_FILTER,n.LINEAR),n.texParameteri(n.TEXTURE_2D,n.TEXTURE_WRAP_S,n.CLAMP_TO_EDGE),n.texParameteri(n.TEXTURE_2D,n.TEXTURE_WRAP_T,n.CLAMP_TO_EDGE)}}else if(bt.length>0){if(At&&Ut){let Z=Kt(bt[0]);e.texStorage2D(n.TEXTURE_2D,it,dt,Z.width,Z.height)}for(let Z=0,ot=bt.length;Z<ot;Z++)at=bt[Z],At?L&&e.texSubImage2D(n.TEXTURE_2D,Z,0,0,rt,vt,at):e.texImage2D(n.TEXTURE_2D,Z,dt,rt,vt,at);y.generateMipmaps=!1}else if(At){if(Ut){let Z=Kt(J);e.texStorage2D(n.TEXTURE_2D,it,dt,Z.width,Z.height)}L&&e.texSubImage2D(n.TEXTURE_2D,0,0,0,rt,vt,J)}else e.texImage2D(n.TEXTURE_2D,0,dt,rt,vt,J);p(y)&&M(V),st.__version=et.version,y.onUpdate&&y.onUpdate(y)}T.__version=y.version}function Dt(T,y,F){if(y.image.length!==6)return;let V=$(T,y),q=y.source;e.bindTexture(n.TEXTURE_CUBE_MAP,T.__webglTexture,n.TEXTURE0+F);let et=i.get(q);if(q.version!==et.__version||V===!0){e.activeTexture(n.TEXTURE0+F);let st=kt.getPrimaries(kt.workingColorSpace),Y=y.colorSpace===Wi?null:kt.getPrimaries(y.colorSpace),J=y.colorSpace===Wi||st===Y?n.NONE:n.BROWSER_DEFAULT_WEBGL;e.pixelStorei(n.UNPACK_FLIP_Y_WEBGL,y.flipY),e.pixelStorei(n.UNPACK_PREMULTIPLY_ALPHA_WEBGL,y.premultiplyAlpha),e.pixelStorei(n.UNPACK_ALIGNMENT,y.unpackAlignment),e.pixelStorei(n.UNPACK_COLORSPACE_CONVERSION_WEBGL,J);let rt=y.isCompressedTexture||y.image[0].isCompressedTexture,vt=y.image[0]&&y.image[0].isDataTexture,dt=[];for(let Q=0;Q<6;Q++)!rt&&!vt?dt[Q]=f(y.image[Q],!0,s.maxCubemapSize):dt[Q]=vt?y.image[Q].image:y.image[Q],dt[Q]=We(y,dt[Q]);let at=dt[0],bt=r.convert(y.format,y.colorSpace),At=r.convert(y.type),Ut=w(y.internalFormat,bt,At,y.normalized,y.colorSpace),L=y.isVideoTexture!==!0,it=et.__version===void 0||V===!0,Z=q.dataReady,ot=b(y,at);Yt(n.TEXTURE_CUBE_MAP,y);let ut;if(rt){L&&it&&e.texStorage2D(n.TEXTURE_CUBE_MAP,ot,Ut,at.width,at.height);for(let Q=0;Q<6;Q++){ut=dt[Q].mipmaps;for(let wt=0;wt<ut.length;wt++){let _t=ut[wt];y.format!==ai?bt!==null?L?Z&&e.compressedTexSubImage2D(n.TEXTURE_CUBE_MAP_POSITIVE_X+Q,wt,0,0,_t.width,_t.height,bt,_t.data):e.compressedTexImage2D(n.TEXTURE_CUBE_MAP_POSITIVE_X+Q,wt,Ut,_t.width,_t.height,0,_t.data):Et("WebGLRenderer: Attempt to load unsupported compressed texture format in .setTextureCube()"):L?Z&&e.texSubImage2D(n.TEXTURE_CUBE_MAP_POSITIVE_X+Q,wt,0,0,_t.width,_t.height,bt,At,_t.data):e.texImage2D(n.TEXTURE_CUBE_MAP_POSITIVE_X+Q,wt,Ut,_t.width,_t.height,0,bt,At,_t.data)}}}else{if(ut=y.mipmaps,L&&it){ut.length>0&&ot++;let Q=Kt(dt[0]);e.texStorage2D(n.TEXTURE_CUBE_MAP,ot,Ut,Q.width,Q.height)}for(let Q=0;Q<6;Q++)if(vt){L?Z&&e.texSubImage2D(n.TEXTURE_CUBE_MAP_POSITIVE_X+Q,0,0,0,dt[Q].width,dt[Q].height,bt,At,dt[Q].data):e.texImage2D(n.TEXTURE_CUBE_MAP_POSITIVE_X+Q,0,Ut,dt[Q].width,dt[Q].height,0,bt,At,dt[Q].data);for(let wt=0;wt<ut.length;wt++){let he=ut[wt].image[Q].image;L?Z&&e.texSubImage2D(n.TEXTURE_CUBE_MAP_POSITIVE_X+Q,wt+1,0,0,he.width,he.height,bt,At,he.data):e.texImage2D(n.TEXTURE_CUBE_MAP_POSITIVE_X+Q,wt+1,Ut,he.width,he.height,0,bt,At,he.data)}}else{L?Z&&e.texSubImage2D(n.TEXTURE_CUBE_MAP_POSITIVE_X+Q,0,0,0,bt,At,dt[Q]):e.texImage2D(n.TEXTURE_CUBE_MAP_POSITIVE_X+Q,0,Ut,bt,At,dt[Q]);for(let wt=0;wt<ut.length;wt++){let _t=ut[wt];L?Z&&e.texSubImage2D(n.TEXTURE_CUBE_MAP_POSITIVE_X+Q,wt+1,0,0,bt,At,_t.image[Q]):e.texImage2D(n.TEXTURE_CUBE_MAP_POSITIVE_X+Q,wt+1,Ut,bt,At,_t.image[Q])}}}p(y)&&M(n.TEXTURE_CUBE_MAP),et.__version=q.version,y.onUpdate&&y.onUpdate(y)}T.__version=y.version}function Tt(T,y,F,V,q,et){let st=r.convert(F.format,F.colorSpace),Y=r.convert(F.type),J=w(F.internalFormat,st,Y,F.normalized,F.colorSpace),rt=i.get(y),vt=i.get(F);if(vt.__renderTarget=y,!rt.__hasExternalTextures){let dt=Math.max(1,y.width>>et),at=Math.max(1,y.height>>et);q===n.TEXTURE_3D||q===n.TEXTURE_2D_ARRAY?e.texImage3D(q,et,J,dt,at,y.depth,0,st,Y,null):e.texImage2D(q,et,J,dt,at,0,st,Y,null)}e.bindFramebuffer(n.FRAMEBUFFER,T),we(y)?o.framebufferTexture2DMultisampleEXT(n.FRAMEBUFFER,V,q,vt.__webglTexture,0,ce(y)):(q===n.TEXTURE_2D||q>=n.TEXTURE_CUBE_MAP_POSITIVE_X&&q<=n.TEXTURE_CUBE_MAP_NEGATIVE_Z)&&n.framebufferTexture2D(n.FRAMEBUFFER,V,q,vt.__webglTexture,et),e.bindFramebuffer(n.FRAMEBUFFER,null)}function ue(T,y,F){if(n.bindRenderbuffer(n.RENDERBUFFER,T),y.depthBuffer){let V=y.depthTexture,q=V&&V.isDepthTexture?V.type:null,et=E(y.stencilBuffer,q),st=y.stencilBuffer?n.DEPTH_STENCIL_ATTACHMENT:n.DEPTH_ATTACHMENT;we(y)?o.renderbufferStorageMultisampleEXT(n.RENDERBUFFER,ce(y),et,y.width,y.height):F?n.renderbufferStorageMultisample(n.RENDERBUFFER,ce(y),et,y.width,y.height):n.renderbufferStorage(n.RENDERBUFFER,et,y.width,y.height),n.framebufferRenderbuffer(n.FRAMEBUFFER,st,n.RENDERBUFFER,T)}else{let V=y.textures;for(let q=0;q<V.length;q++){let et=V[q],st=r.convert(et.format,et.colorSpace),Y=r.convert(et.type),J=w(et.internalFormat,st,Y,et.normalized,et.colorSpace);we(y)?o.renderbufferStorageMultisampleEXT(n.RENDERBUFFER,ce(y),J,y.width,y.height):F?n.renderbufferStorageMultisample(n.RENDERBUFFER,ce(y),J,y.width,y.height):n.renderbufferStorage(n.RENDERBUFFER,J,y.width,y.height)}}n.bindRenderbuffer(n.RENDERBUFFER,null)}function Vt(T,y,F){let V=y.isWebGLCubeRenderTarget===!0;if(e.bindFramebuffer(n.FRAMEBUFFER,T),!(y.depthTexture&&y.depthTexture.isDepthTexture))throw new Error("THREE.WebGLTextures: renderTarget.depthTexture must be an instance of THREE.DepthTexture.");let q=i.get(y.depthTexture);if(q.__renderTarget=y,(!q.__webglTexture||y.depthTexture.image.width!==y.width||y.depthTexture.image.height!==y.height)&&(y.depthTexture.image.width=y.width,y.depthTexture.image.height=y.height,y.depthTexture.needsUpdate=!0),V){if(q.__webglInit===void 0&&(q.__webglInit=!0,y.depthTexture.addEventListener("dispose",C)),q.__webglTexture===void 0){q.__webglTexture=n.createTexture(),e.bindTexture(n.TEXTURE_CUBE_MAP,q.__webglTexture),Yt(n.TEXTURE_CUBE_MAP,y.depthTexture);let rt=r.convert(y.depthTexture.format),vt=r.convert(y.depthTexture.type),dt;y.depthTexture.format===vi?dt=n.DEPTH_COMPONENT24:y.depthTexture.format===hn&&(dt=n.DEPTH24_STENCIL8);for(let at=0;at<6;at++)n.texImage2D(n.TEXTURE_CUBE_MAP_POSITIVE_X+at,0,dt,y.width,y.height,0,rt,vt,null)}}else K(y.depthTexture,0);let et=q.__webglTexture,st=ce(y),Y=V?n.TEXTURE_CUBE_MAP_POSITIVE_X+F:n.TEXTURE_2D,J=y.depthTexture.format===hn?n.DEPTH_STENCIL_ATTACHMENT:n.DEPTH_ATTACHMENT;if(y.depthTexture.format===vi)we(y)?o.framebufferTexture2DMultisampleEXT(n.FRAMEBUFFER,J,Y,et,0,st):n.framebufferTexture2D(n.FRAMEBUFFER,J,Y,et,0);else if(y.depthTexture.format===hn)we(y)?o.framebufferTexture2DMultisampleEXT(n.FRAMEBUFFER,J,Y,et,0,st):n.framebufferTexture2D(n.FRAMEBUFFER,J,Y,et,0);else throw new Error("THREE.WebGLTextures: Unknown depthTexture format.")}function te(T){let y=i.get(T),F=T.isWebGLCubeRenderTarget===!0;if(y.__boundDepthTexture!==T.depthTexture){let V=T.depthTexture;if(y.__depthDisposeCallback&&y.__depthDisposeCallback(),V){let q=()=>{delete y.__boundDepthTexture,delete y.__depthDisposeCallback,V.removeEventListener("dispose",q)};V.addEventListener("dispose",q),y.__depthDisposeCallback=q}y.__boundDepthTexture=V}if(T.depthTexture&&!y.__autoAllocateDepthBuffer)if(F)for(let V=0;V<6;V++)Vt(y.__webglFramebuffer[V],T,V);else{let V=T.texture.mipmaps;V&&V.length>0?Vt(y.__webglFramebuffer[0],T,0):Vt(y.__webglFramebuffer,T,0)}else if(F){y.__webglDepthbuffer=[];for(let V=0;V<6;V++)if(e.bindFramebuffer(n.FRAMEBUFFER,y.__webglFramebuffer[V]),y.__webglDepthbuffer[V]===void 0)y.__webglDepthbuffer[V]=n.createRenderbuffer(),ue(y.__webglDepthbuffer[V],T,!1);else{let q=T.stencilBuffer?n.DEPTH_STENCIL_ATTACHMENT:n.DEPTH_ATTACHMENT,et=y.__webglDepthbuffer[V];n.bindRenderbuffer(n.RENDERBUFFER,et),n.framebufferRenderbuffer(n.FRAMEBUFFER,q,n.RENDERBUFFER,et)}}else{let V=T.texture.mipmaps;if(V&&V.length>0?e.bindFramebuffer(n.FRAMEBUFFER,y.__webglFramebuffer[0]):e.bindFramebuffer(n.FRAMEBUFFER,y.__webglFramebuffer),y.__webglDepthbuffer===void 0)y.__webglDepthbuffer=n.createRenderbuffer(),ue(y.__webglDepthbuffer,T,!1);else{let q=T.stencilBuffer?n.DEPTH_STENCIL_ATTACHMENT:n.DEPTH_ATTACHMENT,et=y.__webglDepthbuffer;n.bindRenderbuffer(n.RENDERBUFFER,et),n.framebufferRenderbuffer(n.FRAMEBUFFER,q,n.RENDERBUFFER,et)}}e.bindFramebuffer(n.FRAMEBUFFER,null)}function Zt(T,y,F){let V=i.get(T);y!==void 0&&Tt(V.__webglFramebuffer,T,T.texture,n.COLOR_ATTACHMENT0,n.TEXTURE_2D,0),F!==void 0&&te(T)}function Wt(T){let y=T.texture,F=i.get(T),V=i.get(y);T.addEventListener("dispose",g);let q=T.textures,et=T.isWebGLCubeRenderTarget===!0,st=q.length>1;if(st||(V.__webglTexture===void 0&&(V.__webglTexture=n.createTexture()),V.__version=y.version,a.memory.textures++),et){F.__webglFramebuffer=[];for(let Y=0;Y<6;Y++)if(y.mipmaps&&y.mipmaps.length>0){F.__webglFramebuffer[Y]=[];for(let J=0;J<y.mipmaps.length;J++)F.__webglFramebuffer[Y][J]=n.createFramebuffer()}else F.__webglFramebuffer[Y]=n.createFramebuffer()}else{if(y.mipmaps&&y.mipmaps.length>0){F.__webglFramebuffer=[];for(let Y=0;Y<y.mipmaps.length;Y++)F.__webglFramebuffer[Y]=n.createFramebuffer()}else F.__webglFramebuffer=n.createFramebuffer();if(st)for(let Y=0,J=q.length;Y<J;Y++){let rt=i.get(q[Y]);rt.__webglTexture===void 0&&(rt.__webglTexture=n.createTexture(),a.memory.textures++)}if(T.samples>0&&we(T)===!1){F.__webglMultisampledFramebuffer=n.createFramebuffer(),F.__webglColorRenderbuffer=[],e.bindFramebuffer(n.FRAMEBUFFER,F.__webglMultisampledFramebuffer);for(let Y=0;Y<q.length;Y++){let J=q[Y];F.__webglColorRenderbuffer[Y]=n.createRenderbuffer(),n.bindRenderbuffer(n.RENDERBUFFER,F.__webglColorRenderbuffer[Y]);let rt=r.convert(J.format,J.colorSpace),vt=r.convert(J.type),dt=w(J.internalFormat,rt,vt,J.normalized,J.colorSpace,T.isXRRenderTarget===!0),at=ce(T);n.renderbufferStorageMultisample(n.RENDERBUFFER,at,dt,T.width,T.height),n.framebufferRenderbuffer(n.FRAMEBUFFER,n.COLOR_ATTACHMENT0+Y,n.RENDERBUFFER,F.__webglColorRenderbuffer[Y])}n.bindRenderbuffer(n.RENDERBUFFER,null),T.depthBuffer&&(F.__webglDepthRenderbuffer=n.createRenderbuffer(),ue(F.__webglDepthRenderbuffer,T,!0)),e.bindFramebuffer(n.FRAMEBUFFER,null)}}if(et){e.bindTexture(n.TEXTURE_CUBE_MAP,V.__webglTexture),Yt(n.TEXTURE_CUBE_MAP,y);for(let Y=0;Y<6;Y++)if(y.mipmaps&&y.mipmaps.length>0)for(let J=0;J<y.mipmaps.length;J++)Tt(F.__webglFramebuffer[Y][J],T,y,n.COLOR_ATTACHMENT0,n.TEXTURE_CUBE_MAP_POSITIVE_X+Y,J);else Tt(F.__webglFramebuffer[Y],T,y,n.COLOR_ATTACHMENT0,n.TEXTURE_CUBE_MAP_POSITIVE_X+Y,0);p(y)&&M(n.TEXTURE_CUBE_MAP),e.unbindTexture()}else if(st){for(let Y=0,J=q.length;Y<J;Y++){let rt=q[Y],vt=i.get(rt),dt=n.TEXTURE_2D;(T.isWebGL3DRenderTarget||T.isWebGLArrayRenderTarget)&&(dt=T.isWebGL3DRenderTarget?n.TEXTURE_3D:n.TEXTURE_2D_ARRAY),e.bindTexture(dt,vt.__webglTexture),Yt(dt,rt),Tt(F.__webglFramebuffer,T,rt,n.COLOR_ATTACHMENT0+Y,dt,0),p(rt)&&M(dt)}e.unbindTexture()}else{let Y=n.TEXTURE_2D;if((T.isWebGL3DRenderTarget||T.isWebGLArrayRenderTarget)&&(Y=T.isWebGL3DRenderTarget?n.TEXTURE_3D:n.TEXTURE_2D_ARRAY),e.bindTexture(Y,V.__webglTexture),Yt(Y,y),y.mipmaps&&y.mipmaps.length>0)for(let J=0;J<y.mipmaps.length;J++)Tt(F.__webglFramebuffer[J],T,y,n.COLOR_ATTACHMENT0,Y,J);else Tt(F.__webglFramebuffer,T,y,n.COLOR_ATTACHMENT0,Y,0);p(y)&&M(Y),e.unbindTexture()}T.depthBuffer&&te(T)}function xe(T){let y=T.textures;for(let F=0,V=y.length;F<V;F++){let q=y[F];if(p(q)){let et=A(T),st=i.get(q).__webglTexture;e.bindTexture(et,st),M(et),e.unbindTexture()}}}let Me=[],Te=[];function Re(T){if(T.samples>0){if(we(T)===!1){let y=T.textures,F=T.width,V=T.height,q=n.COLOR_BUFFER_BIT,et=T.stencilBuffer?n.DEPTH_STENCIL_ATTACHMENT:n.DEPTH_ATTACHMENT,st=i.get(T),Y=y.length>1;if(Y)for(let rt=0;rt<y.length;rt++)e.bindFramebuffer(n.FRAMEBUFFER,st.__webglMultisampledFramebuffer),n.framebufferRenderbuffer(n.FRAMEBUFFER,n.COLOR_ATTACHMENT0+rt,n.RENDERBUFFER,null),e.bindFramebuffer(n.FRAMEBUFFER,st.__webglFramebuffer),n.framebufferTexture2D(n.DRAW_FRAMEBUFFER,n.COLOR_ATTACHMENT0+rt,n.TEXTURE_2D,null,0);e.bindFramebuffer(n.READ_FRAMEBUFFER,st.__webglMultisampledFramebuffer);let J=T.texture.mipmaps;J&&J.length>0?e.bindFramebuffer(n.DRAW_FRAMEBUFFER,st.__webglFramebuffer[0]):e.bindFramebuffer(n.DRAW_FRAMEBUFFER,st.__webglFramebuffer);for(let rt=0;rt<y.length;rt++){if(T.resolveDepthBuffer&&(T.depthBuffer&&(q|=n.DEPTH_BUFFER_BIT),T.stencilBuffer&&T.resolveStencilBuffer&&(q|=n.STENCIL_BUFFER_BIT)),Y){n.framebufferRenderbuffer(n.READ_FRAMEBUFFER,n.COLOR_ATTACHMENT0,n.RENDERBUFFER,st.__webglColorRenderbuffer[rt]);let vt=i.get(y[rt]).__webglTexture;n.framebufferTexture2D(n.DRAW_FRAMEBUFFER,n.COLOR_ATTACHMENT0,n.TEXTURE_2D,vt,0)}n.blitFramebuffer(0,0,F,V,0,0,F,V,q,n.NEAREST),d===!0&&(Me.length=0,Te.length=0,Me.push(n.COLOR_ATTACHMENT0+rt),T.depthBuffer&&T.resolveDepthBuffer===!1&&(Me.push(et),Te.push(et),n.invalidateFramebuffer(n.DRAW_FRAMEBUFFER,Te)),n.invalidateFramebuffer(n.READ_FRAMEBUFFER,Me))}if(e.bindFramebuffer(n.READ_FRAMEBUFFER,null),e.bindFramebuffer(n.DRAW_FRAMEBUFFER,null),Y)for(let rt=0;rt<y.length;rt++){e.bindFramebuffer(n.FRAMEBUFFER,st.__webglMultisampledFramebuffer),n.framebufferRenderbuffer(n.FRAMEBUFFER,n.COLOR_ATTACHMENT0+rt,n.RENDERBUFFER,st.__webglColorRenderbuffer[rt]);let vt=i.get(y[rt]).__webglTexture;e.bindFramebuffer(n.FRAMEBUFFER,st.__webglFramebuffer),n.framebufferTexture2D(n.DRAW_FRAMEBUFFER,n.COLOR_ATTACHMENT0+rt,n.TEXTURE_2D,vt,0)}e.bindFramebuffer(n.DRAW_FRAMEBUFFER,st.__webglMultisampledFramebuffer)}else if(T.depthBuffer&&T.resolveDepthBuffer===!1&&d){let y=T.stencilBuffer?n.DEPTH_STENCIL_ATTACHMENT:n.DEPTH_ATTACHMENT;n.invalidateFramebuffer(n.DRAW_FRAMEBUFFER,[y])}}}function ce(T){return Math.min(s.maxSamples,T.samples)}function we(T){let y=i.get(T);return T.samples>0&&t.has("WEBGL_multisampled_render_to_texture")===!0&&y.__useRenderToTexture!==!1}function U(T){let y=a.render.frame;h.get(T)!==y&&(h.set(T,y),T.update())}function We(T,y){let F=T.colorSpace,V=T.format,q=T.type;return T.isCompressedTexture===!0||T.isVideoTexture===!0||F!==Cs&&F!==Wi&&(kt.getTransfer(F)===$t?(V!==ai||q!==qe)&&Et("WebGLTextures: sRGB encoded textures have to use RGBAFormat and UnsignedByteType."):Ct("WebGLTextures: Unsupported texture color space:",F)),y}function Kt(T){return typeof HTMLImageElement<"u"&&T instanceof HTMLImageElement?(l.width=T.naturalWidth||T.width,l.height=T.naturalHeight||T.height):typeof VideoFrame<"u"&&T instanceof VideoFrame?(l.width=T.displayWidth,l.height=T.displayHeight):(l.width=T.width,l.height=T.height),l}this.allocateTextureUnit=W,this.resetTextureUnits=H,this.getTextureUnits=X,this.setTextureUnits=O,this.setTexture2D=K,this.setTexture2DArray=j,this.setTexture3D=ct,this.setTextureCube=ft,this.rebindTextures=Zt,this.setupRenderTarget=Wt,this.updateRenderTargetMipmap=xe,this.updateMultisampleRenderTarget=Re,this.setupDepthRenderbuffer=te,this.setupFrameBufferTexture=Tt,this.useMultisampledRTT=we,this.isReversedDepthBuffer=function(){return e.buffers.depth.getReversed()}}function W0(n,t){function e(i,s=Wi){let r,a=kt.getTransfer(s);if(i===qe)return n.UNSIGNED_BYTE;if(i===Aa)return n.UNSIGNED_SHORT_4_4_4_4;if(i===Ca)return n.UNSIGNED_SHORT_5_5_5_1;if(i===g1)return n.UNSIGNED_INT_5_9_9_9_REV;if(i===_1)return n.UNSIGNED_INT_10F_11F_11F_REV;if(i===m1)return n.BYTE;if(i===y1)return n.SHORT;if(i===ds)return n.UNSIGNED_SHORT;if(i===Ta)return n.INT;if(i===fi)return n.UNSIGNED_INT;if(i===ri)return n.FLOAT;if(i===Ti)return n.HALF_FLOAT;if(i===x1)return n.ALPHA;if(i===w1)return n.RGB;if(i===ai)return n.RGBA;if(i===vi)return n.DEPTH_COMPONENT;if(i===hn)return n.DEPTH_STENCIL;if(i===Ra)return n.RED;if(i===Pa)return n.RED_INTEGER;if(i===pn)return n.RG;if(i===Ia)return n.RG_INTEGER;if(i===La)return n.RGBA_INTEGER;if(i===sr||i===rr||i===ar||i===or)if(a===$t)if(r=t.get("WEBGL_compressed_texture_s3tc_srgb"),r!==null){if(i===sr)return r.COMPRESSED_SRGB_S3TC_DXT1_EXT;if(i===rr)return r.COMPRESSED_SRGB_ALPHA_S3TC_DXT1_EXT;if(i===ar)return r.COMPRESSED_SRGB_ALPHA_S3TC_DXT3_EXT;if(i===or)return r.COMPRESSED_SRGB_ALPHA_S3TC_DXT5_EXT}else return null;else if(r=t.get("WEBGL_compressed_texture_s3tc"),r!==null){if(i===sr)return r.COMPRESSED_RGB_S3TC_DXT1_EXT;if(i===rr)return r.COMPRESSED_RGBA_S3TC_DXT1_EXT;if(i===ar)return r.COMPRESSED_RGBA_S3TC_DXT3_EXT;if(i===or)return r.COMPRESSED_RGBA_S3TC_DXT5_EXT}else return null;if(i===Da||i===Ua||i===Na||i===Fa)if(r=t.get("WEBGL_compressed_texture_pvrtc"),r!==null){if(i===Da)return r.COMPRESSED_RGB_PVRTC_4BPPV1_IMG;if(i===Ua)return r.COMPRESSED_RGB_PVRTC_2BPPV1_IMG;if(i===Na)return r.COMPRESSED_RGBA_PVRTC_4BPPV1_IMG;if(i===Fa)return r.COMPRESSED_RGBA_PVRTC_2BPPV1_IMG}else return null;if(i===Oa||i===Ba||i===za||i===Va||i===ka||i===dr||i===Ha)if(r=t.get("WEBGL_compressed_texture_etc"),r!==null){if(i===Oa||i===Ba)return a===$t?r.COMPRESSED_SRGB8_ETC2:r.COMPRESSED_RGB8_ETC2;if(i===za)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ETC2_EAC:r.COMPRESSED_RGBA8_ETC2_EAC;if(i===Va)return r.COMPRESSED_R11_EAC;if(i===ka)return r.COMPRESSED_SIGNED_R11_EAC;if(i===dr)return r.COMPRESSED_RG11_EAC;if(i===Ha)return r.COMPRESSED_SIGNED_RG11_EAC}else return null;if(i===Ga||i===Wa||i===Xa||i===qa||i===Ya||i===Za||i===Ja||i===$a||i===Ka||i===Qa||i===ja||i===to||i===eo||i===io)if(r=t.get("WEBGL_compressed_texture_astc"),r!==null){if(i===Ga)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_4x4_KHR:r.COMPRESSED_RGBA_ASTC_4x4_KHR;if(i===Wa)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_5x4_KHR:r.COMPRESSED_RGBA_ASTC_5x4_KHR;if(i===Xa)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_5x5_KHR:r.COMPRESSED_RGBA_ASTC_5x5_KHR;if(i===qa)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_6x5_KHR:r.COMPRESSED_RGBA_ASTC_6x5_KHR;if(i===Ya)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_6x6_KHR:r.COMPRESSED_RGBA_ASTC_6x6_KHR;if(i===Za)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_8x5_KHR:r.COMPRESSED_RGBA_ASTC_8x5_KHR;if(i===Ja)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_8x6_KHR:r.COMPRESSED_RGBA_ASTC_8x6_KHR;if(i===$a)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_8x8_KHR:r.COMPRESSED_RGBA_ASTC_8x8_KHR;if(i===Ka)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_10x5_KHR:r.COMPRESSED_RGBA_ASTC_10x5_KHR;if(i===Qa)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_10x6_KHR:r.COMPRESSED_RGBA_ASTC_10x6_KHR;if(i===ja)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_10x8_KHR:r.COMPRESSED_RGBA_ASTC_10x8_KHR;if(i===to)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_10x10_KHR:r.COMPRESSED_RGBA_ASTC_10x10_KHR;if(i===eo)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_12x10_KHR:r.COMPRESSED_RGBA_ASTC_12x10_KHR;if(i===io)return a===$t?r.COMPRESSED_SRGB8_ALPHA8_ASTC_12x12_KHR:r.COMPRESSED_RGBA_ASTC_12x12_KHR}else return null;if(i===no||i===so||i===ro)if(r=t.get("EXT_texture_compression_bptc"),r!==null){if(i===no)return a===$t?r.COMPRESSED_SRGB_ALPHA_BPTC_UNORM_EXT:r.COMPRESSED_RGBA_BPTC_UNORM_EXT;if(i===so)return r.COMPRESSED_RGB_BPTC_SIGNED_FLOAT_EXT;if(i===ro)return r.COMPRESSED_RGB_BPTC_UNSIGNED_FLOAT_EXT}else return null;if(i===ao||i===oo||i===lr||i===lo)if(r=t.get("EXT_texture_compression_rgtc"),r!==null){if(i===ao)return r.COMPRESSED_RED_RGTC1_EXT;if(i===oo)return r.COMPRESSED_SIGNED_RED_RGTC1_EXT;if(i===lr)return r.COMPRESSED_RED_GREEN_RGTC2_EXT;if(i===lo)return r.COMPRESSED_SIGNED_RED_GREEN_RGTC2_EXT}else return null;return i===ls?n.UNSIGNED_INT_24_8:n[i]!==void 0?n[i]:null}return{convert:e}}var X0=`
+void main() {
+
+	gl_Position = vec4( position, 1.0 );
+
+}`,q0=`
+uniform sampler2DArray depthColor;
+uniform float depthWidth;
+uniform float depthHeight;
+
+void main() {
+
+	vec2 coord = vec2( gl_FragCoord.x / depthWidth, gl_FragCoord.y / depthHeight );
+
+	if ( coord.x >= 1.0 ) {
+
+		gl_FragDepth = texture( depthColor, vec3( coord.x - 1.0, coord.y, 1 ) ).r;
+
+	} else {
+
+		gl_FragDepth = texture( depthColor, vec3( coord.x, coord.y, 0 ) ).r;
+
+	}
+
+}`,q1=class{constructor(){this.texture=null,this.mesh=null,this.depthNear=0,this.depthFar=0}init(t,e){if(this.texture===null){let i=new Ws(t.texture);(t.depthNear!==e.depthNear||t.depthFar!==e.depthFar)&&(this.depthNear=t.depthNear,this.depthFar=t.depthFar),this.texture=i}}getMesh(t){if(this.texture!==null&&this.mesh===null){let e=t.cameras[0].viewport,i=new je({vertexShader:X0,fragmentShader:q0,uniforms:{depthColor:{value:this.texture},depthWidth:{value:e.z},depthHeight:{value:e.w}}});this.mesh=new Gt(new rn(20,20),i)}return this.mesh}reset(){this.texture=null,this.mesh=null}getDepthTexture(){return this.texture}},Y1=class extends Mi{constructor(t,e){super();let i=this,s=null,r=1,a=null,o="local-floor",d=1,l=null,h=null,u=null,c=null,m=null,_=null,v=typeof XRWebGLBinding<"u",f=new q1,p={},M=e.getContextAttributes(),A=null,w=null,E=[],b=[],C=new Rt,g=null,S=new Fe;S.viewport=new oe;let R=new Fe;R.viewport=new oe;let P=[S,R],D=new va,H=null,X=null;this.cameraAutoUpdate=!0,this.enabled=!1,this.isPresenting=!1,this.getController=function($){let nt=E[$];return nt===void 0&&(nt=new es,E[$]=nt),nt.getTargetRaySpace()},this.getControllerGrip=function($){let nt=E[$];return nt===void 0&&(nt=new es,E[$]=nt),nt.getGripSpace()},this.getHand=function($){let nt=E[$];return nt===void 0&&(nt=new es,E[$]=nt),nt.getHandSpace()};function O($){let nt=b.indexOf($.inputSource);if(nt===-1)return;let tt=E[nt];tt!==void 0&&(tt.update($.inputSource,$.frame,l||a),tt.dispatchEvent({type:$.type,data:$.inputSource}))}function W(){s.removeEventListener("select",O),s.removeEventListener("selectstart",O),s.removeEventListener("selectend",O),s.removeEventListener("squeeze",O),s.removeEventListener("squeezestart",O),s.removeEventListener("squeezeend",O),s.removeEventListener("end",W),s.removeEventListener("inputsourceschange",G);for(let $=0;$<E.length;$++){let nt=b[$];nt!==null&&(b[$]=null,E[$].disconnect(nt))}H=null,X=null,f.reset();for(let $ in p)delete p[$];t.setRenderTarget(A),m=null,c=null,u=null,s=null,w=null,Yt.stop(),i.isPresenting=!1,t.setPixelRatio(g),t.setSize(C.width,C.height,!1),i.dispatchEvent({type:"sessionend"})}this.setFramebufferScaleFactor=function($){r=$,i.isPresenting===!0&&Et("WebXRManager: Cannot change framebuffer scale while presenting.")},this.setReferenceSpaceType=function($){o=$,i.isPresenting===!0&&Et("WebXRManager: Cannot change reference space type while presenting.")},this.getReferenceSpace=function(){return l||a},this.setReferenceSpace=function($){l=$},this.getBaseLayer=function(){return c!==null?c:m},this.getBinding=function(){return u===null&&v&&(u=new XRWebGLBinding(s,e)),u},this.getFrame=function(){return _},this.getSession=function(){return s},this.setSession=async function($){if(s=$,s!==null){if(A=t.getRenderTarget(),s.addEventListener("select",O),s.addEventListener("selectstart",O),s.addEventListener("selectend",O),s.addEventListener("squeeze",O),s.addEventListener("squeezestart",O),s.addEventListener("squeezeend",O),s.addEventListener("end",W),s.addEventListener("inputsourceschange",G),M.xrCompatible!==!0&&await e.makeXRCompatible(),g=t.getPixelRatio(),t.getSize(C),v&&"createProjectionLayer"in XRWebGLBinding.prototype){let tt=null,Pt=null,Dt=null;M.depth&&(Dt=M.stencil?e.DEPTH24_STENCIL8:e.DEPTH_COMPONENT24,tt=M.stencil?hn:vi,Pt=M.stencil?ls:fi);let Tt={colorFormat:e.RGBA8,depthFormat:Dt,scaleFactor:r};u=this.getBinding(),c=u.createProjectionLayer(Tt),s.updateRenderState({layers:[c]}),t.setPixelRatio(1),t.setSize(c.textureWidth,c.textureHeight,!1),w=new Qe(c.textureWidth,c.textureHeight,{format:ai,type:qe,depthTexture:new Gi(c.textureWidth,c.textureHeight,Pt,void 0,void 0,void 0,void 0,void 0,void 0,tt),stencilBuffer:M.stencil,colorSpace:t.outputColorSpace,samples:M.antialias?4:0,resolveDepthBuffer:c.ignoreDepthValues===!1,resolveStencilBuffer:c.ignoreDepthValues===!1})}else{let tt={antialias:M.antialias,alpha:!0,depth:M.depth,stencil:M.stencil,framebufferScaleFactor:r};m=new XRWebGLLayer(s,e,tt),s.updateRenderState({baseLayer:m}),t.setPixelRatio(1),t.setSize(m.framebufferWidth,m.framebufferHeight,!1),w=new Qe(m.framebufferWidth,m.framebufferHeight,{format:ai,type:qe,colorSpace:t.outputColorSpace,stencilBuffer:M.stencil,resolveDepthBuffer:m.ignoreDepthValues===!1,resolveStencilBuffer:m.ignoreDepthValues===!1})}w.isXRRenderTarget=!0,this.setFoveation(d),l=null,a=await s.requestReferenceSpace(o),Yt.setContext(s),Yt.start(),i.isPresenting=!0,i.dispatchEvent({type:"sessionstart"})}},this.getEnvironmentBlendMode=function(){if(s!==null)return s.environmentBlendMode},this.getDepthTexture=function(){return f.getDepthTexture()};function G($){for(let nt=0;nt<$.removed.length;nt++){let tt=$.removed[nt],Pt=b.indexOf(tt);Pt>=0&&(b[Pt]=null,E[Pt].disconnect(tt))}for(let nt=0;nt<$.added.length;nt++){let tt=$.added[nt],Pt=b.indexOf(tt);if(Pt===-1){for(let Tt=0;Tt<E.length;Tt++)if(Tt>=b.length){b.push(tt),Pt=Tt;break}else if(b[Tt]===null){b[Tt]=tt,Pt=Tt;break}if(Pt===-1)break}let Dt=E[Pt];Dt&&Dt.connect(tt)}}let K=new I,j=new I;function ct($,nt,tt){K.setFromMatrixPosition(nt.matrixWorld),j.setFromMatrixPosition(tt.matrixWorld);let Pt=K.distanceTo(j),Dt=nt.projectionMatrix.elements,Tt=tt.projectionMatrix.elements,ue=Dt[14]/(Dt[10]-1),Vt=Dt[14]/(Dt[10]+1),te=(Dt[9]+1)/Dt[5],Zt=(Dt[9]-1)/Dt[5],Wt=(Dt[8]-1)/Dt[0],xe=(Tt[8]+1)/Tt[0],Me=ue*Wt,Te=ue*xe,Re=Pt/(-Wt+xe),ce=Re*-Wt;if(nt.matrixWorld.decompose($.position,$.quaternion,$.scale),$.translateX(ce),$.translateZ(Re),$.matrixWorld.compose($.position,$.quaternion,$.scale),$.matrixWorldInverse.copy($.matrixWorld).invert(),Dt[10]===-1)$.projectionMatrix.copy(nt.projectionMatrix),$.projectionMatrixInverse.copy(nt.projectionMatrixInverse);else{let we=ue+Re,U=Vt+Re,We=Me-ce,Kt=Te+(Pt-ce),T=te*Vt/U*we,y=Zt*Vt/U*we;$.projectionMatrix.makePerspective(We,Kt,T,y,we,U),$.projectionMatrixInverse.copy($.projectionMatrix).invert()}}function ft($,nt){nt===null?$.matrixWorld.copy($.matrix):$.matrixWorld.multiplyMatrices(nt.matrixWorld,$.matrix),$.matrixWorldInverse.copy($.matrixWorld).invert()}this.updateCamera=function($){if(s===null)return;let nt=$.near,tt=$.far;f.texture!==null&&(f.depthNear>0&&(nt=f.depthNear),f.depthFar>0&&(tt=f.depthFar)),D.near=R.near=S.near=nt,D.far=R.far=S.far=tt,(H!==D.near||X!==D.far)&&(s.updateRenderState({depthNear:D.near,depthFar:D.far}),H=D.near,X=D.far),D.layers.mask=$.layers.mask|6,S.layers.mask=D.layers.mask&-5,R.layers.mask=D.layers.mask&-3;let Pt=$.parent,Dt=D.cameras;ft(D,Pt);for(let Tt=0;Tt<Dt.length;Tt++)ft(Dt[Tt],Pt);Dt.length===2?ct(D,S,R):D.projectionMatrix.copy(S.projectionMatrix),gt($,D,Pt)};function gt($,nt,tt){tt===null?$.matrix.copy(nt.matrixWorld):($.matrix.copy(tt.matrixWorld),$.matrix.invert(),$.matrix.multiply(nt.matrixWorld)),$.matrix.decompose($.position,$.quaternion,$.scale),$.updateMatrixWorld(!0),$.projectionMatrix.copy(nt.projectionMatrix),$.projectionMatrixInverse.copy(nt.projectionMatrixInverse),$.isPerspectiveCamera&&($.fov=jn*2*Math.atan(1/$.projectionMatrix.elements[5]),$.zoom=1)}this.getCamera=function(){return D},this.getFoveation=function(){if(!(c===null&&m===null))return d},this.setFoveation=function($){d=$,c!==null&&(c.fixedFoveation=$),m!==null&&m.fixedFoveation!==void 0&&(m.fixedFoveation=$)},this.hasDepthSensing=function(){return f.texture!==null},this.getDepthSensingMesh=function(){return f.getMesh(D)},this.getCameraTexture=function($){return p[$]};let qt=null;function le($,nt){if(h=nt.getViewerPose(l||a),_=nt,h!==null){let tt=h.views;m!==null&&(t.setRenderTargetFramebuffer(w,m.framebuffer),t.setRenderTarget(w));let Pt=!1;tt.length!==D.cameras.length&&(D.cameras.length=0,Pt=!0);for(let Vt=0;Vt<tt.length;Vt++){let te=tt[Vt],Zt=null;if(m!==null)Zt=m.getViewport(te);else{let xe=u.getViewSubImage(c,te);Zt=xe.viewport,Vt===0&&(t.setRenderTargetTextures(w,xe.colorTexture,xe.depthStencilTexture),t.setRenderTarget(w))}let Wt=P[Vt];Wt===void 0&&(Wt=new Fe,Wt.layers.enable(Vt),Wt.viewport=new oe,P[Vt]=Wt),Wt.matrix.fromArray(te.transform.matrix),Wt.matrix.decompose(Wt.position,Wt.quaternion,Wt.scale),Wt.projectionMatrix.fromArray(te.projectionMatrix),Wt.projectionMatrixInverse.copy(Wt.projectionMatrix).invert(),Wt.viewport.set(Zt.x,Zt.y,Zt.width,Zt.height),Vt===0&&(D.matrix.copy(Wt.matrix),D.matrix.decompose(D.position,D.quaternion,D.scale)),Pt===!0&&D.cameras.push(Wt)}let Dt=s.enabledFeatures;if(Dt&&Dt.includes("depth-sensing")&&s.depthUsage=="gpu-optimized"&&v){u=i.getBinding();let Vt=u.getDepthInformation(tt[0]);Vt&&Vt.isValid&&Vt.texture&&f.init(Vt,s.renderState)}if(Dt&&Dt.includes("camera-access")&&v){t.state.unbindTexture(),u=i.getBinding();for(let Vt=0;Vt<tt.length;Vt++){let te=tt[Vt].camera;if(te){let Zt=p[te];Zt||(Zt=new Ws,p[te]=Zt);let Wt=u.getCameraImage(te);Zt.sourceTexture=Wt}}}}for(let tt=0;tt<E.length;tt++){let Pt=b[tt],Dt=E[tt];Pt!==null&&Dt!==void 0&&Dt.update(Pt,nt,l||a)}qt&&qt($,nt),nt.detectedPlanes&&i.dispatchEvent({type:"planesdetected",data:nt}),_=null}let Yt=new zd;Yt.setAnimationLoop(le),this.setAnimationLoop=function($){qt=$},this.dispose=function(){}}},Y0=new Jt,Xd=new Lt;Xd.set(-1,0,0,0,1,0,0,0,1);function Z0(n,t){function e(f,p){f.matrixAutoUpdate===!0&&f.updateMatrix(),p.value.copy(f.matrix)}function i(f,p){p.color.getRGB(f.fogColor.value,b1(n)),p.isFog?(f.fogNear.value=p.near,f.fogFar.value=p.far):p.isFogExp2&&(f.fogDensity.value=p.density)}function s(f,p,M,A,w){p.isNodeMaterial?p.uniformsNeedUpdate=!1:p.isMeshBasicMaterial?r(f,p):p.isMeshLambertMaterial?(r(f,p),p.envMap&&(f.envMapIntensity.value=p.envMapIntensity)):p.isMeshToonMaterial?(r(f,p),u(f,p)):p.isMeshPhongMaterial?(r(f,p),h(f,p),p.envMap&&(f.envMapIntensity.value=p.envMapIntensity)):p.isMeshStandardMaterial?(r(f,p),c(f,p),p.isMeshPhysicalMaterial&&m(f,p,w)):p.isMeshMatcapMaterial?(r(f,p),_(f,p)):p.isMeshDepthMaterial?r(f,p):p.isMeshDistanceMaterial?(r(f,p),v(f,p)):p.isMeshNormalMaterial?r(f,p):p.isLineBasicMaterial?(a(f,p),p.isLineDashedMaterial&&o(f,p)):p.isPointsMaterial?d(f,p,M,A):p.isSpriteMaterial?l(f,p):p.isShadowMaterial?(f.color.value.copy(p.color),f.opacity.value=p.opacity):p.isShaderMaterial&&(p.uniformsNeedUpdate=!1)}function r(f,p){f.opacity.value=p.opacity,p.color&&f.diffuse.value.copy(p.color),p.emissive&&f.emissive.value.copy(p.emissive).multiplyScalar(p.emissiveIntensity),p.map&&(f.map.value=p.map,e(p.map,f.mapTransform)),p.alphaMap&&(f.alphaMap.value=p.alphaMap,e(p.alphaMap,f.alphaMapTransform)),p.bumpMap&&(f.bumpMap.value=p.bumpMap,e(p.bumpMap,f.bumpMapTransform),f.bumpScale.value=p.bumpScale,p.side===Ge&&(f.bumpScale.value*=-1)),p.normalMap&&(f.normalMap.value=p.normalMap,e(p.normalMap,f.normalMapTransform),f.normalScale.value.copy(p.normalScale),p.side===Ge&&f.normalScale.value.negate()),p.displacementMap&&(f.displacementMap.value=p.displacementMap,e(p.displacementMap,f.displacementMapTransform),f.displacementScale.value=p.displacementScale,f.displacementBias.value=p.displacementBias),p.emissiveMap&&(f.emissiveMap.value=p.emissiveMap,e(p.emissiveMap,f.emissiveMapTransform)),p.specularMap&&(f.specularMap.value=p.specularMap,e(p.specularMap,f.specularMapTransform)),p.alphaTest>0&&(f.alphaTest.value=p.alphaTest);let M=t.get(p),A=M.envMap,w=M.envMapRotation;A&&(f.envMap.value=A,f.envMapRotation.value.setFromMatrix4(Y0.makeRotationFromEuler(w)).transpose(),A.isCubeTexture&&A.isRenderTargetTexture===!1&&f.envMapRotation.value.premultiply(Xd),f.reflectivity.value=p.reflectivity,f.ior.value=p.ior,f.refractionRatio.value=p.refractionRatio),p.lightMap&&(f.lightMap.value=p.lightMap,f.lightMapIntensity.value=p.lightMapIntensity,e(p.lightMap,f.lightMapTransform)),p.aoMap&&(f.aoMap.value=p.aoMap,f.aoMapIntensity.value=p.aoMapIntensity,e(p.aoMap,f.aoMapTransform))}function a(f,p){f.diffuse.value.copy(p.color),f.opacity.value=p.opacity,p.map&&(f.map.value=p.map,e(p.map,f.mapTransform))}function o(f,p){f.dashSize.value=p.dashSize,f.totalSize.value=p.dashSize+p.gapSize,f.scale.value=p.scale}function d(f,p,M,A){f.diffuse.value.copy(p.color),f.opacity.value=p.opacity,f.size.value=p.size*M,f.scale.value=A*.5,p.map&&(f.map.value=p.map,e(p.map,f.uvTransform)),p.alphaMap&&(f.alphaMap.value=p.alphaMap,e(p.alphaMap,f.alphaMapTransform)),p.alphaTest>0&&(f.alphaTest.value=p.alphaTest)}function l(f,p){f.diffuse.value.copy(p.color),f.opacity.value=p.opacity,f.rotation.value=p.rotation,p.map&&(f.map.value=p.map,e(p.map,f.mapTransform)),p.alphaMap&&(f.alphaMap.value=p.alphaMap,e(p.alphaMap,f.alphaMapTransform)),p.alphaTest>0&&(f.alphaTest.value=p.alphaTest)}function h(f,p){f.specular.value.copy(p.specular),f.shininess.value=Math.max(p.shininess,1e-4)}function u(f,p){p.gradientMap&&(f.gradientMap.value=p.gradientMap)}function c(f,p){f.metalness.value=p.metalness,p.metalnessMap&&(f.metalnessMap.value=p.metalnessMap,e(p.metalnessMap,f.metalnessMapTransform)),f.roughness.value=p.roughness,p.roughnessMap&&(f.roughnessMap.value=p.roughnessMap,e(p.roughnessMap,f.roughnessMapTransform)),p.envMap&&(f.envMapIntensity.value=p.envMapIntensity)}function m(f,p,M){f.ior.value=p.ior,p.sheen>0&&(f.sheenColor.value.copy(p.sheenColor).multiplyScalar(p.sheen),f.sheenRoughness.value=p.sheenRoughness,p.sheenColorMap&&(f.sheenColorMap.value=p.sheenColorMap,e(p.sheenColorMap,f.sheenColorMapTransform)),p.sheenRoughnessMap&&(f.sheenRoughnessMap.value=p.sheenRoughnessMap,e(p.sheenRoughnessMap,f.sheenRoughnessMapTransform))),p.clearcoat>0&&(f.clearcoat.value=p.clearcoat,f.clearcoatRoughness.value=p.clearcoatRoughness,p.clearcoatMap&&(f.clearcoatMap.value=p.clearcoatMap,e(p.clearcoatMap,f.clearcoatMapTransform)),p.clearcoatRoughnessMap&&(f.clearcoatRoughnessMap.value=p.clearcoatRoughnessMap,e(p.clearcoatRoughnessMap,f.clearcoatRoughnessMapTransform)),p.clearcoatNormalMap&&(f.clearcoatNormalMap.value=p.clearcoatNormalMap,e(p.clearcoatNormalMap,f.clearcoatNormalMapTransform),f.clearcoatNormalScale.value.copy(p.clearcoatNormalScale),p.side===Ge&&f.clearcoatNormalScale.value.negate())),p.dispersion>0&&(f.dispersion.value=p.dispersion),p.iridescence>0&&(f.iridescence.value=p.iridescence,f.iridescenceIOR.value=p.iridescenceIOR,f.iridescenceThicknessMinimum.value=p.iridescenceThicknessRange[0],f.iridescenceThicknessMaximum.value=p.iridescenceThicknessRange[1],p.iridescenceMap&&(f.iridescenceMap.value=p.iridescenceMap,e(p.iridescenceMap,f.iridescenceMapTransform)),p.iridescenceThicknessMap&&(f.iridescenceThicknessMap.value=p.iridescenceThicknessMap,e(p.iridescenceThicknessMap,f.iridescenceThicknessMapTransform))),p.transmission>0&&(f.transmission.value=p.transmission,f.transmissionSamplerMap.value=M.texture,f.transmissionSamplerSize.value.set(M.width,M.height),p.transmissionMap&&(f.transmissionMap.value=p.transmissionMap,e(p.transmissionMap,f.transmissionMapTransform)),f.thickness.value=p.thickness,p.thicknessMap&&(f.thicknessMap.value=p.thicknessMap,e(p.thicknessMap,f.thicknessMapTransform)),f.attenuationDistance.value=p.attenuationDistance,f.attenuationColor.value.copy(p.attenuationColor)),p.anisotropy>0&&(f.anisotropyVector.value.set(p.anisotropy*Math.cos(p.anisotropyRotation),p.anisotropy*Math.sin(p.anisotropyRotation)),p.anisotropyMap&&(f.anisotropyMap.value=p.anisotropyMap,e(p.anisotropyMap,f.anisotropyMapTransform))),f.specularIntensity.value=p.specularIntensity,f.specularColor.value.copy(p.specularColor),p.specularColorMap&&(f.specularColorMap.value=p.specularColorMap,e(p.specularColorMap,f.specularColorMapTransform)),p.specularIntensityMap&&(f.specularIntensityMap.value=p.specularIntensityMap,e(p.specularIntensityMap,f.specularIntensityMapTransform))}function _(f,p){p.matcap&&(f.matcap.value=p.matcap)}function v(f,p){let M=t.get(p).light;f.referencePosition.value.setFromMatrixPosition(M.matrixWorld),f.nearDistance.value=M.shadow.camera.near,f.farDistance.value=M.shadow.camera.far}return{refreshFogUniforms:i,refreshMaterialUniforms:s}}function J0(n,t,e,i){let s={},r={},a=[],o=n.getParameter(n.MAX_UNIFORM_BUFFER_BINDINGS);function d(w,E){let b=E.program;i.uniformBlockBinding(w,b)}function l(w,E){let b=s[w.id];b===void 0&&(f(w),b=h(w),s[w.id]=b,w.addEventListener("dispose",M));let C=E.program;i.updateUBOMapping(w,C);let g=t.render.frame;r[w.id]!==g&&(c(w),r[w.id]=g)}function h(w){let E=u();w.__bindingPointIndex=E;let b=n.createBuffer(),C=w.__size,g=w.usage;return n.bindBuffer(n.UNIFORM_BUFFER,b),n.bufferData(n.UNIFORM_BUFFER,C,g),n.bindBuffer(n.UNIFORM_BUFFER,null),n.bindBufferBase(n.UNIFORM_BUFFER,E,b),b}function u(){for(let w=0;w<o;w++)if(a.indexOf(w)===-1)return a.push(w),w;return Ct("WebGLRenderer: Maximum number of simultaneously usable uniforms groups reached."),0}function c(w){let E=s[w.id],b=w.uniforms,C=w.__cache;n.bindBuffer(n.UNIFORM_BUFFER,E);for(let g=0,S=b.length;g<S;g++){let R=b[g];if(Array.isArray(R))for(let P=0,D=R.length;P<D;P++)m(R[P],g,P,C);else m(R,g,0,C)}n.bindBuffer(n.UNIFORM_BUFFER,null)}function m(w,E,b,C){if(v(w,E,b,C)===!0){let g=w.__offset,S=w.value;if(Array.isArray(S)){let R=0;for(let P=0;P<S.length;P++){let D=S[P],H=p(D);_(D,w.__data,R),typeof D!="number"&&typeof D!="boolean"&&!D.isMatrix3&&!ArrayBuffer.isView(D)&&(R+=H.storage/Float32Array.BYTES_PER_ELEMENT)}}else _(S,w.__data,0);n.bufferSubData(n.UNIFORM_BUFFER,g,w.__data)}}function _(w,E,b){typeof w=="number"||typeof w=="boolean"?E[0]=w:w.isMatrix3?(E[0]=w.elements[0],E[1]=w.elements[1],E[2]=w.elements[2],E[3]=0,E[4]=w.elements[3],E[5]=w.elements[4],E[6]=w.elements[5],E[7]=0,E[8]=w.elements[6],E[9]=w.elements[7],E[10]=w.elements[8],E[11]=0):ArrayBuffer.isView(w)?E.set(new w.constructor(w.buffer,w.byteOffset,E.length)):w.toArray(E,b)}function v(w,E,b,C){let g=w.value,S=E+"_"+b;if(C[S]===void 0)return typeof g=="number"||typeof g=="boolean"?C[S]=g:ArrayBuffer.isView(g)?C[S]=g.slice():C[S]=g.clone(),!0;{let R=C[S];if(typeof g=="number"||typeof g=="boolean"){if(R!==g)return C[S]=g,!0}else{if(ArrayBuffer.isView(g))return!0;if(R.equals(g)===!1)return R.copy(g),!0}}return!1}function f(w){let E=w.uniforms,b=0,C=16;for(let S=0,R=E.length;S<R;S++){let P=Array.isArray(E[S])?E[S]:[E[S]];for(let D=0,H=P.length;D<H;D++){let X=P[D],O=Array.isArray(X.value)?X.value:[X.value];for(let W=0,G=O.length;W<G;W++){let K=O[W],j=p(K),ct=b%C,ft=ct%j.boundary,gt=ct+ft;b+=ft,gt!==0&&C-gt<j.storage&&(b+=C-gt),X.__data=new Float32Array(j.storage/Float32Array.BYTES_PER_ELEMENT),X.__offset=b,b+=j.storage}}}let g=b%C;return g>0&&(b+=C-g),w.__size=b,w.__cache={},this}function p(w){let E={boundary:0,storage:0};return typeof w=="number"||typeof w=="boolean"?(E.boundary=4,E.storage=4):w.isVector2?(E.boundary=8,E.storage=8):w.isVector3||w.isColor?(E.boundary=16,E.storage=12):w.isVector4?(E.boundary=16,E.storage=16):w.isMatrix3?(E.boundary=48,E.storage=48):w.isMatrix4?(E.boundary=64,E.storage=64):w.isTexture?Et("WebGLRenderer: Texture samplers can not be part of an uniforms group."):ArrayBuffer.isView(w)?(E.boundary=16,E.storage=w.byteLength):Et("WebGLRenderer: Unsupported uniform value type.",w),E}function M(w){let E=w.target;E.removeEventListener("dispose",M);let b=a.indexOf(E.__bindingPointIndex);a.splice(b,1),n.deleteBuffer(s[E.id]),delete s[E.id],delete r[E.id]}function A(){for(let w in s)n.deleteBuffer(s[w]);a=[],s={},r={}}return{bind:d,update:l,dispose:A}}var $0=new Uint16Array([12469,15057,12620,14925,13266,14620,13807,14376,14323,13990,14545,13625,14713,13328,14840,12882,14931,12528,14996,12233,15039,11829,15066,11525,15080,11295,15085,10976,15082,10705,15073,10495,13880,14564,13898,14542,13977,14430,14158,14124,14393,13732,14556,13410,14702,12996,14814,12596,14891,12291,14937,11834,14957,11489,14958,11194,14943,10803,14921,10506,14893,10278,14858,9960,14484,14039,14487,14025,14499,13941,14524,13740,14574,13468,14654,13106,14743,12678,14818,12344,14867,11893,14889,11509,14893,11180,14881,10751,14852,10428,14812,10128,14765,9754,14712,9466,14764,13480,14764,13475,14766,13440,14766,13347,14769,13070,14786,12713,14816,12387,14844,11957,14860,11549,14868,11215,14855,10751,14825,10403,14782,10044,14729,9651,14666,9352,14599,9029,14967,12835,14966,12831,14963,12804,14954,12723,14936,12564,14917,12347,14900,11958,14886,11569,14878,11247,14859,10765,14828,10401,14784,10011,14727,9600,14660,9289,14586,8893,14508,8533,15111,12234,15110,12234,15104,12216,15092,12156,15067,12010,15028,11776,14981,11500,14942,11205,14902,10752,14861,10393,14812,9991,14752,9570,14682,9252,14603,8808,14519,8445,14431,8145,15209,11449,15208,11451,15202,11451,15190,11438,15163,11384,15117,11274,15055,10979,14994,10648,14932,10343,14871,9936,14803,9532,14729,9218,14645,8742,14556,8381,14461,8020,14365,7603,15273,10603,15272,10607,15267,10619,15256,10631,15231,10614,15182,10535,15118,10389,15042,10167,14963,9787,14883,9447,14800,9115,14710,8665,14615,8318,14514,7911,14411,7507,14279,7198,15314,9675,15313,9683,15309,9712,15298,9759,15277,9797,15229,9773,15166,9668,15084,9487,14995,9274,14898,8910,14800,8539,14697,8234,14590,7790,14479,7409,14367,7067,14178,6621,15337,8619,15337,8631,15333,8677,15325,8769,15305,8871,15264,8940,15202,8909,15119,8775,15022,8565,14916,8328,14804,8009,14688,7614,14569,7287,14448,6888,14321,6483,14088,6171,15350,7402,15350,7419,15347,7480,15340,7613,15322,7804,15287,7973,15229,8057,15148,8012,15046,7846,14933,7611,14810,7357,14682,7069,14552,6656,14421,6316,14251,5948,14007,5528,15356,5942,15356,5977,15353,6119,15348,6294,15332,6551,15302,6824,15249,7044,15171,7122,15070,7050,14949,6861,14818,6611,14679,6349,14538,6067,14398,5651,14189,5311,13935,4958,15359,4123,15359,4153,15356,4296,15353,4646,15338,5160,15311,5508,15263,5829,15188,6042,15088,6094,14966,6001,14826,5796,14678,5543,14527,5287,14377,4985,14133,4586,13869,4257,15360,1563,15360,1642,15358,2076,15354,2636,15341,3350,15317,4019,15273,4429,15203,4732,15105,4911,14981,4932,14836,4818,14679,4621,14517,4386,14359,4156,14083,3795,13808,3437,15360,122,15360,137,15358,285,15355,636,15344,1274,15322,2177,15281,2765,15215,3223,15120,3451,14995,3569,14846,3567,14681,3466,14511,3305,14344,3121,14037,2800,13753,2467,15360,0,15360,1,15359,21,15355,89,15346,253,15325,479,15287,796,15225,1148,15133,1492,15008,1749,14856,1882,14685,1886,14506,1783,14324,1608,13996,1398,13702,1183]),Ai=null;function K0(){return Ai===null&&(Ai=new Vs($0,16,16,pn,Ti),Ai.name="DFG_LUT",Ai.minFilter=Pe,Ai.magFilter=Pe,Ai.wrapS=wi,Ai.wrapT=wi,Ai.generateMipmaps=!1,Ai.needsUpdate=!0),Ai}var go=class{constructor(t={}){let{canvas:e=ld(),context:i=null,depth:s=!0,stencil:r=!1,alpha:a=!1,antialias:o=!1,premultipliedAlpha:d=!0,preserveDrawingBuffer:l=!1,powerPreference:h="default",failIfMajorPerformanceCaveat:u=!1,reversedDepthBuffer:c=!1,outputBufferType:m=qe}=t;this.isWebGLRenderer=!0;let _;if(i!==null){if(typeof WebGLRenderingContext<"u"&&i instanceof WebGLRenderingContext)throw new Error("THREE.WebGLRenderer: WebGL 1 is not supported since r163.");_=i.getContextAttributes().alpha}else _=a;let v=m,f=new Set([La,Ia,Pa]),p=new Set([qe,fi,ds,ls,Aa,Ca]),M=new Uint32Array(4),A=new Int32Array(4),w=new I,E=null,b=null,C=[],g=[],S=null;this.domElement=e,this.debug={checkShaderErrors:!0,onShaderError:null},this.autoClear=!0,this.autoClearColor=!0,this.autoClearDepth=!0,this.autoClearStencil=!0,this.sortObjects=!0,this.clippingPlanes=[],this.localClippingEnabled=!1,this.toneMapping=ui,this.toneMappingExposure=1,this.transmissionResolutionScale=1;let R=this,P=!1,D=null,H=null,X=null,O=null;this._outputColorSpace=Ne;let W=0,G=0,K=null,j=-1,ct=null,ft=new oe,gt=new oe,qt=null,le=new It(0),Yt=0,$=e.width,nt=e.height,tt=1,Pt=null,Dt=null,Tt=new oe(0,0,$,nt),ue=new oe(0,0,$,nt),Vt=!1,te=new ns,Zt=!1,Wt=!1,xe=new Jt,Me=new I,Te=new oe,Re={background:null,fog:null,environment:null,overrideMaterial:null,isScene:!0},ce=!1;function we(){return K===null?tt:1}let U=i;function We(x,N){return e.getContext(x,N)}try{let x={alpha:!0,depth:s,stencil:r,antialias:o,premultipliedAlpha:d,preserveDrawingBuffer:l,powerPreference:h,failIfMajorPerformanceCaveat:u};if("setAttribute"in e&&e.setAttribute("data-engine",`three.js r${"185"}`),e.addEventListener("webglcontextlost",he,!1),e.addEventListener("webglcontextrestored",ne,!1),e.addEventListener("webglcontextcreationerror",mi,!1),U===null){let N="webgl2";if(U=We(N,x),U===null)throw We(N)?new Error("THREE.WebGLRenderer: Error creating WebGL context with your selected attributes."):new Error("THREE.WebGLRenderer: Error creating WebGL context.")}}catch(x){throw Ct("WebGLRenderer: "+x.message),x}let Kt,T,y,F,V,q,et,st,Y,J,rt,vt,dt,at,bt,At,Ut,L,it,Z,ot,ut,Q;function wt(){Kt=new su(U),Kt.init(),ot=new W0(U,Kt),T=new $p(U,Kt,t,ot),y=new H0(U,Kt),T.reversedDepthBuffer&&c&&y.buffers.depth.setReversed(!0),H=U.createFramebuffer(),X=U.createFramebuffer(),O=U.createFramebuffer(),F=new ou(U),V=new C0,q=new G0(U,Kt,y,V,T,ot,F),et=new nu(R),st=new hc(U),ut=new Zp(U,st),Y=new ru(U,st,F,ut),J=new lu(U,Y,st,ut,F),L=new du(U,T,q),bt=new Kp(V),rt=new A0(R,et,Kt,T,ut,bt),vt=new Z0(R,V),dt=new P0,at=new F0(Kt),Ut=new Yp(R,et,y,J,_,d),At=new k0(R,J,T),Q=new J0(U,F,T,y),it=new Jp(U,Kt,F),Z=new au(U,Kt,F),F.programs=rt.programs,R.capabilities=T,R.extensions=Kt,R.properties=V,R.renderLists=dt,R.shadowMap=At,R.state=y,R.info=F}wt(),v!==qe&&(S=new hu(v,e.width,e.height,o,s,r));let _t=new Y1(R,U);this.xr=_t,this.getContext=function(){return U},this.getContextAttributes=function(){return U.getContextAttributes()},this.forceContextLoss=function(){let x=Kt.get("WEBGL_lose_context");x&&x.loseContext()},this.forceContextRestore=function(){let x=Kt.get("WEBGL_lose_context");x&&x.restoreContext()},this.getPixelRatio=function(){return tt},this.setPixelRatio=function(x){x!==void 0&&(tt=x,this.setSize($,nt,!1))},this.getSize=function(x){return x.set($,nt)},this.setSize=function(x,N,k=!0){if(_t.isPresenting){Et("WebGLRenderer: Can't change size while VR device is presenting.");return}$=x,nt=N,e.width=Math.floor(x*tt),e.height=Math.floor(N*tt),k===!0&&(e.style.width=x+"px",e.style.height=N+"px"),S!==null&&S.setSize(e.width,e.height),this.setViewport(0,0,x,N)},this.getDrawingBufferSize=function(x){return x.set($*tt,nt*tt).floor()},this.setDrawingBufferSize=function(x,N,k){$=x,nt=N,tt=k,e.width=Math.floor(x*k),e.height=Math.floor(N*k),this.setViewport(0,0,x,N)},this.setEffects=function(x){if(v===qe){Ct("WebGLRenderer: setEffects() requires outputBufferType set to HalfFloatType or FloatType.");return}if(x){for(let N=0;N<x.length;N++)if(x[N].isOutputPass===!0){Et("WebGLRenderer: OutputPass is not needed in setEffects(). Tone mapping and color space conversion are applied automatically.");break}}S.setEffects(x||[])},this.getCurrentViewport=function(x){return x.copy(ft)},this.getViewport=function(x){return x.copy(Tt)},this.setViewport=function(x,N,k,B){x.isVector4?Tt.set(x.x,x.y,x.z,x.w):Tt.set(x,N,k,B),y.viewport(ft.copy(Tt).multiplyScalar(tt).round())},this.getScissor=function(x){return x.copy(ue)},this.setScissor=function(x,N,k,B){x.isVector4?ue.set(x.x,x.y,x.z,x.w):ue.set(x,N,k,B),y.scissor(gt.copy(ue).multiplyScalar(tt).round())},this.getScissorTest=function(){return Vt},this.setScissorTest=function(x){y.setScissorTest(Vt=x)},this.setOpaqueSort=function(x){Pt=x},this.setTransparentSort=function(x){Dt=x},this.getClearColor=function(x){return x.copy(Ut.getClearColor())},this.setClearColor=function(){Ut.setClearColor(...arguments)},this.getClearAlpha=function(){return Ut.getClearAlpha()},this.setClearAlpha=function(){Ut.setClearAlpha(...arguments)},this.clear=function(x=!0,N=!0,k=!0){let B=0;if(x){let z=!1;if(K!==null){let pt=K.texture.format;z=f.has(pt)}if(z){let pt=K.texture.type,yt=p.has(pt),ht=Ut.getClearColor(),xt=Ut.getClearAlpha(),Mt=ht.r,Nt=ht.g,Bt=ht.b;yt?(M[0]=Mt,M[1]=Nt,M[2]=Bt,M[3]=xt,U.clearBufferuiv(U.COLOR,0,M)):(A[0]=Mt,A[1]=Nt,A[2]=Bt,A[3]=xt,U.clearBufferiv(U.COLOR,0,A))}else B|=U.COLOR_BUFFER_BIT}N&&(B|=U.DEPTH_BUFFER_BIT,this.state.buffers.depth.setMask(!0)),k&&(B|=U.STENCIL_BUFFER_BIT,this.state.buffers.stencil.setMask(4294967295)),B!==0&&U.clear(B)},this.clearColor=function(){this.clear(!0,!1,!1)},this.clearDepth=function(){this.clear(!1,!0,!1)},this.clearStencil=function(){this.clear(!1,!1,!0)},this.setNodesHandler=function(x){x.setRenderer(this),D=x},this.dispose=function(){e.removeEventListener("webglcontextlost",he,!1),e.removeEventListener("webglcontextrestored",ne,!1),e.removeEventListener("webglcontextcreationerror",mi,!1),Ut.dispose(),dt.dispose(),at.dispose(),V.dispose(),et.dispose(),J.dispose(),ut.dispose(),Q.dispose(),rt.dispose(),_t.dispose(),_t.removeEventListener("sessionstart",Q1),_t.removeEventListener("sessionend",j1),fn.stop()};function he(x){x.preventDefault(),Is("WebGLRenderer: Context Lost."),P=!0}function ne(){Is("WebGLRenderer: Context Restored."),P=!1;let x=F.autoReset,N=At.enabled,k=At.autoUpdate,B=At.needsUpdate,z=At.type;wt(),F.autoReset=x,At.enabled=N,At.autoUpdate=k,At.needsUpdate=B,At.type=z}function mi(x){Ct("WebGLRenderer: A WebGL context could not be created. Reason: ",x.statusMessage)}function yi(x){let N=x.target;N.removeEventListener("dispose",yi),ol(N)}function ol(x){dl(x),V.remove(x)}function dl(x){let N=V.get(x).programs;N!==void 0&&(N.forEach(function(k){rt.releaseProgram(k)}),x.isShaderMaterial&&rt.releaseShaderCache(x))}this.renderBufferDirect=function(x,N,k,B,z,pt){N===null&&(N=Re);let yt=z.isMesh&&z.matrixWorld.determinantAffine()<0,ht=hl(x,N,k,B,z);y.setMaterial(B,yt);let xt=k.index,Mt=1;if(B.wireframe===!0){if(xt=Y.getWireframeAttribute(k),xt===void 0)return;Mt=2}let Nt=k.drawRange,Bt=k.attributes.position,St=Nt.start*Mt,jt=(Nt.start+Nt.count)*Mt;pt!==null&&(St=Math.max(St,pt.start*Mt),jt=Math.min(jt,(pt.start+pt.count)*Mt)),xt!==null?(St=Math.max(St,0),jt=Math.min(jt,xt.count)):Bt!=null&&(St=Math.max(St,0),jt=Math.min(jt,Bt.count));let fe=jt-St;if(fe<0||fe===1/0)return;ut.setup(z,B,ht,k,xt);let pe,ee=it;if(xt!==null&&(pe=st.get(xt),ee=Z,ee.setIndex(pe)),z.isMesh)B.wireframe===!0?(y.setLineWidth(B.wireframeLinewidth*we()),ee.setMode(U.LINES)):ee.setMode(U.TRIANGLES);else if(z.isLine){let Le=B.linewidth;Le===void 0&&(Le=1),y.setLineWidth(Le*we()),z.isLineSegments?ee.setMode(U.LINES):z.isLineLoop?ee.setMode(U.LINE_LOOP):ee.setMode(U.LINE_STRIP)}else z.isPoints?ee.setMode(U.POINTS):z.isSprite&&ee.setMode(U.TRIANGLES);if(z.isBatchedMesh)if(Kt.get("WEBGL_multi_draw"))ee.renderMultiDraw(z._multiDrawStarts,z._multiDrawCounts,z._multiDrawCount);else{let Le=z._multiDrawStarts,mt=z._multiDrawCounts,Ze=z._multiDrawCount,Xt=xt?st.get(xt).bytesPerElement:1,ii=V.get(B).currentProgram.getUniforms();for(let gi=0;gi<Ze;gi++)ii.setValue(U,"_gl_DrawID",gi),ee.render(Le[gi]/Xt,mt[gi])}else if(z.isInstancedMesh)ee.renderInstances(St,fe,z.count);else if(k.isInstancedBufferGeometry){let Le=k._maxInstanceCount!==void 0?k._maxInstanceCount:1/0,mt=Math.min(k.instanceCount,Le);ee.renderInstances(St,fe,mt)}else ee.render(St,fe)};function K1(x,N,k){x.transparent===!0&&x.side===bi&&x.forceSinglePass===!1?(x.side=Ge,x.needsUpdate=!0,mr(x,N,k),x.side=zi,x.needsUpdate=!0,mr(x,N,k),x.side=bi):mr(x,N,k)}this.compile=function(x,N,k=null){k===null&&(k=x),b=at.get(k),b.init(N),g.push(b),k.traverseVisible(function(z){z.isLight&&z.layers.test(N.layers)&&(b.pushLight(z),z.castShadow&&b.pushShadow(z))}),x!==k&&x.traverseVisible(function(z){z.isLight&&z.layers.test(N.layers)&&(b.pushLight(z),z.castShadow&&b.pushShadow(z))}),b.setupLights();let B=new Set;return x.traverse(function(z){if(!(z.isMesh||z.isPoints||z.isLine||z.isSprite))return;let pt=z.material;if(pt)if(Array.isArray(pt))for(let yt=0;yt<pt.length;yt++){let ht=pt[yt];K1(ht,k,z),B.add(ht)}else K1(pt,k,z),B.add(pt)}),b=g.pop(),B},this.compileAsync=function(x,N,k=null){let B=this.compile(x,N,k);return new Promise(z=>{function pt(){if(B.forEach(function(yt){V.get(yt).currentProgram.isReady()&&B.delete(yt)}),B.size===0){z(x);return}setTimeout(pt,10)}Kt.get("KHR_parallel_shader_compile")!==null?pt():setTimeout(pt,10)})};let So=null;function ll(x){So&&So(x)}function Q1(){fn.stop()}function j1(){fn.start()}let fn=new zd;fn.setAnimationLoop(ll),typeof self<"u"&&fn.setContext(self),this.setAnimationLoop=function(x){So=x,_t.setAnimationLoop(x),x===null?fn.stop():fn.start()},_t.addEventListener("sessionstart",Q1),_t.addEventListener("sessionend",j1),this.render=function(x,N){if(N!==void 0&&N.isCamera!==!0){Ct("WebGLRenderer.render: camera is not an instance of THREE.Camera.");return}if(P===!0)return;D!==null&&D.renderStart(x,N);let k=_t.enabled===!0&&_t.isPresenting===!0,B=S!==null&&(K===null||k)&&S.begin(R,K);if(x.matrixWorldAutoUpdate===!0&&x.updateMatrixWorld(),N.parent===null&&N.matrixWorldAutoUpdate===!0&&N.updateMatrixWorld(),_t.enabled===!0&&_t.isPresenting===!0&&(S===null||S.isCompositing()===!1)&&(_t.cameraAutoUpdate===!0&&_t.updateCamera(N),N=_t.getCamera()),x.isScene===!0&&x.onBeforeRender(R,x,N,K),b=at.get(x,g.length),b.init(N),b.state.textureUnits=q.getTextureUnits(),g.push(b),xe.multiplyMatrices(N.projectionMatrix,N.matrixWorldInverse),te.setFromProjectionMatrix(xe,pi,N.reversedDepth),Wt=this.localClippingEnabled,Zt=bt.init(this.clippingPlanes,Wt),E=dt.get(x,C.length),E.init(),C.push(E),_t.enabled===!0&&_t.isPresenting===!0){let yt=R.xr.getDepthSensingMesh();yt!==null&&bo(yt,N,-1/0,R.sortObjects)}bo(x,N,0,R.sortObjects),E.finish(),R.sortObjects===!0&&E.sort(Pt,Dt,N.reversedDepth),ce=_t.enabled===!1||_t.isPresenting===!1||_t.hasDepthSensing()===!1,ce&&Ut.addToRenderList(E,x),this.info.render.frame++,this.info.autoReset===!0&&this.info.reset(),Zt===!0&&bt.beginShadows();let z=b.state.shadowsArray;if(At.render(z,x,N),Zt===!0&&bt.endShadows(),(B&&S.hasRenderPass())===!1){let yt=E.opaque,ht=E.transmissive;if(b.setupLights(),N.isArrayCamera){let xt=N.cameras;if(ht.length>0)for(let Mt=0,Nt=xt.length;Mt<Nt;Mt++){let Bt=xt[Mt];e2(yt,ht,x,Bt)}ce&&Ut.render(x);for(let Mt=0,Nt=xt.length;Mt<Nt;Mt++){let Bt=xt[Mt];t2(E,x,Bt,Bt.viewport)}}else ht.length>0&&e2(yt,ht,x,N),ce&&Ut.render(x),t2(E,x,N)}K!==null&&G===0&&(q.updateMultisampleRenderTarget(K),q.updateRenderTargetMipmap(K)),B&&S.end(R),x.isScene===!0&&x.onAfterRender(R,x,N),ut.resetDefaultState(),j=-1,ct=null,g.pop(),g.length>0?(b=g[g.length-1],q.setTextureUnits(b.state.textureUnits),Zt===!0&&bt.setGlobalState(R.clippingPlanes,b.state.camera)):b=null,C.pop(),C.length>0?E=C[C.length-1]:E=null,D!==null&&D.renderEnd()};function bo(x,N,k,B){if(x.visible===!1)return;if(x.layers.test(N.layers)){if(x.isGroup)k=x.renderOrder;else if(x.isLOD)x.autoUpdate===!0&&x.update(N);else if(x.isLightProbeGrid)b.pushLightProbeGrid(x);else if(x.isLight)b.pushLight(x),x.castShadow&&b.pushShadow(x);else if(x.isSprite){if(!x.frustumCulled||te.intersectsSprite(x)){B&&Te.setFromMatrixPosition(x.matrixWorld).applyMatrix4(xe);let yt=J.update(x),ht=x.material;ht.visible&&E.push(x,yt,ht,k,Te.z,null)}}else if((x.isMesh||x.isLine||x.isPoints)&&(!x.frustumCulled||te.intersectsObject(x))){let yt=J.update(x),ht=x.material;if(B&&(x.boundingSphere!==void 0?(x.boundingSphere===null&&x.computeBoundingSphere(),Te.copy(x.boundingSphere.center)):(yt.boundingSphere===null&&yt.computeBoundingSphere(),Te.copy(yt.boundingSphere.center)),Te.applyMatrix4(x.matrixWorld).applyMatrix4(xe)),Array.isArray(ht)){let xt=yt.groups;for(let Mt=0,Nt=xt.length;Mt<Nt;Mt++){let Bt=xt[Mt],St=ht[Bt.materialIndex];St&&St.visible&&E.push(x,yt,St,k,Te.z,Bt)}}else ht.visible&&E.push(x,yt,ht,k,Te.z,null)}}let pt=x.children;for(let yt=0,ht=pt.length;yt<ht;yt++)bo(pt[yt],N,k,B)}function t2(x,N,k,B){let{opaque:z,transmissive:pt,transparent:yt}=x;b.setupLightsView(k),Zt===!0&&bt.setGlobalState(R.clippingPlanes,k),B&&y.viewport(ft.copy(B)),z.length>0&&fr(z,N,k),pt.length>0&&fr(pt,N,k),yt.length>0&&fr(yt,N,k),y.buffers.depth.setTest(!0),y.buffers.depth.setMask(!0),y.buffers.color.setMask(!0),y.setPolygonOffset(!1)}function e2(x,N,k,B){if((k.isScene===!0?k.overrideMaterial:null)!==null)return;if(b.state.transmissionRenderTarget[B.id]===void 0){let St=Kt.has("EXT_color_buffer_half_float")||Kt.has("EXT_color_buffer_float");b.state.transmissionRenderTarget[B.id]=new Qe(1,1,{generateMipmaps:!0,type:St?Ti:qe,minFilter:cn,samples:Math.max(4,T.samples),stencilBuffer:r,resolveDepthBuffer:!1,resolveStencilBuffer:!1,colorSpace:kt.workingColorSpace})}let pt=b.state.transmissionRenderTarget[B.id],yt=B.viewport||ft;pt.setSize(yt.z*R.transmissionResolutionScale,yt.w*R.transmissionResolutionScale);let ht=R.getRenderTarget(),xt=R.getActiveCubeFace(),Mt=R.getActiveMipmapLevel();R.setRenderTarget(pt),R.getClearColor(le),Yt=R.getClearAlpha(),Yt<1&&R.setClearColor(16777215,.5),R.clear(),ce&&Ut.render(k);let Nt=R.toneMapping;R.toneMapping=ui;let Bt=B.viewport;if(B.viewport!==void 0&&(B.viewport=void 0),b.setupLightsView(B),Zt===!0&&bt.setGlobalState(R.clippingPlanes,B),fr(x,k,B),q.updateMultisampleRenderTarget(pt),q.updateRenderTargetMipmap(pt),Kt.has("WEBGL_multisampled_render_to_texture")===!1){let St=!1;for(let jt=0,fe=N.length;jt<fe;jt++){let pe=N[jt],{object:ee,geometry:Le,material:mt,group:Ze}=pe;if(mt.side===bi&&ee.layers.test(B.layers)){let Xt=mt.side;mt.side=Ge,mt.needsUpdate=!0,i2(ee,k,B,Le,mt,Ze),mt.side=Xt,mt.needsUpdate=!0,St=!0}}St===!0&&(q.updateMultisampleRenderTarget(pt),q.updateRenderTargetMipmap(pt))}R.setRenderTarget(ht,xt,Mt),R.setClearColor(le,Yt),Bt!==void 0&&(B.viewport=Bt),R.toneMapping=Nt}function fr(x,N,k){let B=N.isScene===!0?N.overrideMaterial:null;for(let z=0,pt=x.length;z<pt;z++){let yt=x[z],{object:ht,geometry:xt,group:Mt}=yt,Nt=yt.material;Nt.allowOverride===!0&&B!==null&&(Nt=B),ht.layers.test(k.layers)&&i2(ht,N,k,xt,Nt,Mt)}}function i2(x,N,k,B,z,pt){x.onBeforeRender(R,N,k,B,z,pt),x.modelViewMatrix.multiplyMatrices(k.matrixWorldInverse,x.matrixWorld),x.normalMatrix.getNormalMatrix(x.modelViewMatrix),z.onBeforeRender(R,N,k,B,x,pt),z.transparent===!0&&z.side===bi&&z.forceSinglePass===!1?(z.side=Ge,z.needsUpdate=!0,R.renderBufferDirect(k,N,B,z,x,pt),z.side=zi,z.needsUpdate=!0,R.renderBufferDirect(k,N,B,z,x,pt),z.side=bi):R.renderBufferDirect(k,N,B,z,x,pt),x.onAfterRender(R,N,k,B,z,pt)}function mr(x,N,k){N.isScene!==!0&&(N=Re);let B=V.get(x),z=b.state.lights,pt=b.state.shadowsArray,yt=z.state.version,ht=rt.getParameters(x,z.state,pt,N,k,b.state.lightProbeGridArray),xt=rt.getProgramCacheKey(ht),Mt=B.programs;B.environment=x.isMeshStandardMaterial||x.isMeshLambertMaterial||x.isMeshPhongMaterial?N.environment:null,B.fog=N.fog;let Nt=x.isMeshStandardMaterial||x.isMeshLambertMaterial&&!x.envMap||x.isMeshPhongMaterial&&!x.envMap;B.envMap=et.get(x.envMap||B.environment,Nt),B.envMapRotation=B.environment!==null&&x.envMap===null?N.environmentRotation:x.envMapRotation,Mt===void 0&&(x.addEventListener("dispose",yi),Mt=new Map,B.programs=Mt);let Bt=Mt.get(xt);if(Bt!==void 0){if(B.currentProgram===Bt&&B.lightsStateVersion===yt)return s2(x,ht),Bt}else ht.uniforms=rt.getUniforms(x),D!==null&&x.isNodeMaterial&&D.build(x,k,ht),x.onBeforeCompile(ht,R),Bt=rt.acquireProgram(ht,xt),Mt.set(xt,Bt),B.uniforms=ht.uniforms;let St=B.uniforms;return(!x.isShaderMaterial&&!x.isRawShaderMaterial||x.clipping===!0)&&(St.clippingPlanes=bt.uniform),s2(x,ht),B.needsLights=ul(x),B.lightsStateVersion=yt,B.needsLights&&(St.ambientLightColor.value=z.state.ambient,St.lightProbe.value=z.state.probe,St.directionalLights.value=z.state.directional,St.directionalLightShadows.value=z.state.directionalShadow,St.spotLights.value=z.state.spot,St.spotLightShadows.value=z.state.spotShadow,St.rectAreaLights.value=z.state.rectArea,St.ltc_1.value=z.state.rectAreaLTC1,St.ltc_2.value=z.state.rectAreaLTC2,St.pointLights.value=z.state.point,St.pointLightShadows.value=z.state.pointShadow,St.hemisphereLights.value=z.state.hemi,St.directionalShadowMatrix.value=z.state.directionalShadowMatrix,St.spotLightMatrix.value=z.state.spotLightMatrix,St.spotLightMap.value=z.state.spotLightMap,St.pointShadowMatrix.value=z.state.pointShadowMatrix),B.lightProbeGrid=b.state.lightProbeGridArray.length>0,B.currentProgram=Bt,B.uniformsList=null,Bt}function n2(x){if(x.uniformsList===null){let N=x.currentProgram.getUniforms();x.uniformsList=hs.seqWithValue(N.seq,x.uniforms)}return x.uniformsList}function s2(x,N){let k=V.get(x);k.outputColorSpace=N.outputColorSpace,k.batching=N.batching,k.batchingColor=N.batchingColor,k.instancing=N.instancing,k.instancingColor=N.instancingColor,k.instancingMorph=N.instancingMorph,k.skinning=N.skinning,k.morphTargets=N.morphTargets,k.morphNormals=N.morphNormals,k.morphColors=N.morphColors,k.morphTargetsCount=N.morphTargetsCount,k.numClippingPlanes=N.numClippingPlanes,k.numIntersection=N.numClipIntersection,k.vertexAlphas=N.vertexAlphas,k.vertexTangents=N.vertexTangents,k.toneMapping=N.toneMapping}function cl(x,N){if(x.length===0)return null;if(x.length===1)return x[0].texture!==null?x[0]:null;w.setFromMatrixPosition(N.matrixWorld);for(let k=0,B=x.length;k<B;k++){let z=x[k];if(z.texture!==null&&z.boundingBox.containsPoint(w))return z}return null}function hl(x,N,k,B,z){N.isScene!==!0&&(N=Re),q.resetTextureUnits();let pt=N.fog,yt=B.isMeshStandardMaterial||B.isMeshLambertMaterial||B.isMeshPhongMaterial?N.environment:null,ht=K===null?R.outputColorSpace:K.isXRRenderTarget===!0?K.texture.colorSpace:kt.workingColorSpace,xt=B.isMeshStandardMaterial||B.isMeshLambertMaterial&&!B.envMap||B.isMeshPhongMaterial&&!B.envMap,Mt=et.get(B.envMap||yt,xt),Nt=B.vertexColors===!0&&!!k.attributes.color&&k.attributes.color.itemSize===4,Bt=!!k.attributes.tangent&&(!!B.normalMap||B.anisotropy>0),St=!!k.morphAttributes.position,jt=!!k.morphAttributes.normal,fe=!!k.morphAttributes.color,pe=ui;B.toneMapped&&(K===null||K.isXRRenderTarget===!0)&&(pe=R.toneMapping);let ee=k.morphAttributes.position||k.morphAttributes.normal||k.morphAttributes.color,Le=ee!==void 0?ee.length:0,mt=V.get(B),Ze=b.state.lights;if(Zt===!0&&(Wt===!0||x!==ct)){let se=x===ct&&B.id===j;bt.setState(B,x,se)}let Xt=!1;B.version===mt.__version?(mt.needsLights&&mt.lightsStateVersion!==Ze.state.version||mt.outputColorSpace!==ht||z.isBatchedMesh&&mt.batching===!1||!z.isBatchedMesh&&mt.batching===!0||z.isBatchedMesh&&mt.batchingColor===!0&&z.colorTexture===null||z.isBatchedMesh&&mt.batchingColor===!1&&z.colorTexture!==null||z.isInstancedMesh&&mt.instancing===!1||!z.isInstancedMesh&&mt.instancing===!0||z.isSkinnedMesh&&mt.skinning===!1||!z.isSkinnedMesh&&mt.skinning===!0||z.isInstancedMesh&&mt.instancingColor===!0&&z.instanceColor===null||z.isInstancedMesh&&mt.instancingColor===!1&&z.instanceColor!==null||z.isInstancedMesh&&mt.instancingMorph===!0&&z.morphTexture===null||z.isInstancedMesh&&mt.instancingMorph===!1&&z.morphTexture!==null||mt.envMap!==Mt||B.fog===!0&&mt.fog!==pt||mt.numClippingPlanes!==void 0&&(mt.numClippingPlanes!==bt.numPlanes||mt.numIntersection!==bt.numIntersection)||mt.vertexAlphas!==Nt||mt.vertexTangents!==Bt||mt.morphTargets!==St||mt.morphNormals!==jt||mt.morphColors!==fe||mt.toneMapping!==pe||mt.morphTargetsCount!==Le||!!mt.lightProbeGrid!=b.state.lightProbeGridArray.length>0)&&(Xt=!0):(Xt=!0,mt.__version=B.version);let ii=mt.currentProgram;Xt===!0&&(ii=mr(B,N,z),D&&B.isNodeMaterial&&D.onUpdateProgram(B,ii,mt));let gi=!1,Xi=!1,In=!1,ie=ii.getUniforms(),me=mt.uniforms;if(y.useProgram(ii.program)&&(gi=!0,Xi=!0,In=!0),B.id!==j&&(j=B.id,Xi=!0),mt.needsLights){let se=cl(b.state.lightProbeGridArray,z);mt.lightProbeGrid!==se&&(mt.lightProbeGrid=se,Xi=!0)}if(gi||ct!==x){y.buffers.depth.getReversed()&&x.reversedDepth!==!0&&(x._reversedDepth=!0,x.updateProjectionMatrix()),ie.setValue(U,"projectionMatrix",x.projectionMatrix),ie.setValue(U,"viewMatrix",x.matrixWorldInverse);let Yi=ie.map.cameraPosition;Yi!==void 0&&Yi.setValue(U,Me.setFromMatrixPosition(x.matrixWorld)),T.logarithmicDepthBuffer&&ie.setValue(U,"logDepthBufFC",2/(Math.log(x.far+1)/Math.LN2)),(B.isMeshPhongMaterial||B.isMeshToonMaterial||B.isMeshLambertMaterial||B.isMeshBasicMaterial||B.isMeshStandardMaterial||B.isShaderMaterial)&&ie.setValue(U,"isOrthographic",x.isOrthographicCamera===!0),ct!==x&&(ct=x,Xi=!0,In=!0)}if(mt.needsLights&&(Ze.state.directionalShadowMap.length>0&&ie.setValue(U,"directionalShadowMap",Ze.state.directionalShadowMap,q),Ze.state.spotShadowMap.length>0&&ie.setValue(U,"spotShadowMap",Ze.state.spotShadowMap,q),Ze.state.pointShadowMap.length>0&&ie.setValue(U,"pointShadowMap",Ze.state.pointShadowMap,q)),z.isSkinnedMesh){ie.setOptional(U,z,"bindMatrix"),ie.setOptional(U,z,"bindMatrixInverse");let se=z.skeleton;se&&(se.boneTexture===null&&se.computeBoneTexture(),ie.setValue(U,"boneTexture",se.boneTexture,q))}z.isBatchedMesh&&(ie.setOptional(U,z,"batchingTexture"),ie.setValue(U,"batchingTexture",z._matricesTexture,q),ie.setOptional(U,z,"batchingIdTexture"),ie.setValue(U,"batchingIdTexture",z._indirectTexture,q),ie.setOptional(U,z,"batchingColorTexture"),z._colorsTexture!==null&&ie.setValue(U,"batchingColorTexture",z._colorsTexture,q));let qi=k.morphAttributes;if((qi.position!==void 0||qi.normal!==void 0||qi.color!==void 0)&&L.update(z,k,ii),(Xi||mt.receiveShadow!==z.receiveShadow)&&(mt.receiveShadow=z.receiveShadow,ie.setValue(U,"receiveShadow",z.receiveShadow)),(B.isMeshStandardMaterial||B.isMeshLambertMaterial||B.isMeshPhongMaterial)&&B.envMap===null&&N.environment!==null&&(me.envMapIntensity.value=N.environmentIntensity),me.dfgLUT!==void 0&&(me.dfgLUT.value=K0()),Xi){if(ie.setValue(U,"toneMappingExposure",R.toneMappingExposure),mt.needsLights&&pl(me,In),pt&&B.fog===!0&&vt.refreshFogUniforms(me,pt),vt.refreshMaterialUniforms(me,B,tt,nt,b.state.transmissionRenderTarget[x.id]),mt.needsLights&&mt.lightProbeGrid){let se=mt.lightProbeGrid;me.probesSH.value=se.texture,me.probesMin.value.copy(se.boundingBox.min),me.probesMax.value.copy(se.boundingBox.max),me.probesResolution.value.copy(se.resolution)}hs.upload(U,n2(mt),me,q)}if(B.isShaderMaterial&&B.uniformsNeedUpdate===!0&&(hs.upload(U,n2(mt),me,q),B.uniformsNeedUpdate=!1),B.isSpriteMaterial&&ie.setValue(U,"center",z.center),ie.setValue(U,"modelViewMatrix",z.modelViewMatrix),ie.setValue(U,"normalMatrix",z.normalMatrix),ie.setValue(U,"modelMatrix",z.matrixWorld),B.uniformsGroups!==void 0){let se=B.uniformsGroups;for(let Yi=0,Ln=se.length;Yi<Ln;Yi++){let r2=se[Yi];Q.update(r2,ii),Q.bind(r2,ii)}}return ii}function pl(x,N){x.ambientLightColor.needsUpdate=N,x.lightProbe.needsUpdate=N,x.directionalLights.needsUpdate=N,x.directionalLightShadows.needsUpdate=N,x.pointLights.needsUpdate=N,x.pointLightShadows.needsUpdate=N,x.spotLights.needsUpdate=N,x.spotLightShadows.needsUpdate=N,x.rectAreaLights.needsUpdate=N,x.hemisphereLights.needsUpdate=N}function ul(x){return x.isMeshLambertMaterial||x.isMeshToonMaterial||x.isMeshPhongMaterial||x.isMeshStandardMaterial||x.isShadowMaterial||x.isShaderMaterial&&x.lights===!0}this.getActiveCubeFace=function(){return W},this.getActiveMipmapLevel=function(){return G},this.getRenderTarget=function(){return K},this.setRenderTargetTextures=function(x,N,k){let B=V.get(x);B.__autoAllocateDepthBuffer=x.resolveDepthBuffer===!1,B.__autoAllocateDepthBuffer===!1&&(B.__useRenderToTexture=!1),V.get(x.texture).__webglTexture=N,V.get(x.depthTexture).__webglTexture=B.__autoAllocateDepthBuffer?void 0:k,B.__hasExternalTextures=!0},this.setRenderTargetFramebuffer=function(x,N){let k=V.get(x);k.__webglFramebuffer=N,k.__useDefaultFramebuffer=N===void 0},this.setRenderTarget=function(x,N=0,k=0){K=x,W=N,G=k;let B=null,z=!1,pt=!1;if(x){let ht=V.get(x);if(ht.__useDefaultFramebuffer!==void 0){y.bindFramebuffer(U.FRAMEBUFFER,ht.__webglFramebuffer),ft.copy(x.viewport),gt.copy(x.scissor),qt=x.scissorTest,y.viewport(ft),y.scissor(gt),y.setScissorTest(qt),j=-1;return}else if(ht.__webglFramebuffer===void 0)q.setupRenderTarget(x);else if(ht.__hasExternalTextures)q.rebindTextures(x,V.get(x.texture).__webglTexture,V.get(x.depthTexture).__webglTexture);else if(x.depthBuffer){let Nt=x.depthTexture;if(ht.__boundDepthTexture!==Nt){if(Nt!==null&&V.has(Nt)&&(x.width!==Nt.image.width||x.height!==Nt.image.height))throw new Error("THREE.WebGLRenderer: Attached DepthTexture is initialized to the incorrect size.");q.setupDepthRenderbuffer(x)}}let xt=x.texture;(xt.isData3DTexture||xt.isDataArrayTexture||xt.isCompressedArrayTexture)&&(pt=!0);let Mt=V.get(x).__webglFramebuffer;x.isWebGLCubeRenderTarget?(Array.isArray(Mt[N])?B=Mt[N][k]:B=Mt[N],z=!0):x.samples>0&&q.useMultisampledRTT(x)===!1?B=V.get(x).__webglMultisampledFramebuffer:Array.isArray(Mt)?B=Mt[k]:B=Mt,ft.copy(x.viewport),gt.copy(x.scissor),qt=x.scissorTest}else ft.copy(Tt).multiplyScalar(tt).floor(),gt.copy(ue).multiplyScalar(tt).floor(),qt=Vt;if(k!==0&&(B=H),y.bindFramebuffer(U.FRAMEBUFFER,B)&&y.drawBuffers(x,B),y.viewport(ft),y.scissor(gt),y.setScissorTest(qt),z){let ht=V.get(x.texture);U.framebufferTexture2D(U.FRAMEBUFFER,U.COLOR_ATTACHMENT0,U.TEXTURE_CUBE_MAP_POSITIVE_X+N,ht.__webglTexture,k)}else if(pt){let ht=N;for(let xt=0;xt<x.textures.length;xt++){let Mt=V.get(x.textures[xt]);U.framebufferTextureLayer(U.FRAMEBUFFER,U.COLOR_ATTACHMENT0+xt,Mt.__webglTexture,k,ht)}}else if(x!==null&&k!==0){let ht=V.get(x.texture);U.framebufferTexture2D(U.FRAMEBUFFER,U.COLOR_ATTACHMENT0,U.TEXTURE_2D,ht.__webglTexture,k)}j=-1},this.readRenderTargetPixels=function(x,N,k,B,z,pt,yt,ht=0){if(!(x&&x.isWebGLRenderTarget)){Ct("WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");return}let xt=V.get(x).__webglFramebuffer;if(x.isWebGLCubeRenderTarget&&yt!==void 0&&(xt=xt[yt]),xt){y.bindFramebuffer(U.FRAMEBUFFER,xt);try{let Mt=x.textures[ht],Nt=Mt.format,Bt=Mt.type;if(x.textures.length>1&&U.readBuffer(U.COLOR_ATTACHMENT0+ht),!T.textureFormatReadable(Nt)){Ct("WebGLRenderer.readRenderTargetPixels: renderTarget is not in RGBA or implementation defined format.");return}if(!T.textureTypeReadable(Bt)){Ct("WebGLRenderer.readRenderTargetPixels: renderTarget is not in UnsignedByteType or implementation defined type.");return}N>=0&&N<=x.width-B&&k>=0&&k<=x.height-z&&U.readPixels(N,k,B,z,ot.convert(Nt),ot.convert(Bt),pt)}finally{let Mt=K!==null?V.get(K).__webglFramebuffer:null;y.bindFramebuffer(U.FRAMEBUFFER,Mt)}}},this.readRenderTargetPixelsAsync=async function(x,N,k,B,z,pt,yt,ht=0){if(!(x&&x.isWebGLRenderTarget))throw new Error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");let xt=V.get(x).__webglFramebuffer;if(x.isWebGLCubeRenderTarget&&yt!==void 0&&(xt=xt[yt]),xt)if(N>=0&&N<=x.width-B&&k>=0&&k<=x.height-z){y.bindFramebuffer(U.FRAMEBUFFER,xt);let Mt=x.textures[ht],Nt=Mt.format,Bt=Mt.type;if(x.textures.length>1&&U.readBuffer(U.COLOR_ATTACHMENT0+ht),!T.textureFormatReadable(Nt))throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.");if(!T.textureTypeReadable(Bt))throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByteType or implementation defined type.");let St=U.createBuffer();U.bindBuffer(U.PIXEL_PACK_BUFFER,St),U.bufferData(U.PIXEL_PACK_BUFFER,pt.byteLength,U.STREAM_READ),U.readPixels(N,k,B,z,ot.convert(Nt),ot.convert(Bt),0);let jt=K!==null?V.get(K).__webglFramebuffer:null;y.bindFramebuffer(U.FRAMEBUFFER,jt);let fe=U.fenceSync(U.SYNC_GPU_COMMANDS_COMPLETE,0);return U.flush(),await hd(U,fe,4),U.bindBuffer(U.PIXEL_PACK_BUFFER,St),U.getBufferSubData(U.PIXEL_PACK_BUFFER,0,pt),U.deleteBuffer(St),U.deleteSync(fe),pt}else throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: requested read bounds are out of range.")},this.copyFramebufferToTexture=function(x,N=null,k=0){let B=Math.pow(2,-k),z=Math.floor(x.image.width*B),pt=Math.floor(x.image.height*B),yt=N!==null?N.x:0,ht=N!==null?N.y:0;q.setTexture2D(x,0),U.copyTexSubImage2D(U.TEXTURE_2D,k,0,0,yt,ht,z,pt),y.unbindTexture()},this.copyTextureToTexture=function(x,N,k=null,B=null,z=0,pt=0){let yt,ht,xt,Mt,Nt,Bt,St,jt,fe,pe=x.isCompressedTexture?x.mipmaps[pt]:x.image;if(k!==null)yt=k.max.x-k.min.x,ht=k.max.y-k.min.y,xt=k.isBox3?k.max.z-k.min.z:1,Mt=k.min.x,Nt=k.min.y,Bt=k.isBox3?k.min.z:0;else{let me=Math.pow(2,-z);yt=Math.floor(pe.width*me),ht=Math.floor(pe.height*me),x.isDataArrayTexture?xt=pe.depth:x.isData3DTexture?xt=Math.floor(pe.depth*me):xt=1,Mt=0,Nt=0,Bt=0}B!==null?(St=B.x,jt=B.y,fe=B.z):(St=0,jt=0,fe=0);let ee=ot.convert(N.format),Le=ot.convert(N.type),mt;N.isData3DTexture?(q.setTexture3D(N,0),mt=U.TEXTURE_3D):N.isDataArrayTexture||N.isCompressedArrayTexture?(q.setTexture2DArray(N,0),mt=U.TEXTURE_2D_ARRAY):(q.setTexture2D(N,0),mt=U.TEXTURE_2D),y.activeTexture(U.TEXTURE0),y.pixelStorei(U.UNPACK_FLIP_Y_WEBGL,N.flipY),y.pixelStorei(U.UNPACK_PREMULTIPLY_ALPHA_WEBGL,N.premultiplyAlpha),y.pixelStorei(U.UNPACK_ALIGNMENT,N.unpackAlignment);let Ze=y.getParameter(U.UNPACK_ROW_LENGTH),Xt=y.getParameter(U.UNPACK_IMAGE_HEIGHT),ii=y.getParameter(U.UNPACK_SKIP_PIXELS),gi=y.getParameter(U.UNPACK_SKIP_ROWS),Xi=y.getParameter(U.UNPACK_SKIP_IMAGES);y.pixelStorei(U.UNPACK_ROW_LENGTH,pe.width),y.pixelStorei(U.UNPACK_IMAGE_HEIGHT,pe.height),y.pixelStorei(U.UNPACK_SKIP_PIXELS,Mt),y.pixelStorei(U.UNPACK_SKIP_ROWS,Nt),y.pixelStorei(U.UNPACK_SKIP_IMAGES,Bt);let In=x.isDataArrayTexture||x.isData3DTexture,ie=N.isDataArrayTexture||N.isData3DTexture;if(x.isDepthTexture){let me=V.get(x),qi=V.get(N),se=V.get(me.__renderTarget),Yi=V.get(qi.__renderTarget);y.bindFramebuffer(U.READ_FRAMEBUFFER,se.__webglFramebuffer),y.bindFramebuffer(U.DRAW_FRAMEBUFFER,Yi.__webglFramebuffer);for(let Ln=0;Ln<xt;Ln++)In&&(U.framebufferTextureLayer(U.READ_FRAMEBUFFER,U.COLOR_ATTACHMENT0,V.get(x).__webglTexture,z,Bt+Ln),U.framebufferTextureLayer(U.DRAW_FRAMEBUFFER,U.COLOR_ATTACHMENT0,V.get(N).__webglTexture,pt,fe+Ln)),U.blitFramebuffer(Mt,Nt,yt,ht,St,jt,yt,ht,U.DEPTH_BUFFER_BIT,U.NEAREST);y.bindFramebuffer(U.READ_FRAMEBUFFER,null),y.bindFramebuffer(U.DRAW_FRAMEBUFFER,null)}else if(z!==0||x.isRenderTargetTexture||V.has(x)){let me=V.get(x),qi=V.get(N);y.bindFramebuffer(U.READ_FRAMEBUFFER,X),y.bindFramebuffer(U.DRAW_FRAMEBUFFER,O);for(let se=0;se<xt;se++)In?U.framebufferTextureLayer(U.READ_FRAMEBUFFER,U.COLOR_ATTACHMENT0,me.__webglTexture,z,Bt+se):U.framebufferTexture2D(U.READ_FRAMEBUFFER,U.COLOR_ATTACHMENT0,U.TEXTURE_2D,me.__webglTexture,z),ie?U.framebufferTextureLayer(U.DRAW_FRAMEBUFFER,U.COLOR_ATTACHMENT0,qi.__webglTexture,pt,fe+se):U.framebufferTexture2D(U.DRAW_FRAMEBUFFER,U.COLOR_ATTACHMENT0,U.TEXTURE_2D,qi.__webglTexture,pt),z!==0?U.blitFramebuffer(Mt,Nt,yt,ht,St,jt,yt,ht,U.COLOR_BUFFER_BIT,U.NEAREST):ie?U.copyTexSubImage3D(mt,pt,St,jt,fe+se,Mt,Nt,yt,ht):U.copyTexSubImage2D(mt,pt,St,jt,Mt,Nt,yt,ht);y.bindFramebuffer(U.READ_FRAMEBUFFER,null),y.bindFramebuffer(U.DRAW_FRAMEBUFFER,null)}else ie?x.isDataTexture||x.isData3DTexture?U.texSubImage3D(mt,pt,St,jt,fe,yt,ht,xt,ee,Le,pe.data):N.isCompressedArrayTexture?U.compressedTexSubImage3D(mt,pt,St,jt,fe,yt,ht,xt,ee,pe.data):U.texSubImage3D(mt,pt,St,jt,fe,yt,ht,xt,ee,Le,pe):x.isDataTexture?U.texSubImage2D(U.TEXTURE_2D,pt,St,jt,yt,ht,ee,Le,pe.data):x.isCompressedTexture?U.compressedTexSubImage2D(U.TEXTURE_2D,pt,St,jt,pe.width,pe.height,ee,pe.data):U.texSubImage2D(U.TEXTURE_2D,pt,St,jt,yt,ht,ee,Le,pe);y.pixelStorei(U.UNPACK_ROW_LENGTH,Ze),y.pixelStorei(U.UNPACK_IMAGE_HEIGHT,Xt),y.pixelStorei(U.UNPACK_SKIP_PIXELS,ii),y.pixelStorei(U.UNPACK_SKIP_ROWS,gi),y.pixelStorei(U.UNPACK_SKIP_IMAGES,Xi),pt===0&&N.generateMipmaps&&U.generateMipmap(mt),y.unbindTexture()},this.initRenderTarget=function(x){V.get(x).__webglFramebuffer===void 0&&q.setupRenderTarget(x)},this.initTexture=function(x){x.isCubeTexture?q.setTextureCube(x,0):x.isData3DTexture?q.setTexture3D(x,0):x.isDataArrayTexture||x.isCompressedArrayTexture?q.setTexture2DArray(x,0):q.setTexture2D(x,0),y.unbindTexture()},this.resetState=function(){W=0,G=0,K=null,y.reset(),ut.reset()},typeof __THREE_DEVTOOLS__<"u"&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe",{detail:this}))}get coordinateSystem(){return pi}get outputColorSpace(){return this._outputColorSpace}set outputColorSpace(t){this._outputColorSpace=t;let e=this.getContext();e.drawingBufferColorSpace=kt._getDrawingBufferColorSpace(t),e.unpackColorSpace=kt._getUnpackColorSpace()}};var qd={attribution:"Map data \xA9 OpenStreetMap contributors, ODbL 1.0",origin:{lat:30.7442,lon:76.8063},bounds:[30.724,76.772,30.766,76.831],roads:[{id:129464030,type:"secondary",name:"Himalaya Marg",width:11,points:[[-3090.4,1593.1],[-3083.7,1588],[-3027.5,1547.9],[-2655.4,1276.7],[-2612.2,1245.3],[-2601.5,1237.5]]},{id:129464032,type:"secondary",name:"Himalaya Marg",width:11,points:[[-2594.6,1245.5],[-3029.9,1562.4]]},{id:129473456,type:"secondary",name:"Jan Marg",width:11,points:[[-3092.7,537.9],[-3119,532],[-3128.4,530.7],[-3137.7,529.3],[-3154.2,534.8],[-3167.2,544.2],[-3200.5,568.6],[-3461.4,759.4],[-3610.8,867],[-3688.7,923.1]]},{id:129476883,type:"secondary",name:"",width:11,points:[[-3111.9,464.7],[-3108.2,459.3],[-3091.4,445.4],[-3071.3,439.7]]},{id:129476919,type:"secondary",name:"Udyog Path",width:11,points:[[-3111.9,464.7],[-3112.8,451.8],[-3121.7,424.5],[-3135.7,403.9],[-3137.7,401],[-3189.6,326],[-3203,306.7]]},{id:129476925,type:"secondary",name:"Udyog Path",width:11,points:[[-3324.8,113.6],[-3321.8,121.5],[-3310,140.4],[-3217.5,270.7]]},{id:129478200,type:"secondary",name:"Sarovar Path",width:11,points:[[-2074,1867.9],[-2085.6,1872],[-2101,1881.5],[-2109.6,1887.7],[-2572.8,2222.9]]},{id:129478202,type:"secondary",name:"Sarovar Path",width:11,points:[[-2599.5,2229.2],[-2585,2219.6],[-2578.3,2214.7],[-2562.3,2202],[-2128.9,1889.2],[-2122.2,1884.4]]},{id:129537864,type:"residential",name:"",width:6.5,points:[[-3203.4,449.5],[-3262.9,493],[-3365.7,568.1]]},{id:129537873,type:"residential",name:"",width:6.5,points:[[-3232.7,407.7],[-3293.3,452],[-3395.8,526.9]]},{id:129537906,type:"residential",name:"",width:6.5,points:[[-3320.9,416],[-3293.3,452],[-3262.9,493],[-3232.6,534.1]]},{id:129537912,type:"residential",name:"",width:6.5,points:[[-3259.1,370.9],[-3232.7,407.7],[-3203.4,449.5],[-3174.2,491.4]]},{id:129537932,type:"residential",name:"",width:6.5,points:[[-3242,359.1],[-3259.1,370.9],[-3320.9,416],[-3370.5,452.3],[-3422.5,490.3],[-3468.9,524.1],[-3471,525.7],[-3512.7,556.1],[-3517.6,552.4],[-3523.9,549]]},{id:129537935,type:"residential",name:"",width:6.5,points:[[-3174.2,491.4],[-3232.6,534.1],[-3335.6,609.3],[-3381.9,643.2],[-3425.7,675.2],[-3556.9,771],[-3659.6,846],[-3674,856.6],[-3714.8,886.4]]},{id:129544979,type:"secondary",name:"Himalaya Marg",width:11,points:[[-2051.5,847.9],[-2269.4,1006.7],[-2372.2,1079.9],[-2487.7,1162.2]]},{id:129544980,type:"secondary",name:"Himalaya Marg",width:11,points:[[-2451.7,1126.8],[-2274.8,997.8],[-2119.9,884.9],[-2065.7,845.4],[-2058,839.9]]},{id:129544983,type:"tertiary",name:"",width:9,points:[[-3210.7,1348.1],[-3209.7,1351.2],[-3209.6,1354.4],[-3210.2,1356.8],[-3211.3,1359],[-3213.8,1361.7],[-3217.1,1363.5],[-3220.8,1364],[-3223.5,1363.6],[-3226,1362.6],[-3228.6,1360.6],[-3230.4,1358],[-3231.4,1355],[-3231.5,1351.7],[-3230.7,1348.5],[-3228.9,1345.8],[-3226.7,1343.8],[-3224,1342.5],[-3221.1,1342],[-3218.2,1342.2],[-3215.1,1343.4],[-3214.6,1343.8],[-3212.6,1345.4],[-3210.7,1348.1]]},{id:129544987,type:"residential",name:"",width:6.5,points:[[-2894,850.2],[-2945.8,886.3]]},{id:129544988,type:"residential",name:"",width:6.5,points:[[-3119.4,562.6],[-3159.1,588.9]]},{id:129544989,type:"residential",name:"",width:6.5,points:[[-2781.6,1103],[-2833.5,1140.9]]},{id:129544993,type:"residential",name:"",width:6.5,points:[[-2862.3,776.9],[-2875.4,787]]},{id:129544998,type:"residential",name:"",width:6.5,points:[[-3245.8,1451.8],[-3338.1,1518.1]]},{id:129545005,type:"residential",name:"Himalaya Marg",width:6.5,points:[[-3157.6,1626.2],[-3150.6,1636.9]]},{id:129545006,type:"residential",name:"",width:6.5,points:[[-3111.5,866.3],[-3162,903.6]]},{id:129545007,type:"residential",name:"",width:6.5,points:[[-3278.5,818],[-3355.1,875]]},{id:129545008,type:"residential",name:"",width:6.5,points:[[-3093.5,756.6],[-3057.5,730.1]]},{id:129545013,type:"residential",name:"",width:6.5,points:[[-3213.7,650.7],[-3180.8,693.8]]},{id:129545016,type:"residential",name:"",width:6.5,points:[[-3267.6,1532.6],[-3236,1578.5]]},{id:129545021,type:"residential",name:"",width:6.5,points:[[-3010.7,834.2],[-3091.4,892.8]]},{id:129545023,type:"residential",name:"",width:6.5,points:[[-3049.2,1366.2],[-3125.5,1422.4]]},{id:129545029,type:"residential",name:"",width:6.5,points:[[-3054.3,783],[-3131.6,839.8]]},{id:129545033,type:"residential",name:"",width:6.5,points:[[-3125.5,1422.4],[-3158.8,1378.3]]},{id:129545034,type:"residential",name:"",width:6.5,points:[[-2899.8,1132.5],[-2869.5,1174.7]]},{id:129545036,type:"residential",name:"",width:6.5,points:[[-2967.1,634.2],[-2984,645.6]]},{id:129545038,type:"residential",name:"",width:6.5,points:[[-3248,1589.2],[-3210.1,1640.2],[-3200.9,1653.4]]},{id:129545041,type:"residential",name:"",width:6.5,points:[[-3160.9,612],[-3213.7,650.7],[-3296.3,710.4]]},{id:129545042,type:"residential",name:"",width:6.5,points:[[-2892.2,1127],[-2923.8,1083.9],[-2956.2,1039.7]]},{id:129545043,type:"residential",name:"",width:6.5,points:[[-3080.8,1322.3],[-3049.2,1366.2],[-3017.7,1409.9]]},{id:129545044,type:"residential",name:"",width:6.5,points:[[-2651.3,1179.8],[-2729.8,1072.7],[-2849.2,909.6],[-2854,903.1],[-2867.9,884]]},{id:129545046,type:"residential",name:"",width:6.5,points:[[-3152.9,1308.1],[-3159,1300.2],[-3182.1,1270.1],[-3212.9,1228.3]]},{id:129545049,type:"residential",name:"",width:6.5,points:[[-3309,1559.8],[-3291.3,1583.4],[-3267.1,1618.8]]},{id:129545055,type:"residential",name:"",width:6.5,points:[[-3177.4,1040.3],[-3242.9,1086.9],[-3283.6,1115.9]]},{id:129545056,type:"residential",name:"",width:6.5,points:[[-3198.5,707.6],[-3168.4,748.9],[-3138.5,789.9]]},{id:129545058,type:"residential",name:"",width:6.5,points:[[-2923.7,1342.8],[-3017.7,1409.9],[-3115.4,1480.1],[-3148,1502.9]]},{id:129545060,type:"residential",name:"",width:6.5,points:[[-3151.9,918.8],[-3162,903.6],[-3205.5,838.9],[-3233.4,797.4],[-3262.8,753.7],[-3296.3,710.4]]},{id:129545064,type:"residential",name:"",width:6.5,points:[[-3085.6,691.1],[-3168.4,748.9],[-3233.4,797.4]]},{id:129545068,type:"residential",name:"",width:6.5,points:[[-2701,1216.3],[-2723.3,1186.1],[-2772.9,1119]]},{id:129545075,type:"secondary",name:"Junction 27",width:11,points:[[-2557.1,1230.2],[-2561.2,1228.2],[-2563.8,1226.5],[-2565.2,1225.4],[-2574.4,1213.4],[-2575.5,1210.1],[-2576.6,1206.8],[-2577.3,1202.1],[-2575.1,1187.5]]},{id:129545076,type:"tertiary",name:"",width:9,points:[[-3190.2,1334.8],[-3152.9,1308.1],[-3086.3,1257.9],[-3065.1,1251.8],[-3038.1,1251.8],[-3031.2,1252.9],[-2985.4,1260.1],[-2978.1,1259.8],[-2961.2,1258.9],[-2954.3,1257.6],[-2938.5,1254.6],[-2908.9,1244.7],[-2885.2,1233.5],[-2844.3,1204.6],[-2808.2,1176.2],[-2785.4,1158.3],[-2775.4,1137.9],[-2772.9,1119],[-2777.6,1110.4],[-2781.6,1103],[-2874.8,979.9],[-2896.7,951.1],[-2900.4,946.3],[-2919.1,921.6],[-2924.9,913.9],[-2945.8,886.3],[-3025.5,781.2],[-3043.3,757.7],[-3055.6,751],[-3069,749.7],[-3081.6,751.7],[-3093.5,756.6],[-3138.5,789.9],[-3158.3,804.6],[-3205.5,838.9],[-3238.3,863.7],[-3240.2,866.5],[-3255.7,889.5],[-3257.9,894.1],[-3286.3,951.5],[-3294.4,958.3],[-3307.9,969.7],[-3370.8,1016.3],[-3417,1067],[-3425.2,1076]]},{id:129545077,type:"residential",name:"",width:6.5,points:[[-2860.2,1103.7],[-2892.2,1127],[-2899.8,1132.5],[-3006.2,1209.9]]},{id:129545078,type:"residential",name:"",width:6.5,points:[[-3278.9,1038.3],[-3261.7,1061.5],[-3242.9,1086.9],[-3225.1,1110.8]]},{id:129545079,type:"residential",name:"",width:6.5,points:[[-3133.4,1529.1],[-2940.5,1391.8],[-2755.8,1256.4],[-2701,1216.3],[-2651.3,1179.8]]},{id:129545081,type:"residential",name:"",width:6.5,points:[[-2891.4,1060.3],[-2923.8,1083.9],[-3037.6,1166.5],[-3182.1,1270.1]]},{id:129545083,type:"residential",name:"",width:6.5,points:[[-2872.3,791.1],[-2887.9,802.1],[-2874.7,821.2],[-2852.9,816.3]]},{id:129545087,type:"residential",name:"",width:6.5,points:[[-3159.1,588.9],[-3118.3,645.6],[-3088.3,687.2],[-3085.6,691.1],[-3057.5,730.1],[-3048.5,742.6],[-3043.3,757.7]]},{id:129545091,type:"residential",name:"",width:6.5,points:[[-3118.3,645.6],[-3180.8,693.8],[-3198.5,707.6],[-3262.8,753.7]]},{id:129545092,type:"residential",name:"",width:6.5,points:[[-3091.4,892.8],[-3111.5,866.3],[-3131.6,839.8],[-3158.3,804.6]]},{id:129545093,type:"residential",name:"",width:6.5,points:[[-3265.4,1028.6],[-3278.9,1038.3],[-3332.7,1076.9]]},{id:129545094,type:"residential",name:"",width:6.5,points:[[-3265.4,1028.6],[-3307.9,969.7]]},{id:129545099,type:"residential",name:"",width:6.5,points:[[-2954.3,1257.6],[-2955.6,1246.9],[-2956.9,1237.1],[-2869.5,1174.7],[-2829.6,1146.3]]},{id:129545101,type:"residential",name:"",width:6.5,points:[[-3530.1,1909.6],[-3516.3,1880.8],[-3480.6,1855],[-3200.9,1653.4]]},{id:129545106,type:"residential",name:"",width:6.5,points:[[-3212.9,1228.3],[-3069.2,1122.7],[-2956.2,1039.7],[-2923.4,1015.6],[-2874.8,979.9]]},{id:129545107,type:"tertiary",name:"",width:9,points:[[-2924.9,913.9],[-2873.9,876.2],[-2840.3,851.4],[-2819.1,835.8]]},{id:129545108,type:"residential",name:"",width:6.5,points:[[-3031.2,1252.9],[-3045.9,1294.3],[-3056.5,1304.8],[-3080.8,1322.3],[-3158.8,1378.3]]},{id:129545111,type:"residential",name:"",width:6.5,points:[[-2978.1,1259.8],[-2979.6,1246.7],[-3006.2,1209.9],[-3037.6,1166.5],[-3069.2,1122.7]]},{id:129545114,type:"residential",name:"",width:6.5,points:[[-2723.3,1186.1],[-2775.9,1223.8],[-2873.1,1293.5],[-2886.9,1275],[-2927.8,1304.6],[-2961.2,1258.9]]},{id:129545115,type:"residential",name:"",width:6.5,points:[[-3175,1554.8],[-3184.7,1540.8],[-3214.8,1495.7],[-3245.8,1451.8],[-3282.3,1401.6]]},{id:129545122,type:"residential",name:"",width:6.5,points:[[-2923.4,1015.6],[-2891.4,1060.3],[-2860.2,1103.7],[-2833.5,1140.9],[-2829.6,1146.3],[-2817,1163.9],[-2808.2,1176.2]]},{id:129545126,type:"residential",name:"",width:6.5,points:[[-2867.9,884],[-2873.9,876.2],[-2890.8,854.4],[-2894,850.2],[-2974,746.5],[-3001.1,711.5],[-3042.3,655.1],[-3119.4,562.6]]},{id:129545131,type:"residential",name:"",width:6.5,points:[[-3184.7,1540.8],[-3236,1578.5],[-3248,1589.2],[-3267.1,1618.8],[-3277.7,1639.6],[-3387.1,1719.3],[-3448.8,1765],[-3608.7,1883.5]]},{id:129545132,type:"residential",name:"",width:6.5,points:[[-2890.8,854.4],[-2848.5,822],[-2852.9,816.3],[-2872.3,791.1],[-2875.4,787],[-2984,645.6],[-3050,559.5]]},{id:129545134,type:"tertiary",name:"",width:9,points:[[-3195.6,1398.5],[-3148,1502.9],[-3142.7,1513.2],[-3133.4,1529.1]]},{id:129545135,type:"secondary",name:"Udyog Path",width:11,points:[[-2594.1,1142.1],[-2608.7,1122.3],[-2631.8,1090.8],[-2770.7,901.6],[-2785.1,882.1],[-2796.9,866],[-2813.1,843.9]]},{id:129545136,type:"secondary",name:"Udyog Path",width:11,points:[[-2493.7,1260.6],[-2372.5,1418.6],[-2313.8,1495.3],[-2294.5,1520.8],[-2095,1783.4],[-2090,1789.9],[-2073.6,1804.4],[-2062.5,1808.7]]},{id:129545137,type:"secondary",name:"Udyog Path",width:11,points:[[-2082.9,1824],[-2089.1,1806.6],[-2089.8,1805.4],[-2096.9,1794.1],[-2102.5,1786.6],[-2301.8,1526]]},{id:129545138,type:"secondary",name:"Udyog Path",width:11,points:[[-3003.6,570.2],[-2999.3,576.9],[-2812.8,831.1],[-2806.8,839.2],[-2778.8,877.5],[-2592.6,1131.4]]},{id:129553411,type:"secondary",name:"Junciton 28",width:11,points:[[-2048.5,1873.9],[-2056.6,1874.3],[-2062.4,1873.4],[-2065.5,1872.5],[-2067.2,1871.6],[-2071.4,1869.7],[-2074,1867.9],[-2075.4,1866.8],[-2080.9,1861.1],[-2084.6,1854.9],[-2085.7,1851.6],[-2086.8,1848.2],[-2087.5,1843.5],[-2086.9,1835],[-2085.3,1828.9],[-2082.9,1824]]},{id:129553421,type:"tertiary",name:"",width:9,points:[[-2594.9,2205.4],[-2596.1,2203.8],[-2627.6,2159.8],[-2668.6,2102.4],[-2681.2,2082.3],[-2695.5,2069.9],[-2705.6,2064.8],[-2715.2,2059.9],[-2731.8,2055.2],[-2751,2046.5],[-2771.1,2030.7],[-2787.8,2009],[-2810.7,1977.6],[-2812.1,1975.7],[-2960.4,1771.9],[-2975.8,1750.4],[-3054,1643.2],[-3084.1,1602]]},{id:129553423,type:"residential",name:"",width:6.5,points:[[-2736.2,1453.5],[-2754,1429.1]]},{id:129553425,type:"residential",name:"",width:6.5,points:[[-2541.3,1603.5],[-2637.1,1672.5],[-2658.2,1688.2]]},{id:129553427,type:"residential",name:"",width:6.5,points:[[-2696.8,1634.8],[-2676,1619.7],[-2559.4,1535.3],[-2530.4,1514.3]]},{id:129553429,type:"residential",name:"",width:6.5,points:[[-2817.1,1474.9],[-2799.3,1499.2]]},{id:129553430,type:"residential",name:"",width:6.5,points:[[-2429.2,1483.6],[-2471.3,1514.1],[-2510.1,1542.2]]},{id:129553431,type:"residential",name:"",width:6.5,points:[[-3037.6,2277.8],[-3080.9,2213.7]]},{id:129553432,type:"residential",name:"",width:6.5,points:[[-2261.3,1807.4],[-2214.3,1872.3]]},{id:129553433,type:"residential",name:"",width:6.5,points:[[-2779.5,1691.1],[-2840.5,1735.3]]},{id:129553434,type:"residential",name:"",width:6.5,points:[[-3249.5,1805.3],[-3207.2,1863.6]]},{id:129553435,type:"residential",name:"",width:6.5,points:[[-2588.1,1434.5],[-2507.2,1375.8]]},{id:129553436,type:"residential",name:"",width:6.5,points:[[-2807.9,1542],[-2963.4,1654.6]]},{id:129553437,type:"residential",name:"Sector 21 A",width:6.5,points:[[-2805.8,1782.5],[-2840.5,1735.3],[-2879.4,1680.6]]},{id:129553440,type:"residential",name:"",width:6.5,points:[[-2400.3,1761.4],[-2368.2,1805.4],[-2330.2,1857.3]]},{id:129553441,type:"residential",name:"",width:6.5,points:[[-2441.4,1637.2],[-2368.7,1738.5],[-2298.6,1834.4]]},{id:129553442,type:"residential",name:"",width:6.5,points:[[-3181.7,2287.4],[-3080.9,2213.7],[-2877.7,2065]]},{id:129553443,type:"residential",name:"",width:6.5,points:[[-2700.2,2221.5],[-2786.1,2095.7],[-2846.2,2010.8]]},{id:129553444,type:"residential",name:"",width:6.5,points:[[-2368.2,1805.4],[-2472.6,1881],[-2644.6,2005.6]]},{id:129553445,type:"residential",name:"",width:6.5,points:[[-2556.2,1583.7],[-2541.3,1603.5],[-2514.8,1640.2],[-2509.5,1648],[-2502.1,1646.2],[-2457.4,1615.1]]},{id:129553447,type:"residential",name:"",width:6.5,points:[[-3236,2211],[-3297.5,2255.1],[-3363.7,2303.1],[-3381.4,2316]]},{id:129553448,type:"residential",name:"",width:6.5,points:[[-3090,2414.1],[-2908.1,2282],[-2784.8,2192.5]]},{id:129553449,type:"residential",name:"",width:6.5,points:[[-2929.2,1921],[-2957,1941.4],[-2972.4,1952.7],[-3128.5,2067.2]]},{id:129553450,type:"residential",name:"",width:6.5,points:[[-2848.7,1813.5],[-2805.8,1782.5],[-2745.1,1738.5]]},{id:129553451,type:"residential",name:"",width:6.5,points:[[-2842.9,1493.5],[-2807.9,1542],[-2766.8,1599]]},{id:129553452,type:"residential",name:"",width:6.5,points:[[-2571.2,1457.4],[-2588.1,1434.5],[-2629.6,1376.2]]},{id:129553453,type:"residential",name:"",width:6.5,points:[[-2865.9,2341.4],[-2908.1,2282],[-2953.1,2217.3]]},{id:129553454,type:"residential",name:"",width:6.5,points:[[-3008.1,1902.6],[-3164.7,2015.2],[-3304.4,2116.5]]},{id:129553455,type:"residential",name:"",width:6.5,points:[[-3236,2211],[-3181.7,2287.4],[-3135.7,2348.1]]},{id:129553457,type:"residential",name:"",width:6.5,points:[[-3094.7,1693],[-3010.9,1808.8],[-2929.2,1921]]},{id:129553459,type:"residential",name:"",width:6.5,points:[[-2211.3,1771.2],[-2261.3,1807.4],[-2288.2,1827.1],[-2298.6,1834.4]]},{id:129553466,type:"residential",name:"",width:6.5,points:[[-2144.5,1863.4],[-2164.3,1836.1],[-2211.3,1771.2],[-2320.5,1620.6]]},{id:129553467,type:"tertiary",name:"Himalaya Marg",width:9,points:[[-3133.4,1529.1],[-3124.1,1537.5],[-3112,1553],[-3109.3,1556.1],[-3093.7,1575.6],[-3083.7,1588],[-3076.8,1596.9]]},{id:129553470,type:"residential",name:"",width:6.5,points:[[-2504.7,1837],[-2472.6,1881],[-2434.6,1932.9],[-2387.6,1997.8]]},{id:129553474,type:"residential",name:"",width:6.5,points:[[-3391.2,1995.7],[-3249.2,1893.8],[-3207.2,1863.6],[-3094,1782.4]]},{id:129553476,type:"residential",name:"",width:6.5,points:[[-3350.8,2052.5],[-3304.4,2116.5],[-3282.2,2147.5],[-3236,2211]]},{id:129553478,type:"residential",name:"",width:6.5,points:[[-2799.3,1499.2],[-2736.2,1453.5],[-2629.6,1376.2],[-2548.6,1317.6]]},{id:129553480,type:"residential",name:"",width:6.5,points:[[-2571.2,1457.4],[-2530.4,1514.3],[-2510.1,1542.2],[-2457.4,1615.1],[-2441.4,1637.2]]},{id:129553481,type:"residential",name:"",width:6.5,points:[[-2559.6,2122.4],[-2387.6,1997.8],[-2244,1893.6],[-2214.3,1872.3],[-2164.3,1836.1]]},{id:129553482,type:"tertiary",name:"",width:9,points:[[-3090.4,1593.1],[-3100,1579.8],[-3104.6,1573.5],[-3128.4,1540.1],[-3133.4,1529.1]]},{id:129553483,type:"residential",name:"",width:6.5,points:[[-2368.7,1738.5],[-2400.3,1761.4],[-2504.7,1837],[-2676.7,1961.6]]},{id:129553484,type:"residential",name:"",width:6.5,points:[[-2644.9,1706.5],[-2658.2,1688.2],[-2696.8,1634.8],[-2737.7,1578]]},{id:129553485,type:"residential",name:"",width:6.5,points:[[-2569,1290.5],[-2548.6,1317.6],[-2507.2,1375.8],[-2429.2,1483.6],[-2362.3,1579.6]]},{id:129553486,type:"residential",name:"",width:6.5,points:[[-2972.4,1952.7],[-3008.1,1902.6],[-3053,1839.5],[-3094,1782.4],[-3136.5,1723.4]]},{id:129553487,type:"residential",name:"",width:6.5,points:[[-2676.7,1961.6],[-2644.6,2005.6],[-2606.6,2057.5],[-2559.6,2122.4],[-2537.5,2153]]},{id:129553488,type:"residential",name:"",width:6.5,points:[[-3116.3,2084.8],[-3128.5,2067.2],[-3164.7,2015.2],[-3209.1,1951.3],[-3249.2,1893.8]]},{id:129553491,type:"residential",name:"",width:6.5,points:[[-3023,1624],[-2998.4,1606.2],[-2842.9,1493.5],[-2817.1,1474.9],[-2754,1429.1]]},{id:129553492,type:"residential",name:"",width:6.5,points:[[-2837.6,1829.1],[-2848.7,1813.5],[-2922.3,1711.7],[-2963.4,1654.6],[-2998.4,1606.2]]},{id:129553493,type:"residential",name:"",width:6.5,points:[[-2892.4,2040.2],[-2877.7,2065],[-2851.7,2098.8],[-2829.4,2128],[-2784.8,2192.5],[-2742.6,2252.2]]},{id:129553494,type:"residential",name:"",width:6.5,points:[[-3526.2,2005.3],[-3495.4,1983.2],[-3432.4,1938],[-3249.5,1805.3],[-3136.5,1723.4],[-3094.7,1693]]},{id:129553495,type:"residential",name:"",width:6.5,points:[[-2298.6,1834.4],[-2330.2,1857.3],[-2434.6,1932.9],[-2606.6,2057.5],[-2662.3,2097.8],[-2668.6,2102.4]]},{id:129553497,type:"residential",name:"",width:6.5,points:[[-3350.8,2052.5],[-3209.1,1951.3],[-3087.1,1863.9],[-3053,1839.5],[-3036.1,1827.1],[-3010.9,1808.8],[-2960.4,1771.9],[-2953.8,1767.2]]},{id:129553498,type:"residential",name:"",width:6.5,points:[[-2441.4,1637.2],[-2401.5,1608.2],[-2362.3,1579.6],[-2354.5,1573.8],[-2346.4,1567],[-2327.2,1547.2],[-2301.8,1526]]},{id:129553499,type:"residential",name:"",width:6.5,points:[[-3135.7,2348.1],[-3037.6,2277.8],[-2953.1,2217.3],[-2829.4,2128],[-2786.1,2095.7],[-2755.9,2073.2],[-2731.8,2055.2],[-2724.9,2050.1]]},{id:129553500,type:"residential",name:"",width:6.5,points:[[-3134.7,2535.9],[-3111,2518.8],[-3048.2,2473.3],[-3035.4,2464.1],[-2865.9,2341.4],[-2742.6,2252.2],[-2700.2,2221.5],[-2672.5,2201.5]]},{id:129553501,type:"residential",name:"",width:6.5,points:[[-2975.8,1750.4],[-2969,1745.5],[-2943.8,1727.3],[-2922.3,1711.7],[-2879.4,1680.6],[-2766.8,1599],[-2737.7,1578],[-2715.8,1562.1],[-2571.2,1457.4]]},{id:129553506,type:"secondary",name:"Udyog Path",width:11,points:[[-1581.4,2455.7],[-1584.3,2447.4],[-1585.5,2443.5],[-1586.3,2441],[-1594.5,2424],[-1771.7,2201.3],[-1788.6,2180.1]]},{id:129553507,type:"secondary",name:"Udyog Path",width:11,points:[[-2023.8,1854.6],[-2022,1869.4],[-2015.5,1882.8],[-1997.8,1905.5],[-1897.1,2032.6],[-1868.2,2069.1],[-1783.3,2176.3],[-1586.6,2424.2],[-1574,2433.2],[-1570.9,2435.2],[-1568.4,2436.9],[-1561,2440.4]]},{id:129559806,type:"residential",name:"",width:6.5,points:[[-2438.5,2519.6],[-2430.3,2514.3],[-2409.4,2498.1],[-2399,2490.6],[-2366.9,2467.3],[-2279.5,2404.2],[-2238,2374.2],[-2214.6,2357.3],[-2174,2328],[-2086.3,2264.7],[-2036.1,2228.4]]},{id:129559835,type:"residential",name:"",width:6.5,points:[[-2223.6,2076.6],[-2311.3,2140]]},{id:129559851,type:"residential",name:"",width:6.5,points:[[-2155,2171.6],[-2242.7,2235]]},{id:129559860,type:"residential",name:"",width:6.5,points:[[-2146.7,2092.7],[-2217.8,1994.2]]},{id:129559870,type:"residential",name:"",width:6.5,points:[[-2029.7,1936.8],[-2117.5,2000.2]]},{id:129559877,type:"residential",name:"",width:6.5,points:[[-2139.4,2087.4],[-2113.5,2123.2]]},{id:129559878,type:"residential",name:"",width:6.5,points:[[-2126.5,2078.1],[-2197.6,1979.6]]},{id:129559881,type:"residential",name:"MS Road",width:6.5,points:[[-2412.9,2222],[-2499.2,2286.6]]},{id:129559886,type:"residential",name:"",width:6.5,points:[[-2197.6,1979.6],[-2217.8,1994.2]]},{id:129559905,type:"residential",name:"",width:6.5,points:[[-2123.3,2215.6],[-2211,2279]]},{id:129559916,type:"residential",name:"",width:6.5,points:[[-2402.3,2149.3],[-2337.4,2238.9],[-2238,2374.2]]},{id:129559938,type:"residential",name:"",width:6.5,points:[[-2214.6,2357.3],[-2314.1,2222],[-2378.9,2132.4]]},{id:129559969,type:"residential",name:"",width:6.5,points:[[-1941.9,2361],[-1898.6,2329.8],[-1785.5,2248.1]]},{id:129559994,type:"residential",name:"",width:6.5,points:[[-2147.5,1958.5],[-2117.5,2000.2],[-2083.6,2047.1]]},{id:129560069,type:"residential",name:"",width:6.5,points:[[-2167.8,1972.9],[-2147.5,1958.5],[-2070.2,1903.8],[-2060.7,1904.4]]},{id:129560094,type:"residential",name:"",width:6.5,points:[[-2060.7,1904.4],[-2052.3,1904.9],[-2029.7,1936.8],[-1996.2,1984],[-1942,2060.6],[-1845.3,2197.1],[-1834.1,2212.9]]},{id:129560115,type:"residential",name:"",width:6.5,points:[[-1785.5,2248.1],[-1753.3,2291.9],[-1687.6,2381.1],[-1647.5,2435.7],[-1616.6,2478.3]]},{id:129560122,type:"residential",name:"",width:6.5,points:[[-2366.9,2467.3],[-2381.9,2447.4],[-2403,2419.4],[-2431.6,2379.6],[-2466.4,2332],[-2499.2,2286.6],[-2513.2,2267.2],[-2531.2,2242.4]]},{id:129560124,type:"residential",name:"",width:6.5,points:[[-2338.4,2103.1],[-2311.3,2140],[-2273.5,2192.8],[-2242.7,2235],[-2211,2279],[-2174,2328]]},{id:129560129,type:"residential",name:"",width:6.5,points:[[-2180.3,2125.4],[-2146.7,2092.7],[-2139.4,2087.4],[-2126.5,2078.1],[-2083.6,2047.1],[-1996.2,1984]]},{id:129560132,type:"residential",name:"",width:6.5,points:[[-2250.7,2039.8],[-2223.6,2076.6],[-2185.8,2129.4],[-2155,2171.6],[-2123.3,2215.6],[-2086.3,2264.7]]},{id:129560144,type:"residential",name:"",width:6.5,points:[[-2279.5,2404.2],[-2295.1,2383.7],[-2296.4,2381.8],[-2298.4,2379.2],[-2314.6,2357.6],[-2315.6,2356.3],[-2344.3,2316.5],[-2379,2268.9],[-2412.9,2222],[-2426.2,2203.5],[-2443.9,2179.3]]},{id:129560160,type:"residential",name:"",width:6.5,points:[[-2233.6,2027.5],[-2250.7,2039.8],[-2338.4,2103.1],[-2378.9,2132.4],[-2402.3,2149.3],[-2443.9,2179.3],[-2531.2,2242.4],[-2575.7,2270.6],[-2624,2303.7]]},{id:129580987,type:"secondary",name:"Chandi Path",width:11,points:[[858,1188.4],[853.2,1224],[817.6,1343.7],[813.3,1382],[815.3,1445.3],[828.6,1566.2],[831.1,1623.3],[825.5,1662.5],[807.1,1712],[781.4,1762.8],[748.1,1801.8],[685.2,1847.8],[663.8,1863.4]]},{id:129580988,type:"secondary",name:"Chandi Path",width:11,points:[[649.1,1861.8],[656.9,1856.1],[740.2,1794.8],[774.1,1755.3],[796.4,1707.3],[814.2,1657.8],[819.9,1622.2],[819.3,1569.1],[804.3,1444.3],[801.8,1381.9],[807.7,1339.5],[843.3,1222],[858,1188.4]]},{id:129580989,type:"secondary",name:"Madhya Marg",width:11,points:[[-441.4,1701.4],[-433.9,1722.1],[-424.5,1734.2],[-396.5,1769.7],[-196.4,2010.8],[-26.6,2215.9],[-17.3,2227.9],[8.9,2256.8],[27,2272.1],[36.2,2276]]},{id:129580990,type:"secondary",name:"Madhya Marg",width:11,points:[[15.8,2291.2],[6.9,2271.8],[5,2269.4],[0,2263.3],[-14.2,2246],[-25,2232.8],[-35.7,2219.7],[-204.3,2013.6],[-402.9,1776.4],[-433.5,1740.3]]},{id:129581001,type:"residential",name:"",width:6.5,points:[[-330.5,2127.5],[-465.5,2225]]},{id:129581002,type:"residential",name:"",width:6.5,points:[[44.2,2248.6],[-43,2146.1],[-183.2,1981.2],[-196.4,1965.8]]},{id:129581003,type:"residential",name:"",width:6.5,points:[[-502.2,2050.3],[-573.8,1952.4]]},{id:129581019,type:"residential",name:"",width:6.5,points:[[-632.6,2084.4],[-591.2,2051.8]]},{id:129581021,type:"residential",name:"",width:6.5,points:[[-376.8,1770.4],[-359.2,1769.7]]},{id:129581025,type:"residential",name:"",width:6.5,points:[[324.1,2249],[265.6,2176.7]]},{id:129581028,type:"tertiary",name:"",width:9,points:[[-997.1,2062.4],[-1012.6,2041.4],[-1030,2017],[-1032.6,2002.7]]},{id:129581029,type:"residential",name:"",width:6.5,points:[[-1038.4,2298.2],[-1071.3,2251],[-1103.1,2206.1]]},{id:129581031,type:"residential",name:"",width:6.5,points:[[-38.4,1547],[-169.7,1644.3],[-278.5,1725.4]]},{id:129581034,type:"residential",name:"",width:6.5,points:[[-798.1,2005.2],[-745.5,2077.8],[-704,2135.2]]},{id:129581039,type:"residential",name:"",width:6.5,points:[[109.7,2214.1],[-98.7,1960.4],[-95.9,1945.2]]},{id:129581044,type:"residential",name:"",width:6.5,points:[[-562.6,2092.6],[-591.2,2051.8],[-631.5,1994.5]]},{id:129581045,type:"residential",name:"",width:6.5,points:[[-896.1,2076.7],[-843.4,2149.2],[-802.4,2205.4]]},{id:129581049,type:"residential",name:"",width:6.5,points:[[-196.4,1965.8],[-359.2,1769.7],[-414.9,1702.6]]},{id:129581056,type:"residential",name:"",width:6.5,points:[[-1071.3,2251],[-1025.3,2217.3],[-979.8,2184.1]]},{id:129581058,type:"residential",name:"",width:6.5,points:[[381.4,2199.5],[324.1,2249],[292.3,2276.5]]},{id:129581060,type:"residential",name:"",width:6.5,points:[[-1025.3,2217.3],[-991.7,2264.6],[-958.5,2310.6]]},{id:129581061,type:"residential",name:"",width:6.5,points:[[-298.7,2172.7],[-327.3,2195.3],[-240.3,2319.5]]},{id:129581065,type:"residential",name:"",width:6.5,points:[[-446.7,2011.4],[-502.2,2050.3],[-562.6,2092.6]]},{id:129581067,type:"secondary",name:"",width:11,points:[[-480.2,1655.5],[-475,1654.6],[-468.2,1654.7],[-462.4,1655.8],[-458.8,1657.2],[-454.2,1659.5],[-449.7,1662.9],[-442.6,1671.9],[-441,1675.3],[-439.8,1678.9],[-438.7,1684.9],[-438.5,1687.9],[-439.3,1694.9],[-441.4,1701.4]]},{id:129581068,type:"residential",name:"",width:6.5,points:[[-1019.9,2420.3],[-1050.7,2377.1],[-1083.8,2331],[-1148.9,2239.4]]},{id:129581071,type:"residential",name:"",width:6.5,points:[[-1012.4,2139.7],[-979.8,2184.1],[-967,2201.7],[-912.4,2277.3],[-880.6,2321.1]]},{id:129581072,type:"residential",name:"",width:6.5,points:[[-390.8,2090.3],[-446.7,2011.4],[-517.5,1911.3],[-569.2,1838.1]]},{id:129581077,type:"residential",name:"",width:6.5,points:[[407.9,2230],[380.3,2254.2],[353.2,2277.9],[319.3,2307.7]]},{id:129581082,type:"residential",name:"",width:6.5,points:[[883.9,2131.8],[781.9,2217.1],[721.2,2270.1],[639.1,2341.6],[620.2,2358.1],[562.8,2408.1]]},{id:129581084,type:"residential",name:"",width:6.5,points:[[-843.4,2149.2],[-745.5,2077.8],[-631.5,1994.5],[-573.8,1952.4],[-517.5,1911.3]]},{id:129581086,type:"residential",name:"",width:6.5,points:[[-915.8,2091],[-896.1,2076.7],[-798.1,2005.2],[-569.2,1838.1],[-534.2,1812.5]]},{id:129581087,type:"residential",name:"",width:6.5,points:[[87.7,2231.3],[109.7,2214.1],[119.6,2206.4],[-10.7,2050.3],[-95.9,1945.2],[-106.8,1932],[-125.4,1909.4]]},{id:129581089,type:"residential",name:"",width:6.5,points:[[-161.9,2366.9],[-210.5,2297.9],[-298.7,2172.7],[-330.5,2127.5],[-368.3,2073.9]]},{id:129581090,type:"residential",name:"",width:6.5,points:[[-396.5,1769.7],[-376.8,1770.4],[-206.4,1975.4],[-55.8,2156.5],[-26.6,2191.7],[-26.6,2215.9]]},{id:129581092,type:"residential",name:"",width:6.5,points:[[-334.7,2056.5],[-391.6,1973.8],[-401.7,1965],[-443.8,1939.3],[-534.2,1812.5]]},{id:129581095,type:"residential",name:"",width:6.5,points:[[151.4,1815],[84.2,1719.5],[20.7,1629.3],[-8.4,1588.8],[-38.4,1547],[-118,1436.3]]},{id:129581096,type:"tertiary",name:"",width:9,points:[[1.3,2289.8],[-41.3,2237],[-59.1,2215],[-62.5,2210.7],[-91.2,2174.9],[-157.1,2098.1],[-173.8,2078.2],[-181.1,2069.5],[-203.2,2041.3],[-236.8,2000.7],[-401.2,1797.3]]},{id:129581100,type:"residential",name:"",width:6.5,points:[[686.6,2196.6],[590.4,2284.2],[579.4,2293.6],[560.1,2310.2],[512.8,2350.7],[486.2,2372.7],[457.5,2396.5],[452.8,2400.3],[421.7,2426.1],[347,2487.9]]},{id:129581108,type:"secondary",name:"",width:11,points:[[663.8,1863.4],[679,1879.6],[728,1931.7],[992.9,2209.7],[1169.4,2414.1],[1177.6,2423.6],[1251.4,2509.1],[1269.9,2524.9],[1280.8,2528.2],[1292.2,2531.6]]},{id:129581112,type:"residential",name:"",width:6.5,points:[[218.3,2189.2],[247.9,2225],[277.4,2259.2],[292.3,2276.5],[301.8,2287.4],[319.3,2307.7],[331.1,2321.2],[421.7,2426.1]]},{id:129581117,type:"residential",name:"",width:6.5,points:[[-1485.6,2484.4],[-1439.2,2450.7],[-1346.8,2383.4],[-1287.5,2340.2],[-1220.7,2291.7],[-1195.8,2273.5],[-1148.9,2239.4],[-1127.8,2224.1],[-1103.1,2206.1],[-1012.4,2139.7]]},{id:129581120,type:"secondary",name:"Vigyan Path",width:11,points:[[744.5,1156.2],[719.6,1145.9],[702.4,1135.2],[679.4,1114.5],[658.5,1093.2],[621,1049.8],[595.5,1017.8]]},{id:129581122,type:"secondary",name:"Sukhna Path",width:11,points:[[-120.2,1426.7],[79,1280],[201.7,1191.2],[220.1,1177.7],[227.6,1172.2]]},{id:129581123,type:"secondary",name:"Sukhna Path",width:11,points:[[-121.8,1439.1],[-366.4,1617.5],[-390.9,1635.4],[-402.7,1644.7],[-420.2,1658.4],[-432.6,1672],[-438.7,1684.9]]},{id:129581124,type:"secondary",name:"Sukhna Path",width:11,points:[[-1539.5,2442.1],[-1524.5,2439.5],[-1506.2,2432.8],[-1198.6,2209]]},{id:129581125,type:"secondary",name:"Sukhna Path",width:11,points:[[-1020.3,2091.3],[-1500.2,2440.5],[-1511.4,2452.9],[-1520.6,2463.9]]},{id:129584345,type:"secondary",name:"Madhya Marg",width:11,points:[[-1422.7,467.8],[-1406.7,489.4],[-1401.6,496.1],[-1189.8,770.2],[-1027.8,983.4],[-1018.6,995.5],[-1004.7,1013.1],[-983.3,1024.7]]},{id:129584346,type:"secondary",name:"Madhya Marg",width:11,points:[[-1003.6,1040],[-1007.8,1027.3],[-1017.3,1011],[-1034.6,989.6],[-1068.7,944.4],[-1196.3,775.2],[-1359.9,562.9],[-1377.2,540.5],[-1398.7,512.6],[-1413.1,493.9],[-1423.2,480.4]]},{id:129584347,type:"secondary",name:"Madhya Marg",width:11,points:[[-948,1076.6],[-933.7,1104],[-924.4,1115.6],[-900.7,1145.4],[-879.8,1171.6],[-713.5,1377],[-705.7,1386.7],[-671,1429.7],[-652.8,1452.3],[-549.7,1582.3],[-508.2,1635],[-495.2,1645.8],[-480.2,1655.5]]},{id:129584348,type:"secondary",name:"Madhya Marg",width:11,points:[[-502.9,1675.7],[-506.6,1658.2],[-516.2,1642.4],[-526.1,1629.8],[-532,1622.2],[-638.1,1486.9],[-659.6,1459.4],[-713.3,1392.3],[-721.1,1382.5],[-905.6,1151.9],[-931.8,1119.1],[-941.4,1107.1],[-963.3,1087.7]]},{id:129584349,type:"secondary",name:"Vigyan Path",width:11,points:[[45.9,275],[37.3,257],[7.7,201.7]]},{id:129584350,type:"secondary",name:"Vigyan Path",width:11,points:[[7.7,201.7],[52.2,250.8],[63.1,261.7]]},{id:129584351,type:"secondary",name:"Sarovar Path",width:11,points:[[411,36.4],[406.8,50.2],[398.2,59.2],[395.6,61.1],[305.5,126.4],[220.8,187.7],[116.4,263.4],[104.6,279.7]]},{id:129584352,type:"secondary",name:"Sarovar Path",width:11,points:[[92.9,265.7],[109,257.9],[136.5,237.7],[388.5,52.6],[391.5,50.4],[411,36.4]]},{id:129584353,type:"secondary",name:"Sarovar Path",width:11,points:[[-595.5,776.3],[-581.7,766.2],[-328.1,580.9],[-276.4,543.1],[-245.5,520.5],[-227.9,507.7],[15.8,329.6],[31,316],[41.1,300.6]]},{id:129584354,type:"secondary",name:"Sarovar Path",width:11,points:[[57.9,323.1],[40.2,330.3],[22.6,339.8],[-190.9,495],[-238.8,529.7],[-269.8,552.2],[-303.4,576.6],[-589.4,784.4],[-596.2,789.3]]},{id:129584355,type:"secondary",name:"Sarovar Path",width:11,points:[[-992.1,1085.5],[-1018.2,1096.4],[-1040,1109.8],[-1075.5,1135.9],[-1476.4,1430.5],[-1490.6,1440.9]]},{id:129584356,type:"secondary",name:"Sarovar Path",width:11,points:[[-1496.2,1435.7],[-1199,1215.9],[-1047.6,1104],[-1024.6,1087.1],[-1005.3,1070.8]]},{id:129584359,type:"residential",name:"",width:6.5,points:[[-1156.1,1495.2],[-1155.4,1496.2],[-1134.6,1523.8],[-1111.8,1554.2],[-1071.2,1608.1],[-1048.7,1656],[-1038.5,1681.6],[-1032.6,1696.1],[-1031.2,1699.9],[-1028.2,1706.9],[-1026.3,1711.4]]},{id:129584360,type:"residential",name:"",width:6.5,points:[[-1225.6,2184.4],[-1298.9,2238.2],[-1346.9,2273.5],[-1390.4,2305.3],[-1428.6,2332.9],[-1532,2407.2],[-1542.1,2408.9],[-1554,2405.7],[-1561.9,2394.7],[-1590.7,2354.5],[-1619.8,2313.7],[-1649.8,2271.7],[-1678.1,2232.2]]},{id:129584361,type:"residential",name:"",width:6.5,points:[[-1072.5,1919.4],[-1032.2,1895],[-1013.9,1884.5],[-986.2,1871.1],[-963.2,1857.9],[-899.7,1817],[-894.3,1813.6],[-850.4,1779.6],[-822.5,1758],[-813.8,1745.7],[-806.8,1718.3],[-802,1699.4],[-788,1646.7],[-786,1631.1],[-803.4,1605.3],[-810,1589.4],[-811.8,1575.3],[-813.9,1562.3],[-817,1552.8],[-823.1,1543.8],[-826.6,1539.9],[-836.6,1530],[-865.7,1501.3]]},{id:129584363,type:"tertiary",name:"",width:9,points:[[-1366.4,1668.7],[-1371.2,1670.4],[-1376.3,1670.3],[-1381.1,1668.4],[-1384.9,1664.9],[-1387.5,1659.6],[-1387.8,1653.7],[-1385.8,1648.2]]},{id:129584364,type:"tertiary",name:"",width:9,points:[[-1105.9,1928.3],[-1101.3,1925.9],[-1095.2,1925.4],[-1090.7,1926.8],[-1085.6,1931],[-1083.3,1935.4],[-1082.7,1941.7],[-1083.7,1944.4],[-1084.9,1947.7],[-1088.3,1951.3],[-1089.8,1952.3]]},{id:129584365,type:"residential",name:"",width:6.5,points:[[-1068.1,1475],[-1044.2,1509.1]]},{id:129584366,type:"residential",name:"",width:6.5,points:[[-1694.1,2182.9],[-1665.2,2222.9]]},{id:129584367,type:"residential",name:"",width:6.5,points:[[-1343.7,1632.6],[-1173.7,1509]]},{id:129584368,type:"residential",name:"",width:6.5,points:[[-836.7,1677.7],[-863.9,1638.3],[-887.2,1598.6]]},{id:129584371,type:"secondary",name:"Vigyan Path",width:11,points:[[7.7,201.7],[-171.8,-48.5],[-180.7,-61],[-260.4,-172],[-348,-295.5]]},{id:129584372,type:"residential",name:"",width:6.5,points:[[-787.6,1810.7],[-758.6,1852.4]]},{id:129584375,type:"residential",name:"",width:6.5,points:[[-1118.2,2127.1],[-1139.7,2096.8]]},{id:129584376,type:"residential",name:"",width:6.5,points:[[-1075.2,2098.7],[-1097.6,2066.8]]},{id:129584377,type:"residential",name:"",width:6.5,points:[[-1724.9,1873.7],[-1796.1,1925.6]]},{id:129584378,type:"residential",name:"",width:6.5,points:[[-673.9,1730.5],[-644.6,1770.2]]},{id:129584379,type:"residential",name:"",width:6.5,points:[[-1111.8,1554.2],[-1320.6,1710.3],[-1326.8,1714.5]]},{id:129584380,type:"residential",name:"",width:6.5,points:[[-887.6,1715.6],[-939.8,1634.4]]},{id:129584381,type:"residential",name:"",width:6.5,points:[[-1116.4,1338.4],[-1219.4,1411.6]]},{id:129584382,type:"residential",name:"",width:6.5,points:[[-1500.7,2229.5],[-1619.8,2313.7]]},{id:129584383,type:"residential",name:"",width:6.5,points:[[-1553.8,1654.1],[-1505.2,1721.7]]},{id:129584385,type:"residential",name:"",width:6.5,points:[[-865.7,1501.3],[-808.4,1460.7],[-749.9,1415.9]]},{id:129584386,type:"residential",name:"",width:6.5,points:[[-1530.4,2187.7],[-1649.8,2271.7]]},{id:129584387,type:"residential",name:"",width:6.5,points:[[-1825.6,2097],[-1725,2025.8]]},{id:129584388,type:"residential",name:"",width:6.5,points:[[-1022.6,1360.7],[-991,1339.9]]},{id:129584389,type:"residential",name:"",width:6.5,points:[[-1529.9,2065.1],[-1501.4,2105.4]]},{id:129584390,type:"residential",name:"",width:6.5,points:[[-1271.6,1484.6],[-1359.5,1545.9]]},{id:129584391,type:"residential",name:"",width:6.5,points:[[-1561.5,1830.7],[-1652.3,1893.2]]},{id:129584392,type:"residential",name:"",width:6.5,points:[[-990.1,1952.9],[-859.9,1860]]},{id:129584393,type:"residential",name:"",width:6.5,points:[[-1375.4,1522.3],[-1289.8,1460.5]]},{id:129584394,type:"residential",name:"",width:6.5,points:[[-991.3,1471.9],[-1015.6,1436.6]]},{id:129584395,type:"residential",name:"",width:6.5,points:[[-1421.3,1694.4],[-1495.1,1590],[-1521.4,1552.9],[-1541,1525.2]]},{id:129584398,type:"residential",name:"",width:6.5,points:[[-1780.2,1948.6],[-1835.8,1990.1],[-1887.7,2024.1]]},{id:129584400,type:"residential",name:"",width:6.5,points:[[-1414.4,2179.3],[-1376,2232.9],[-1346.9,2273.5]]},{id:129584401,type:"residential",name:"",width:6.5,points:[[-785.5,1871.9],[-815.6,1830.4],[-844.9,1788.5],[-850.4,1779.6]]},{id:129584402,type:"secondary",name:"Vigyan Path",width:11,points:[[135.3,378.2],[100.1,337.7],[87.1,324.5]]},{id:129584403,type:"residential",name:"",width:6.5,points:[[-1472.9,2023.9],[-1529.9,2065.1],[-1588,2107.2]]},{id:129584406,type:"residential",name:"",width:6.5,points:[[-1295.5,2080.9],[-1253.7,2142.9],[-1253.1,2143.7],[-1245.1,2155.6],[-1225.6,2184.4]]},{id:129584407,type:"residential",name:"",width:6.5,points:[[-1897.4,1900.9],[-1731.4,1781.7],[-1636.4,1713.5],[-1553.8,1654.1]]},{id:129584408,type:"residential",name:"",width:6.5,points:[[-1072.3,1847.1],[-1045,1825.7],[-983.7,1786.6],[-887.6,1715.6],[-836.7,1677.7]]},{id:129584409,type:"residential",name:"",width:6.5,points:[[-1757.9,2167.6],[-1698.9,2125.4],[-1689.6,2118.7],[-1635.3,2079.8],[-1617,2066.7]]},{id:129584410,type:"residential",name:"",width:6.5,points:[[-1935.9,1844.4],[-1897.4,1900.9],[-1835.8,1990.1]]},{id:129584411,type:"residential",name:"",width:6.5,points:[[-828.3,1902.7],[-859.9,1860],[-894.3,1813.6]]},{id:129584412,type:"residential",name:"",width:6.5,points:[[-1372.5,2065.7],[-1302.2,2015.4],[-1213.5,1952]]},{id:129584413,type:"secondary",name:"Vigyan Path",width:11,points:[[102.1,312],[109.7,328.3],[135.3,378.2]]},{id:129584414,type:"secondary",name:"Vigyan Path",width:11,points:[[541.6,946.1],[391.7,734],[316.1,627],[310.3,619],[288.4,588.9],[183.5,444.6],[135.3,378.2]]},{id:129584415,type:"residential",name:"",width:6.5,points:[[-1365.4,2143.8],[-1327.7,2197.3],[-1298.9,2238.2]]},{id:129584416,type:"residential",name:"",width:6.5,points:[[-1531.6,1872.1],[-1621.7,1938.2],[-1679,1980.2]]},{id:129584418,type:"residential",name:"",width:6.5,points:[[-1482.7,2092.1],[-1453.9,2132.7],[-1418.8,2182.4]]},{id:129584420,type:"residential",name:"",width:6.5,points:[[-1036.9,1552.5],[-1060.2,1520.4],[-1084.5,1487]]},{id:129584421,type:"residential",name:"",width:6.5,points:[[-1051.7,2078.9],[-1072.9,2049.3],[-1133.6,1964.6]]},{id:129584422,type:"residential",name:"",width:6.5,points:[[-1621.7,1938.2],[-1637.6,1914.8],[-1652.3,1893.2],[-1685.2,1845.1]]},{id:129584423,type:"residential",name:"",width:6.5,points:[[-1032.2,1895],[-990.1,1952.9],[-958.9,1996.9]]},{id:129584424,type:"residential",name:"",width:6.5,points:[[-1271.5,1871],[-1359.1,1933.9],[-1424.4,1980.7]]},{id:129584426,type:"residential",name:"",width:6.5,points:[[-1135.1,2093.5],[-1150.2,2072],[-1194.6,2009]]},{id:129584427,type:"tertiary",name:"",width:9,points:[[-936.5,2127],[-927.1,2140.5],[-857,2244.3],[-831,2279.8],[-828,2283.6],[-782.9,2340.4],[-763.7,2359.6],[-755.3,2363.7],[-714.2,2383.8],[-674.6,2408.2],[-673,2410],[-641.3,2445.4],[-639.2,2447.8],[-619.4,2475.1],[-593.8,2510.6],[-519.5,2613.3]]},{id:129584428,type:"residential",name:"",width:6.5,points:[[-1243.1,1910.6],[-1331.1,1974],[-1399.6,2023.3]]},{id:129584429,type:"residential",name:"",width:6.5,points:[[-1660.7,2159.1],[-1689.6,2118.7],[-1716.3,2081.5]]},{id:129584430,type:"residential",name:"",width:6.5,points:[[-1771.9,1726],[-1731.4,1781.7],[-1685.2,1845.1]]},{id:129584433,type:"residential",name:"",width:6.5,points:[[-1413.8,2104],[-1453.9,2132.7],[-1530.4,2187.7]]},{id:129584434,type:"secondary",name:"",width:11,points:[[-963.3,1087.7],[-969.3,1089.8],[-977.4,1090.2],[-983.2,1089.3],[-986.2,1088.3],[-988.1,1087.6],[-992.1,1085.5],[-994.7,1083.8],[-996.1,1082.7],[-1005.3,1070.8],[-1006.6,1067.5],[-1007.5,1064.2],[-1008.2,1059.5],[-1006,1044.9],[-1003.6,1040]]},{id:129584435,type:"secondary",name:"",width:11,points:[[41.1,300.6],[40.9,287.3],[45.9,275]]},{id:129584436,type:"residential",name:"",width:6.5,points:[[-1015.6,1436.6],[-1068.1,1475],[-1084.5,1487],[-1134.6,1523.8]]},{id:129584439,type:"residential",name:"",width:6.5,points:[[-632.5,1698],[-673.9,1730.5],[-787.6,1810.7],[-815.6,1830.4]]},{id:129584442,type:"residential",name:"",width:6.5,points:[[-1730.5,2208.9],[-1694.1,2182.9],[-1660.7,2159.1],[-1588,2107.2]]},{id:129584443,type:"residential",name:"",width:6.5,points:[[-1512.5,1897.6],[-1531.6,1872.1],[-1547.4,1850.2],[-1561.5,1830.7],[-1597.3,1780.7]]},{id:129584447,type:"residential",name:"",width:6.5,points:[[-1060.2,1520.4],[-1044.2,1509.1],[-991.3,1471.9],[-929.9,1427.3]]},{id:129584448,type:"residential",name:"",width:6.5,points:[[-1677.1,1658.2],[-1771.9,1726],[-1935.9,1844.4],[-1965.6,1865.8]]},{id:129584449,type:"residential",name:"",width:6.5,points:[[-1253.7,2142.9],[-1327.7,2197.3],[-1376,2232.9],[-1456.9,2292.3]]},{id:129584450,type:"residential",name:"",width:6.5,points:[[-1343.7,1569.3],[-1359.5,1545.9],[-1375.4,1522.3],[-1413.1,1466.3]]},{id:129584451,type:"residential",name:"",width:6.5,points:[[-1698.6,2063.1],[-1707.3,2050.8],[-1725,2025.8],[-1729.1,2020.1],[-1752.5,1987.4],[-1780.2,1948.6],[-1796.1,1925.6]]},{id:129584453,type:"residential",name:"",width:6.5,points:[[-1254,1507.8],[-1271.6,1484.6],[-1289.8,1460.5],[-1330.5,1406.6]]},{id:129584454,type:"residential",name:"",width:6.5,points:[[-1359.1,1933.9],[-1331.1,1974],[-1302.2,2015.4],[-1269.5,2062.3]]},{id:129584456,type:"residential",name:"",width:6.5,points:[[-1443.3,2064.1],[-1482.7,2092.1],[-1501.4,2105.4],[-1559.6,2146.8]]},{id:129584460,type:"residential",name:"",width:6.5,points:[[-1703.1,2250.2],[-1678.1,2232.2],[-1665.2,2222.9],[-1559.6,2146.8]]},{id:129584461,type:"residential",name:"",width:6.5,points:[[-1486,2006],[-1472.9,2023.9],[-1443.3,2064.1],[-1413.8,2104],[-1377.8,2152.8]]},{id:129584462,type:"residential",name:"",width:6.5,points:[[-1041.7,1268.8],[-1123.9,1328.3],[-1116.4,1338.4],[-1108.2,1350],[-1026.5,1290]]},{id:129584464,type:"residential",name:"",width:6.5,points:[[-1279.4,1859.8],[-1271.5,1871],[-1243.1,1910.6],[-1213.5,1952],[-1180.1,1998.6]]},{id:129584465,type:"residential",name:"",width:6.5,points:[[-1032.6,1696.1],[-939.8,1634.4],[-887.2,1598.6],[-834,1553.5],[-823.1,1543.8]]},{id:129584466,type:"residential",name:"",width:6.5,points:[[-808.4,1460.7],[-952.1,1289.9],[-1025.4,1203.6],[-1033.5,1197.7],[-1041.6,1196.9],[-1075.3,1222.1],[-1159.7,1283.1],[-1261.2,1356.5],[-1330.5,1406.6],[-1413.1,1466.3],[-1436.5,1483.2]]},{id:129584467,type:"residential",name:"",width:6.5,points:[[-974.1,1364],[-987,1357.5],[-997.2,1356.2],[-1007.4,1356.6],[-1022.6,1360.7],[-1071.8,1400],[-1149.8,1460.7]]},{id:129584468,type:"tertiary",name:"",width:9,points:[[-1483.8,1482.6],[-1467.1,1506.6],[-1392.5,1609.2],[-1381.3,1623.8],[-1370.7,1641.6]]},{id:129584469,type:"tertiary",name:"",width:9,points:[[-1383,1645],[-1399.2,1614.6],[-1474.6,1511.8],[-1491.5,1487.4],[-1500.1,1479.3],[-1527,1469.7],[-1544.4,1468.4]]},{id:129584470,type:"residential",name:"",width:6.5,points:[[-974.1,1364],[-991,1339.9],[-1000.6,1326.1],[-1026.5,1290],[-1041.7,1268.8],[-1075.3,1222.1]]},{id:129584472,type:"tertiary",name:"",width:9,points:[[-1360.8,1663.3],[-1320.6,1710.3],[-1291.7,1744.2],[-1221.5,1808.9],[-1196.9,1833.8],[-1132.7,1898.8],[-1105.9,1928.3]]},{id:129584473,type:"residential",name:"",width:6.5,points:[[-1072.9,2049.3],[-1097.6,2066.8],[-1116.2,2080.1],[-1135.1,2093.5],[-1139.7,2096.8],[-1164.7,2114.5]]},{id:129584474,type:"tertiary",name:"",width:9,points:[[-1592.3,1410.4],[-1645.1,1327.3],[-1656.8,1304.1],[-1657.6,1302.5],[-1662.6,1279],[-1665,1267.6],[-1669.2,1247.4],[-1679.4,1226.2],[-1688.3,1207.8],[-1703.9,1189.8],[-1768.4,1144.7]]},{id:129584476,type:"residential",name:"",width:6.5,points:[[-1131.5,2058.8],[-1150.2,2072],[-1179.4,2092.6],[-1223.8,2029.7]]},{id:129584478,type:"residential",name:"",width:6.5,points:[[-1510.5,2215.6],[-1500.7,2229.5],[-1471.7,2271.1],[-1456.9,2292.3],[-1444.2,2310.6],[-1428.6,2332.9]]},{id:129584479,type:"residential",name:"",width:6.5,points:[[-978.9,2009.3],[-958.9,1996.9],[-828.3,1902.7],[-785.5,1871.9],[-758.6,1852.4],[-644.6,1770.2],[-602,1736.6]]},{id:129584480,type:"tertiary",name:"",width:9,points:[[-1109.1,1931.7],[-1135.2,1904.9],[-1137.6,1902.5],[-1148.5,1892.1],[-1202.6,1837.8],[-1226.9,1813.6],[-1298.3,1747.4],[-1326.8,1714.5],[-1366.4,1668.7]]},{id:129584481,type:"tertiary",name:"",width:9,points:[[-557.2,1612.1],[-577.7,1585.8],[-595.5,1563.1],[-647.5,1496.9],[-693.4,1438.2],[-714.9,1410.8],[-720.9,1403.3],[-729.3,1392.9],[-733.2,1388.2],[-833,1267.4],[-840.4,1258.1],[-905.5,1171.6]]},{id:129585758,type:"residential",name:"",width:6.5,points:[[-456.9,960.5],[-401.4,922.1],[-351.7,884.2],[-333.4,870.5],[-278.5,829.9],[-268.7,815.1],[-260.8,799.9],[-235.3,750.5],[-182.5,715.8],[-128.7,680.5]]},{id:129585759,type:"residential",name:"",width:6.5,points:[[-574.9,1350.2],[-578.7,1345.2],[-605.2,1312.3],[-612.4,1303.3],[-629.8,1281.4],[-651.6,1254.1],[-738.2,1145.6],[-765.1,1112],[-783.1,1089.7],[-790.7,1080.3],[-819.1,1045.3],[-831.3,1030.2]]},{id:129585761,type:"residential",name:"",width:6.5,points:[[647.5,440.3],[783.1,628.7],[852.4,704.1],[874.6,728.3],[950.7,790.5],[1000.9,828],[1108.9,888.1],[1126.5,897.9],[1244.3,938.5],[1369.1,965.9],[1422.5,970.4],[1479.5,975.2],[1558.7,971.7],[1635.9,962.7],[1644.8,961.6],[1748,938.9],[1848,903.7],[1935.3,861.6],[2011.4,817.9],[2038,800.2],[2122.8,744.6]]},{id:129585763,type:"tertiary",name:"",width:9,points:[[-150.3,1392.9],[-174.2,1365.6],[-189.2,1344.4],[-211,1313.8],[-244.6,1267],[-325.2,1155],[-358.6,1094.9],[-376.3,1059.5],[-393.2,1030.7],[-401.8,1019.3],[-412.7,1004.8],[-433.8,982.2],[-450.7,968.7],[-456.9,960.5]]},{id:129585765,type:"residential",name:"",width:6.5,points:[[-74.3,756.4],[-180.6,830.5]]},{id:129585766,type:"residential",name:"",width:6.5,points:[[107.8,653.9],[213.2,573.1]]},{id:129585767,type:"residential",name:"",width:6.5,points:[[-239.2,666.9],[-292.7,591.3]]},{id:129585769,type:"residential",name:"",width:6.5,points:[[277.1,935.1],[332.8,1016.5]]},{id:129585770,type:"residential",name:"",width:6.5,points:[[-223.7,656.2],[-182.5,715.8]]},{id:129585771,type:"residential",name:"",width:6.5,points:[[-559.9,1038.4],[-690.8,1135.5]]},{id:129585772,type:"residential",name:"",width:6.5,points:[[-321.3,1291.6],[-304.2,1314.9],[-292.7,1330.6]]},{id:129585774,type:"residential",name:"",width:6.5,points:[[149.1,1186],[122.3,1150.1]]},{id:129585776,type:"residential",name:"",width:6.5,points:[[-399.7,743.4],[-475.1,796.9]]},{id:129585777,type:"residential",name:"",width:6.5,points:[[274.9,1108.4],[251.3,1074.2]]},{id:129585778,type:"residential",name:"",width:6.5,points:[[-46,796.3],[-152,872.3]]},{id:129585779,type:"residential",name:"",width:6.5,points:[[319.6,1079.9],[293.6,1044.2]]},{id:129585780,type:"residential",name:"",width:6.5,points:[[-578.4,1373.5],[-496.4,1472.9],[-435.5,1545.2]]},{id:129585781,type:"residential",name:"",width:6.5,points:[[-408.8,1273.6],[-369.2,1327.3]]},{id:129585782,type:"residential",name:"",width:6.5,points:[[-18.3,835.4],[-124.3,912.8]]},{id:129585783,type:"residential",name:"",width:6.5,points:[[235.1,1137.1],[211.5,1102.4]]},{id:129585784,type:"residential",name:"",width:6.5,points:[[76.5,755.9],[-23.5,828]]},{id:129585785,type:"residential",name:"",width:6.5,points:[[278.4,877],[265,886.4],[207.7,926.4]]},{id:129585786,type:"residential",name:"",width:6.5,points:[[-446.5,1371.3],[-518.2,1421.3]]},{id:129585787,type:"residential",name:"",width:6.5,points:[[-247.9,1416.5],[-337.5,1481.7],[-395.2,1523.8]]},{id:129585788,type:"residential",name:"",width:6.5,points:[[-12.8,1156.3],[-91.6,1211.5]]},{id:129585789,type:"residential",name:"",width:6.5,points:[[-276.8,1377.5],[-364.7,1442],[-423.1,1484.8]]},{id:129585790,type:"residential",name:"",width:6.5,points:[[30.7,1216.6],[-12.8,1156.3]]},{id:129585791,type:"residential",name:"",width:6.5,points:[[-350.2,629.9],[-297.3,706.8]]},{id:129585792,type:"residential",name:"",width:6.5,points:[[-73.8,1237],[-135.3,1280.4]]},{id:129585793,type:"residential",name:"",width:6.5,points:[[443.1,938.2],[248.6,665.9]]},{id:129585794,type:"residential",name:"",width:6.5,points:[[-213.1,926.5],[-268.5,963.4]]},{id:129585795,type:"residential",name:"",width:6.5,points:[[-150.5,1259.8],[-202.5,1296.6]]},{id:129585796,type:"residential",name:"",width:6.5,points:[[73,378.7],[-203.1,578.6]]},{id:129585797,type:"residential",name:"",width:6.5,points:[[120.1,1063.7],[45.1,1116.6]]},{id:129585798,type:"residential",name:"",width:6.5,points:[[466.4,678.9],[391.7,734]]},{id:129585799,type:"residential",name:"",width:6.5,points:[[261.5,1005.8],[157.3,1079.7]]},{id:129585800,type:"residential",name:"",width:6.5,points:[[-449.9,888.5],[-521.8,785]]},{id:129585801,type:"residential",name:"",width:6.5,points:[[212.5,933.5],[140.1,986.5]]},{id:129585802,type:"residential",name:"",width:6.5,points:[[-104.9,713.2],[-208.9,789.1]]},{id:129585803,type:"residential",name:"",width:6.5,points:[[-219.9,1454.4],[-368.2,1561.5],[-380.2,1571.2]]},{id:129585804,type:"residential",name:"",width:6.5,points:[[30.8,652],[12.4,664.7],[-58,713.2]]},{id:129585805,type:"residential",name:"",width:6.5,points:[[-599.9,1135.7],[-526.4,1084],[-476.6,1049]]},{id:129585806,type:"residential",name:"",width:6.5,points:[[-341.9,783.2],[-359.3,796.7],[-394.9,824.2]]},{id:129585807,type:"residential",name:"",width:6.5,points:[[43.5,708.9],[-25.1,758.4],[-56.7,781.2]]},{id:129585808,type:"residential",name:"",width:6.5,points:[[259.6,847.6],[245.2,857.8],[188.3,897.9],[114.3,949.9]]},{id:129585809,type:"residential",name:"",width:6.5,points:[[387,1032],[361.9,995.9],[304.4,915.3]]},{id:129585810,type:"residential",name:"",width:6.5,points:[[-338.3,1014.6],[-381.3,951.6],[-401.4,922.1]]},{id:129585811,type:"residential",name:"",width:6.5,points:[[-439,1101.3],[-476.6,1049],[-509.5,1003.3],[-523.6,983.7],[-605.5,870]]},{id:129585812,type:"residential",name:"",width:6.5,points:[[-381.3,951.6],[-351.3,930.3],[-311.5,902]]},{id:129585813,type:"residential",name:"",width:6.5,points:[[-372.6,779.2],[-409,804.7],[-449.1,833]]},{id:129585814,type:"residential",name:"",width:6.5,points:[[-351.3,930.3],[-307.5,992.5],[-275.3,1038.1]]},{id:129585815,type:"residential",name:"",width:6.5,points:[[-307.5,992.5],[-338.3,1014.6],[-348.8,1022.1]]},{id:129585816,type:"residential",name:"",width:6.5,points:[[-605.5,870],[-656.8,906.4],[-831.3,1030.2]]},{id:129585817,type:"residential",name:"",width:6.5,points:[[-316.5,825.5],[-366.8,863.2],[-405.5,892.3]]},{id:129585818,type:"residential",name:"",width:6.5,points:[[-597.6,987.1],[-727.7,1084.1],[-765.1,1112]]},{id:129585819,type:"residential",name:"",width:6.5,points:[[1.4,1297.8],[-80.1,1355.7],[-130.7,1391.4]]},{id:129585820,type:"residential",name:"",width:6.5,points:[[-25.1,758.4],[-58,713.2],[-94.9,662.4]]},{id:129585821,type:"residential",name:"",width:6.5,points:[[187.1,1158.9],[149.1,1186],[105.3,1217.3]]},{id:129585822,type:"residential",name:"",width:6.5,points:[[-441.1,1297.1],[-402.5,1351.9],[-375.4,1390.4]]},{id:129585823,type:"residential",name:"",width:6.5,points:[[12.9,1076.4],[45.1,1116.6],[84.5,1177.5]]},{id:129585824,type:"residential",name:"",width:6.5,points:[[-727.7,1084.1],[-690.8,1135.5],[-621.5,1232.4]]},{id:129585825,type:"residential",name:"",width:6.5,points:[[-478.9,1324.7],[-446.5,1371.3],[-413.9,1418.3]]},{id:129585826,type:"residential",name:"",width:6.5,points:[[-359.3,796.7],[-372.6,779.2],[-399.7,743.4],[-422.4,713.6]]},{id:129585827,type:"residential",name:"",width:6.5,points:[[268.9,650.4],[213.2,573.1],[158.4,497.2],[73,378.7]]},{id:129585828,type:"residential",name:"",width:6.5,points:[[858,1188.4],[933.1,936.7],[952.3,899.1],[1000.9,828]]},{id:129585829,type:"residential",name:"",width:6.5,points:[[12.4,664.7],[43.5,708.9],[76.5,755.9],[109.7,803.2]]},{id:129585830,type:"residential",name:"",width:6.5,points:[[-629.8,1281.4],[-653.8,1300.7],[-762.5,1165.3],[-806.2,1110.8],[-843.2,1064.6],[-819.1,1045.3]]},{id:129585831,type:"residential",name:"",width:6.5,points:[[-526.4,1084],[-559.9,1038.4],[-597.6,987.1],[-656.8,906.4]]},{id:129585832,type:"residential",name:"",width:6.5,points:[[-368.2,1561.5],[-395.2,1523.8],[-423.1,1484.8],[-451.4,1445.3]]},{id:129585833,type:"residential",name:"",width:6.5,points:[[-703.1,1368.6],[-612.4,1303.3]]},{id:129585835,type:"residential",name:"",width:6.5,points:[[-231.6,1016.2],[-268.5,963.4],[-311.5,902],[-333.4,870.5]]},{id:129585836,type:"residential",name:"",width:6.5,points:[[-118.2,1173.4],[-91.6,1211.5],[-74.9,1235.4],[-73.8,1237],[-48,1273.9]]},{id:129585837,type:"residential",name:"",width:6.5,points:[[-409,804.7],[-394.9,824.2],[-366.8,863.2],[-351.7,884.2]]},{id:129585838,type:"residential",name:"",width:6.5,points:[[-297.3,706.8],[-239.2,666.9],[-223.7,656.2],[-172.3,620.9]]},{id:129585839,type:"residential",name:"",width:6.5,points:[[-605.2,1312.3],[-695.1,1379.2]]},{id:129585840,type:"residential",name:"",width:6.5,points:[[-415.9,1188.2],[-400.1,1209.8],[-372.8,1247.3],[-333.7,1300.9]]},{id:129585841,type:"residential",name:"",width:6.5,points:[[-422.8,869.4],[-449.9,888.5],[-492.4,918.5]]},{id:129585842,type:"residential",name:"",width:6.5,points:[[-415.9,1188.2],[-493.7,1243.4],[-478.3,1265.2],[-400.1,1209.8]]},{id:129585843,type:"residential",name:"",width:6.5,points:[[-219.9,1454.4],[-247.9,1416.5],[-276.8,1377.5],[-305,1339.5]]},{id:129585844,type:"residential",name:"",width:6.5,points:[[86.9,911.1],[114.3,949.9],[140.1,986.5],[162.5,1018.2]]},{id:129585845,type:"residential",name:"",width:6.5,points:[[71.7,922.1],[86.9,911.1],[161,857.6],[228.4,809]]},{id:129585846,type:"residential",name:"",width:6.5,points:[[-307.4,1281.3],[-312.7,1285.2],[-321.3,1291.6],[-333.7,1300.9],[-369.2,1327.3],[-402.5,1351.9]]},{id:129585847,type:"residential",name:"",width:6.5,points:[[-496.7,766.9],[-475.1,796.9],[-449.1,833],[-422.8,869.4],[-405.5,892.3]]},{id:129585848,type:"residential",name:"",width:6.5,points:[[-196.5,1437.2],[-238.5,1378.1],[-307.4,1281.3],[-373,1189.2],[-354.6,1176.7],[-325.2,1155]]},{id:129585849,type:"residential",name:"",width:6.5,points:[[-651.6,1254.1],[-621.5,1232.4],[-439,1101.3],[-415.4,1084.4],[-376.3,1059.5]]},{id:129585850,type:"residential",name:"",width:6.5,points:[[-80.1,1355.7],[-108.1,1317.5],[-135.3,1280.4],[-150.5,1259.8],[-180.1,1219.3]]},{id:129585851,type:"residential",name:"",width:6.5,points:[[158.4,497.2],[66.4,560.9],[40.2,574.1],[1.2,593.9],[-94.9,662.4],[-125.9,684.5]]},{id:129585852,type:"residential",name:"",width:6.5,points:[[304.4,915.3],[277.1,935.1],[234.5,966],[162.5,1018.2],[129.8,1041.8]]},{id:129585853,type:"residential",name:"",width:6.5,points:[[-372.8,1247.3],[-408.8,1273.6],[-441.1,1297.1],[-454.2,1306.7],[-478.9,1324.7],[-552.4,1378.3]]},{id:129585854,type:"residential",name:"",width:6.5,points:[[-388.5,689.3],[-422.4,713.6],[-496.7,766.9],[-521.8,785],[-565.7,817.6]]},{id:129585855,type:"residential",name:"",width:6.5,points:[[-244.6,1267],[-233.8,1259.4],[-180.1,1219.3],[-118.2,1173.4],[12.9,1076.4],[98.3,1013.1],[105.3,1007.9]]},{id:129585856,type:"residential",name:"",width:6.5,points:[[-235.3,750.5],[-208.9,789.1],[-180.6,830.5],[-164.3,854.3],[-152,872.3],[-124.3,912.8],[-91.8,960.3]]},{id:129585857,type:"residential",name:"",width:6.5,points:[[-292.7,1330.6],[-305,1339.5],[-375.4,1390.4],[-393.9,1404.6],[-413.9,1418.3],[-451.4,1445.3],[-480.4,1468.3]]},{id:129585858,type:"residential",name:"",width:6.5,points:[[161,857.6],[188.3,897.9],[207.7,926.4],[212.5,933.5],[234.5,966],[261.5,1005.8],[289.5,1047.1]]},{id:129585859,type:"residential",name:"",width:6.5,points:[[186.5,1120.1],[211.5,1102.4],[251.3,1074.2],[289.5,1047.1],[293.6,1044.2],[332.8,1016.5],[361.9,995.9],[443.1,938.2]]},{id:129585860,type:"residential",name:"",width:6.5,points:[[179.2,1109.9],[163.3,1121.4],[122.3,1150.1],[84.5,1177.5],[30.7,1216.6],[-48,1273.9],[-108.1,1317.5],[-168.6,1361.5],[-174.2,1365.6]]},{id:129720591,type:"secondary",name:"Himalaya Marg",width:11,points:[[-50,-611],[-196.4,-507.2],[-333.8,-407.1]]},{id:129720592,type:"secondary",name:"Himalaya Marg",width:11,points:[[-386.6,-386.5],[-368.4,-390.2],[-333.8,-407.1]]},{id:129720595,type:"secondary",name:"Himalaya Marg",width:11,points:[[-333.8,-407.1],[-362.4,-381.3],[-370.6,-368]]},{id:129720596,type:"secondary",name:"Himalaya Marg",width:11,points:[[-410.2,-339],[-425.7,-335],[-576.6,-224.4],[-746.4,-107.2]]},{id:129720597,type:"secondary",name:"Jan Marg",width:11,points:[[-1470.4,-633.6],[-1483.1,-624.3],[-1489.2,-619.9],[-1548.5,-576.6],[-1826.2,-376.4],[-1889.8,-330.5],[-1908.8,-312.2],[-1917.6,-300.3],[-1924.5,-277.3]]},{id:129720598,type:"secondary",name:"Jan Marg",width:11,points:[[-1961.1,-324.6],[-1939.3,-322],[-1919.6,-325.7],[-1893.2,-340.6],[-1554.6,-585.1],[-1488.9,-633.3],[-1476.6,-642.3]]},{id:129720599,type:"secondary",name:"Jan Marg",width:11,points:[[-2596.2,185.1],[-2604,190.8],[-2640.7,217.8],[-2877.7,392.2],[-2971.1,457.1],[-2978.7,462.3],[-2993.8,472.8],[-3014.7,489.3]]},{id:129720600,type:"secondary",name:"Jan Marg",width:11,points:[[-3035.2,450.3],[-3011.4,451.3],[-2987.7,449.9],[-2968.4,440.5],[-2941,423.9],[-2617.3,187.3],[-2610.2,182.1],[-2602.5,176.5],[-2548.1,136.9],[-2532.5,125.3]]},{id:129720611,type:"secondary",name:"",width:11,points:[[-386.6,-386.5],[-382.1,-384.8],[-375.6,-378.8],[-370.6,-368]]},{id:129720612,type:"secondary",name:"",width:11,points:[[-2028.8,-267.8],[-2026.8,-290.4],[-2021.6,-302],[-2017.8,-307.3]]},{id:129720613,type:"residential",name:"",width:6.5,points:[[-539.1,-5.1],[-612.3,-108.9]]},{id:129720614,type:"residential",name:"",width:6.5,points:[[-1472.8,1205.9],[-1416.7,1283.4]]},{id:129720616,type:"residential",name:"",width:6.5,points:[[-1106.6,387.2],[-1085.6,416.3],[-1029.3,494.3],[-1010.4,520.6]]},{id:129720617,type:"residential",name:"",width:6.5,points:[[-678.8,533.5],[-731.1,571.7]]},{id:129720618,type:"residential",name:"",width:6.5,points:[[-63,-413.6],[-242.5,-284.7]]},{id:129720619,type:"residential",name:"",width:6.5,points:[[-584.9,-128.4],[-511.3,-25.2]]},{id:129720620,type:"residential",name:"",width:6.5,points:[[-705,496.8],[-757,535.1]]},{id:129720622,type:"residential",name:"",width:6.5,points:[[-2139,1381.3],[-2079.5,1342.7]]},{id:129720623,type:"residential",name:"",width:6.5,points:[[-2069.8,1510.8],[-2154.9,1573]]},{id:129720624,type:"residential",name:"",width:6.5,points:[[-1759.6,979.6],[-1815.1,904.8]]},{id:129720625,type:"residential",name:"",width:6.5,points:[[-518.9,-19.7],[-292,297.7]]},{id:129720626,type:"residential",name:"",width:6.5,points:[[-2215.7,1300.4],[-2274.9,1216.6]]},{id:129720627,type:"residential",name:"",width:6.5,points:[[-1287.6,423.7],[-1297.8,431.7]]},{id:129720628,type:"residential",name:"",width:6.5,points:[[-827.3,243],[-870.3,274.2]]},{id:129720629,type:"residential",name:"",width:6.5,points:[[-1150.6,332.2],[-1172.1,304.8],[-1194.2,276.5]]},{id:129720631,type:"residential",name:"",width:6.5,points:[[-2301.9,1360.4],[-2384.5,1246.4],[-2417.9,1200.2]]},{id:129720632,type:"residential",name:"",width:6.5,points:[[-309.9,310.9],[-237.8,410.4]]},{id:129720633,type:"residential",name:"",width:6.5,points:[[-2232,1186],[-2257.3,1151.7],[-2285.1,1114.1]]},{id:129720634,type:"residential",name:"",width:6.5,points:[[-877.7,174.2],[-920.5,203.8]]},{id:129720635,type:"residential",name:"",width:6.5,points:[[-1158,420.2],[-1139.3,452.7],[-1093.2,536.1],[-1075.6,568.1]]},{id:129720637,type:"residential",name:"",width:6.5,points:[[-719.3,476.8],[-772.5,513.1]]},{id:129720638,type:"residential",name:"",width:6.5,points:[[-1877.5,1504.1],[-1817.1,1587.6]]},{id:129720639,type:"residential",name:"",width:6.5,points:[[-873.6,64.3],[-828.5,128]]},{id:129720640,type:"residential",name:"",width:6.5,points:[[-1282.2,339.6],[-1260.7,367.4],[-1237,397.8]]},{id:129720641,type:"residential",name:"",width:6.5,points:[[-1841.3,1478.1],[-1856.3,1456.3],[-1881.8,1419.2]]},{id:129720642,type:"residential",name:"",width:6.5,points:[[-180.7,-61],[-237.4,-20.2]]},{id:129720643,type:"residential",name:"",width:6.5,points:[[10,-23.3],[142,156.7]]},{id:129720644,type:"residential",name:"",width:6.5,points:[[-2009.1,914],[-1996.9,934.3],[-1994.8,937.3],[-1983.9,952.9],[-1959.5,987.6]]},{id:129720645,type:"residential",name:"",width:6.5,points:[[-199.1,229.3],[-428.4,-85.3]]},{id:129720646,type:"residential",name:"",width:6.5,points:[[-789.6,387.6],[-843.7,426.4]]},{id:129720647,type:"residential",name:"",width:6.5,points:[[-1109.3,654.1],[-1130.1,670],[-1142.2,678.4],[-1205.3,724.9]]},{id:129720648,type:"residential",name:"",width:6.5,points:[[-1921.2,1579.2],[-2072.1,1688.8]]},{id:129720649,type:"residential",name:"",width:6.5,points:[[-282.8,290.9],[-209.5,390.1]]},{id:129720650,type:"residential",name:"",width:6.5,points:[[-2054.8,1176.8],[-2080.1,1142.5],[-2112.3,1099]]},{id:129720651,type:"residential",name:"",width:6.5,points:[[-1408.4,776.8],[-1473.5,822.6]]},{id:129720653,type:"residential",name:"",width:6.5,points:[[-798.5,128.3],[-745.1,89.4]]},{id:129720654,type:"residential",name:"",width:6.5,points:[[-1868.7,828.8],[-1606.6,634.7]]},{id:129720655,type:"residential",name:"",width:6.5,points:[[-694.4,159.9],[-749.7,200.3]]},{id:129720656,type:"residential",name:"",width:6.5,points:[[-1449.6,856],[-1749.6,1075.7]]},{id:129720657,type:"residential",name:"",width:6.5,points:[[-1997.3,1454.2],[-2058.7,1496.7]]},{id:129720658,type:"residential",name:"",width:6.5,points:[[-338,-150.9],[-390.8,-215.4],[-417.4,-247.9]]},{id:129720659,type:"residential",name:"",width:6.5,points:[[-643.6,230.5],[-698.4,268.9]]},{id:129720661,type:"residential",name:"",width:6.5,points:[[77,-71.8],[207.4,108.6]]},{id:129720662,type:"residential",name:"",width:6.5,points:[[-2292.3,1228.9],[-2274.9,1216.6],[-2232,1186]]},{id:129720663,type:"residential",name:"",width:6.5,points:[[-1564.1,1111.6],[-1545.5,1137.5],[-1488.6,1217.1]]},{id:129720664,type:"residential",name:"",width:6.5,points:[[-1388.8,804.6],[-1408.4,776.8],[-1427.8,749.3],[-1486.5,666.3]]},{id:129720665,type:"residential",name:"",width:6.5,points:[[-913.4,449.9],[-901.1,467.6],[-907.4,472],[-947.4,499.7]]},{id:129720666,type:"residential",name:"",width:6.5,points:[[-1545.5,1137.5],[-1349.7,995.5],[-1285.1,953.3]]},{id:129720667,type:"residential",name:"",width:6.5,points:[[-1623.7,1462.5],[-1661.2,1407.6],[-1728.1,1309.7]]},{id:129720669,type:"residential",name:"",width:6.5,points:[[-417.4,-247.9],[-448.4,-225.8],[-584.9,-128.4],[-612.3,-108.9]]},{id:129720671,type:"residential",name:"",width:6.5,points:[[-1961.9,1522.6],[-2027.8,1568.8],[-2114.4,1629.6]]},{id:129720672,type:"residential",name:"",width:6.5,points:[[-595.6,297.2],[-766.1,420.5],[-820.7,460]]},{id:129720673,type:"residential",name:"",width:6.5,points:[[-1634.4,594.9],[-1606.6,634.7],[-1552.8,711.7]]},{id:129720674,type:"residential",name:"",width:6.5,points:[[-1117.6,763.5],[-1092.8,795.2],[-1129.9,823.8]]},{id:129720675,type:"residential",name:"",width:6.5,points:[[-1693.7,1430.6],[-1721.6,1392],[-1737,1370.6],[-1763,1334.6]]},{id:129720676,type:"residential",name:"",width:6.5,points:[[-1595.4,567.3],[-1634.4,594.9],[-1714.3,656.5]]},{id:129720677,type:"residential",name:"",width:6.5,points:[[-1861.6,1492.7],[-1833.9,1530.1],[-1800.5,1575.3]]},{id:129720678,type:"residential",name:"",width:6.5,points:[[-1799.3,1008.5],[-1759.6,979.6],[-1497.7,788.7]]},{id:129720680,type:"residential",name:"",width:6.5,points:[[-.2,-541.7],[-102.3,-467.7],[-281.1,-338.3]]},{id:129720681,type:"residential",name:"",width:6.5,points:[[-1297.1,1077.4],[-1292.5,1089.8],[-1242.4,1158.6]]},{id:129720682,type:"residential",name:"",width:6.5,points:[[-1755.2,1416.2],[-1727.3,1454.4],[-1696,1497.5]]},{id:129720683,type:"residential",name:"",width:6.5,points:[[-833.2,326.3],[-924.1,393.5],[-927.9,396.4]]},{id:129720684,type:"residential",name:"",width:6.5,points:[[-1223.4,1032.7],[-1284.1,1077.1],[-1297.1,1077.4]]},{id:129720686,type:"residential",name:"",width:6.5,points:[[-2100.6,1211.2],[-2093.3,1220.1],[-2089,1224.6],[-2084,1228.9],[-2074.8,1235.2],[-2068.9,1240.1],[-2149.8,1294.8]]},{id:129720689,type:"residential",name:"",width:6.5,points:[[-2037.2,1399.9],[-2096.7,1442.6],[-2111.6,1453.3],[-2141.5,1474.6],[-2196.8,1514.2]]},{id:129720690,type:"residential",name:"",width:6.5,points:[[-2202.6,1291.3],[-2215.7,1300.4],[-2251.8,1325.5],[-2301.9,1360.4],[-2341.4,1388.1]]},{id:129720691,type:"residential",name:"",width:6.5,points:[[-609.1,712.1],[-571.1,684.5],[-403.5,562.6],[-371.5,539.4]]},{id:129720692,type:"residential",name:"",width:6.5,points:[[-105.5,-271.1],[-121.2,-259.9],[-96,-224.6],[-80.9,-235.4]]},{id:129720694,type:"unclassified",name:"",width:6,points:[[-42.2,-1166.9],[-35.7,-1143.9],[-40,-1130.8],[-43.6,-1119.6],[-50.8,-1101.2],[-71.2,-1069.3],[-86.4,-1050.2],[-118.8,-1019],[-138.4,-1002.4],[-163,-985.2],[-177.1,-975.5],[-179.7,-973.6],[-187.2,-968.5],[-190.5,-966.2],[-202,-958.2],[-205.9,-955.4],[-216.7,-947.9],[-225.4,-941.9],[-267.3,-912.8]]},{id:129720696,type:"residential",name:"",width:6.5,points:[[-2079.5,1342.7],[-2037.2,1399.9],[-2015.7,1429.1],[-1997.3,1454.2],[-1974.7,1484.9]]},{id:129720697,type:"residential",name:"",width:6.5,points:[[-110.5,164],[-202.2,25.5],[-237.4,-20.2],[-338,-150.9]]},{id:129720698,type:"residential",name:"",width:6.5,points:[[-1204,1060],[-1223.4,1032.7],[-1285.1,953.3],[-1321.8,893.3]]},{id:129720699,type:"residential",name:"",width:6.5,points:[[-1848.8,1142.5],[-1875.4,1105.2],[-1903.9,1065.3],[-1927,1033],[-1959.5,987.6]]},{id:129720700,type:"residential",name:"",width:6.5,points:[[-1128.9,1075.8],[-1242.4,1158.6],[-1416.7,1283.4],[-1545.7,1375.9]]},{id:129720702,type:"residential",name:"",width:6.5,points:[[-1873.9,772.7],[-1896.6,789.2],[-1868.7,828.8],[-1841.4,867.6],[-1815.1,904.8]]},{id:129720703,type:"residential",name:"",width:6.5,points:[[-1481.2,358.3],[-1477.7,362.4],[-1471.6,365.2],[-1463.9,366.4],[-1394.9,357]]},{id:129720704,type:"residential",name:"",width:6.5,points:[[-1903.9,1065.3],[-2054.8,1176.8],[-2100.6,1211.2],[-2172.6,1264]]},{id:129720705,type:"residential",name:"",width:6.5,points:[[-36.7,-171.4],[-80.9,-235.4],[-105.5,-271.1],[-9.1,-339.5]]},{id:129720706,type:"residential",name:"",width:6.5,points:[[-1848.8,1142.5],[-1891.3,1173.5],[-1918.3,1136.4],[-1875.4,1105.2]]},{id:129720707,type:"residential",name:"",width:6.5,points:[[148.1,-123.4],[77,-71.8],[10,-23.3],[-33.5,8.3]]},{id:129720708,type:"residential",name:"",width:6.5,points:[[-2187.7,1243.6],[-2172.6,1264],[-2149.8,1294.8],[-2125.1,1328.1]]},{id:129720710,type:"residential",name:"",width:6.5,points:[[-1833.9,1530.1],[-1727.3,1454.4],[-1698.3,1434.1],[-1693.7,1430.6],[-1661.2,1407.6]]},{id:129720711,type:"residential",name:"",width:6.5,points:[[-1728.4,1105.2],[-1749.6,1075.7],[-1769.5,1048.7],[-1799.3,1008.5],[-1821.4,978.6]]},{id:129720712,type:"residential",name:"",width:6.5,points:[[-2027.8,1568.8],[-2069.8,1510.8],[-2091,1481.6],[-2111.6,1453.3],[-2162.8,1382.8]]},{id:129720716,type:"residential",name:"",width:6.5,points:[[-1984.5,1491.4],[-1961.9,1522.6],[-1921.2,1579.2],[-1880.9,1635.1]]},{id:129720717,type:"residential",name:"",width:6.5,points:[[-698.4,618],[-731.1,571.7],[-757,535.1],[-772.5,513.1],[-791.7,486]]},{id:129720718,type:"residential",name:"",width:6.5,points:[[-739.7,448.2],[-791.7,486],[-799.2,491.4],[-831.7,515],[-838.8,520.2]]},{id:129720720,type:"residential",name:"",width:6.5,points:[[-1372.8,572],[-1462.2,635.6],[-1465.3,640.4],[-1479.5,661.2],[-1486.5,666.3],[-1507.4,680.6],[-1517.9,687.8],[-1552.8,711.7]]},{id:129720722,type:"residential",name:"",width:6.5,points:[[-1088.5,305.6],[-1150.6,332.2],[-1237,397.8]]},{id:129720723,type:"residential",name:"",width:6.5,points:[[-645.3,580.5],[-698.4,618],[-737.9,645.8],[-744.8,650.7],[-779.2,675.4],[-806.1,694.8]]},{id:129720724,type:"residential",name:"",width:6.5,points:[[-281.1,-338.3],[-242.5,-284.7],[-187.8,-208],[-108.4,-96.7],[-33.5,8.3],[96.4,190.2]]},{id:129720725,type:"residential",name:"",width:6.5,points:[[-269.8,552.2],[-276.4,543.1],[-317.2,486.7],[-365.5,419.8],[-397.6,375.4],[-426.8,335.1],[-518.4,208.2],[-590.8,108.2],[-626.7,58.5],[-700.6,-43.8],[-746.4,-107.2]]},{id:129720726,type:"residential",name:"",width:6.5,points:[[-1012.2,164.5],[-995,152.1],[-970.1,134.2],[-873.6,64.3],[-801,11.7],[-767.4,-12.6]]},{id:129720727,type:"tertiary",name:"",width:9,points:[[-1960.1,818.6],[-1933.4,855.9],[-1915.3,883.7]]},{id:129720728,type:"residential",name:"",width:6.5,points:[[378,-16.3],[352.1,2.6],[278.6,56.2],[207.4,108.6],[142,156.7],[100.6,187.1],[96.4,190.2]]},{id:129720729,type:"residential",name:"",width:6.5,points:[[-2247.4,1443.3],[-2196.8,1514.2],[-2174.1,1546],[-2154.9,1573],[-2114.4,1629.6],[-2072.1,1688.8],[-2030.8,1746.6]]},{id:129720730,type:"residential",name:"",width:6.5,points:[[757.1,-539.3],[576.8,-528.5],[488.3,-503.9],[469.4,-498.7],[429.5,-486.6],[378.5,-467.5],[369.7,-463.4],[325,-442.5],[205.2,-370.7],[149.8,-333.7]]},{id:129720732,type:"residential",name:"",width:6.5,points:[[-1666.6,1475.2],[-1696,1497.5],[-1800.5,1575.3],[-1817.1,1587.6],[-1880.9,1635.1],[-2030.8,1746.6]]},{id:129720733,type:"residential",name:"",width:6.5,points:[[-1128.6,250.4],[-1118.1,242.8],[-1105,233.3],[-1102.2,230.6],[-1101.3,227.8],[-1104.7,223.4],[-1110.5,220.7],[-1113.6,221.2],[-1117.5,221.8],[-1138.6,236.6],[-1194.2,276.5],[-1282.2,339.6],[-1329,370.2],[-1323.8,376.8]]},{id:129720734,type:"residential",name:"",width:6.5,points:[[-2439.1,1215.9],[-2417.9,1200.2],[-2357,1155],[-2326,1142.2],[-2320.2,1139.8],[-2285.1,1114.1],[-2060.3,949],[-2046.1,938.6],[-2009.1,914]]},{id:129720735,type:"residential",name:"",width:6.5,points:[[-1721.6,1392],[-1755.2,1416.2],[-1841.3,1478.1],[-1861.6,1492.7],[-1877.5,1504.1],[-1888.4,1511.9]]},{id:129720736,type:"residential",name:"",width:6.5,points:[[-970.1,134.2],[-920.5,203.8],[-870.3,274.2],[-852.1,299.7],[-833.2,326.3],[-789.6,387.6],[-766.1,420.5]]},{id:129720737,type:"residential",name:"",width:6.5,points:[[-102.3,-467.7],[-63,-413.6],[-9.1,-339.5],[48.1,-260.9],[148.1,-123.4],[278.6,56.2]]},{id:129720738,type:"tertiary",name:"",width:9,points:[[-1095.9,933.7],[-1120.3,902.1],[-1137.2,880.3],[-1171.5,836.2],[-1178.8,826.7],[-1238.4,749.8],[-1259.4,722.7],[-1314.7,650.6],[-1358.5,594.9],[-1372.8,572]]},{id:129720739,type:"residential",name:"",width:6.5,points:[[-110.5,164],[-199.1,229.3],[-231.6,253.2],[-249,266],[-282.8,290.9],[-292,297.7],[-309.9,310.9],[-341.9,334.4],[-352.2,342],[-397.6,375.4],[-491,441.7]]},{id:129720741,type:"residential",name:"",width:6.5,points:[[-1240,485.2],[-1158,420.2],[-1106.6,387.2],[-1081.6,374.5],[-1050.1,358.4],[-1020.2,336.1],[-988.4,312.4]]},{id:129720744,type:"residential",name:"",width:6.5,points:[[-719.2,125.5],[-626.7,58.5],[-579.4,24.2],[-570.8,17.9],[-539.1,-5.1],[-518.9,-19.7],[-511.3,-25.2],[-478.4,-49.1],[-428.4,-85.3],[-338,-150.9]]},{id:129720745,type:"residential",name:"",width:6.5,points:[[-1323.8,376.8],[-1287.6,423.7],[-1240,485.2],[-1217.6,514.1],[-1158.5,590.6],[-1139.7,614.8],[-1109.3,654.1],[-1101.8,663.8],[-1084.6,686.1],[-1010.3,782],[-976.8,825.4],[-931.4,884],[-890.5,936.9]]},{id:129720747,type:"residential",name:"",width:6.5,points:[[-237.8,410.4],[-209.5,390.1],[-160.4,354.3],[-142.5,341.3],[-69.9,288.6],[-63.8,276.4],[-62.1,264.5],[-64.1,247.6],[-73.2,226.6],[-74.5,224.5],[-110.5,164]]},{id:129720748,type:"residential",name:"",width:6.5,points:[[-1052,925.8],[-1032.9,927.8],[-1012.1,953.5],[-992.9,977.2],[-980.2,990.8],[-963.9,990.1],[-898.3,942.6],[-890.5,936.9],[-866.5,919.1],[-721.6,814.5],[-693.1,793.9]]},{id:129720749,type:"residential",name:"",width:6.5,points:[[-1138.6,236.6],[-1128.6,250.4],[-1117.9,265.1],[-1088.5,305.6],[-1050.1,358.4],[-976.9,459.2],[-959.3,483.4],[-947.4,499.7],[-925.7,529.5],[-820.2,674.7],[-806.1,694.8],[-760.2,759.7],[-721.6,814.5]]},{id:129720750,type:"residential",name:"",width:6.5,points:[[-571.1,684.5],[-625.9,607.8],[-645.3,580.5],[-653.8,568.6],[-678.8,533.5],[-682.2,528.8],[-705,496.8],[-719.3,476.8],[-739.7,448.2]]},{id:129720751,type:"residential",name:"",width:6.5,points:[[-1148.8,621.6],[-1139.7,614.8],[-1075.6,568.1],[-1010.4,520.6],[-959.3,483.4],[-929.7,461.8],[-913.4,449.9],[-897.6,438.4]]},{id:129720753,type:"unclassified",name:"Gurudwara Road",width:6,points:[[-634.2,804.5],[-659.2,770.1],[-725.4,678.6],[-744.8,650.7],[-838.8,520.2],[-897.6,438.4],[-927.9,396.4],[-988.4,312.4],[-1100.4,156.6]]},{id:129720755,type:"residential",name:"",width:6.5,points:[[-403.5,562.6],[-457.5,488],[-491,441.7],[-505.6,421.6],[-519.5,402.3],[-575.2,325.3],[-595.6,297.2],[-611,275.9],[-612.8,273.4],[-626.9,253.8],[-643.6,230.5],[-683.1,175.7],[-694.4,159.9],[-719.2,125.5],[-745.1,89.4],[-801,11.7]]},{id:129720756,type:"residential",name:"",width:6.5,points:[[-171.8,-48.5],[-108.4,-96.7],[-98.5,-104.1],[-36.7,-171.4],[-26.4,-182.7],[19.3,-237.5],[48.1,-260.9],[67.7,-276.8],[149.8,-333.7]]},{id:129720759,type:"residential",name:"",width:6.5,points:[[-1372.6,505.7],[-1347.6,538.5],[-1341.6,546.3],[-1335.1,554.9],[-1280.1,626.9],[-1266.3,645.1],[-1245.5,672.3],[-1244,674.3],[-1205.3,724.9],[-1182.9,754.3],[-1129.9,823.8],[-1052,925.8],[-1032.4,951.5]]},{id:129720767,type:"secondary",name:"Vigyan Path",width:11,points:[[-348,-295.5],[-377.3,-327.7],[-388.6,-336.8]]},{id:129720770,type:"secondary",name:"Vigyan Path",width:11,points:[[-420.5,-375.2],[-425.6,-392.1],[-444.7,-427.6]]},{id:129720771,type:"secondary",name:"Vigyan Path",width:11,points:[[-444.7,-427.6],[-416.3,-397.3],[-404.4,-388.2]]},{id:129720772,type:"secondary",name:"Vigyan Path",width:11,points:[[-374.1,-348.1],[-368.8,-334.5],[-348,-295.5]]},{id:129720775,type:"secondary",name:"Vigyan Path",width:11,points:[[-444.7,-427.6],[-548.2,-574.1],[-590.6,-633],[-623.7,-678.9],[-752.3,-857.7],[-804.4,-929.9],[-809.9,-938.7],[-814.7,-945.3],[-873,-1024.9],[-889.1,-1047.2]]},{id:129722893,type:"secondary",name:"Jan Marg",width:11,points:[[-559.6,-1295.2],[-573.7,-1285],[-860.7,-1077.1],[-883.6,-1060.6]]},{id:129722894,type:"secondary",name:"Jan Marg",width:11,points:[[-891.5,-1071.6],[-868.8,-1087.9],[-580.6,-1294.2],[-566.5,-1304.3]]},{id:129722895,type:"tertiary",name:"Jan Marg",width:9,points:[[-542,-1317.7],[-519.7,-1337.5],[-403.3,-1446.5],[-370.7,-1477]]},{id:129722898,type:"residential",name:"",width:6.5,points:[[-935,24.8],[-940,18.3],[-956.2,-3],[-996.5,-45.3],[-1042.8,-81.3],[-1050,-89.3],[-1085.5,-128.9],[-1105.1,-156.3],[-1112,-165.9],[-1134.9,-213.4],[-1136.9,-217.5],[-1154.7,-273.2]]},{id:129722899,type:"residential",name:"",width:6.5,points:[[-590.6,-633],[-544,-668.1],[-511.6,-692.5],[-451.8,-737.7],[-441.4,-751.8],[-432.8,-763.6],[-398.9,-816.1],[-381.4,-835.3],[-361.4,-857.4],[-275.8,-924.5]]},{id:129722901,type:"residential",name:"",width:6.5,points:[[-1154.7,-273.2],[-1168.7,-317.3],[-1177.1,-336.1],[-1181.4,-345.6],[-1201.9,-378.6],[-1218,-404.5],[-1227,-416.8],[-1329.5,-556],[-1337.3,-566.6],[-1408.7,-667.3],[-1414,-674.8]]},{id:129722902,type:"residential",name:"",width:6.5,points:[[-1208.8,122.6],[-1185.3,108.8],[-1159.9,89],[-1081,27.4],[-1062.5,12.9],[-996.5,-45.3],[-983.9,-56.5],[-905,-110.6],[-876.9,-128.6],[-773,-194.8],[-735.2,-218.9],[-593.4,-314.2],[-576.3,-325.6],[-568.1,-331.4],[-545.9,-346.9],[-539.3,-360.7],[-539.3,-374.8]]},{id:129722903,type:"tertiary",name:"",width:9,points:[[-370.7,-1477],[-374.6,-1487.1],[-373.4,-1497.8],[-371.1,-1508.3],[-361.2,-1528.1],[-355.1,-1538.5],[-346.4,-1545.1],[-337.5,-1545.9],[-327.8,-1543.7],[-317.9,-1538.1],[-312.4,-1531.6]]},{id:129722905,type:"residential",name:"",width:6.5,points:[[-1255.7,-230.1],[-1356.7,-361.8]]},{id:129722907,type:"residential",name:"",width:6.5,points:[[-1015.2,-606.7],[-1015.8,-609.2],[-1014.2,-612.3],[-921.3,-694.3]]},{id:129722908,type:"residential",name:"",width:6.5,points:[[-388,-564.6],[-345.4,-501.7]]},{id:129722909,type:"residential",name:"",width:6.5,points:[[-1636.1,155.4],[-1600.4,129.6],[-1549.9,93]]},{id:129722910,type:"residential",name:"",width:6.5,points:[[-903.3,-669.5],[-1005,-592.7]]},{id:129722911,type:"residential",name:"",width:6.5,points:[[-597.3,-965.4],[-441.4,-751.8]]},{id:129722912,type:"residential",name:"",width:6.5,points:[[-1211.4,-642.1],[-1127.1,-523.5],[-1117.5,-509.9],[-1109.4,-498.6],[-1105.7,-493.3],[-1054.7,-421.6],[-1049.9,-414.8],[-1007.5,-355.3]]},{id:129722913,type:"residential",name:"",width:6.5,points:[[-574.2,-1101.8],[-727.5,-994.5]]},{id:129722914,type:"residential",name:"",width:6.5,points:[[-1190.2,-83.1],[-1296.7,-6.6],[-1429.9,88.9],[-1466.8,115.4],[-1500.4,139.5]]},{id:129722915,type:"secondary",name:"",width:11,points:[[-561.3,-1319.3],[-556.6,-1321.6],[-550.6,-1322.1],[-546.1,-1320.8],[-542,-1317.7]]},{id:129722916,type:"secondary",name:"",width:11,points:[[-883.6,-1060.6],[-883.6,-1056.8],[-884.2,-1053.9],[-885.7,-1050.8],[-889.1,-1047.2],[-890.6,-1046.2],[-894.3,-1044.7],[-899.8,-1044.3],[-905,-1046.1],[-906.7,-1047.2]]},{id:129722917,type:"residential",name:"",width:6.5,points:[[-921.3,-694.3],[-903.3,-669.5],[-797,-523.2]]},{id:129722918,type:"residential",name:"",width:6.5,points:[[-254.8,-660.3],[-388,-564.6],[-425.6,-537.6]]},{id:129722919,type:"residential",name:"",width:6.5,points:[[-381.4,-835.3],[-254.8,-660.3],[-209.9,-598.3]]},{id:129722921,type:"residential",name:"",width:6.5,points:[[-511.6,-692.5],[-669.5,-913.4],[-727.5,-994.5],[-743.2,-1015.6]]},{id:129722922,type:"residential",name:"",width:6.5,points:[[-1490.9,-113.5],[-1563.3,-210.8],[-1572.8,-223.6],[-1588.9,-245.3],[-1647.5,-324]]},{id:129722925,type:"residential",name:"",width:6.5,points:[[-381.4,-835.3],[-517.2,-1023],[-574.2,-1101.8]]},{id:129722926,type:"residential",name:"",width:6.5,points:[[-893.9,-439.7],[-1005,-592.7],[-1015.2,-606.7]]},{id:129722928,type:"residential",name:"",width:6.5,points:[[-1563.3,-210.8],[-1356.7,-361.8],[-1305.7,-399.1],[-1298.8,-399.6],[-1200.7,-253.6]]},{id:129722931,type:"residential",name:"",width:6.5,points:[[-517.2,-1023],[-597.3,-965.4],[-669.5,-913.4]]},{id:129722933,type:"tertiary",name:"",width:9,points:[[-1489.2,-619.9],[-1493.8,-605.4],[-1498.2,-591.6],[-1779.7,-383.7],[-1805.4,-379.6],[-1826.2,-376.4]]},{id:129722934,type:"tertiary",name:"",width:9,points:[[-936.3,-1023.8],[-938.5,-1010.1],[-940.6,-996.5],[-1339.4,-703.1],[-1360.4,-702.5],[-1376.6,-702.1]]},{id:129722937,type:"residential",name:"",width:6.5,points:[[-176.8,-621.9],[-209.9,-598.3],[-345.4,-501.7],[-383.8,-474.4]]},{id:129722938,type:"residential",name:"",width:6.5,points:[[-889.8,-872.6],[-984.5,-807.6],[-1211.4,-642.1],[-1329.5,-556],[-1647.5,-324],[-1772.6,-232.8]]},{id:129722939,type:"residential",name:"",width:6.5,points:[[-963.6,-274.4],[-856.3,-347],[-756.6,-431.1],[-684.6,-499.5],[-642.3,-527.9]]},{id:129722940,type:"residential",name:"",width:6.5,points:[[-1862,-158.2],[-1773.9,-33.4],[-1741.5,12.2],[-1737.3,18.1],[-1716.8,45.9],[-1660.2,122.7],[-1642.4,146.7],[-1636.1,155.4],[-1621.4,175.2],[-1559.6,259.1],[-1543.4,281.1],[-1534.7,293.4],[-1527,303.3],[-1521.9,309.8],[-1513.6,321.5],[-1508.2,328.8],[-1511.4,333],[-1516,339.1]]},{id:129722942,type:"residential",name:"",width:6.5,points:[[-1780.8,-244],[-1337.3,-566.6],[-1179.8,-681.2],[-1173.3,-686.1],[-1109.1,-732.8],[-929,-863.6],[-899,-885.4],[-887.2,-895.1],[-825,-939.2],[-814.7,-945.3],[-812.2,-946.8],[-802.8,-950]]},{id:129722943,type:"residential",name:"",width:6.5,points:[[-544,-668.1],[-523.2,-645],[-475.7,-607.2],[-442.5,-563.2],[-425.6,-537.6],[-383.8,-474.4]]},{id:129722944,type:"residential",name:"",width:6.5,points:[[-876.9,-128.6],[-921,-193.4],[-925.5,-200.1],[-939,-226.3],[-963.6,-274.4],[-966.1,-279.2],[-982.7,-309.7],[-1007.5,-355.3]]},{id:129722945,type:"residential",name:"",width:6.5,points:[[-605.5,-476.6],[-681.3,-422.8],[-717.2,-392.9],[-771.8,-341.5],[-829.9,-277.2],[-834.6,-272.1],[-862.7,-241.4],[-921,-193.4]]},{id:129722946,type:"residential",name:"",width:6.5,points:[[-1780.8,-244],[-1772.6,-232.8],[-1677.3,-102.3],[-1657.7,-75.5],[-1620.6,-24.7],[-1587.4,20.6],[-1539.8,85.7],[-1500.4,139.5],[-1457.4,198.8],[-1415.1,255.9]]},{id:129722947,type:"residential",name:"",width:6.5,points:[[-1081,27.4],[-1103.5,7.8],[-1124.2,-10.2],[-1146.3,-29.4],[-1180.3,-67.4],[-1190.2,-83.1],[-1216.7,-124.9],[-1236.8,-176.1],[-1255.7,-230.1]]},{id:129722948,type:"residential",name:"",width:6.5,points:[[-1154.7,-273.2],[-1200.7,-253.6],[-1255.7,-230.1],[-1338.9,-194.5],[-1423,-153.3],[-1490.9,-113.5],[-1620.6,-24.7],[-1637.2,-12.5],[-1716.8,45.9]]},{id:129722949,type:"residential",name:"",width:6.5,points:[[-623.7,-678.9],[-633.4,-670.8],[-702.9,-612.4],[-763.7,-551.9],[-797,-523.2],[-893.9,-439.7],[-911.4,-424.7],[-1007.5,-355.3],[-1069.4,-320.8],[-1154.7,-273.2]]},{id:129722950,type:"residential",name:"",width:6.5,points:[[-1134.9,-213.4],[-1202.5,-190.1],[-1236.8,-176.1],[-1293,-153.3],[-1375.5,-115],[-1440.4,-78.6],[-1492,-47.1],[-1587.4,20.6]]},{id:129722951,type:"residential",name:"",width:6.5,points:[[-539.3,-374.8],[-543.5,-390.1],[-605.5,-476.6],[-642.3,-527.9],[-669.5,-565.9],[-702.9,-612.4],[-889.8,-872.6]]},{id:129722952,type:"secondary",name:"Uttar Marg",width:11,points:[[-561.3,-1319.3],[-570.6,-1332.2],[-671.9,-1472.3],[-808.2,-1660.8],[-847.3,-1717],[-891.2,-1777.1],[-926,-1824.7],[-1016.7,-1949.5]]},{id:129722953,type:"secondary",name:"Vigyan Path",width:11,points:[[-1189.1,-1462.5],[-1253.8,-1552.5],[-1372.1,-1717.6],[-1385.8,-1737.4]]},{id:129774358,type:"tertiary",name:"",width:9,points:[[-3003.6,570.2],[-2980.4,576.6],[-2963.7,599.2],[-2955.9,609.7],[-2811.4,805.3],[-2782.3,844.7],[-2775.2,854.3],[-2764.2,869.3],[-2735.3,908.3]]},{id:129774360,type:"residential",name:"",width:6.5,points:[[-1911.1,-150.1],[-1978,-101.4],[-2060.7,-41.3],[-2065.1,-38.1],[-2168.8,37],[-2301.2,133.6],[-2353,171.3],[-2368.6,182.6],[-2391.5,199.3],[-2458.7,248.1],[-2518.9,291.9]]},{id:129774361,type:"residential",name:"",width:6.5,points:[[-2478.2,988.9],[-2426.6,951.5],[-2264.9,834.3],[-2254.9,827],[-2197.5,785.5],[-2132.9,738.6],[-2110.2,722.1],[-2066.4,690.4],[-2053.5,681],[-2010.8,650.1],[-1966,617.6],[-1918.6,583.2],[-1852.1,535],[-1809.1,503.9],[-1719.1,438.6],[-1711.3,432.9],[-1661.9,397.2],[-1561.3,324.3]]},{id:129774364,type:"residential",name:"",width:6.5,points:[[-2963.7,599.2],[-2825.3,498.7],[-2795.9,477.3],[-2615.5,346.3],[-2605.9,339.4],[-2554.2,301.8],[-2534.3,287.4],[-2526.3,281.6],[-2508.8,268.8],[-2367.9,166.5],[-2360.3,161],[-2308.4,123.4],[-2167,20.6],[-2073.6,-47.2],[-2067.8,-51.4],[-1985.2,-111.3],[-1918.3,-159.9]]},{id:129774369,type:"residential",name:"",width:6.5,points:[[-2574.6,475.8],[-2614.7,505.2]]},{id:129774370,type:"residential",name:"",width:6.5,points:[[-1717.9,306.2],[-1794.6,199.4]]},{id:129774371,type:"residential",name:"",width:6.5,points:[[-2554.2,301.8],[-2554.4,259.5]]},{id:129774373,type:"residential",name:"",width:6.5,points:[[-2205.2,380.6],[-2185.4,408.3]]},{id:129774374,type:"residential",name:"",width:6.5,points:[[-2268.3,289.8],[-2248.9,316.9]]},{id:129774375,type:"residential",name:"",width:6.5,points:[[-2123.3,392.1],[-2062.5,482.2]]},{id:129774379,type:"residential",name:"",width:6.5,points:[[-2597.2,587.5],[-2672.2,482.4]]},{id:129774381,type:"residential",name:"",width:6.5,points:[[-2248.9,316.9],[-2228.9,345],[-2211.5,369.3],[-2205.2,380.6]]},{id:129774384,type:"residential",name:"",width:6.5,points:[[-2545.8,254.7],[-2508.8,268.8]]},{id:129774392,type:"residential",name:"",width:6.5,points:[[-2811.4,805.3],[-2788.8,788.6],[-2647.1,684]]},{id:129774393,type:"cycleway",name:"",width:2.2,points:[[-2442.3,566.7],[-2451.9,574],[-2629.5,708.5]]},{id:129774395,type:"residential",name:"",width:6.5,points:[[-1776.6,348.7],[-1750.8,330],[-1717.9,306.2],[-1624.5,238.6]]},{id:129774403,type:"residential",name:"",width:6.5,points:[[-2360.3,161],[-2353,171.3],[-2268.3,289.8]]},{id:129774405,type:"residential",name:"",width:6.5,points:[[-2554.7,884.8],[-2478.2,988.9],[-2470.3,999.6],[-2408.7,1083.7]]},{id:129774406,type:"residential",name:"",width:6.5,points:[[-2330.9,721.5],[-2340.7,728.7],[-2520.5,859.9],[-2554.7,884.8]]},{id:129774407,type:"residential",name:"",width:6.5,points:[[-2568.7,568.2],[-2596,530.9],[-2614.7,505.2],[-2645.3,463.3]]},{id:129774409,type:"residential",name:"",width:6.5,points:[[-2031,804.8],[-1995.4,778.8],[-1941.5,739.6],[-1919.4,723.5],[-1902.2,710.9],[-1653.2,529.4],[-1598.2,489.3],[-1527.8,438.1]]},{id:129774410,type:"tertiary",name:"",width:9,points:[[-2063.7,-202],[-2067.7,-178.2],[-2104.4,-151.1],[-2132.3,-130.6],[-2229,-61],[-2415.9,73.4],[-2467.8,111.2],[-2565.6,182.6]]},{id:129774411,type:"residential",name:"",width:6.5,points:[[-2596,530.9],[-2555.7,501.5],[-2574.6,475.8],[-2604.9,434.5]]},{id:129774412,type:"residential",name:"",width:6.5,points:[[-2451.7,1126.8],[-2447.3,1114.8],[-2444.2,1110.2],[-2413.2,1087],[-2408.7,1083.7]]},{id:129774414,type:"residential",name:"",width:6.5,points:[[-2107.9,514.2],[-2062.5,482.2],[-2018.4,451],[-1984.4,496],[-1953.5,537],[-1918.6,583.2],[-1910.6,593.8]]},{id:129774418,type:"residential",name:"",width:6.5,points:[[-2185.4,408.3],[-2158.2,443.9],[-2107.9,514.2],[-2077,557.5],[-2010.8,650.1],[-2003.1,660.9]]},{id:129774420,type:"residential",name:"",width:6.5,points:[[-2560.3,402.8],[-2569.9,409.7],[-2604.9,434.5],[-2645.3,463.3],[-2672.2,482.4],[-2751.6,538.9]]},{id:129774421,type:"residential",name:"",width:6.5,points:[[-2489.2,350],[-2526.9,297.7],[-2534.3,287.4],[-2554.4,259.5],[-2595.2,203],[-2600.4,195.8],[-2604,190.8],[-2610.2,182.1]]},{id:129774424,type:"residential",name:"",width:6.5,points:[[-2257.1,845.1],[-2264.9,834.3],[-2303.3,780.7],[-2340.7,728.7],[-2382.5,670.5],[-2398.6,648.2],[-2435.5,596.8],[-2451.9,574],[-2501.2,505.3],[-2517.3,482.9],[-2569.9,409.7],[-2588.8,383.3],[-2608,356.7],[-2615.5,346.3]]},{id:129774425,type:"residential",name:"",width:6.5,points:[[-1525.2,343.1],[-1553.5,335],[-1561.3,324.3],[-1624.5,238.6],[-1640.5,217],[-1659.1,191.7],[-1701.8,133.7],[-1771.3,39.6],[-1782.5,24.9],[-1842.5,-57.1],[-1863,-84.8],[-1911.1,-150.1],[-1918.3,-159.9],[-1928.6,-199.3]]},{id:129774426,type:"residential",name:"",width:6.5,points:[[-1703.4,460.1],[-1712.4,450.3],[-1719.1,438.6],[-1781.7,352.4],[-1801.6,324.9],[-1823.1,295.3],[-1845.2,265.1]]},{id:129774428,type:"residential",name:"",width:6.5,points:[[-1553.5,335],[-1653.7,407.6],[-1704.9,444.8],[-1712.4,450.3],[-1739.3,469.7],[-1910.6,593.8],[-2003.1,660.9],[-2008.1,664.5],[-2094.7,727],[-2125,749.2],[-2152.7,769.4],[-2247.1,837.8],[-2257.1,845.1],[-2419.1,962.5],[-2470.3,999.6]]},{id:129774446,type:"residential",name:"",width:6.5,points:[[-2596.2,185.1],[-2587.1,197.7],[-2574.7,214.8],[-2545.8,254.7],[-2526.3,281.6],[-2518.9,291.9]]},{id:129774447,type:"residential",name:"",width:6.5,points:[[-2598.5,349.8],[-2560.3,402.8],[-2508.2,475.2],[-2497.4,490.1],[-2491.4,498.4],[-2460.1,541.9],[-2442.3,566.7],[-2426.3,589],[-2330.9,721.5],[-2293.7,773],[-2254.9,827],[-2247.1,837.8]]},{id:129776272,type:"footway",name:"",width:2.2,points:[[-2041.7,214.3],[-2017.2,197.6],[-1920.8,130.8],[-1916.3,122.2]]},{id:129776275,type:"residential",name:"",width:6.5,points:[[-1850.5,73.8],[-1929.1,-35.1],[-1938.9,-48.6],[-1957.8,-73.6],[-1978,-101.4],[-1985.2,-111.3]]},{id:129776280,type:"tertiary",name:"",width:9,points:[[-2640.1,237],[-2940.3,456.7],[-2971.1,457.1]]},{id:129776281,type:"residential",name:"",width:6.5,points:[[-2308.4,123.4],[-2301.2,133.6],[-2263.3,185.8],[-2237,223.4],[-2161.5,167.8]]},{id:129777115,type:"secondary",name:"Madhya Marg",width:11,points:[[-3169,-2024.2],[-3253.1,-2153.7],[-3271.5,-2179.3]]},{id:129777116,type:"secondary",name:"Madhya Marg",width:11,points:[[-2943.2,-1655.8],[-2954.4,-1687.8],[-3074.9,-1877.5],[-3077.1,-1881.3]]},{id:129777117,type:"secondary",name:"Madhya Marg",width:11,points:[[-2887.6,-1619.2],[-2879.8,-1598.5],[-2860.6,-1568.7]]},{id:129777118,type:"secondary",name:"Madhya Marg",width:11,points:[[-3099.3,-1937.4],[-3097.5,-1934.6],[-3095.8,-1931.8],[-3069.6,-1890.4],[-3067.3,-1886.7],[-2967.1,-1728.1],[-2947.4,-1696.1],[-2940.6,-1686.1],[-2922.9,-1671]]},{id:129777119,type:"secondary",name:"Madhya Marg",width:11,points:[[-2491.2,-993.4],[-2499.5,-1011.7],[-2500.5,-1013.9],[-2511.1,-1029.9],[-2526.5,-1052.9],[-2676.6,-1278.1]]},{id:129777120,type:"secondary",name:"Madhya Marg",width:11,points:[[-2270.5,-703.8],[-2192.3,-592.5],[-2187.9,-586.2]]},{id:129777121,type:"secondary",name:"Madhya Marg",width:11,points:[[-2017.8,-307.3],[-2023.9,-326.5],[-2038,-354.6],[-2127.1,-482.5],[-2148.9,-513.8],[-2157.8,-526.5],[-2164,-535.3],[-2178.4,-556]]},{id:129777122,type:"secondary",name:"",width:11,points:[[-1403.4,-1760.3],[-1398.8,-1762.7],[-1392.7,-1763.2],[-1388.3,-1761.8],[-1383.2,-1757.7],[-1380.8,-1753.3],[-1380.3,-1750.8],[-1380.2,-1749.3],[-1380.3,-1747],[-1380.9,-1744.2],[-1382.4,-1741.1],[-1385.8,-1737.4],[-1387.3,-1736.4],[-1391,-1734.9],[-1396.5,-1734.5],[-1401.8,-1736.3]]},{id:129777123,type:"secondary",name:"",width:11,points:[[-2447.6,-1000.8],[-2443.1,-997.4],[-2436,-988.4],[-2434.4,-985],[-2433.2,-981.4],[-2432.1,-975.5],[-2432,-972.4],[-2432.7,-965.5],[-2434.9,-959],[-2438.3,-953]]},{id:129777124,type:"secondary",name:"",width:11,points:[[-2946.2,-1628.3],[-2947.1,-1631.6],[-2947.8,-1636.3],[-2945.6,-1650.9],[-2943.2,-1655.8]]},{id:129777127,type:"secondary",name:"Udyan Path",width:11,points:[[-2447.6,-1000.8],[-2418.1,-1010.8],[-2410.9,-1016],[-1972.1,-1333.6],[-1942.8,-1354.7],[-1936.2,-1359.5],[-1909.3,-1379],[-1866.6,-1409.9],[-1863.6,-1412.1]]},{id:129777128,type:"secondary",name:"Udyan Path",width:11,points:[[-3200.2,-426.4],[-3468.9,-225.9]]},{id:129777129,type:"secondary",name:"Udyan Path",width:11,points:[[-1057,-1988.9],[-1073.3,-1978.7],[-1081,-1973],[-1329.9,-1790.4],[-1372.2,-1759.4],[-1380.2,-1749.3]]},{id:129777130,type:"secondary",name:"Udyan Path",width:11,points:[[-3475.4,-235],[-3195.3,-444.1]]},{id:129777131,type:"secondary",name:"Udyan Path",width:11,points:[[-1388.3,-1761.8],[-1375,-1764.3],[-1084.8,-1977.9],[-1076.6,-1983.9],[-1060.7,-1994.2]]},{id:129777132,type:"secondary",name:"Udyan Path",width:11,points:[[-1829.5,-1428.6],[-1856.8,-1408.8],[-1862.7,-1404.5],[-1892.7,-1382.7],[-1932.2,-1353.8],[-1935,-1351.7],[-1938.7,-1349.1],[-2179.4,-1174.3]]},{id:129777133,type:"secondary",name:"Udyog Path",width:11,points:[[-3203,306.7],[-3224.6,275.5]]},{id:129777134,type:"secondary",name:"Udyog Path",width:11,points:[[-3217.5,270.7],[-3195.7,301.4]]},{id:129777135,type:"secondary",name:"Udyog Path",width:11,points:[[-3224.6,275.5],[-3327.9,126.3],[-3336.4,123.6]]},{id:129777137,type:"secondary",name:"Udyog Path",width:11,points:[[-3195.7,301.4],[-3181.7,321.1],[-3126.4,399],[-3105.4,423]]},{id:129777140,type:"secondary",name:"Vidya Marg",width:11,points:[[-2892.4,-1663.7],[-2872,-1671],[-2862,-1677.1],[-2826,-1698.8],[-2494.6,-1903.4],[-2378.2,-1975.3],[-2307.1,-2019.3],[-2165.3,-2106.9],[-1858.5,-2296.2],[-1811.1,-2325.5]]},{id:129777141,type:"secondary",name:"Vidya Marg",width:11,points:[[-1806.5,-2319.1],[-1854.5,-2289.5],[-1859,-2286.7],[-2160.5,-2100.3],[-2373.6,-1968.7],[-2490.2,-1896.6],[-2823.3,-1690.8],[-2853.8,-1670.8]]},{id:129777142,type:"secondary",name:"Vigyan Path",width:11,points:[[-1403.4,-1760.3],[-1580.5,-2005.9],[-1602.9,-2036.9],[-1789.3,-2295.3],[-1806.5,-2319.1]]},{id:129779636,type:"unclassified",name:"",width:6,points:[[834.8,-980.3],[758.2,-1091.6],[736.6,-1122.8],[697.2,-1175.3],[630.4,-1264.3],[473.2,-1476.5],[443.2,-1520.6],[331.7,-1683.1],[321.3,-1699.9],[218.8,-1841.5],[184.3,-1894.7],[122,-1980.2],[34,-2101],[28.4,-2108.7],[-50.5,-2216.2],[-75.1,-2249.8],[-90.1,-2270.3],[-94.3,-2276],[-99.4,-2280.8],[-105.8,-2285.7],[-120,-2293.1],[-127.7,-2298.1],[-134.6,-2303.7]]},{id:129779637,type:"residential",name:"",width:6.5,points:[[-1602.9,-2036.9],[-1587.6,-2047],[-1573.2,-2055.8],[-1564.8,-2060.1],[-1555.5,-2063.9],[-1543.4,-2067.8],[-1532.9,-2070.1],[-1507.5,-2076.7],[-1487.3,-2085.4],[-1479.5,-2088.7],[-1457,-2101.8],[-1447,-2109.7],[-1433.6,-2125.8],[-1402.9,-2162.6],[-1395.4,-2171.6],[-1391.4,-2174.4],[-1280.4,-2251.3],[-1247.6,-2274]]},{id:129779638,type:"residential",name:"",width:6.5,points:[[-1189.1,-1462.5],[-1172.3,-1478],[-1166.9,-1490.9],[-1170,-1529.9],[-1171.4,-1565.4],[-1171,-1570.3],[-1169.5,-1590.2],[-1160.2,-1610.3],[-1144,-1632.5],[-1116.2,-1654.4],[-1108.5,-1659.9],[-1068.5,-1686.1],[-1036.1,-1711],[-1027.4,-1718.7],[-1018.7,-1730.6],[-1011.5,-1742],[-999.3,-1759.4],[-988.8,-1774.6],[-981.3,-1783.5],[-972.3,-1792],[-958.3,-1802.1],[-948,-1809.6],[-926,-1824.7]]},{id:129779640,type:"residential",name:"",width:6.5,points:[[-1284.9,-1996.5],[-1414.2,-1904.5]]},{id:129779641,type:"residential",name:"",width:6.5,points:[[-1433.6,-2125.8],[-1414.4,-2097.5]]},{id:129779642,type:"residential",name:"",width:6.5,points:[[-1446,-2250.3],[-1587.8,-2146.8]]},{id:129779644,type:"residential",name:"",width:6.5,points:[[-980.3,-1172.4],[-970.3,-1179.5],[-936.7,-1203.6],[-850.2,-1265.2],[-824.7,-1283.4]]},{id:129779646,type:"residential",name:"",width:6.5,points:[[-1328.8,-2164.6],[-1203.8,-1990.2]]},{id:129779648,type:"residential",name:"",width:6.5,points:[[-1347.4,-2084.6],[-1477,-1992.1]]},{id:129779649,type:"residential",name:"",width:6.5,points:[[-977.1,-1828.3],[-958.3,-1802.1]]},{id:129779650,type:"residential",name:"",width:6.5,points:[[-1317.8,-2042.9],[-1446.1,-1949]]},{id:129779651,type:"residential",name:"",width:6.5,points:[[-861.8,-1334.8],[-834.5,-1297.1],[-824.7,-1283.4]]},{id:129779652,type:"footway",name:"",width:2.2,points:[[-125,-871.6],[-131.2,-880.4]]},{id:129779653,type:"residential",name:"",width:6.5,points:[[-1469.3,-2059],[-1487.3,-2085.4]]},{id:129779654,type:"residential",name:"",width:6.5,points:[[-1692.8,-2293.4],[-1552,-2397.7]]},{id:129779655,type:"residential",name:"",width:6.5,points:[[-933.6,-1382.4],[-885.2,-1317.8]]},{id:129779656,type:"residential",name:"",width:6.5,points:[[-1480.7,-2298.6],[-1624.5,-2198]]},{id:129779657,type:"residential",name:"",width:6.5,points:[[-1515.7,-2347.3],[-1658.1,-2244.9]]},{id:129779658,type:"residential",name:"",width:6.5,points:[[-1156.5,-1822.2],[-1125.8,-1772.1],[-1068.5,-1686.1]]},{id:129779659,type:"footway",name:"",width:2.2,points:[[-131.2,-880.4],[-137.3,-884.5],[-143,-886.5],[-148.6,-885],[-145,-891.1],[-146.1,-896.3],[-146.6,-901.4],[-140.4,-903.5],[-134.3,-901.9],[-129.1,-899.9],[-125,-895.3],[-121.9,-900.4],[-117.8,-903.5],[-113.8,-909.4]]},{id:129779660,type:"footway",name:"",width:2.2,points:[[-142,-873.2],[-139.4,-865.5],[-135.8,-860.4],[-129.6,-855.2],[-122.4,-852.1],[-116.3,-852.1],[-107.6,-849.6],[-99.9,-851.6],[-91.7,-855.2],[-85.5,-858.3],[-77.3,-861.4],[-71.6,-861.4],[-66,-864.5],[-61.9,-870.6],[-63.9,-876.3],[-69.1,-878.3],[-74.7,-877.3],[-79.3,-878.8],[-87.5,-876.3],[-94.2,-875.2],[-99.9,-874.7],[-106.5,-871.6],[-113.7,-868.6],[-119.4,-868.6],[-125,-871.6]]},{id:129779661,type:"pedestrian",name:"",width:4,points:[[-132.2,-1580],[-141.8,-1592.2],[-145.4,-1596.9],[-125.2,-1611.3],[-155.5,-1657.6],[-177.5,-1642.2],[-183.7,-1651.7],[-169.2,-1662.3],[-203.5,-1707.9],[-202.8,-1723.5],[-218.3,-1724.1],[-221.1,-1729.2],[-250,-1730],[-277.6,-1787.9],[-266,-1796.2],[-283.1,-1818],[-249.2,-1842.4],[-232.7,-1821.6],[-221.7,-1829.5],[-156.6,-1758.4],[-165.1,-1753.8],[-115.5,-1685.9],[-135.9,-1672.9],[-103.4,-1626.5],[-67.8,-1652.8],[-17.8,-1584],[18,-1536.4],[61.7,-1565.9],[89.4,-1522],[59.8,-1500.5],[-28.5,-1437.7],[-120,-1563.2],[-132.2,-1580]]},{id:129779662,type:"residential",name:"",width:6.5,points:[[-1285.4,-1729.1],[-1156.5,-1822.2],[-1074.2,-1881.7],[-1039.8,-1905.7],[-1037.4,-1911.7],[-1039.1,-1916.9]]},{id:129779664,type:"residential",name:"",width:6.5,points:[[-1084.8,-1977.9],[-1081,-1973],[-1039.1,-1916.9]]},{id:129779665,type:"residential",name:"",width:6.5,points:[[-885.2,-1317.8],[-861.8,-1334.8],[-823.3,-1362.6],[-812.2,-1370.7],[-767.3,-1403.2],[-743.9,-1420.2],[-707.5,-1446.6],[-703.9,-1449.2],[-677.9,-1468],[-671.9,-1472.3]]},{id:129779668,type:"residential",name:"",width:6.5,points:[[-1306,-1757.7],[-1285.4,-1729.1],[-1252.4,-1683.6],[-1190.9,-1598.7],[-1171,-1570.3]]},{id:129779669,type:"footway",name:"",width:2.2,points:[[-187.2,-968.5],[-183.8,-965.5],[-182.1,-963.7],[-175.9,-960.8],[-167.6,-954.3],[-162.6,-945.2],[-157.3,-939.9],[-156.3,-935.3],[-154.3,-930.7],[-151.7,-928.1],[-148.6,-925],[-149.1,-920.9],[-151.2,-916.8],[-155.3,-913.7],[-160.4,-914.2],[-164.5,-917.3],[-166.6,-913.2],[-168.1,-908.1],[-168.6,-904.5],[-166.6,-899.9],[-163.5,-898.3],[-164,-895.3],[-163.5,-891.7],[-159.9,-888.6],[-160.4,-884],[-175.8,-866.5],[-170.7,-867.5],[-163,-870.1],[-157.3,-872.2],[-150.7,-872.2],[-142,-873.2]]},{id:129779670,type:"residential",name:"",width:6.5,points:[[-1239.7,-2262.9],[-1207.5,-2286.3],[-1003.4,-2434.5],[-982,-2450.1],[-914,-2499.7],[-739.5,-2627.1],[-646.1,-2688.7]]},{id:129779671,type:"residential",name:"",width:6.5,points:[[-1131.3,-2042.9],[-1203.8,-1990.2],[-1254.4,-1953.5],[-1376,-1868.7]]},{id:129779672,type:"footway",name:"",width:2.2,points:[[-99.3,-940.7],[-92.9,-936.6],[-90.1,-934.5],[-86.5,-930.7],[-84.7,-925.3],[-79.9,-920.4],[-74.7,-916],[-71.9,-910.9],[-68.6,-905.5],[-67.3,-901.7],[-63.4,-896.8],[-61.1,-895.3],[-56.2,-892.7],[-53.7,-890.4],[-48.8,-887.3],[-43.7,-886.5],[-37.5,-887],[-30.8,-887.8],[-25.4,-890.9],[-21.9,-891.9],[-15.9,-896],[-11.8,-897.6],[-5.2,-896.8],[-.3,-898.3],[4.3,-900.9],[10.5,-899.9],[15.1,-897.3],[18.7,-893.2],[24.3,-890.6],[31,-891.4],[35.9,-892.7],[43.3,-898.8],[46.9,-902.9],[51.8,-900.6],[58.7,-894.2],[64.4,-889.3],[68,-885.8],[73.6,-878.3],[81.6,-874.7],[91.8,-875],[99,-876],[100.8,-876.6],[106.2,-878.3],[112.6,-882.3],[121.2,-888.8],[132.6,-894.9],[148,-901.6],[156.2,-907.5],[158.3,-910.8],[160.1,-913.9],[161.1,-923.1],[160.6,-932.1],[158.3,-941.1],[154.2,-950.1],[147,-960.6],[137,-969.1],[128.5,-979.3],[115.2,-992.9],[100.3,-1005.2],[90,-1018.1],[84.1,-1032.2]]},{id:129779674,type:"residential",name:"",width:6.5,points:[[-240.3,-1013.1],[-275.6,-1005.2],[-300.4,-1005.6],[-319.4,-1006],[-338.6,-1011.6]]},{id:129779675,type:"residential",name:"",width:6.5,points:[[-1402.9,-2162.6],[-1347.4,-2084.6],[-1317.8,-2042.9],[-1284.9,-1996.5],[-1254.4,-1953.5]]},{id:129779676,type:"residential",name:"",width:6.5,points:[[-1463.5,-2511],[-1370.1,-2377],[-1362.2,-2365.6],[-1280.4,-2251.3],[-1131.3,-2042.9],[-1084.8,-1977.9]]},{id:129779677,type:"residential",name:"",width:6.5,points:[[-1376,-1868.7],[-1381.8,-1866.2],[-1386.4,-1867.6],[-1390.5,-1870.5],[-1414.2,-1904.5],[-1446.1,-1949],[-1477,-1992.1],[-1532.9,-2070.1]]},{id:129779679,type:"residential",name:"",width:6.5,points:[[-1582.8,-2440.7],[-1552,-2397.7],[-1515.7,-2347.3],[-1480.7,-2298.6],[-1446,-2250.3],[-1412.3,-2203.5],[-1391.4,-2174.4]]},{id:129779682,type:"residential",name:"",width:6.5,points:[[-1532.9,-2070.1],[-1555.2,-2101.3],[-1587.8,-2146.8],[-1624.5,-2198],[-1658.1,-2244.9],[-1692.8,-2293.4],[-1725.5,-2339]]},{id:129779683,type:"footway",name:"",width:2.2,points:[[121,-952],[112.9,-973.8],[108.5,-983.5],[104.9,-989.4],[99.3,-996.1],[96.9,-998.4],[92.1,-1003],[86.2,-1008.4],[81,-1010.2],[79.5,-1013.2],[76.7,-1018.9],[73.9,-1025.3],[73.1,-1033],[75.1,-1038.2],[79.4,-1044.1],[84.4,-1044.8],[90.8,-1045.4],[95.9,-1041],[98.8,-1032.6],[99.8,-1020.1],[104.1,-1011.9],[105.9,-1010.1],[109.4,-1006.6],[118.5,-998.3],[124.4,-994.3],[138.5,-988.6],[138.8,-989.4],[140,-993],[142.8,-1001.1],[162,-1007],[166,-994.7],[179.5,-999.3],[183.3,-984.3],[194.1,-987.5],[197.3,-988.5],[203.4,-966.6],[190.7,-963.9],[194.9,-943.7],[207.7,-946.3],[211.3,-926.8],[203.2,-908.2],[196.1,-912.1],[189.7,-900.5],[196.8,-896.6],[192.6,-889.7],[187.2,-880.8],[175.2,-888.6],[163.6,-870.8],[162.3,-867.1],[131.6,-865.1],[105.7,-874],[100.8,-876.6],[97.5,-878.3],[97.8,-880.9],[102.2,-916.7],[117.1,-916.2],[119.3,-930.7],[121,-932.1],[128.1,-935.2],[121,-952]]},{id:129779684,type:"footway",name:"",width:2.2,points:[[-113.8,-909.4],[-118.1,-913.5],[-121.4,-915.3],[-124.8,-914],[-127.1,-911.7],[-128.9,-909.9],[-131.4,-911.7],[-130.1,-914.2],[-127.6,-915.8],[-124.8,-917.8],[-122.4,-919.4],[-123.5,-922.2],[-127.1,-922.7],[-130.4,-922.5],[-133.2,-924.8],[-131.9,-928.4],[-129.4,-930.1],[-126.5,-929.4],[-123.2,-930.4],[-118.9,-933],[-114,-934.5],[-111.2,-934],[-105.8,-935.5],[-101.7,-937.3],[-99.3,-940.7],[-102.4,-946.1],[-107.3,-951.2],[-114,-955],[-119.9,-960.2],[-121.7,-965.8],[-121.2,-969.7],[-116.3,-971.2],[-111.2,-973.3],[-108.1,-974.8],[-103.2,-976.9],[-105.3,-981.5],[-108.3,-985.1],[-114.5,-989.9],[-119.4,-993],[-123.7,-991.5],[-127.3,-988.4],[-130.4,-985.1],[-134.3,-984.5],[-138.1,-983.8],[-138.4,-979.9],[-134.8,-977.6],[-130.4,-975.1],[-129.9,-970.4],[-127.6,-967.1],[-126.3,-963.8],[-125.8,-959.4],[-124.2,-956.3],[-124.2,-952.7],[-126,-949.9],[-128.1,-948.4],[-130.4,-951.5],[-134.3,-953.8],[-139.1,-956.6],[-142.2,-959.1],[-146.3,-961.7],[-150.9,-962.7],[-155,-960.4],[-157.1,-957.1],[-161.5,-955.5],[-167.1,-960.9],[-173,-965.6],[-176.3,-968.2],[-177.6,-970.4],[-179,-972.4],[-179.7,-973.6]]},{id:129779686,type:"unclassified",name:"",width:6,points:[[-722.9,-3005.1],[-552.3,-2816.9],[-532.2,-2793.8],[-525.7,-2786.3],[-346.3,-2585.1],[-306,-2539.4],[-303.4,-2536.2],[-300.8,-2532.7],[-238.1,-2445.4],[-163.9,-2341.1],[-139.5,-2310],[-134.6,-2303.7]]},{id:129782392,type:"secondary",name:"Madhya Marg",width:11,points:[[-2187.9,-586.2],[-2170.4,-561.2]]},{id:129782393,type:"secondary",name:"Madhya Marg",width:11,points:[[-2178.4,-556],[-2196.9,-582.3]]},{id:129782394,type:"secondary",name:"Madhya Marg",width:11,points:[[-2170.4,-561.2],[-2160.6,-547.3],[-2076.2,-428.1],[-2038.7,-374.1],[-2027.3,-357.6],[-2009.8,-338.3],[-1981,-326.9]]},{id:129782395,type:"secondary",name:"Madhya Marg",width:11,points:[[-2287.9,-712.5],[-2402.5,-876.6],[-2428,-913.1],[-2436.8,-925.7],[-2454.5,-941]]},{id:129782397,type:"residential",name:"",width:6.5,points:[[-3167.8,80.8],[-3033.7,-16],[-2970.2,-51.5],[-2923.5,-72.6],[-2850.9,-95.5],[-2767.4,-136.6],[-2736.8,-159.2],[-2649.2,-221.5],[-2482.1,-340.5]]},{id:129782398,type:"residential",name:"",width:6.5,points:[[-3301.3,-108.6],[-3288.5,-130],[-3241.6,-194.8],[-3219,-217],[-3186.4,-230],[-3139,-245.3],[-3091.4,-260.7],[-3070.5,-267.4],[-3016.6,-303.6],[-2988.4,-324.3],[-2974.7,-334.2],[-2942.5,-357.8],[-2939.4,-360.1]]},{id:129782400,type:"residential",name:"",width:6.5,points:[[-3026.7,-409.6],[-2974.7,-334.2]]},{id:129782401,type:"residential",name:"",width:6.5,points:[[-2507.9,-546.7],[-2641.1,-733.2]]},{id:129782402,type:"residential",name:"",width:6.5,points:[[-2816.3,-369.4],[-2611.8,-518.6]]},{id:129782403,type:"residential",name:"",width:6.5,points:[[-2551.7,98.6],[-2567.1,77.2]]},{id:129782405,type:"residential",name:"",width:6.5,points:[[-2337.3,-528.6],[-2405.3,-621.3]]},{id:129782406,type:"residential",name:"",width:6.5,points:[[-2702.1,-295.1],[-2535.2,-413.4]]},{id:129782407,type:"residential",name:"",width:6.5,points:[[-3210.2,-97.3],[-3172.4,-46.7]]},{id:129782408,type:"residential",name:"",width:6.5,points:[[-2991.1,-537.1],[-2752.8,-712.1]]},{id:129782409,type:"residential",name:"",width:6.5,points:[[-3172.3,-293.1],[-3139,-245.3]]},{id:129782410,type:"residential",name:"",width:6.5,points:[[-3211.4,-404.4],[-3173.5,-351.4]]},{id:129782411,type:"residential",name:"",width:6.5,points:[[-3174.9,-433],[-3135.8,-378.6]]},{id:129782414,type:"residential",name:"",width:6.5,points:[[-3180.9,-136.9],[-3122.9,-83.2]]},{id:129782418,type:"residential",name:"",width:6.5,points:[[-3091.4,-260.7],[-3045.8,-198.2]]},{id:129782419,type:"residential",name:"",width:6.5,points:[[-2427.9,-604.9],[-2561.1,-790.4]]},{id:129782420,type:"residential",name:"",width:6.5,points:[[-2988.4,-324.3],[-2948.2,-269.1]]},{id:129782421,type:"residential",name:"",width:6.5,points:[[-3023,-478],[-3066.1,-526.5],[-3069.2,-531.2],[-3072.3,-535.9]]},{id:129782422,type:"residential",name:"",width:6.5,points:[[-3079.4,-369.6],[-3026.7,-409.6],[-2992.7,-435.3]]},{id:129782423,type:"residential",name:"",width:6.5,points:[[-3102.9,-402.3],[-3079.4,-369.6],[-3074.5,-362.9]]},{id:129782424,type:"residential",name:"",width:6.5,points:[[-2723.8,-325.3],[-2702.1,-295.1],[-2649.2,-221.5]]},{id:129782425,type:"residential",name:"",width:6.5,points:[[-3241.6,-194.8],[-3288.4,-262.1],[-3310.9,-294.5]]},{id:129782426,type:"residential",name:"",width:6.5,points:[[-3185.7,-283.5],[-3172.3,-293.1],[-3074.5,-362.9]]},{id:129782427,type:"residential",name:"",width:6.5,points:[[-2526.4,133.9],[-2532.5,125.3]]},{id:129782428,type:"residential",name:"",width:6.5,points:[[-3299.9,83.6],[-3281.3,69.5],[-3214.2,15]]},{id:129782429,type:"residential",name:"",width:6.5,points:[[-3102.9,-402.3],[-3095.3,-407.6],[-3132.4,-460.9]]},{id:129782431,type:"residential",name:"",width:6.5,points:[[-2948.2,-269.1],[-3045.8,-198.2],[-3067.2,-182.6]]},{id:129782432,type:"residential",name:"",width:6.5,points:[[-3250.8,-375.2],[-3213.5,-322.6],[-3185.7,-283.5]]},{id:129782433,type:"residential",name:"",width:6.5,points:[[-2561.1,-790.4],[-2641.1,-733.2],[-2680.5,-705.1],[-2724.6,-673.5]]},{id:129782434,type:"residential",name:"",width:6.5,points:[[-3061.1,-544.1],[-3054.4,-535.1]]},{id:129782435,type:"residential",name:"",width:6.5,points:[[-3000.8,-550.3],[-2991.1,-537.1],[-2942.2,-470.9]]},{id:129782436,type:"residential",name:"",width:6.5,points:[[-3164.2,-159.5],[-3180.9,-136.9],[-3210.2,-97.3]]},{id:129782437,type:"residential",name:"",width:6.5,points:[[-3023,-478],[-2992.7,-435.3],[-2939.4,-360.1]]},{id:129782438,type:"residential",name:"",width:6.5,points:[[-2963.2,-455.8],[-2942.2,-470.9],[-2904.8,-497.7],[-2702.4,-643]]},{id:129782439,type:"residential",name:"",width:6.5,points:[[-2521.1,-394],[-2337.3,-528.6],[-2232.8,-605.1]]},{id:129782440,type:"residential",name:"",width:6.5,points:[[-2800.7,-347.2],[-2816.3,-369.4],[-2854.2,-423],[-2904.8,-497.7]]},{id:129782441,type:"residential",name:"",width:6.5,points:[[-3167.8,80.8],[-3214.2,15],[-3228.5,-5.3],[-3276.9,-73.9],[-3301.3,-108.6]]},{id:129782442,type:"tertiary",name:"",width:9,points:[[-2200.6,-587.6],[-2232.8,-605.1],[-2334.9,-747],[-2393.6,-828.5],[-2402.5,-876.6]]},{id:129782443,type:"tertiary",name:"",width:9,points:[[-2160.6,-547.3],[-2136.8,-545],[-2061.7,-438.6]]},{id:129782444,type:"residential",name:"",width:6.5,points:[[-3213.5,-322.6],[-3173.5,-351.4],[-3135.8,-378.6],[-3102.9,-402.3]]},{id:129782445,type:"residential",name:"",width:6.5,points:[[-2567.1,77.2],[-2620.2,3.2],[-2634.5,-16.7],[-2691.1,-95.5],[-2736.8,-159.2],[-2842.3,-305.2],[-2844.8,-308.7],[-2854.8,-322.5],[-2901.8,-387.7]]},{id:129782446,type:"residential",name:"",width:6.5,points:[[-3104.2,-97],[-3122.9,-83.2],[-3172.4,-46.7],[-3200.4,-26],[-3228.5,-5.3]]},{id:129782447,type:"residential",name:"",width:6.5,points:[[-2405.3,-621.3],[-2427.9,-604.9],[-2468.9,-575.7],[-2507.9,-546.7],[-2545.3,-519.5],[-2589.2,-487.6]]},{id:129782448,type:"tertiary",name:"",width:9,points:[[-2370.2,-875.3],[-2328,-814.5],[-2202.7,-634.4],[-2194.5,-622.6],[-2192.3,-592.5]]},{id:129782450,type:"residential",name:"",width:6.5,points:[[-3284.1,-313.4],[-3310.9,-294.5],[-3370.2,-252.5],[-3464,-186.2],[-3415.2,-118],[-3366.8,-50.5],[-3281.3,69.5],[-3257.5,102.2],[-3237,130.7]]},{id:129782451,type:"residential",name:"",width:6.5,points:[[-2651.9,-573.6],[-2611.8,-518.6],[-2589.2,-487.6],[-2535.2,-413.4],[-2521.1,-394],[-2482.1,-340.5]]},{id:129784718,type:"residential",name:"",width:6.5,points:[[-1964,-1096],[-1981.8,-1124.2],[-1993.4,-1148.2],[-1998.4,-1165.1],[-1998.7,-1186],[-1995.3,-1208],[-1983.6,-1229.9],[-1969.1,-1246],[-1961,-1252],[-1915.1,-1285.7],[-1859.5,-1325.9],[-1821.7,-1353.2]]},{id:129784719,type:"residential",name:"",width:6.5,points:[[-1734.3,-1001.2],[-1748.5,-1021.2],[-1760.7,-1038.4],[-1763.3,-1049.5],[-1762.9,-1065.7],[-1761,-1152.2],[-1760,-1167.7],[-1758.7,-1213.7],[-1758.6,-1218.4],[-1762,-1245.1],[-1767.8,-1265.2],[-1774.2,-1282.2],[-1789.2,-1306.5],[-1821.7,-1353.2],[-1832.3,-1368.6]]},{id:129784720,type:"residential",name:"",width:6.5,points:[[-1608,-1158.6],[-1533.5,-1189.1],[-1520.3,-1198],[-1511.1,-1209.4],[-1503.5,-1227.9],[-1488.3,-1265.5],[-1476.6,-1288.2],[-1469,-1302.8],[-1461.8,-1312.5],[-1430.7,-1354.6],[-1414,-1371.9],[-1382.7,-1395.4],[-1371.7,-1404.8],[-1280.2,-1474]]},{id:129784721,type:"residential",name:"",width:6.5,points:[[-1738.2,-934.8],[-1768.8,-913.6],[-1837.5,-865],[-1909.4,-818],[-1938.2,-805],[-1972.1,-790.4],[-1979.5,-786.1],[-1985,-783.6],[-2011.5,-768],[-2018.6,-762.6],[-2039.2,-746.8],[-2069.5,-707.3],[-2084.5,-693.4],[-2095.3,-684.4],[-2105.3,-679.2],[-2126.2,-668.3],[-2202.7,-634.4]]},{id:129784722,type:"residential",name:"",width:6.5,points:[[-1862.1,-1171.8],[-1889.2,-1151.6],[-1891.3,-1150],[-1920.4,-1128.5],[-1964,-1096],[-1997.2,-1071.3],[-2018.1,-1053.4],[-2030.3,-1040.7],[-2063.3,-972.4],[-2144.5,-884.8],[-2149.8,-879.1],[-2188.4,-837.8],[-2191.6,-821.5],[-2189.7,-805.3],[-2181.3,-788.1],[-2105.3,-679.2]]},{id:129784723,type:"residential",name:"",width:6.5,points:[[-1695.8,-958.9],[-1696.9,-955.4],[-1699.2,-952.4],[-1702.3,-950.5],[-1706.4,-949.7]]},{id:129784724,type:"residential",name:"",width:6.5,points:[[-1674.3,-983.7],[-1587.2,-1045.7],[-1569.3,-1055],[-1562.4,-1058.6],[-1516.4,-1076.1],[-1477,-1097.2],[-1452.9,-1114.7],[-1434.9,-1131.9],[-1419.3,-1150.9],[-1401.7,-1190.7],[-1394.5,-1207.2],[-1377.5,-1245],[-1346.1,-1290.8],[-1311.7,-1324.9],[-1268.3,-1358.2],[-1220.8,-1391],[-1165.2,-1429.4]]},{id:129784725,type:"residential",name:"",width:6.5,points:[[-1678,-924.2],[-1706.4,-949.7]]},{id:129784726,type:"residential",name:"",width:6.5,points:[[-1601.6,-817.2],[-1617.7,-840.2],[-1621.3,-845.2]]},{id:129784727,type:"residential",name:"",width:6.5,points:[[-1325.3,-1467.3],[-1430.9,-1389.7]]},{id:129784728,type:"residential",name:"",width:6.5,points:[[-1816.2,-1269.8],[-1921.1,-1196.3]]},{id:129784729,type:"residential",name:"",width:6.5,points:[[-1459.6,-1540.1],[-1520.3,-1498.2]]},{id:129784730,type:"residential",name:"",width:6.5,points:[[-1701.3,-968.2],[-1674.3,-983.7]]},{id:129784731,type:"residential",name:"",width:6.5,points:[[-1621.3,-845.2],[-1662.8,-903],[-1678,-924.2]]},{id:129784733,type:"residential",name:"",width:6.5,points:[[-1695.8,-958.9],[-1678,-924.2]]},{id:129784735,type:"residential",name:"",width:6.5,points:[[-1715.3,-960.3],[-1734.3,-1001.2]]},{id:129784736,type:"residential",name:"",width:6.5,points:[[-1709.1,-950.7],[-1738.2,-934.8]]},{id:129784737,type:"residential",name:"",width:6.5,points:[[-1934.2,-1030.3],[-1867.2,-934]]},{id:129784738,type:"residential",name:"",width:6.5,points:[[-1845.9,-1149.8],[-1815.4,-1149]]},{id:129784739,type:"residential",name:"",width:6.5,points:[[-1674.3,-983.7],[-1696.3,-962]]},{id:129784740,type:"residential",name:"",width:6.5,points:[[-1424.9,-1575.7],[-1370.8,-1499]]},{id:129784741,type:"residential",name:"",width:6.5,points:[[-1487.6,-1463.7],[-1430.9,-1389.7],[-1414,-1371.9]]},{id:129784742,type:"residential",name:"",width:6.5,points:[[-1680.3,-1241.2],[-1668.1,-1174]]},{id:129784743,type:"residential",name:"",width:6.5,points:[[-1734.3,-1001.2],[-1704.9,-969.1]]},{id:129784744,type:"residential",name:"",width:6.5,points:[[-1605.3,-1510.4],[-1461.8,-1312.5]]},{id:129784745,type:"residential",name:"",width:6.5,points:[[-1738.2,-934.8],[-1714.6,-956.5]]},{id:129784746,type:"residential",name:"",width:6.5,points:[[-1878.8,-1070.1],[-1905.4,-1051],[-1934.2,-1030.3]]},{id:129784747,type:"residential",name:"",width:6.5,points:[[-1814.4,-1107],[-1845.9,-1149.8],[-1862.1,-1171.8]]},{id:129784748,type:"residential",name:"",width:6.5,points:[[-1961,-1252],[-1921.1,-1196.3],[-1889.2,-1151.6]]},{id:129784750,type:"residential",name:"",width:6.5,points:[[-1580.3,-788.2],[-1759,-658.4],[-1863.6,-582.5],[-1965.2,-508.7],[-2061.7,-438.6]]},{id:129784752,type:"residential",name:"",width:6.5,points:[[-1530.2,-1237.7],[-1503.5,-1227.9],[-1466.4,-1214.4],[-1401.7,-1190.7]]},{id:129784753,type:"residential",name:"",width:6.5,points:[[-1920.4,-1128.5],[-1897,-1095.7],[-1878.8,-1070.1],[-1811,-975.2],[-1768.8,-913.6]]},{id:129784754,type:"residential",name:"",width:6.5,points:[[-1619.4,-1189.1],[-1608,-1158.6],[-1592.2,-1116.2],[-1569.3,-1055]]},{id:129784755,type:"residential",name:"",width:6.5,points:[[-1370.8,-1499],[-1410.8,-1470.1]]},{id:129784756,type:"residential",name:"",width:6.5,points:[[-1434.1,-1502.4],[-1449.8,-1491.1],[-1487.6,-1463.7]]},{id:129784757,type:"residential",name:"",width:6.5,points:[[-1832.3,-1368.6],[-1842.6,-1375.8],[-1862.7,-1404.5],[-1866.6,-1409.9]]},{id:129784758,type:"residential",name:"",width:6.5,points:[[-1476.6,-642.3],[-1580.3,-788.2],[-1586.5,-796.7],[-1601.6,-817.2]]},{id:129784761,type:"residential",name:"",width:6.5,points:[[-1408.6,-1653.3],[-1605.3,-1510.4],[-1689.8,-1445.9],[-1821.7,-1353.2]]},{id:129784762,type:"residential",name:"",width:6.5,points:[[-1466.7,-1550.6],[-1459.6,-1540.1],[-1434.1,-1502.4],[-1410.8,-1470.1]]},{id:129784764,type:"residential",name:"",width:6.5,points:[[-1842.6,-1375.8],[-1857.6,-1385.1],[-1872.2,-1387.6],[-1892.7,-1382.7]]},{id:129784765,type:"residential",name:"",width:6.5,points:[[-1815.4,-1149],[-1814.4,-1107],[-1812.8,-1040.3],[-1780.2,-997.9]]},{id:129784766,type:"residential",name:"",width:6.5,points:[[-1860.7,-1414.3],[-1856.8,-1408.8],[-1836,-1379.6]]},{id:129784769,type:"residential",name:"",width:6.5,points:[[-1748.5,-1021.2],[-1780.2,-997.9],[-1811,-975.2],[-1838.2,-955.3],[-1867.2,-934]]},{id:129784770,type:"residential",name:"",width:6.5,points:[[-1220.8,-1391],[-1259.2,-1444.7],[-1280.2,-1474],[-1408.6,-1653.3],[-1421.7,-1671.5]]},{id:129784772,type:"residential",name:"",width:6.5,points:[[-1829.5,-1428.6],[-1837.3,-1410.5],[-1839.6,-1397.4],[-1836,-1379.6]]},{id:129784774,type:"residential",name:"",width:6.5,points:[[-1476.6,-1288.2],[-1530.2,-1237.7],[-1564.2,-1214.7],[-1619.4,-1189.1],[-1668.1,-1174],[-1709.8,-1169.2],[-1716.5,-1168.4],[-1760,-1167.7]]},{id:129790457,type:"secondary",name:"Madhya Marg",width:11,points:[[-2676.6,-1278.1],[-2690.4,-1298.7]]},{id:129790458,type:"secondary",name:"Madhya Marg",width:11,points:[[-2682.4,-1303.8],[-2668.8,-1283.6]]},{id:129790459,type:"secondary",name:"Madhya Marg",width:11,points:[[-2690.4,-1298.7],[-2860,-1553.3],[-2867.9,-1565.3],[-2885.1,-1590.9],[-2903.8,-1607.3]]},{id:129790460,type:"secondary",name:"Madhya Marg",width:11,points:[[-2668.8,-1283.6],[-2518.6,-1060.8]]},{id:129790468,type:"tertiary",name:"",width:9,points:[[-3484.6,-1218.6],[-3393.8,-1091.7],[-3364.3,-1050.4],[-3312.4,-977.8],[-3244.9,-883.3],[-3230.8,-877.5],[-3201.2,-871.5],[-3189.3,-869.1],[-3172.4,-865.6],[-3141.2,-850.8],[-3111.7,-811.4],[-3056.4,-737.2],[-2977.3,-631.3],[-2964.7,-614.3]]},{id:129790470,type:"tertiary",name:"",width:9,points:[[-2972.4,-608.7],[-2985.7,-626.7],[-2999.2,-644.8],[-3063.8,-731.8],[-3119.4,-806.6],[-3145.9,-842.3],[-3174.2,-856.1],[-3203.6,-861.7],[-3232.9,-867.2],[-3250.9,-875.9],[-3268.4,-899.7],[-3319.6,-971.7],[-3338.4,-998],[-3371.9,-1045.1],[-3401.3,-1086.4],[-3491.8,-1213.4],[-3497.7,-1221.7]]},{id:129790473,type:"tertiary",name:"",width:9,points:[[-2219.3,-1633.9],[-2248.4,-1618.7],[-2275.9,-1603.1],[-2311.3,-1578.1],[-2352,-1551.6],[-2374.5,-1538.9],[-2449,-1511.7],[-2475,-1497.7],[-2492.1,-1485.5],[-2518.1,-1462.5],[-2532.4,-1445.4],[-2558.8,-1413.9],[-2589.5,-1375],[-2675.4,-1323.5]]},{id:129790481,type:"tertiary",name:"",width:9,points:[[-2174.3,-1655.8],[-2173.5,-1653.1],[-2173.4,-1650.3],[-2174.2,-1647.4],[-2175.9,-1644.9],[-2178.3,-1643],[-2181.1,-1641.9],[-2184.1,-1641.7],[-2186.7,-1642.1],[-2189,-1643.5],[-2190.6,-1645],[-2192.1,-1647.2],[-2193,-1649.8],[-2193.1,-1652.5],[-2192.5,-1654.9],[-2191.5,-1657.1],[-2189.8,-1658.9],[-2187.4,-1660.6],[-2184.5,-1661.4],[-2181.5,-1661.3],[-2178.7,-1660.3],[-2177.2,-1659.4],[-2175.9,-1658.2],[-2174.3,-1655.8]]},{id:129790485,type:"residential",name:"",width:6.5,points:[[-2261.5,-1953.2],[-2245,-1930.4],[-2113.4,-1749.3],[-2090,-1717]]},{id:129790487,type:"residential",name:"",width:6.5,points:[[-1786.9,-1947.1],[-1681.6,-2021.6],[-1679,-2025.9],[-1680,-2031]]},{id:129790491,type:"residential",name:"",width:6.5,points:[[-2829.3,-969.7],[-2725.9,-1043.3]]},{id:129790529,type:"tertiary",name:"",width:9,points:[[-2219.3,-1633.9],[-2193.1,-1652.5]]},{id:129790532,type:"residential",name:"",width:6.5,points:[[-2064.4,-1556],[-2061.3,-1556.7],[-2059.5,-1558.1],[-2001.5,-1595.2]]},{id:129790533,type:"residential",name:"",width:6.5,points:[[-2149.2,-1667.6],[-2151.5,-1663.7],[-2173.4,-1650.3]]},{id:129790535,type:"residential",name:"",width:6.5,points:[[-2891.1,-784.4],[-2874.8,-762.3]]},{id:129790537,type:"tertiary",name:"",width:9,points:[[-2190.6,-1645],[-2219.3,-1633.9]]},{id:129790538,type:"residential",name:"",width:6.5,points:[[-1785.6,-2176.7],[-1894.4,-2096.8]]},{id:129790540,type:"residential",name:"",width:6.5,points:[[-1742.1,-2118.5],[-1852.7,-2038.7]]},{id:129790542,type:"residential",name:"",width:6.5,points:[[-3112.2,-689.4],[-3173.1,-776.2]]},{id:129790543,type:"residential",name:"",width:6.5,points:[[-3080.6,-1178.9],[-3034.5,-1119.9]]},{id:129790544,type:"residential",name:"",width:6.5,points:[[-2175.9,-1658.2],[-2154,-1668.7],[-2149.2,-1667.6]]},{id:129790545,type:"residential",name:"",width:6.5,points:[[-1986.7,-1574.8],[-1959.8,-1595.2],[-1929.9,-1617.9]]},{id:129790548,type:"tertiary",name:"",width:9,points:[[-2158.1,-1603.1],[-2186.7,-1642.1]]},{id:129790549,type:"residential",name:"",width:6.5,points:[[-1789.1,-1554.6],[-1808,-1581.4],[-1826.7,-1607.9],[-1828.6,-1611.6],[-1827.5,-1614.8],[-1825.5,-1616.7]]},{id:129790552,type:"residential",name:"",width:6.5,points:[[-2359.7,-1644.5],[-2328.9,-1664.8],[-2297.1,-1685.8],[-2263.3,-1710.3]]},{id:129790559,type:"residential",name:"",width:6.5,points:[[-2435.7,-1752.9],[-2434.4,-1748],[-2417.8,-1725],[-2359.7,-1644.5],[-2340,-1617.2],[-2311.3,-1578.1]]},{id:129790562,type:"tertiary",name:"",width:9,points:[[-2690.5,-1268.3],[-2704.6,-1289.7]]},{id:129790563,type:"residential",name:"",width:6.5,points:[[-3378.8,-1177.2],[-3222.6,-1289.3]]},{id:129790565,type:"tertiary",name:"",width:9,points:[[-2194,-1702.5],[-2178.7,-1660.3]]},{id:129790566,type:"residential",name:"",width:6.5,points:[[-2176.7,-1396],[-2148.5,-1416.2],[-2119.2,-1437.3]]},{id:129790567,type:"residential",name:"",width:6.5,points:[[-1916.8,-1520.5],[-2012.3,-1449.7]]},{id:129790568,type:"tertiary",name:"",width:9,points:[[-2174.2,-1647.4],[-2158.1,-1603.1]]},{id:129790569,type:"residential",name:"",width:6.5,points:[[-2283.9,-1907.6],[-2233.7,-1840.7],[-2152.6,-1727.9],[-2149.4,-1725.7],[-2144.6,-1726.5],[-2113.4,-1749.3],[-2086.7,-1770.4],[-2057.3,-1793.7],[-2029.5,-1813.8],[-1977.1,-1851.5],[-1945.4,-1874.3]]},{id:129790570,type:"residential",name:"",width:6.5,points:[[-2101.6,-1612.2],[-2044.4,-1654.3]]},{id:129790571,type:"residential",name:"",width:6.5,points:[[-3120.1,-1151],[-3084.9,-1098.4],[-3084.5,-1096.1]]},{id:129790572,type:"residential",name:"",width:6.5,points:[[-2919.9,-1052.9],[-2942.2,-1040.1],[-2969.6,-1021.5],[-2960.2,-1007.9],[-2945.5,-987.6],[-2918.2,-949.8]]},{id:129790574,type:"residential",name:"",width:6.5,points:[[-1787.1,-1814.7],[-1773.7,-1824.9],[-1762.3,-1833.1],[-1724.3,-1860.1]]},{id:129790576,type:"residential",name:"",width:6.5,points:[[-1708.6,-1702.6],[-1766.4,-1785.5],[-1787.1,-1814.7]]},{id:129790579,type:"residential",name:"",width:6.5,points:[[-2233.1,-1597.2],[-2294.5,-1553.8]]},{id:129790581,type:"residential",name:"",width:6.5,points:[[-3078.3,-858.8],[-2966.4,-937.8]]},{id:129790582,type:"tertiary",name:"",width:9,points:[[-2189.8,-1658.9],[-2194,-1702.5]]},{id:129790583,type:"tertiary",name:"",width:9,points:[[-2668.3,-1312.8],[-2655.2,-1293.1]]},{id:129790584,type:"residential",name:"",width:6.5,points:[[-1634.9,-1871.1],[-1573.2,-1783.1]]},{id:129790585,type:"residential",name:"",width:6.5,points:[[-2846.2,-941.7],[-2926.5,-882.4]]},{id:129790587,type:"residential",name:"",width:6.5,points:[[-3312.3,-1087.3],[-3235,-974.7]]},{id:129790589,type:"residential",name:"",width:6.5,points:[[-2960.2,-1007.9],[-2998.8,-982.8],[-3108.5,-902.5]]},{id:129790590,type:"residential",name:"",width:6.5,points:[[-1580.5,-2005.9],[-1634.8,-1966.6],[-1744.2,-1886.8]]},{id:129790592,type:"residential",name:"",width:6.5,points:[[-2141.2,-1910.6],[-2114.2,-1929.7],[-2079.4,-1954.2],[-2060.4,-1967.6],[-2029,-1989.8],[-2002.6,-2009],[-1923.1,-2066.7],[-1890.1,-2090.8]]},{id:129790594,type:"residential",name:"",width:6.5,points:[[-2950.6,-740.7],[-2934.4,-718.2],[-2909.7,-683.9]]},{id:129790596,type:"residential",name:"",width:6.5,points:[[-1678,-1724.2],[-1708.6,-1702.6],[-1825.5,-1616.7]]},{id:129790597,type:"residential",name:"",width:6.5,points:[[-3253.3,-1333.7],[-3222.6,-1289.3],[-3190.3,-1242.8]]},{id:129790598,type:"residential",name:"",width:6.5,points:[[-3197.9,-1017.9],[-3174.5,-1033.3],[-3085.2,-1093.9],[-3084.5,-1096.1]]},{id:129790599,type:"residential",name:"",width:6.5,points:[[-2204,-1996.3],[-2261.5,-1953.2],[-2279.7,-1940]]},{id:129790600,type:"residential",name:"",width:6.5,points:[[-2871.7,-983.4],[-2894.1,-967.1],[-2896.5,-965.4],[-2918.2,-949.8],[-2955.6,-922.7]]},{id:129790601,type:"residential",name:"",width:6.5,points:[[-2363.5,-1849.1],[-2342.7,-1820.1],[-2263.3,-1710.3]]},{id:129790602,type:"residential",name:"",width:6.5,points:[[-2991.5,-710.5],[-2950.6,-740.7],[-2891.1,-784.4]]},{id:129790603,type:"residential",name:"",width:6.5,points:[[-2311.3,-1578.1],[-2294.5,-1553.8],[-2272.5,-1524.4],[-2176.7,-1396]]},{id:129790604,type:"residential",name:"",width:6.5,points:[[-1526.6,-1815.7],[-1573.2,-1783.1],[-1636.9,-1738.5]]},{id:129790605,type:"residential",name:"",width:6.5,points:[[-3093.6,-1380.1],[-3138.8,-1349],[-3183.9,-1317.9]]},{id:129790606,type:"residential",name:"",width:6.5,points:[[-2841.6,-987.3],[-2829.3,-969.7],[-2798.4,-925.4]]},{id:129790607,type:"residential",name:"",width:6.5,points:[[-2868.3,-1328.7],[-2969.3,-1475],[-2998,-1516.6]]},{id:129790609,type:"residential",name:"",width:6.5,points:[[-1603.4,-1691.8],[-1591.4,-1694.4],[-1496.7,-1759.7],[-1493.5,-1763],[-1493.2,-1766.8],[-1494,-1770.1]]},{id:129790610,type:"residential",name:"",width:6.5,points:[[-2097.7,-1850],[-2070.1,-1870.6],[-2017,-1910.2],[-1987.4,-1932.3],[-1962.3,-1950.5],[-1848.8,-2033.3]]},{id:129790613,type:"residential",name:"",width:6.5,points:[[-2377.3,-1796.4],[-2356.7,-1768.1],[-2297.1,-1685.8],[-2278.9,-1660.3],[-2248.4,-1618.7]]},{id:129790614,type:"residential",name:"",width:6.5,points:[[-2978,-1396.8],[-3021.4,-1366],[-3063.8,-1335.9]]},{id:129790615,type:"residential",name:"",width:6.5,points:[[-2602,-964.1],[-2650.5,-1033.2],[-2767.5,-1200.4]]},{id:129790616,type:"residential",name:"",width:6.5,points:[[-2969.3,-1475],[-3012,-1446.1],[-3057.6,-1415.1]]},{id:129790617,type:"residential",name:"",width:6.5,points:[[-2072.6,-1693],[-2014.9,-1734.8],[-1989.3,-1753.3],[-1933.7,-1793.6],[-1905.3,-1816.3]]},{id:129790618,type:"residential",name:"",width:6.5,points:[[-2149.2,-1667.6],[-2146.4,-1669.4],[-2090,-1717]]},{id:129790619,type:"residential",name:"",width:6.5,points:[[-2248.4,-1618.7],[-2233.1,-1597.2],[-2211.5,-1566.8],[-2119.2,-1437.3]]},{id:129790620,type:"residential",name:"",width:6.5,points:[[-1589.5,-1903.4],[-1634.9,-1871.1],[-1699.3,-1825.3]]},{id:129790621,type:"residential",name:"",width:6.5,points:[[-3092.9,-703],[-3112.2,-689.4],[-3186.2,-636.9]]},{id:129790622,type:"residential",name:"",width:6.5,points:[[-2936,-895.6],[-3047.5,-814.3],[-3066.7,-800.3]]},{id:129790624,type:"residential",name:"",width:6.5,points:[[-2342.7,-1820.1],[-2377.3,-1796.4],[-2433.4,-1757.7],[-2435.7,-1752.9]]},{id:129790626,type:"residential",name:"",width:6.5,points:[[-3318.3,-853.9],[-3304.5,-834],[-3300.3,-827.7],[-3252.3,-754.6]]},{id:129790631,type:"residential",name:"",width:6.5,points:[[-3021.4,-1366],[-3057.6,-1415.1],[-3086,-1453.6]]},{id:129790634,type:"residential",name:"",width:6.5,points:[[-3215,-1361.1],[-3183.9,-1317.9],[-3150.8,-1270.6]]},{id:129790635,type:"tertiary",name:"",width:9,points:[[-2526.5,-1052.9],[-2550.7,-1057.2],[-2685.7,-1261.1],[-2690.5,-1268.3]]},{id:129790636,type:"tertiary",name:"",width:9,points:[[-2852.5,-1555.9],[-2830.6,-1546.9],[-2746.4,-1427.9],[-2742.8,-1422.7],[-2675.4,-1323.5],[-2668.3,-1312.8]]},{id:129790637,type:"tertiary",name:"",width:9,points:[[-1938.7,-1349.1],[-1942.8,-1354.7],[-1961.3,-1381.2],[-1968.5,-1398.5]]},{id:129790640,type:"residential",name:"",width:6.5,points:[[-3138.8,-1349],[-3105.8,-1302.3],[-3073.1,-1256.5],[-3038.7,-1208.5]]},{id:129790641,type:"tertiary",name:"",width:9,points:[[-2194,-1702.5],[-2196.4,-1706.9],[-2215.1,-1741.7],[-2308.4,-1875.3],[-2339,-1919.2],[-2361.7,-1951.5],[-2373.6,-1968.7],[-2378.2,-1975.3]]},{id:129790642,type:"tertiary",name:"",width:9,points:[[-1968.5,-1398.5],[-1954.4,-1386],[-1936.2,-1359.5],[-1932.2,-1353.8]]},{id:129790643,type:"residential",name:"",width:6.5,points:[[-3125.2,-1425.5],[-3093.6,-1380.1],[-3063.8,-1335.9],[-3030.2,-1286.9]]},{id:129790645,type:"residential",name:"",width:6.5,points:[[-1680,-2031],[-1742.1,-2118.5],[-1762.8,-2146.2],[-1785.6,-2176.7],[-1803.8,-2201.2],[-1827.6,-2233.1]]},{id:129790647,type:"tertiary",name:"",width:9,points:[[-2655.2,-1293.1],[-2578.5,-1178.4],[-2515.2,-1083.6],[-2516.6,-1058]]},{id:129790648,type:"tertiary",name:"",width:9,points:[[-2704.6,-1289.7],[-2755.3,-1366.2],[-2860.4,-1530.2],[-2860,-1553.3]]},{id:129790650,type:"residential",name:"",width:6.5,points:[[-3047.5,-814.3],[-3078.3,-858.8],[-3108.5,-902.5],[-3119.5,-919.5]]},{id:129790652,type:"residential",name:"",width:6.5,points:[[-1494,-1770.1],[-1526.6,-1815.7],[-1589.5,-1903.4],[-1634.8,-1966.6]]},{id:129790653,type:"residential",name:"",width:6.5,points:[[-3206.8,-517.6],[-3238.7,-555.1],[-3271.8,-582.8],[-3301.5,-601.8],[-3334.1,-617.4]]},{id:129790657,type:"residential",name:"",width:6.5,points:[[-2245,-1930.4],[-2215.8,-1951.6],[-2186.2,-1973.1],[-2159.9,-1992.1],[-2107.4,-2030.3],[-2075.2,-2053.6],[-2046.4,-2074.5],[-1965.8,-2132.9],[-1935.9,-2154.6],[-1827.6,-2233.1]]},{id:129790658,type:"residential",name:"",width:6.5,points:[[-3546.6,-267.5],[-3422,-359.2],[-3206.8,-517.6],[-3131.3,-573.2],[-3045.4,-636.5]]},{id:129790659,type:"residential",name:"",width:6.5,points:[[-2934.4,-718.2],[-2874.8,-762.3],[-2852.1,-779.1],[-2602,-964.1],[-2581.8,-979.1]]},{id:129790660,type:"residential",name:"",width:6.5,points:[[-2075.2,-2053.6],[-2029,-1989.8],[-1987.4,-1932.3],[-1965.5,-1902.1],[-1964.4,-1900.6],[-1945.4,-1874.3],[-1907,-1818.4],[-1905.3,-1816.3]]},{id:129790666,type:"residential",name:"",width:6.5,points:[[-3300.2,-1165.3],[-3268,-1118.6],[-3234.4,-1070.3],[-3197.9,-1017.9],[-3191,-1007.5]]},{id:129790668,type:"residential",name:"",width:6.5,points:[[-1744.2,-1886.8],[-1724.3,-1860.1],[-1702.7,-1830],[-1699.3,-1825.3],[-1636.9,-1738.5],[-1622.8,-1718.8],[-1603.4,-1691.8]]},{id:129790672,type:"residential",name:"",width:6.5,points:[[-3368.1,-1117.5],[-3347.1,-1132.3],[-3300.2,-1165.3],[-3190.3,-1242.8],[-3150.8,-1270.6],[-3105.8,-1302.3]]},{id:129790675,type:"residential",name:"",width:6.5,points:[[-1929.9,-1617.9],[-1928.9,-1621.3],[-1930,-1624.8],[-1993.3,-1706.8],[-2014.9,-1734.8],[-2032.7,-1759.5],[-2057.3,-1793.7],[-2097.7,-1850],[-2141.2,-1910.6],[-2159.4,-1935.8],[-2186.2,-1973.1]]},{id:129790677,type:"tertiary",name:"",width:9,points:[[-2158.1,-1603.1],[-2150.5,-1591],[-2127.6,-1554.6],[-2124,-1550.3],[-2102.9,-1524.4],[-2090.6,-1509.4],[-2061.6,-1483.8],[-2035.2,-1465.5],[-2012.3,-1449.7],[-1986.3,-1424.3],[-1968.5,-1398.5]]},{id:129790678,type:"residential",name:"",width:6.5,points:[[-1935.9,-2154.6],[-1913.8,-2123.8],[-1894.4,-2096.8],[-1890.1,-2090.8],[-1873.2,-2067.4],[-1852.7,-2038.7],[-1848.8,-2033.3],[-1804.1,-1971.1],[-1786.9,-1947.1],[-1764.5,-1915.5],[-1744.2,-1886.8]]},{id:129790680,type:"residential",name:"",width:6.5,points:[[-2998.8,-982.8],[-2966.4,-937.8],[-2955.6,-922.7],[-2936,-895.6],[-2926.5,-882.4],[-2902.7,-849.3],[-2852.1,-779.1]]},{id:129790681,type:"residential",name:"",width:6.5,points:[[-2844.7,-1345.3],[-2868.3,-1328.7],[-2910.4,-1299],[-3038.7,-1208.5],[-3047.8,-1202.1],[-3080.6,-1178.9],[-3120.1,-1151],[-3211.6,-1086.4],[-3234.4,-1070.3]]},{id:129790683,type:"residential",name:"",width:6.5,points:[[-2977.2,-1531.5],[-2998,-1516.6],[-3086,-1453.6],[-3125.2,-1425.5],[-3215,-1361.1],[-3253.3,-1333.7],[-3410.1,-1221.3],[-3436.6,-1202.3]]},{id:129790684,type:"residential",name:"",width:6.5,points:[[-3131.3,-573.2],[-3158.6,-608.4],[-3181.3,-633.2],[-3186.2,-636.9],[-3205.3,-651.4],[-3237.1,-674.5],[-3262.3,-691],[-3288.7,-704.5]]},{id:129857586,type:"residential",name:"",width:6.5,points:[[-3284.3,-2561.7],[-3253.1,-2512.3],[-3243.3,-2496.9],[-3220.2,-2460.3],[-3194.7,-2420],[-3178.6,-2394.6],[-3162.8,-2369.6],[-3146.2,-2343.4],[-3117.8,-2296.9]]},{id:129857588,type:"residential",name:"",width:6.5,points:[[-2910.7,-2751],[-2855.3,-2664.5],[-2847.7,-2653],[-2830.6,-2627.2],[-2814,-2602],[-2794,-2571.5],[-2772.9,-2537.4],[-2765.3,-2522.7],[-2747,-2492.2],[-2731.1,-2462.9],[-2712.3,-2431.6],[-2679.2,-2376.4],[-2612.7,-2266.7],[-2606.9,-2257.4],[-2580.2,-2209.5],[-2561.2,-2175.3]]},{id:129857589,type:"residential",name:"",width:6.5,points:[[-3310,-2789],[-3305.8,-2786.2],[-3277.8,-2745.6],[-3247.9,-2700.5],[-3243.4,-2693.7],[-3226.6,-2668.5],[-3212,-2646.4],[-3194.5,-2618.5],[-3178.7,-2593.5],[-3164.1,-2570.1],[-3131.8,-2518.9],[-3119.3,-2496.8],[-3109.2,-2476.1],[-3104.3,-2457.4],[-3103.5,-2437.6],[-3107.2,-2410.2]]},{id:129857592,type:"residential",name:"",width:6.5,points:[[-2557.9,-1997.5],[-2689.7,-2202.2]]},{id:129857594,type:"residential",name:"",width:6.5,points:[[-3194.7,-2420],[-3267.6,-2372.8],[-3272.3,-2372.5]]},{id:129857596,type:"residential",name:"",width:6.5,points:[[-3087.3,-2379.2],[-3146.2,-2343.4]]},{id:129857611,type:"residential",name:"",width:6.5,points:[[-3121.1,-2431.4],[-3178.6,-2394.6]]},{id:129857629,type:"residential",name:"",width:6.5,points:[[-2981.5,-2475.1],[-2990.5,-2472.4],[-3037.6,-2448.7],[-3104.7,-2406.3],[-3162.8,-2369.6]]},{id:129857630,type:"residential",name:"",width:6.5,points:[[-3131.8,-2518.9],[-3220.2,-2460.3],[-3298.2,-2409.1]]},{id:129857633,type:"residential",name:"",width:6.5,points:[[-2557.9,-1997.5],[-2524.4,-1948.3],[-2518.3,-1938.1],[-2494.6,-1903.4],[-2490.2,-1896.6]]},{id:129857641,type:"residential",name:"",width:6.5,points:[[-2722.1,-1787.8],[-2525.6,-1905.4],[-2524.3,-1907.9],[-2524.6,-1911.1],[-2534.7,-1927.8],[-2535.4,-1930.7],[-2534,-1934.1],[-2528.1,-1938.8]]},{id:129857647,type:"residential",name:"",width:6.5,points:[[-3121.1,-2431.4],[-3107.2,-2410.2],[-3104.7,-2406.3],[-3087.3,-2379.2],[-3060.2,-2334.9]]},{id:129857648,type:"residential",name:"",width:6.5,points:[[-3395.7,-2562.2],[-3379.3,-2536.5],[-3371.4,-2524.1],[-3363.4,-2511.6],[-3321.4,-2445.6],[-3298.2,-2409.1],[-3275.7,-2374.7],[-3272.3,-2372.5]]},{id:129857650,type:"residential",name:"",width:6.5,points:[[-2606.9,-2257.4],[-2689.7,-2202.2],[-2758.3,-2159.3],[-2829.6,-2112.5],[-2901.1,-2066],[-2907,-2062.2],[-2921.1,-2053],[-2969.7,-2021.6],[-3023.4,-1986.9],[-3033.9,-1979.7],[-3041.2,-1975.1],[-3052.7,-1967.2]]},{id:129857654,type:"residential",name:"",width:6.5,points:[[-2765.3,-2522.7],[-2841.4,-2473.3],[-2891,-2441.2],[-2923.5,-2419.9],[-2979.4,-2385.3],[-3060.2,-2334.9],[-3117.8,-2296.9],[-3203.2,-2241.4],[-3259.8,-2200.6]]},{id:129875736,type:"tertiary",name:"",width:9,points:[[2270.1,1478.8],[2258.8,1492.4],[2248.7,1505.7],[2184,1590],[2056.5,1750.4],[1926.5,1920.3],[1906.3,1945.3],[1889.5,1975.7],[1868.6,2022.4],[1845.7,2118.2],[1790.8,2345.8],[1762,2467.7],[1754.8,2495.1],[1736,2545.9],[1728.3,2583.1],[1714.7,2647.8],[1713.9,2651.5],[1700.8,2704.7],[1697.8,2718.7]]},{id:137554370,type:"footway",name:"",width:2.2,points:[[-132.2,-1580],[-184.2,-1537],[-189.4,-1536.7],[-195.6,-1536.4],[-209.7,-1536.4],[-222.9,-1535.4],[-234.8,-1534.5],[-252.1,-1533],[-265.3,-1530.9],[-281.6,-1528.3],[-294.8,-1515.6]]},{id:137554373,type:"secondary",name:"",width:11,points:[[1292.7,2539.6],[1281.8,2538.4],[1264.5,2533],[1242.1,2515.7],[1168.7,2430.7],[1160.8,2421.6],[983.5,2216],[927.7,2156.1],[867.6,2091.4],[794.6,2013],[655.3,1869.6],[649.1,1861.8]]},{id:155968838,type:"residential",name:"",width:6.5,points:[[-1555.2,-2101.3],[-1412.3,-2203.5]]},{id:155968842,type:"residential",name:"",width:6.5,points:[[-1370.1,-2377],[-1337.3,-2399.6]]},{id:156328528,type:"footway",name:"",width:2.2,points:[[-894.3,-1632.3],[-879.6,-1631.8],[-868.2,-1629.4],[-858.2,-1624.7],[-853.2,-1620.2],[-849.2,-1616.6],[-841.1,-1607.5],[-835.8,-1596.6],[-833.5,-1583.8],[-833.5,-1570.9],[-836.3,-1558.6],[-843,-1547.2],[-852.5,-1537.7],[-862.5,-1531],[-872.9,-1527.7],[-886.2,-1526.7],[-899.1,-1528.2],[-911,-1532.4],[-925.5,-1540]]},{id:156328529,type:"residential",name:"",width:6.5,points:[[-1190.9,-1598.7],[-1144,-1632.5]]},{id:156328533,type:"residential",name:"",width:6.5,points:[[-704.5,-1355.9],[-708,-1382],[-707.7,-1386.5],[-706.5,-1389.1],[-677.2,-1412.2]]},{id:156328535,type:"residential",name:"",width:6.5,points:[[-999.3,-1759.4],[-1027.3,-1807.1]]},{id:156328537,type:"residential",name:"",width:6.5,points:[[-1116.2,-1654.4],[-1175,-1737.8]]},{id:156328540,type:"footway",name:"",width:2.2,points:[[-853.2,-1620.2],[-832.2,-1635.6]]},{id:156328541,type:"footway",name:"",width:2.2,points:[[-1108.5,-1659.9],[-1101.9,-1651.1],[-1095.9,-1644.9],[-1089.6,-1640.7],[-1080.8,-1638.2],[-1071.2,-1637.2],[-1065.2,-1636],[-1060.1,-1634.3],[-1057.1,-1631.8],[-1054.3,-1628.6],[-1053.2,-1626.9],[-1051.2,-1622.4],[-1050,-1615.7],[-1050.5,-1605],[-1053.1,-1597.4],[-1053.1,-1588.4],[-1049.8,-1579.8],[-1045.5,-1573.2],[-1038.4,-1566.5],[-1028.4,-1564.6],[-1014.1,-1562.2],[-1001.1,-1562.2]]},{id:156328544,type:"footway",name:"",width:2.2,points:[[-1094.8,-1359.8],[-1097.7,-1363.7],[-1097.9,-1365.9],[-1096.4,-1368.4],[-1062.2,-1400],[-1040.3,-1426.2],[-1022.3,-1459.4],[-1015.1,-1476.1],[-1013.1,-1483.9],[-1007.5,-1505.6],[-1004.2,-1530.8],[-1001.8,-1556.9],[-1001.1,-1562.2],[-998.5,-1581.2],[-992.3,-1605.9],[-983.3,-1627.7],[-969.5,-1651.5],[-952.4,-1676.7],[-934.3,-1698.1],[-917.7,-1712.4],[-908.5,-1719.1],[-897.7,-1727.1],[-891.2,-1777.1]]},{id:156328545,type:"residential",name:"",width:6.5,points:[[-703.9,-1449.2],[-677.2,-1412.2],[-619.1,-1331.8]]},{id:156328547,type:"residential",name:"",width:6.5,points:[[-1252.4,-1683.6],[-1175,-1737.8],[-1125.8,-1772.1]]},{id:156328552,type:"residential",name:"",width:6.5,points:[[-823.3,-1362.6],[-869.8,-1426.2]]},{id:156328556,type:"footway",name:"",width:2.2,points:[[-862.5,-1531],[-867.2,-1544.8],[-872,-1554.8],[-877.2,-1563.3],[-885.3,-1572.4],[-892.4,-1578.1],[-900.2,-1581.8],[-921.4,-1590.4],[-939,-1595.7],[-949.9,-1596.1],[-957.6,-1594.2],[-963.3,-1589.5],[-968.5,-1580.4],[-969.9,-1570.5],[-970.4,-1561.9],[-968.5,-1553.3],[-964.2,-1545.3],[-955.2,-1534.8],[-946.1,-1525.3],[-941.4,-1520.1],[-936.2,-1511.5],[-933.3,-1499.2],[-932.4,-1484.9],[-932.4,-1473],[-935.2,-1462.5],[-942.3,-1454.9],[-962.3,-1441.6],[-971.8,-1438.3],[-978.5,-1439.7],[-984.7,-1443.5],[-990.4,-1452.1],[-994.2,-1463.5],[-997,-1476.8],[-997.4,-1483]]},{id:156328560,type:"residential",name:"",width:6.5,points:[[-824.7,-1283.4],[-775.1,-1319.7],[-771.7,-1315],[-744.5,-1277],[-709,-1304]]},{id:156328566,type:"footway",name:"",width:2.2,points:[[-908.5,-1719.1],[-919,-1730.2],[-933.3,-1740.7],[-943.8,-1746.8],[-952.8,-1748.3],[-964.7,-1744.9],[-981.8,-1736.4],[-992.3,-1726.9],[-1002.7,-1716.4],[-1012.7,-1697.9],[-1018.9,-1678.4],[-1024.1,-1657.9],[-1029.8,-1648.4],[-1043.1,-1634.2],[-1053.2,-1626.9],[-1063.6,-1619.4],[-1080.7,-1608],[-1097.3,-1599.9],[-1108.8,-1592.3],[-1118.3,-1582.3],[-1126.8,-1571.4],[-1133.5,-1556.2],[-1137.8,-1538.6],[-1139.2,-1523.4],[-1137.8,-1513.9],[-1133.5,-1505.3],[-1127.8,-1498.7],[-1120.2,-1494.4],[-1111.6,-1491.1],[-1104,-1490.1],[-1087.4,-1485.8],[-1077.9,-1491.1],[-1066.9,-1495.8],[-1052.7,-1497.3],[-1040.3,-1496.8],[-1025.5,-1490.6],[-1013.1,-1483.9],[-1000.8,-1482],[-997.4,-1483],[-986.6,-1486.3],[-970.4,-1495.4],[-949.9,-1511],[-941.4,-1520.1],[-935.2,-1526.7],[-925.5,-1540],[-918.1,-1550],[-902.4,-1574.7],[-900.2,-1581.8],[-897.2,-1591.4],[-895.3,-1612.8],[-894.3,-1632.3],[-894.3,-1658.4],[-894.3,-1683.1],[-898.1,-1698.3],[-902.4,-1708.8],[-908.5,-1719.1]]},{id:156328570,type:"residential",name:"",width:6.5,points:[[-1018.7,-1730.6],[-1029.1,-1746],[-1058.7,-1785]]},{id:156328573,type:"residential",name:"",width:6.5,points:[[-834.5,-1297.1],[-731.1,-1367.9],[-729.4,-1368.2],[-727.9,-1367.6],[-704.5,-1355.9],[-659.7,-1302.9]]},{id:156449839,type:"residential",name:"",width:6.5,points:[[-574.2,-1101.8],[-592.1,-1127]]},{id:156449840,type:"residential",name:"",width:6.5,points:[[-641.9,-1090.8],[-680.4,-1150.2]]},{id:156449841,type:"residential",name:"",width:6.5,points:[[-592.1,-1127],[-594.3,-1134.5],[-593,-1139.4],[-586.5,-1145.6],[-563.8,-1161],[-560.5,-1163.2]]},{id:156936972,type:"residential",name:"",width:6.5,points:[[469.4,-498.7],[475.3,-483.5],[477,-471],[476.1,-460.9],[459,-369.6]]},{id:156944395,type:"residential",name:"",width:6.5,points:[[394.5,177.4],[400.6,176],[405.3,176.2],[410.2,178.1],[412.7,180.5],[413.9,183.1],[414.7,185.8],[414.7,190.5],[414.2,194],[411.2,197.2],[405.9,191.4]]},{id:156944396,type:"residential",name:"",width:6.5,points:[[288.4,588.9],[350.5,544],[366.3,532.5],[377.2,527.4],[387.1,524],[398.3,523.7],[406.5,524.3],[412.2,527.4],[414.2,530.2],[415.3,533.5],[415.2,537.1],[414.1,540.5],[411,546.8],[405.3,558.5]]},{id:156944397,type:"residential",name:"",width:6.5,points:[[231.8,210.5],[248.2,198.8],[269.9,227.8]]},{id:156944398,type:"residential",name:"",width:6.5,points:[[269.9,227.8],[315.4,193.9],[296.1,166.9]]},{id:156944399,type:"residential",name:"",width:6.5,points:[[325.2,162.3],[378.1,157.1],[394.5,177.4],[397.1,180.7]]},{id:156944400,type:"residential",name:"",width:6.5,points:[[269.9,227.8],[301.3,270.3],[284.5,281.7],[262.2,298.2],[307.8,313.1]]},{id:156944401,type:"residential",name:"",width:6.5,points:[[183.5,444.6],[327.2,339.3],[307.8,313.1],[284.5,281.7],[231.8,210.5],[220.8,187.7]]},{id:156944402,type:"residential",name:"",width:6.5,points:[[411,546.8],[405.7,540.4],[401.4,536.2],[396.6,532.8],[390.6,530.1],[383.2,528.3],[377.2,527.4]]},{id:156944403,type:"residential",name:"",width:6.5,points:[[305.5,126.4],[325.2,162.3],[336.5,178.2],[315.4,193.9],[331.1,215.6],[337.7,224.1],[321.7,235.9],[314.8,226.9],[331.1,215.6]]},{id:177274317,type:"residential",name:"",width:6.5,points:[[1806.6,1135.5],[1822.9,1144.1],[1859.4,1150],[1884.9,1154.1],[1913.3,1157],[1964.6,1162.4],[2030.3,1169.3],[2063.2,1177.3],[2096.4,1216.8],[2106.1,1228],[2115.5,1238.7],[2126.3,1252.4],[2153.3,1286.3],[2157.8,1293.3],[2173.2,1317.4],[2199.5,1358.6],[2242.5,1426.1],[2246,1431.4],[2263,1454.5]]},{id:177274325,type:"residential",name:"",width:6.5,points:[[1717.5,2584.7],[1709.6,2557.2],[1726.4,2488],[1729.2,2477.2],[1733.9,2458.7],[1743,2422.8],[1774.9,2297.5],[1793.9,2222.8],[1794.8,2219],[1817.4,2120],[1836.2,2038.3],[1838.4,2028.4],[1847.6,2002.2],[1849.8,1996.9],[1867.3,1956.8],[1897.3,1911.7],[2085.3,1668.3],[2208.6,1520.1],[2221.2,1504.1],[2236,1503]]},{id:177274326,type:"residential",name:"",width:6.5,points:[[2279.2,1438.9],[2280.8,1435.9],[2287.3,1424.4],[2289.4,1420.7],[2317.6,1383.6],[2321.2,1367],[2324.7,1336.9],[2341.4,1195.8],[2356.8,1075.3],[2360,1051.1],[2363.5,1023.5],[2363.8,1017.8],[2367.9,952.2],[2372.1,923.2],[2371.5,916.4],[2370.1,897.7],[2358,866.7],[2356.4,862.9],[2325.3,787.6]]},{id:177274328,type:"residential",name:"",width:6.5,points:[[2248.7,1505.7],[2250.1,1523.7],[2193,1596],[2081.3,1736.2],[1941.5,1919.5],[1912.8,1956.2],[1897,1983.4],[1885,2011.2],[1875.2,2041.9],[1848.9,2152],[1828.2,2238.5],[1799.7,2357.2],[1797,2368.5],[1755.8,2530.3],[1748.4,2554.3],[1746.9,2559.2],[1745,2565.4],[1728.3,2583.1]]},{id:177274335,type:"tertiary",name:"",width:9,points:[[2302.5,1476.2],[2297.6,1480.6],[2291.6,1483.3],[2285.1,1484.3],[2278.6,1483.4]]},{id:177274342,type:"tertiary",name:"",width:9,points:[[2299.9,1443.6],[2323,1444.3],[2492.4,1462.1],[2636.5,1477.2],[2832.7,1499.4],[2836,1499.8],[2857.9,1502.7],[2892.7,1507.2],[2929.4,1512],[3038.8,1525],[3228,1548.5],[3244.8,1553.3],[3273.8,1561.4],[3323.1,1572.6],[3378.7,1590.8],[3481.3,1621.1],[3491.8,1624.2],[3520.2,1632.6],[3560.1,1641.4],[3587.1,1645],[3595.7,1646.1],[3635,1648.4],[3645.8,1647.6],[3649.1,1647.2],[3661.3,1646.5],[3679,1645.3],[3734.5,1634],[3739.4,1632.7],[3790.1,1619.3],[3838.5,1596.9],[3883.6,1571.2],[3923.1,1541.6],[3960.4,1517],[3983.4,1503],[4003,1494],[4045.1,1485.5],[4064.2,1484.8],[4083.9,1484],[4097.6,1483.5],[4142.4,1490.7],[4292.8,1518.1],[4315.2,1528.3],[4325.4,1540.2],[4340.3,1557.9]]},{id:177274347,type:"residential",name:"",width:6.5,points:[[1635.9,962.7],[1704.9,1069.4]]},{id:177274368,type:"tertiary",name:"",width:9,points:[[2302.5,1476.2],[2301,1492.2],[2304.7,1510.4],[2311.6,1530.9]]},{id:177274370,type:"tertiary",name:"",width:9,points:[[2311.6,1530.9],[2295.1,1505.9],[2284,1489.1],[2278.6,1483.4]]},{id:235386380,type:"residential",name:"",width:6.5,points:[[-907.4,472],[-896.1,487.6]]},{id:235386448,type:"residential",name:"",width:6.5,points:[[-2046.1,938.6],[-2036.3,953.5]]},{id:235386449,type:"residential",name:"",width:6.5,points:[[-2060.3,949],[-2049.3,962.3]]},{id:235388702,type:"footway",name:"",width:2.2,points:[[-1101.8,663.8],[-1093.2,657.2],[-1044.3,619.7],[-1029.9,608.7],[-1018.5,622.7],[-1083.9,669.4],[-1093.2,657.2]]},{id:235388726,type:"footway",name:"",width:2.2,points:[[-1044.3,619.7],[-1035,600.1],[-1056.5,570.2],[-979.9,518.2]]},{id:298803366,type:"residential",name:"",width:6.5,points:[[1704.9,1069.4],[1717,1087.8]]},{id:298803370,type:"residential",name:"",width:6.5,points:[[1717,1087.8],[1746.9,1133.8],[1756.8,1146],[1776.2,1149.6],[1790.9,1145.7],[1806.6,1135.5],[1871.9,1077.1],[1944,1037.9],[2002.6,1000.2],[2024.8,985.9],[2050.8,965.4],[2074.8,945],[2131.8,905.4],[2170.4,881.9],[2213.4,855.7],[2295.3,805.8],[2325.3,787.6],[2342.5,777.1],[2381.2,740.3],[2393.6,721],[2410,678.9],[2411.6,646.9],[2402.2,609],[2403.1,578.6],[2404.3,561.4],[2414.7,537.6],[2452.3,477.9],[2507.5,430.2],[2527,416.5],[2537.3,409.2],[2551.2,399.5],[2561.6,392.2],[2568.1,387.7],[2628.5,348.4],[2658.4,328.4],[2690,308.4],[2785.9,244.1],[2874.5,183.9]]},{id:298803374,type:"footway",name:"",width:2.2,points:[[-979.9,518.2],[-964.3,540.6],[-1029.3,585.9],[-1035,600.1],[-1029.9,608.7]]},{id:356839271,type:"tertiary",name:"",width:9,points:[[217.1,-3215.1],[262.4,-3211.3],[313.7,-3206.9],[432.9,-3196.9],[532,-3187.3],[552.9,-3186.7],[567.1,-3185.3],[594.1,-3183.1],[661.9,-3177.3],[666.7,-3176.9],[723.7,-3172.4],[733.4,-3171.4],[770.8,-3167.7],[778.2,-3165.8],[785.5,-3162.8],[795.3,-3159.5],[805.7,-3154.1],[818.9,-3145.6],[859.1,-3110.5],[890.6,-3073.6],[959.4,-2993.2],[997.6,-2948.7],[1108.6,-2859.3],[1200.6,-2758.8],[1296.3,-2653.6],[1335.7,-2624],[1406.2,-2587],[1413.1,-2584.1],[1566.5,-2517.9],[1613.2,-2509.9],[1707.3,-2507.5],[1719.8,-2503.6],[1748.3,-2484.3],[1762.6,-2466.6],[1780.3,-2444.5],[1797.8,-2407.2],[1806.3,-2374.8],[1809.6,-2362.7],[1818.6,-2318.5],[1818.9,-2312.4],[1824.2,-2178.5],[1833.5,-2002],[1844.4,-1936.4],[1859.3,-1895.6],[1870.6,-1864.5],[1915.8,-1764.9],[1922.3,-1750.7],[1933.8,-1725.4],[1965.7,-1667.3],[1972.7,-1654.4],[2027.4,-1581.6],[2110.9,-1469.3],[2172.4,-1380.1]]},{id:360443305,type:"pedestrian",name:"",width:4,points:[[2346.5,539.7],[2352.7,543.6],[2360.1,549.3],[2367.8,554.7],[2373.3,557.3]]},{id:360443306,type:"pedestrian",name:"",width:4,points:[[2275,576.1],[2346.5,539.7]]},{id:379908222,type:"tertiary",name:"",width:9,points:[[-3587.5,1801.9],[-3479.6,1720.9],[-3408.6,1667.6],[-3395.5,1657.8],[-3358.6,1593],[-3346.5,1548.9],[-3340.8,1528.3],[-3338.1,1518.1],[-3328.2,1474.4],[-3324.2,1457.3],[-3302.6,1423.4],[-3295.1,1415.4],[-3282.3,1401.6],[-3270.9,1393.7],[-3247.9,1375.3]]},{id:379909610,type:"residential",name:"",width:6.5,points:[[-2090,-1717],[-2072.6,-1693],[-2064,-1681.2],[-2051.2,-1663.6],[-2044.4,-1654.3],[-2021.8,-1623.1],[-2001.5,-1595.2],[-1986.7,-1574.8],[-1974.1,-1557.5],[-1952.7,-1537.2],[-1926.5,-1523.7],[-1916.8,-1520.5],[-1902.7,-1517.1],[-1878.7,-1515],[-1849.3,-1518.6],[-1823.9,-1528.7],[-1789.1,-1554.6],[-1764.2,-1573.1],[-1603.4,-1691.8]]},{id:379909611,type:"residential",name:"",width:6.5,points:[[-2090,-1717],[-2032.7,-1759.5]]},{id:390215033,type:"residential",name:"",width:6.5,points:[[-3309,1559.8],[-3267.6,1532.6]]},{id:390215034,type:"residential",name:"",width:6.5,points:[[-3267.6,1532.6],[-3214.8,1495.7]]},{id:390949700,type:"residential",name:"",width:6.5,points:[[-836.7,1677.7],[-806.8,1718.3]]},{id:390949702,type:"residential",name:"",width:6.5,points:[[-865.7,1501.3],[-878.2,1488.6],[-904.8,1461.4],[-929.9,1427.3],[-974.1,1364]]},{id:390949704,type:"residential",name:"",width:6.5,points:[[-1045,1825.7],[-1086.7,1768.1],[-1091.8,1759.8],[-1092.3,1757.1],[-1091.6,1755.1],[-1083.9,1746.9],[-1074.2,1738]]},{id:390953076,type:"residential",name:"",width:6.5,points:[[-1178,1468.7],[-1165.1,1479],[-1158.8,1481.4]]},{id:390953077,type:"residential",name:"",width:6.5,points:[[-1261.2,1356.5],[-1219.4,1411.6],[-1178,1468.7]]},{id:390957835,type:"residential",name:"",width:6.5,points:[[-1636.4,1713.5],[-1677.1,1658.2],[-1705.3,1619.7]]},{id:391158528,type:"tertiary",name:"",width:9,points:[[2968.4,2619.3],[2959.2,2598.4],[2917.9,2504.2],[2901.1,2465.9],[2890.7,2442.7],[2835.8,2350],[2796.5,2283.5],[2771.7,2252.7],[2694.8,2156.9],[2667.7,2113.1],[2580.7,1972.6],[2574.4,1962.2],[2536.5,1900.2],[2311.6,1530.9]]},{id:396203830,type:"residential",name:"",width:6.5,points:[[-2650.5,-1033.2],[-2695.7,-1000.3]]},{id:396203831,type:"residential",name:"",width:6.5,points:[[-3237,130.7],[-3167.8,80.8]]},{id:396203833,type:"residential",name:"",width:6.5,points:[[-3012,-1446.1],[-2978,-1396.8],[-2944.1,-1347.8]]},{id:396203835,type:"residential",name:"",width:6.5,points:[[-2752.8,-712.1],[-2724.6,-673.5],[-2702.4,-643],[-2651.9,-573.6]]},{id:444482630,type:"secondary",name:"Himalaya Marg",width:11,points:[[-432.8,-342.8],[-422.9,-355.6]]},{id:462332098,type:"footway",name:"",width:2.2,points:[[-2356.5,-218.9],[-2341.3,-234.9],[-2341.9,-252],[-2343.6,-267.9],[-2357.2,-269.1],[-2369,-267.9],[-2380.8,-264.9],[-2389.6,-261.4],[-2398.5,-251.4],[-2394.4,-239],[-2383.7,-231.3],[-2374.9,-228.4],[-2367.2,-224.3],[-2359,-221.3],[-2356.5,-218.9],[-2349.5,-211.9],[-2344.2,-192.4],[-2345.4,-178.3],[-2347.2,-165.3],[-2357.8,-151.2],[-2373.7,-142.9],[-2384.9,-128.8],[-2397.3,-119.9],[-2411.4,-112.2],[-2426.2,-102.2],[-2427.5,-95.6],[-2426.8,-91],[-2417.9,-85.7],[-2406.1,-85.1],[-2392,-86.3],[-2386.4,-87.6],[-2376.1,-89.8],[-2363.1,-94],[-2344.2,-102.2],[-2318.9,-111.7],[-2298.2,-125.2],[-2274.7,-138.8]]},{id:462332100,type:"footway",name:"",width:2.2,points:[[-2274.7,-138.8],[-2257,-152.3],[-2242.8,-163.5],[-2227.5,-175.3],[-2216.9,-191.8],[-2201.6,-207.2],[-2191.5,-224.9],[-2187.4,-248.4],[-2184.5,-269.1],[-2184.5,-291.5],[-2185.6,-312.1],[-2191.5,-323.9],[-2204.5,-337.5],[-2215.1,-348.7],[-2226.9,-359.9],[-2244.6,-366.9],[-2257.6,-373.4],[-2254.6,-363.4],[-2253.4,-348.7],[-2252.9,-335.7],[-2251.7,-318.6],[-2249.3,-305],[-2250.5,-292.6],[-2254.6,-277.3],[-2253.4,-267.9],[-2255.5,-261.5],[-2257.6,-254.9],[-2263.5,-238.4],[-2267.6,-227.8],[-2278.2,-211.3],[-2288.2,-200.7],[-2297.7,-191.2],[-2304.7,-182.4],[-2310,-177.7],[-2324.2,-168.2],[-2334.8,-160],[-2347.8,-150],[-2361.3,-141.1],[-2372.5,-136.4],[-2384.9,-128.8]]},{id:462332102,type:"footway",name:"",width:2.2,points:[[-2343.6,-267.9],[-2341.9,-284.4],[-2338.3,-300.3],[-2333.6,-317.4],[-2326,-338],[-2315.3,-353.4],[-2303,-362.8],[-2291.8,-371.6],[-2278.8,-375.2],[-2266.4,-376.4],[-2257.6,-373.4]]},{id:462332103,type:"footway",name:"",width:2.2,points:[[-2343.6,-267.9],[-2323.6,-274.4],[-2301.8,-275],[-2280,-275],[-2270.5,-270.8],[-2255.5,-261.5]]},{id:462332105,type:"footway",name:"",width:2.2,points:[[-2433.8,-264.9],[-2441.5,-250.8],[-2447.4,-237.8],[-2455.7,-224.3],[-2463.9,-218.4],[-2473.3,-208.3],[-2482.8,-202.4],[-2489.9,-196.6],[-2494.6,-187.7],[-2500.5,-180],[-2509.3,-175.3],[-2521.1,-167.1],[-2532.3,-158.8],[-2535.8,-151.2],[-2525.2,-142.3],[-2514.5,-139.1],[-2502.8,-132],[-2493.4,-127.7],[-2482.5,-122.8]]},{id:462332106,type:"footway",name:"",width:2.2,points:[[-2482.5,-122.8],[-2490,-106],[-2496.6,-86.3],[-2505.1,-73.4],[-2511.3,-63.8],[-2517.5,-56.7],[-2526.6,-48.5],[-2533.8,-40.9],[-2545.7,-32.3],[-2560.1,-28.4],[-2572.6,-33.9],[-2620.2,3.2]]},{id:462332108,type:"footway",name:"",width:2.2,points:[[-2560.1,-28.4],[-2552.9,-7.3],[-2548.8,11.6],[-2545.3,29.8],[-2545.3,38.7],[-2553.4,63.2]]},{id:462332110,type:"footway",name:"",width:2.2,points:[[-2255.5,-261.5],[-2243.4,-244.9],[-2234,-236.1],[-2228.1,-224.3],[-2220.4,-213.6],[-2216.9,-191.8]]},{id:462332111,type:"footway",name:"",width:2.2,points:[[-2220.4,-213.6],[-2206.9,-214.8],[-2191.5,-224.9]]},{id:462332113,type:"footway",name:"",width:2.2,points:[[-2291.8,-371.6],[-2285.9,-389.3],[-2278.2,-408.2],[-2274.1,-425.9],[-2281.1,-432.4],[-2294.1,-439.4]]},{id:462332114,type:"footway",name:"",width:2.2,points:[[-2257.6,-373.4],[-2258.2,-387.6],[-2259.9,-404.1],[-2264.1,-414.7],[-2274.1,-425.9]]},{id:462332116,type:"footway",name:"",width:2.2,points:[[-2389.6,-261.4],[-2405,-273.2],[-2415,-280.9]]},{id:468727652,type:"footway",name:"",width:2.2,points:[[-1777.6,2149.1],[-1751.1,2129.6],[-1726.3,2076.8],[-1710.1,2060.3],[-1726.1,2040],[-1814.5,2103.3],[-1780.6,2150.8],[-1777.6,2149.1]]},{id:468727892,type:"footway",name:"",width:2.2,points:[[-1244.4,1747.2],[-1240.7,1701.5],[-1153.3,1638.8],[-1136.4,1647.3],[-1093,1615.8],[-1097.1,1658.8],[-1120.8,1673.7],[-1133.7,1669.3],[-1244.4,1747.2]]},{id:469347911,type:"footway",name:"",width:2.2,points:[[-2805.5,103.8],[-2815.3,102.4],[-2829.5,99.7],[-2819.1,113.4],[-2816.9,119.6],[-2814.1,127.8],[-2810.1,139.3],[-2809.8,152.3],[-2804.4,180.8],[-2791.1,218.9],[-2791.4,225.7],[-2798.5,237.7],[-2809.4,243.5],[-2829,240.3],[-2877.1,175.7],[-2887.2,164.9],[-2877.1,157.4],[-2868.8,157.4],[-2860.7,152.3],[-2861.6,137.3],[-2876.9,125.8],[-2899.7,119.7],[-2924.2,112.1],[-2928.5,104.1],[-2954.1,86.3],[-2957.4,77.9],[-2959.1,57],[-2908.9,33.6],[-2884.7,36.9],[-2850.4,44.5],[-2837.8,39.5],[-2835.7,30.7],[-2840.3,18.6],[-2841.3,9.9],[-2803.1,2.9],[-2765.6,-11.3],[-2730.8,-4],[-2720.8,11.9],[-2720.5,41.1]]},{id:469350049,type:"footway",name:"",width:2.2,points:[[1221.8,2296.7],[1153.2,2239.8],[1104.7,2208],[1084.7,2189.6],[971,2141.1],[877.3,2062.5],[818.8,2000.6],[812.9,1992.2],[836.5,1946.2],[815.2,1909],[815.4,1879.3],[833.8,1858.5],[849.3,1842.1],[894,1838.4],[930.8,1856.8],[964.3,1875.2],[1073,1937.1],[1111.4,1876.6],[1139.5,1830.8],[1199.9,1774.2],[1232.8,1749.2],[1235.2,1684.5],[1243.5,1597.6],[1129.8,1519],[1002.7,1428.7],[929.2,1428.7],[884,1559.1],[857.3,1704.6],[843.9,1738.1],[877.3,1751.4]]},{id:469359813,type:"tertiary",name:"",width:9,points:[[51.3,-516.7],[113.9,-550.7],[137.1,-582.6],[160.3,-632],[206.8,-724.9],[235.8,-787.3],[265.8,-813.5],[270.7,-817.8],[317.8,-847.9],[369.4,-874.4],[433.2,-912.1],[583.5,-935.4],[807.8,-970.2],[834.8,-980.3],[866.6,-988.1],[896,-1002],[910.2,-1008.7],[959.6,-1029.9],[965.1,-1032.3],[978.4,-1040.2],[1019.3,-1064.7],[1054.7,-1102.4],[1081.8,-1132.5],[1104.2,-1163.1],[1132.5,-1202],[1162.6,-1246.8],[1190.3,-1286.3],[1228,-1344.6],[1238,-1360],[1268.1,-1397.8],[1289.2,-1397.4],[1300.5,-1397.2],[1357.1,-1394.2],[1401.3,-1391.3],[1426.2,-1389.7],[1467.9,-1387.1],[1487.2,-1386.1],[1518.5,-1383.5],[1523,-1383.5],[1546.2,-1383.5],[1575.7,-1386.6],[1583.3,-1386.3],[1595.8,-1385.7],[1612.7,-1385.7],[1638.7,-1384.4],[1669,-1381.7],[1694.9,-1380.3],[1720.4,-1379],[1743.2,-1376.8],[1763,-1375],[1768.7,-1374.5],[1795.3,-1372.8],[1809.3,-1371.9],[1848.5,-1369.2],[1876.5,-1369.2],[1883.1,-1369.3],[1904.1,-1372.3],[1907.2,-1400.9],[1910.8,-1425.5],[1911.9,-1440],[1913.8,-1455.8],[1914.1,-1462.3],[1914.3,-1479.8],[1914.3,-1485.3],[1916.3,-1520.6],[1911.4,-1528.6],[1898.1,-1535.7],[1885.5,-1541.6],[1873.6,-1547.2],[1846.7,-1560.2],[1829,-1574.1],[1809.7,-1581.9],[1807.8,-1583.6],[1806.8,-1585.7],[1807.5,-1613.1],[1804.4,-1643.4],[1803.4,-1665.9],[1803.1,-1672.6],[1803.3,-1674.1],[1803.8,-1674.7],[1804.7,-1675.2],[1806.2,-1675.3],[1851.7,-1672],[1878.2,-1671.2],[1923.8,-1668.3],[1947.5,-1667.2],[1965.7,-1667.3]]},{id:490909040,type:"residential",name:"",width:6.5,points:[[-414.9,1702.6],[-406.2,1689],[-386.9,1668.7],[-359.5,1646],[-350.1,1637.3]]},{id:490909041,type:"residential",name:"",width:6.5,points:[[-125.4,1909.4],[-147.8,1881.1],[-186,1834],[-211.6,1800.6],[-241.2,1767.9],[-278.5,1725.4],[-285.9,1717.3],[-295.9,1704.5],[-312,1683.9],[-344.7,1643.8],[-350.1,1637.3],[-366.4,1617.5]]},{id:490912567,type:"residential",name:"",width:6.5,points:[[-375.1,1614.5],[-387.2,1600.6],[-401.5,1585.7]]},{id:491109063,type:"unclassified",name:"",width:6,points:[[-762.5,1165.3],[-738.2,1145.6]]},{id:491109064,type:"unclassified",name:"",width:6,points:[[-806.2,1110.8],[-783.1,1089.7]]},{id:491109066,type:"unclassified",name:"",width:6,points:[[-559.9,1038.4],[-509.5,1003.3]]},{id:491109067,type:"residential",name:"",width:6.5,points:[[-415.4,1084.4],[-425.4,1069.9],[-435.6,1055.4],[-448.5,1037.9],[-459.1,1022],[-467.7,1009.8],[-482.9,989.9]]},{id:491109070,type:"residential",name:"",width:6.5,points:[[-605.5,870],[-591,859.8]]},{id:491110218,type:"residential",name:"",width:6.5,points:[[-523.6,983.7],[-472.6,952.6],[-467,948.9]]},{id:491110219,type:"unclassified",name:"",width:6,points:[[-415.9,1188.2],[-399.1,1176.1]]},{id:491110220,type:"unclassified",name:"",width:6,points:[[-354.6,1176.7],[-373.2,1149.2]]},{id:491110221,type:"unclassified",name:"",width:6,points:[[-478.3,1265.2],[-470.3,1278],[-463.2,1289.8],[-454.2,1306.7]]},{id:491110222,type:"unclassified",name:"",width:6,points:[[-304.2,1314.9],[-305.2,1303.1],[-312.7,1285.2]]},{id:491110223,type:"unclassified",name:"",width:6,points:[[-238.5,1378.1],[-212.9,1361.2],[-189.2,1344.4]]},{id:491110224,type:"residential",name:"",width:6.5,points:[[-393.9,1404.6],[-381,1420],[-364.7,1442],[-353.3,1460.1],[-337.5,1481.7]]},{id:491112002,type:"unclassified",name:"",width:6,points:[[161.1,745.7],[144,720.3],[124.5,691],[101.4,659.2],[78.3,626.9],[63.4,604.3],[40.2,574.1]]},{id:491112003,type:"unclassified",name:"",width:6,points:[[107.8,653.9],[101.4,659.2]]},{id:491118712,type:"tertiary",name:"",width:9,points:[[25.9,-505.5],[51.3,-516.7]]},{id:491118718,type:"unclassified",name:"",width:6,points:[[-592.1,-1127],[-567.5,-1135.7],[-547.7,-1144.6],[-532.5,-1152.4],[-509.6,-1165.3],[-467.7,-1192.7]]},{id:491118720,type:"unclassified",name:"",width:6,points:[[-563.8,-1161],[-552.1,-1152.3],[-547.7,-1144.6]]},{id:491118722,type:"unclassified",name:"",width:6,points:[[-984.5,-807.6],[-974,-792.7],[-961.5,-775.5],[-949,-756.8],[-935.1,-739.4],[-922.6,-720.6],[-916.3,-712.1]]},{id:491118724,type:"residential",name:"",width:6.5,points:[[-1005,-592.7],[-1016.3,-584.7],[-1035.3,-571.4],[-1052.1,-558.4],[-1066.4,-547.7],[-1081.3,-535.8],[-1093.4,-527.4],[-1102.8,-520.8],[-1117.5,-509.9]]},{id:491123180,type:"residential",name:"",width:6.5,points:[[-1588.9,-245.3],[-1593.1,-242.2],[-1635,-211.5],[-1639.3,-208.4]]},{id:491123181,type:"residential",name:"",width:6.5,points:[[-1572.8,-223.6],[-1581.7,-217.4],[-1617,-191.4],[-1617.3,-188.4],[-1614.1,-184.3]]},{id:491123182,type:"residential",name:"",width:6.5,points:[[-1657.7,-75.5],[-1655.3,-77.4],[-1647.4,-83.7],[-1617.2,-106.9]]},{id:491123183,type:"residential",name:"",width:6.5,points:[[-609.1,712.1],[-617.5,717.6],[-638.5,686.8],[-656.2,663.5],[-671.4,640.1],[-647.3,622.6],[-625.9,607.8]]},{id:491237628,type:"residential",name:"",width:6.5,points:[[-390.8,-215.4],[-407.2,-220.8],[-428.7,-223.6],[-448.4,-225.8]]},{id:491237629,type:"residential",name:"",width:6.5,points:[[-160.4,354.3],[-165.9,346.3],[-171.9,335.7],[-179.5,325.2],[-186.3,317],[-191.9,308.9],[-195.2,304.1],[-203.6,292.1],[-209.2,284.1],[-217.2,272.1],[-225,262.7],[-231.6,253.2]]},{id:491237630,type:"residential",name:"",width:6.5,points:[[-191.9,308.9],[-186.7,305.6],[-180.7,301.4],[-173.6,296.5],[-167.9,292.8],[-161.3,288.2],[-155.3,284],[-149.9,280.2],[-141.8,273.6],[-135.5,268.7],[-128.1,262.6],[-123,258.9],[-116.9,254],[-111,250.4],[-104.6,246.2],[-98.5,241.8],[-92.9,237.9],[-84.6,231.8],[-79.8,228.6],[-74.5,224.5]]},{id:491237631,type:"residential",name:"",width:6.5,points:[[-317.2,486.7],[-310.3,482.7],[-302.9,476.9],[-298.3,473],[-291.7,468.7],[-285.4,464.8],[-280,460.6],[-274.9,456.3],[-273.4,450.5],[-281.2,441.5],[-286.6,432.9],[-293.2,422.4],[-298.7,414.3],[-304.1,406.9],[-309.9,399.9],[-315.8,390.9],[-323.2,381.2],[-331.3,370.7],[-340.7,357.5],[-348.8,347.4],[-352.2,342]]},{id:491237632,type:"residential",name:"",width:6.5,points:[[-371.5,539.4],[-363.9,533.3]]},{id:491237633,type:"residential",name:"",width:6.5,points:[[-725.4,678.6],[-717.9,674]]},{id:491237634,type:"residential",name:"",width:6.5,points:[[-717.9,674],[-671.4,640.1]]},{id:491237635,type:"footway",name:"",width:2.2,points:[[-693.1,793.9],[-664,773.2]]},{id:491237637,type:"residential",name:"",width:6.5,points:[[-931.4,884],[-794,785],[-783.4,776.7],[-772.2,768.5],[-767.3,764.7],[-760.2,759.7]]},{id:491238804,type:"residential",name:"",width:6.5,points:[[-1032.4,951.5],[-992.9,998]]},{id:491238805,type:"residential",name:"",width:6.5,points:[[-1413.8,439.7],[-1402.8,457.4],[-1391.6,475.1],[-1380.1,492.4],[-1372.6,505.7]]},{id:491245673,type:"residential",name:"",width:6.5,points:[[-1769.5,1048.7],[-1756.5,1039.7],[-1742.7,1029.9],[-1730.8,1021.1],[-1716.2,1009.9],[-1698.3,996.7],[-1679,981.8],[-1661,968.9],[-1642.4,954.7],[-1626,942.7],[-1612.3,932.3],[-1594.3,920.5],[-1581.8,910.3],[-1570.3,902.5],[-1558.8,894.4],[-1542.5,882.6],[-1521.9,866.3],[-1507.3,857.8],[-1492.1,846.3],[-1483.6,837.9],[-1469.9,827.7]]},{id:491245677,type:"unclassified",name:"",width:6,points:[[-1598.2,489.3],[-1588.9,498.1]]},{id:491245679,type:"residential",name:"",width:6.5,points:[[-1479.5,661.2],[-1494.1,643.7],[-1507.7,625.4],[-1515.5,613.4],[-1530.6,592],[-1538.7,581.4],[-1547,570.6],[-1564.7,548.5],[-1573.8,537.1]]},{id:491245680,type:"tertiary",name:"",width:9,points:[[-1372.8,572],[-1400.9,532.7]]},{id:491245682,type:"tertiary",name:"",width:9,points:[[-1036.6,1009.7],[-1044.2,1000.9],[-1045.9,998.8],[-1055.2,986.7],[-1071.3,966.8],[-1081.3,953.3],[-1095.9,933.7]]},{id:491245684,type:"residential",name:"",width:6.5,points:[[-1773.9,1137],[-1768.2,1133.4]]},{id:491245686,type:"residential",name:"",width:6.5,points:[[-1768.2,1133.4],[-1757,1125.5],[-1743,1116.2],[-1728.4,1105.2],[-1721.5,1100],[-1690.2,1077.9],[-1427.3,887.1]]},{id:491245688,type:"residential",name:"",width:6.5,points:[[-898.3,942.6],[-870.9,977.5]]},{id:491245693,type:"residential",name:"",width:6.5,points:[[-2892.4,2040.2],[-2865.2,2021.1],[-2848.3,2008.5],[-2846.2,2010.8]]},{id:491245695,type:"residential",name:"",width:6.5,points:[[-2892.4,2040.2],[-2949,2081.2]]},{id:491312659,type:"residential",name:"",width:6.5,points:[[-2098.1,785.7],[-2152.7,769.4]]},{id:491312660,type:"residential",name:"",width:6.5,points:[[-2094.7,727],[-2098.1,785.7]]},{id:491312661,type:"residential",name:"",width:6.5,points:[[-2154.2,707.7],[-2110.2,722.1]]},{id:491590858,type:"tertiary",name:"",width:9,points:[[-2640.1,237],[-2622.6,225],[-2609.9,214.2],[-2595.2,203]]},{id:491594495,type:"residential",name:"",width:6.5,points:[[-3088.3,687.2],[-3064.9,671.9],[-3042.3,655.1]]},{id:491594497,type:"residential",name:"",width:6.5,points:[[-3025.5,781.2],[-2974,746.5]]},{id:491594498,type:"residential",name:"",width:6.5,points:[[-2900.4,946.3],[-2849.2,909.6]]},{id:491594500,type:"unclassified",name:"",width:6,points:[[-3260.8,1267.5],[-3232.3,1245.4],[-3212.9,1228.3]]},{id:491594502,type:"residential",name:"",width:6.5,points:[[-3209.6,1354.4],[-3199.4,1365.6],[-3183.8,1385.1],[-3153.6,1426.2],[-3115.4,1480.1]]},{id:491594507,type:"unclassified",name:"",width:6,points:[[-2808.2,1176.2],[-2796.5,1196.3],[-2775.9,1223.8],[-2768.8,1234.2],[-2755.8,1256.4]]},{id:491594509,type:"residential",name:"",width:6.5,points:[[-2777.6,1110.4],[-2729.8,1072.7]]},{id:492517105,type:"unclassified",name:"",width:6,points:[[-50.5,-2216.2],[-33.5,-2228.8],[-8.2,-2251.3],[6,-2265.2],[10.5,-2268.2],[24.8,-2275.2],[35.8,-2280.5],[59.1,-2290.6],[82.4,-2302.4],[96.2,-2305.8],[109.7,-2310.1],[138.9,-2316.7],[153,-2321.3],[155.9,-2321.3],[159.3,-2319.8],[161.7,-2317.2],[167.2,-2305.4],[174.3,-2286.3],[177.2,-2283.7],[181.5,-2282.8],[185.8,-2283.3],[205.7,-2292.2],[246.2,-2307.7],[289.8,-2323.7],[297.1,-2326.8],[328.8,-2340.6],[367.2,-2356.8],[400.7,-2370.6],[407.6,-2373.5],[443.8,-2386.7],[447,-2387.3],[451.5,-2386.5],[453.5,-2385],[455.7,-2380.6],[459.7,-2367.2],[466.4,-2347],[479.3,-2300.5],[480.5,-2299.6],[481.8,-2299.6],[483.5,-2299.9],[511,-2310.7],[530.5,-2319.4],[555.4,-2329.9],[585.6,-2339.6],[592.8,-2342],[605.6,-2345.4],[621.7,-2347.4],[634.4,-2347.9],[642.3,-2347],[655.4,-2341.8],[667.1,-2339.7],[676.7,-2339.8],[685.4,-2339.7],[720.7,-2347.7],[732,-2350.9],[773.9,-2361.3],[793.9,-2366.8],[819,-2371.4],[846.1,-2378.6],[851.9,-2380.1],[862.7,-2382.4],[884.5,-2388.7],[896,-2391.9],[899.4,-2392.9],[927.1,-2400.4],[961.8,-2410.9],[972.3,-2414.1],[998,-2423],[1001.2,-2424.1],[1018.7,-2429.8],[1045.3,-2438.4],[1075.5,-2448.5],[1099.1,-2458.6],[1107.3,-2461.7],[1135.8,-2477],[1146.7,-2479.2],[1165.2,-2481.3],[1212.9,-2485.7],[1213.3,-2485.7],[1256.2,-2489.7],[1279.7,-2491.6],[1306.9,-2494.8],[1343,-2498.9],[1378.3,-2507],[1398.8,-2510.2],[1419.8,-2512.1],[1473.8,-2514.2],[1541.8,-2515.4],[1566.5,-2517.9]]},{id:492519766,type:"residential",name:"",width:6.5,points:[[-33.5,-2228.8],[-42.5,-2246.4],[-42.7,-2252.4],[-38.3,-2271.4],[-36.7,-2277.9],[-31.5,-2339.7]]},{id:492519767,type:"residential",name:"",width:6.5,points:[[6,-2265.2],[3.2,-2270],[1.5,-2276.8],[.6,-2296.7],[1.1,-2313.3],[2,-2342.6]]},{id:492519768,type:"residential",name:"",width:6.5,points:[[34,-2101],[64.1,-2120.8],[69.8,-2124],[94.9,-2137.9],[103.4,-2142.6],[129,-2157],[145,-2168.3]]},{id:492519769,type:"residential",name:"",width:6.5,points:[[145,-2168.3],[148.1,-2187.3],[156.6,-2203.3],[164.6,-2210.5],[170.2,-2215.8],[180,-2223.5],[191.3,-2230.5],[204.1,-2234.4],[216.9,-2237.1],[231.3,-2239.4],[250.8,-2239.8],[264.8,-2244.5],[279.6,-2249.1],[294.3,-2250.7],[298.4,-2251.2],[303.4,-2253],[320,-2263.9],[324.8,-2266.1],[344.4,-2274.5],[361.6,-2279.1],[386.1,-2284.1],[407.9,-2286.9],[423.9,-2288.8],[431.7,-2288.6],[437.9,-2288.4],[455.8,-2292.7],[480.5,-2299.6]]},{id:492519770,type:"residential",name:"",width:6.5,points:[[94.9,-2137.9],[109.2,-2114.4],[122.5,-2092.1],[140.7,-2061.6],[155.3,-2035.2],[169.2,-2011.5]]},{id:492519771,type:"residential",name:"",width:6.5,points:[[122,-1980.2],[138,-1988.8],[157.3,-2003],[169.2,-2011.5],[201.7,-2032.5],[229.4,-2050.6],[254.8,-2067.7],[288.3,-2087.1],[294.1,-2091.4],[325,-2108.5],[355.8,-2128.6],[380.1,-2142.5],[382.5,-2143.9],[394.6,-2151.7],[420.7,-2168.6],[423.8,-2170.6],[450.9,-2186.9],[464.5,-2195.4],[467.6,-2197.4],[475.6,-2202.4],[498,-2216],[508.8,-2221.7],[495.7,-2257.9],[489.9,-2273.1],[484.7,-2288.1],[481.8,-2299.6]]},{id:492519772,type:"residential",name:"",width:6.5,points:[[10.5,-2268.2],[18.4,-2253],[28.5,-2231.6],[37.1,-2226.9],[62.4,-2226.9],[92.3,-2233.5],[114.1,-2240.9],[119.2,-2243.4],[131.7,-2234.5],[143,-2228.7],[151,-2223],[164.6,-2210.5]]},{id:492519773,type:"residential",name:"",width:6.5,points:[[96.2,-2305.8],[103.6,-2284.9],[112.6,-2261.5],[118.5,-2245.3],[119.2,-2243.4]]},{id:492519774,type:"residential",name:"",width:6.5,points:[[170.2,-2215.8],[175.6,-2212.5],[182.9,-2207.7],[189.2,-2201.3],[192.4,-2198.6],[195.8,-2197],[199.8,-2196],[207.1,-2196.6],[211.9,-2196.5],[215.6,-2195.4],[221.8,-2193.1],[230.8,-2190.7],[235.4,-2191.1],[241.7,-2192.6],[247.2,-2196.1],[258.4,-2205.5],[268.5,-2211.8],[281,-2218.8],[293,-2230],[300.2,-2236.6],[302.7,-2239.6],[303.3,-2242.3],[298.4,-2251.2]]},{id:492519775,type:"residential",name:"",width:6.5,points:[[464.5,-2195.4],[457.1,-2213.9],[451.8,-2231.3],[451.1,-2233],[444.1,-2251.3],[437.7,-2272.3],[431.7,-2288.6]]},{id:492519776,type:"residential",name:"",width:6.5,points:[[508.8,-2221.7],[514.7,-2209.1],[521.6,-2194],[523.9,-2189],[528.9,-2178.1],[535.8,-2163.7],[536.8,-2161],[549.3,-2133.9]]},{id:492519777,type:"residential",name:"",width:6.5,points:[[581.3,-2173.1],[595.5,-2172.6],[618.5,-2172.3]]},{id:492519778,type:"residential",name:"",width:6.5,points:[[634.4,-2347.9],[632.2,-2323],[630.7,-2307],[629.7,-2295.9],[628.9,-2287.1],[627.5,-2271.8],[626.6,-2261.6],[626.1,-2256],[624.9,-2242.4],[623.2,-2224.1],[622,-2210.8],[620.4,-2193.3],[619.2,-2180.2],[618.5,-2172.3],[616.6,-2160.9]]},{id:492519779,type:"residential",name:"",width:6.5,points:[[616.6,-2160.9],[616.9,-2156.3],[618.4,-2153.4],[622.5,-2152.5],[639.6,-2151.6],[664.5,-2149.8],[690.5,-2147.9],[712.3,-2146.9],[715,-2148.3],[717,-2151.3],[717.9,-2156.2],[719,-2171.1],[720.1,-2186.1],[720.9,-2204.2],[724.4,-2244.7],[725.3,-2255.1],[726.7,-2276.7],[729,-2308.5],[729.2,-2311.4],[731,-2336.4],[732,-2350.9]]},{id:492519780,type:"residential",name:"",width:6.5,points:[[655.4,-2341.8],[659.1,-2372.9],[665.7,-2402.1],[668,-2432.4],[668.9,-2445.7],[668.3,-2449.8],[667.3,-2451.2],[664.7,-2451.8],[647,-2453],[628,-2454.2],[604.6,-2454.2],[605.8,-2463.5],[607.7,-2473.2],[608.5,-2479.1],[610.2,-2507.8],[610.6,-2510.9],[612,-2512.5],[613.2,-2513.2],[617.8,-2513.5],[631.1,-2513.3],[655.6,-2511.7],[673,-2511],[677.4,-2511],[679.8,-2512.2],[680.4,-2515.2],[680.9,-2526.9],[682.1,-2545.3],[683,-2557.7],[684.4,-2574.7],[685,-2579.5],[686.7,-2582.9],[694.5,-2585.3],[702.3,-2586.8]]},{id:492520306,type:"residential",name:"",width:6.5,points:[[408.5,-2199.5],[415.9,-2205.5],[420.3,-2211.6],[425.1,-2217.1],[434.7,-2224.3],[451.1,-2233]]},{id:492520307,type:"residential",name:"",width:6.5,points:[[399.5,-2233.7],[403.8,-2218],[407.3,-2204.1],[408.5,-2199.5],[412.7,-2187.9],[420.7,-2168.6]]},{id:492520441,type:"residential",name:"",width:6.5,points:[[756,-1583.5],[760.6,-1576.4],[766.4,-1570.6],[775.7,-1567.6],[786,-1565.2],[798.7,-1564.1],[832.5,-1562.6],[865.5,-1560.3],[899.4,-1557.9],[921.3,-1557.1],[970.2,-1555.2],[1035.6,-1550.1],[1036,-1523.7],[1036.4,-1487.8],[1060.4,-1485.4],[1072.3,-1484.2],[1100,-1484.2],[1096.4,-1429.8],[1145.7,-1421],[1177.4,-1414.9],[1201.6,-1410.3],[1256.4,-1399.9],[1268.1,-1397.8]]},{id:492525788,type:"residential",name:"",width:6.5,points:[[604.9,-1786.2],[647.2,-1784],[659.4,-1783.3],[706.1,-1780.8],[710.9,-1780.6],[746.6,-1778.6],[753.4,-1778.3],[771.5,-1777.3],[802.3,-1775.7],[813.1,-1775.1],[844.6,-1773.4],[858,-1772.7],[882.9,-1771.4],[915.6,-1769.6],[948.7,-1767.9],[966.6,-1766.2]]},{id:492525789,type:"residential",name:"",width:6.5,points:[[496.9,-1950.5],[526.7,-1949.2],[587.9,-1946.9],[623.6,-1947.7],[657.2,-1948.7],[660,-1975.2],[706.2,-1973.2],[735.9,-1973.1],[738.7,-1972.4],[740.1,-1970.6],[740.8,-1968.6],[741.8,-1952.8],[750.9,-1952.9],[762.6,-1952.9],[766.2,-1952.9],[799.7,-1952.8],[808.2,-1952.5],[812.7,-1952],[855.7,-1948],[859,-1947.8],[907.2,-1944.4],[926.5,-1943.3],[958.7,-1941.6],[990.7,-1939.8],[1001.7,-1939.8],[1047.3,-1939.8],[1072.3,-1938.3],[1106.3,-1936.5],[1111.7,-1936.2],[1117.8,-1935.7],[1119.5,-1935.2],[1121.1,-1933.4],[1121.8,-1930.9],[1122.2,-1916.2],[1120.4,-1883.8],[1119,-1866.7],[1117.3,-1862.4],[1112.3,-1857.2],[1099.5,-1854.7],[1030.8,-1859.6],[997.3,-1863.5],[995.9,-1849.9],[995.3,-1846],[994.3,-1844.8],[992.3,-1844.1],[986.4,-1843.8],[970.6,-1844.3],[921.1,-1847.5],[915.5,-1847.8],[891.8,-1849],[887.5,-1815.4],[886.9,-1811],[884.3,-1783.8],[882.9,-1771.4]]},{id:492525790,type:"residential",name:"",width:6.5,points:[[717.9,-2156.2],[740.6,-2155.9],[767,-2154],[776.2,-2152.7],[778.4,-2150.9],[779.6,-2147.4],[778.7,-2134.5],[777.1,-2115.8],[775.2,-2102.6],[773.6,-2082.8],[772.5,-2068.8],[771.1,-2057.5]]},{id:492525791,type:"residential",name:"",width:6.5,points:[[771.1,-2057.5],[769.9,-2054.6],[767.8,-2053.3],[765.2,-2053.2],[749.2,-2053.8],[747.1,-2037],[746.4,-2033.4],[743.8,-2030.2],[739.1,-2028.7],[722.7,-2028.7],[708.8,-2029.6],[708.3,-2014.7],[707.5,-1990.2],[706.2,-1973.2]]},{id:492942693,type:"residential",name:"",width:6.5,points:[[851.9,-2380.1],[853.4,-2398.9],[854.3,-2411.8],[854.6,-2437.8],[854.2,-2458],[855.3,-2482.9],[855.5,-2489.4],[856.7,-2491.1],[858.3,-2492],[887.7,-2489.4],[891.1,-2489],[891.3,-2487.4],[890.6,-2484.9],[889.2,-2480.9],[887.2,-2472],[887,-2457.2],[886.8,-2444.6],[888.8,-2429.6],[889.8,-2423.9],[891.5,-2414.4],[896,-2391.9]]},{id:492956594,type:"residential",name:"",width:6.5,points:[[997.3,-1863.5],[999.3,-1882.1],[1000.2,-1904.5],[1001.7,-1939.8]]},{id:492956595,type:"residential",name:"",width:6.5,points:[[921.1,-1847.5],[924.1,-1885.3],[924.5,-1890.1],[925.1,-1897.4],[926.5,-1943.3]]},{id:492956597,type:"residential",name:"",width:6.5,points:[[924.1,-1885.3],[947.8,-1883.9],[982.2,-1881.8],[999.3,-1882.1]]},{id:492956601,type:"residential",name:"",width:6.5,points:[[812.7,-1952],[811.5,-1930.6],[810.2,-1896.7],[844.8,-1894.7],[852,-1894.3],[893,-1891.9],[924.5,-1890.1]]},{id:492956602,type:"residential",name:"",width:6.5,points:[[970.8,-1818.9],[971,-1802.1],[971,-1770.4],[969.5,-1766.5],[966.6,-1766.2]]},{id:492956603,type:"residential",name:"",width:6.5,points:[[893,-1891.9],[892.7,-1879.7],[892.3,-1865.3],[892,-1856.6],[891.8,-1849]]},{id:492956604,type:"residential",name:"",width:6.5,points:[[852,-1894.3],[850.8,-1875.1],[849.4,-1852.3],[848.3,-1833.8],[847.8,-1826.9],[847,-1813.2],[846.2,-1799.9],[845.5,-1789.4],[844.6,-1773.4]]},{id:492956605,type:"residential",name:"",width:6.5,points:[[810.2,-1896.7],[807.5,-1876.7],[807.7,-1858],[805.8,-1829.7],[805.3,-1821.9],[802.3,-1775.7]]},{id:492958198,type:"residential",name:"",width:6.5,points:[[807.5,-1876.7],[796.2,-1877.1],[778.4,-1877.8],[776.4,-1876.4],[775.5,-1874.4],[774.5,-1863.6],[774.1,-1852.1],[773.9,-1846.3],[773.5,-1835.8],[773.2,-1827.3],[772.8,-1814.6],[772.2,-1798.2],[771.9,-1789.4],[771.5,-1777.3]]},{id:492958199,type:"residential",name:"",width:6.5,points:[[706.1,-1780.8],[706.6,-1802.9],[707,-1822.3],[707.6,-1853],[708,-1872.5],[708.9,-1888.9],[710.8,-1893.5],[714.4,-1895.8],[724.3,-1897.1],[736.6,-1898],[746.7,-1898],[755.1,-1897.3],[758.2,-1896.8],[757.1,-1886.7],[755.1,-1856.8],[754.6,-1834.1],[754.1,-1810],[753.4,-1778.3]]},{id:492965080,type:"residential",name:"",width:6.5,points:[[736.6,-1898],[738.6,-1917.5],[740.3,-1931.8],[741.8,-1952.8]]},{id:492965081,type:"residential",name:"",width:6.5,points:[[657.2,-1948.7],[656.8,-1936.9],[655.1,-1921.9],[653.3,-1906.9],[652.1,-1888.6],[650.4,-1875.3],[647.2,-1860.2],[647.2,-1853.5],[649.7,-1850.3],[656,-1848.9],[664.1,-1848.6],[669.1,-1848.9],[672.3,-1850.6],[673.2,-1854.8]]},{id:492965083,type:"residential",name:"",width:6.5,points:[[655.1,-1921.9],[668.6,-1921],[672.1,-1920.6],[676.2,-1920.5],[676.3,-1915.6],[677.2,-1901],[676.9,-1877.1],[673.2,-1854.8]]},{id:492965084,type:"residential",name:"",width:6.5,points:[[706.2,-1973.2],[705.2,-1961.7],[703.4,-1939.3],[701.7,-1927.8],[697,-1923.2],[691.8,-1922],[682.6,-1921.2],[676.2,-1920.5]]},{id:492965085,type:"residential",name:"",width:6.5,points:[[853.7,-2071.6],[852.7,-2042.5],[852.7,-2030],[852.7,-2014.4],[861.7,-2014.2],[881.8,-2013.7],[904.6,-2012.2],[910.1,-2011.9],[920.4,-2011.4],[958.1,-2010.7],[961.9,-2010],[986.8,-2007.3],[1006.8,-2002.9],[1011.9,-2001.6],[1017.3,-1999.8],[1030.5,-1997.8],[1045,-1997.8],[1064,-1995.8],[1072.6,-1994.7],[1088.8,-1993.2],[1112.7,-1992],[1118.8,-1992.7],[1139.5,-1994.8],[1172.3,-1994.8],[1177.2,-1994.5],[1176.8,-1977.7],[1175.5,-1955.2],[1176.7,-1944.3],[1178.5,-1941.9],[1182.5,-1941],[1209.6,-1942],[1242.3,-1941.3],[1262.5,-1941.4]]},{id:492965087,type:"residential",name:"",width:6.5,points:[[859,-1947.8],[860.6,-1967.2],[860.6,-1984.4],[861.7,-2014.2]]},{id:492965088,type:"residential",name:"",width:6.5,points:[[907.2,-1944.4],[908.8,-1980.5],[909.6,-1999.3],[910.1,-2011.9]]},{id:492965089,type:"residential",name:"",width:6.5,points:[[958.7,-1941.6],[959.6,-1960.3],[960.7,-1985.7],[961.9,-2010]]},{id:492965090,type:"residential",name:"",width:6.5,points:[[1072.3,-1938.3],[1072.5,-1958.2],[1072,-1972.8],[1072.5,-1984.7],[1072.6,-1994.7]]},{id:492965091,type:"residential",name:"",width:6.5,points:[[1111.7,-1936.2],[1111.7,-1955.6],[1112.4,-1974.5],[1112.7,-1992]]},{id:492965092,type:"residential",name:"",width:6.5,points:[[958.1,-2010.7],[959.5,-2036.7],[960.5,-2057],[962,-2081.9],[962.3,-2097.2],[970.7,-2097],[991,-2096.7],[1014.3,-2096.1],[1013.6,-2070.2],[1013.1,-2041.3],[1012.8,-2025.3],[1012.5,-2010],[1011.9,-2001.6]]},{id:492965844,type:"residential",name:"",width:6.5,points:[[708.8,-2029.6],[698,-2030.5],[699.2,-2043.9],[700.6,-2060.9],[702.4,-2082.1],[703.2,-2092.3],[717,-2091.1],[728.2,-2090.2],[745.4,-2088.7],[748.2,-2088.3],[750.6,-2086],[751.7,-2082.9],[751.6,-2075.2],[749.5,-2060.4],[749.2,-2053.8]]},{id:543831471,type:"pedestrian",name:"",width:4,points:[[-1289.4,2076.5],[-1203.6,2199.7]]},{id:544678270,type:"footway",name:"",width:2.2,points:[[553.1,224.8],[595,282.1],[654.5,367.9],[738.4,485.3],[794.2,564.7],[858.7,644.6],[881.1,667.9],[963.1,740],[1028.4,785.9],[1083.3,818.9],[1127.2,842.9],[1188.7,869.3],[1299.7,904.2],[1389.9,919],[1427.2,922.1],[1473.9,925.9],[1526.3,925],[1627.8,916.5],[1677.5,907.3],[1733.9,894.4],[1790.9,875.5],[1850.2,851.8],[1926.2,815],[2012.8,759.8],[2167.1,658],[2221.6,620.8]]},{id:552734922,type:"cycleway",name:"",width:2.2,points:[[-1164.9,180.6],[-980.8,47.8],[-940,18.3],[-757.1,-113.8],[-751.4,-118],[-447.3,-338.9],[-434.6,-358.3],[-432.8,-376.3],[-434,-394.5],[-451.7,-422.7],[-633.4,-670.8],[-699.7,-761.4],[-813.9,-923.5],[-825,-939.2],[-889.3,-1030.5],[-909,-1031.6],[-938.5,-1010.1],[-1302.8,-744.4]]},{id:553923243,type:"footway",name:"",width:2.2,points:[[-1729.1,2020.1],[-1676.1,1984.1]]},{id:553923245,type:"footway",name:"",width:2.2,points:[[-1635.3,2079.8],[-1640.6,2071.1],[-1630.8,2064.4],[-1649.1,2039.3],[-1695.8,2071.5],[-1704,2083],[-1688.4,2103.3],[-1640.6,2071.1]]},{id:553923246,type:"footway",name:"",width:2.2,points:[[-1698.9,2125.4],[-1704.6,2117],[-1715.1,2101.3],[-1727.7,2129.7],[-1742.6,2146],[-1704.6,2117]]},{id:553923248,type:"footway",name:"",width:2.2,points:[[-1948,2313.7],[-1796.3,2202],[-1789.4,2210.9],[-1782.8,2219.6],[-1801.1,2234.1],[-1796.3,2241.9],[-1895.5,2314.7],[-1912.8,2294.4],[-1945,2316.4],[-1948,2313.7]]},{id:553923251,type:"footway",name:"",width:2.2,points:[[-1923.3,2229.1],[-1938.9,2208.1],[-1997.1,2248],[-1984.8,2267.6],[-1967.7,2294.8],[-1871,2225.5],[-1849.5,2210.1],[-1854.5,2203.4],[-1865.4,2188.8],[-1923.3,2229.1]]},{id:553923254,type:"footway",name:"",width:2.2,points:[[-1854.5,2203.4],[-1845.3,2197.1]]},{id:553923258,type:"footway",name:"",width:2.2,points:[[-1871,2225.5],[-1863.9,2234.5]]},{id:574304986,type:"secondary",name:"Udyog Path",width:11,points:[[-2301.8,1526],[-2321.1,1500.5],[-2501,1265.3]]},{id:575407552,type:"secondary",name:"Udyog Path",width:11,points:[[-2819.1,835.8],[-2836.1,812.5],[-2862.3,776.9],[-2967.1,634.2],[-3007.4,579.2],[-3027.7,559.9],[-3033.5,556.4],[-3056.5,542.2]]},{id:575407553,type:"secondary",name:"Udyog Path",width:11,points:[[-2813.1,843.9],[-2819.1,835.8]]},{id:575407554,type:"tertiary",name:"",width:9,points:[[-2813.1,843.9],[-2833.9,859.1],[-2867.9,884],[-2919.1,921.6]]},{id:575452153,type:"secondary",name:"Madhya Marg",width:11,points:[[-3077.1,-1881.3],[-3078.7,-1883.6],[-3084,-1892.4],[-3105.5,-1925.8],[-3108.8,-1931]]},{id:575770345,type:"secondary",name:"Madhya Marg",width:11,points:[[-3108.8,-1931],[-3112.4,-1936.6],[-3145.4,-1988.2],[-3169,-2024.2]]},{id:575785562,type:"residential",name:"",width:6.5,points:[[-3201.2,-871.5],[-3203.6,-861.7],[-3205.7,-851.5],[-3205.4,-847.1],[-3204.3,-842.8],[-3199.9,-834.6],[-3196.2,-829.6]]},{id:575785563,type:"residential",name:"",width:6.5,points:[[-3152.7,-786.1],[-3183.8,-827.2],[-3186,-828.3],[-3188.5,-828.2],[-3191.9,-828.5],[-3196.2,-829.6]]},{id:575785565,type:"residential",name:"",width:6.5,points:[[-3186,-828.3],[-3219.1,-804.7],[-3198.8,-774.1]]},{id:575785567,type:"residential",name:"",width:6.5,points:[[-3219.1,-804.7],[-3277.9,-885.8]]},{id:575785569,type:"residential",name:"",width:6.5,points:[[-3223.9,-768.8],[-3226.2,-776.4],[-3280.1,-849.3],[-3296.6,-872.6]]},{id:575785570,type:"residential",name:"",width:6.5,points:[[-3280.1,-849.3],[-3304.5,-834]]},{id:576176081,type:"secondary",name:"Udyog Path",width:11,points:[[-1788.6,2180.1],[-1905.2,2033.6],[-1997.8,1918.4],[-2018.9,1892.7],[-2026.8,1882.4],[-2033.3,1879.2],[-2048.5,1873.9]]},{id:614091269,type:"pedestrian",name:"",width:4,points:[[-2955.6,1246.9],[-2919.9,1236.2],[-2885.5,1212.6],[-2817,1163.9]]},{id:614091270,type:"pedestrian",name:"",width:4,points:[[-3159,1300.2],[-3074.4,1239.3],[-3025.9,1204.4],[-3010.5,1216.4],[-3003.1,1234.4],[-3003.6,1241.8],[-3009.5,1247.8],[-3025.4,1247],[-3046.5,1242.6],[-3074.4,1239.3]]},{id:614091271,type:"pedestrian",name:"",width:4,points:[[-3274.6,1170.5],[-3258.4,1204.6],[-3242.2,1238.5],[-3179.9,1193.1]]},{id:614091272,type:"pedestrian",name:"",width:4,points:[[-3258.4,1204.6],[-3203.5,1165.1]]},{id:614091273,type:"pedestrian",name:"",width:4,points:[[-3274.6,1170.5],[-3261.5,1154.3],[-3245.6,1142.8],[-3225.6,1140],[-3212.5,1144.8],[-3207.6,1157.4],[-3203.5,1165.1],[-3193.5,1171.8],[-3181.2,1181.8],[-3179.9,1193.1]]},{id:614603098,type:"footway",name:"",width:2.2,points:[[-2179.5,310.8],[-2155.3,345.4],[-2123.3,392.1]]},{id:614603099,type:"footway",name:"",width:2.2,points:[[-2011.8,254.4],[-2002.7,333.2],[-1959.6,395.1],[-2000.9,425.8],[-2008.6,431.7],[-2023.9,443.2],[-2018.4,451]]},{id:614603100,type:"footway",name:"",width:2.2,points:[[-2244.6,-366.9],[-2200.6,-407.8],[-2162.2,-440.4],[-2127.1,-482.5]]},{id:614603101,type:"footway",name:"",width:2.2,points:[[-2384.9,-128.8],[-2386.4,-87.6]]},{id:614603102,type:"footway",name:"",width:2.2,points:[[-1092.9,-1328.8],[-1103.6,-1315.4],[-1076.9,-1257],[-1086.7,-1229.4],[-1104.5,-1218.3],[-1149.5,-1213.8],[-1191.8,-1185.8],[-1224.8,-1166.2],[-1259.1,-1147.1],[-1237.7,-1097.2],[-1228.8,-1055.8],[-1233.2,-1036.6],[-1268.4,-985.8],[-1284.5,-933.3],[-1307.2,-900.3],[-1378,-842.9],[-1402.5,-826.9],[-1435.9,-812.2],[-1458.2,-797.5],[-1488.9,-796.6],[-1519.2,-797.9],[-1540.1,-806.4],[-1558.4,-813.1],[-1570.4,-809.1],[-1586.5,-796.7]]},{id:636050250,type:"residential",name:"",width:6.5,points:[[1014.3,-2096.1],[1024.5,-2095.6],[1032.2,-2096.2],[1034.3,-2098.3],[1034.5,-2102.9],[1034.5,-2109.2],[1034.4,-2117.5],[1035.9,-2155.6],[1036.6,-2169.7],[1037.5,-2183.7],[1037,-2185.8],[1035.9,-2188.1],[1031.9,-2189],[979.2,-2192.1],[929.4,-2195.1],[918.2,-2195.7],[860.5,-2198.6]]},{id:636050251,type:"residential",name:"",width:6.5,points:[[959.6,-1029.9],[937.2,-1081.7],[905.3,-1065],[866.1,-1147.3],[758.2,-1091.6]]},{id:636050253,type:"residential",name:"",width:6.5,points:[[657.8,-1523.6],[794.5,-1513.5],[796.8,-1502.3],[886.7,-1496.6],[916.9,-1494.7],[974.6,-1489.9],[1036.4,-1487.8]]},{id:636050256,type:"residential",name:"",width:6.5,points:[[756,-1583.5],[753,-1586.7],[748.3,-1588.7],[743.9,-1589.2],[674.9,-1593.9],[670.8,-1593.9],[664.6,-1592.4],[663.1,-1591.6],[662.1,-1589.1],[660.9,-1576.8],[657.8,-1523.6],[653.8,-1455.8]]},{id:636050257,type:"residential",name:"",width:6.5,points:[[829.6,-1439.9],[815.2,-1220.1],[810.6,-1170.7]]},{id:636050259,type:"residential",name:"",width:6.5,points:[[870.8,-1217.4],[873.8,-1280.6],[885.3,-1465.1],[886.7,-1496.6]]},{id:636050261,type:"residential",name:"",width:6.5,points:[[985,-1206.1],[870.8,-1217.4],[815.2,-1220.1],[789.1,-1221.2]]},{id:636050262,type:"residential",name:"",width:6.5,points:[[1083.7,-1216],[1020.9,-1219.6],[985.9,-1222.1]]},{id:636050264,type:"residential",name:"",width:6.5,points:[[1083.7,-1216],[1091.2,-1341.8],[1096.4,-1429.8]]},{id:636050265,type:"residential",name:"",width:6.5,points:[[873.8,-1280.6],[932.4,-1276.2],[965,-1273.8],[988.7,-1272.1],[985.9,-1222.1],[985,-1206.1],[981.9,-1152.6],[980,-1118.9],[975.9,-1047.3],[978.4,-1040.2]]},{id:636050267,type:"residential",name:"",width:6.5,points:[[1036.4,-1487.8],[1020.9,-1219.6],[1017,-1150.5]]},{id:636050276,type:"residential",name:"",width:6.5,points:[[1523,-1383.5],[1510.9,-1429.9],[1510.9,-1444.8],[1510.9,-1451.2],[1510.4,-1465.3],[1527.6,-1483.5],[1542.8,-1494],[1549.2,-1506.4],[1583.7,-1522],[1600.2,-1494.9],[1622.8,-1458.9],[1583.3,-1399.4],[1583.3,-1386.3]]},{id:636050282,type:"residential",name:"",width:6.5,points:[[2172.4,-1380.1],[2128.9,-1363.2],[2113,-1363.2],[2097.1,-1369.3],[2060.6,-1399.4],[2052.2,-1406.3],[2026.5,-1422.2],[2015.5,-1422.2],[1944,-1449],[1933.8,-1452.8],[1913.8,-1455.8]]},{id:636050286,type:"residential",name:"",width:6.5,points:[[382.5,-2143.9],[393.9,-2121],[411.3,-2092.3],[413.2,-2088.8],[421.3,-2075.6],[428.8,-2064.6],[441.1,-2043.3],[461.5,-2008.3],[484.8,-1970.3],[496.9,-1950.5],[525.4,-1907],[554.3,-1860.8],[562.5,-1847.6],[577.5,-1823.6],[604.9,-1786.2],[621.6,-1758.3],[634,-1740.5],[636.9,-1735.6]]},{id:636050287,type:"unclassified",name:"",width:6,points:[[432.9,-3196.9],[426,-3160.2],[421.2,-3142.9],[416.7,-3133.5],[390.3,-3104.2],[388.2,-3101.7],[387.5,-3096.5],[386.7,-3079.6],[385.5,-3062.3],[383.2,-3057],[375.4,-3040.4],[325.7,-2968.9],[283.2,-2905],[267,-2881.1],[245.8,-2849.7],[204.6,-2788.6],[164.2,-2731.1],[84.1,-2615.8],[66.9,-2587],[59.8,-2577.5],[15.1,-2526.3],[-14.7,-2492.1],[-47.5,-2460],[-52.4,-2455.2],[-163.9,-2341.1]]},{id:641830749,type:"residential",name:"",width:6.5,points:[[-3194.7,-2420],[-3143.7,-2454.2],[-3139,-2455.4],[-3135.3,-2452.8],[-3121.1,-2431.4]]},{id:655074172,type:"footway",name:"",width:2.2,points:[[-2718.5,-8.2],[-2694.9,23.4],[-2690.8,30],[-2658.9,75.4],[-2633.8,76.2],[-2620.5,88],[-2626.3,111.4],[-2730,179.9]]},{id:655074173,type:"footway",name:"",width:2.2,points:[[-2819.1,113.4],[-2805.5,103.8]]},{id:655074174,type:"footway",name:"",width:2.2,points:[[-2850.8,234.7],[-2829,240.3]]},{id:655074175,type:"footway",name:"",width:2.2,points:[[-2923.7,124.3],[-2918.8,138],[-2850.8,234.7],[-2826.4,282.2],[-2810.3,259.1],[-2798.5,237.7]]},{id:655074176,type:"footway",name:"",width:2.2,points:[[-2861.6,137.3],[-2809.8,152.3]]},{id:655074177,type:"footway",name:"",width:2.2,points:[[-2647.3,152.3],[-2722.7,204.8],[-2764.3,229.3],[-2782.7,225.9],[-2791.1,218.9]]},{id:655074178,type:"footway",name:"",width:2.2,points:[[-2731.2,50.6],[-2732.5,71.2],[-2731.5,96.9],[-2726.3,111.2],[-2709.7,114.9],[-2692.2,107.2],[-2680.2,91],[-2679.1,77.1],[-2692.7,52.2],[-2691.7,38.7],[-2690.8,30],[-2689.8,19.9],[-2699.4,-87.6],[-2691.1,-95.5]]},{id:655074179,type:"footway",name:"",width:2.2,points:[[-2810.1,139.3],[-2809.9,125.8],[-2809.4,120.6],[-2806.1,107.2],[-2805.5,103.8],[-2771,80.4],[-2731.2,50.6],[-2720.5,41.1],[-2694.9,23.4],[-2689.8,19.9],[-2655.3,-2.9],[-2634.5,-16.7]]},{id:655074180,type:"footway",name:"",width:2.2,points:[[-2924.2,112.1],[-2923.7,124.3],[-2910.4,135.3],[-2887.2,164.9]]},{id:655074181,type:"footway",name:"",width:2.2,points:[[-2829.5,99.7],[-2836.8,98.3],[-2845.8,100.4],[-2851.2,113.9],[-2861.2,123.1],[-2876.9,125.8]]},{id:655074183,type:"footway",name:"",width:2.2,points:[[1073,1937.1],[1191.7,2009],[1252.5,2040],[1248.5,2082.6],[1240.6,2165],[1245.2,2194.6],[1257.9,2220.7],[1267.6,2280.3],[1268.3,2363.3],[1280,2414.8],[1285.3,2510.7],[1280.8,2528.2]]},{id:658997120,type:"secondary",name:"",width:11,points:[[-3267.7,-2205.6],[-3263.4,-2203.9],[-3259.8,-2200.6],[-3257.8,-2196.1],[-3257.4,-2192.3],[-3258,-2188.6],[-3259.7,-2185.2]]},{id:658997123,type:"secondary",name:"",width:11,points:[[-3484.4,-3067.9],[-3486,-3065.1],[-3515.8,-3010.2],[-3543.8,-2959.4],[-3553,-2938.6],[-3562.5,-2907.8],[-3567.9,-2884.5],[-3572.3,-2859.1],[-3575.1,-2835.7],[-3578.4,-2802.4],[-3578.9,-2779.8],[-3577.4,-2752.9],[-3572.8,-2717.7],[-3564.8,-2691],[-3558.4,-2669.7],[-3545.1,-2637.4],[-3532,-2609.2],[-3519.1,-2587.6],[-3509.9,-2572.2],[-3472.1,-2514],[-3444.7,-2471.7],[-3396.8,-2398.1],[-3345.5,-2319.2],[-3299.1,-2252.9],[-3267.7,-2205.6]]},{id:666589623,type:"residential",name:"",width:6.5,points:[[142.2,2232.6],[119.6,2206.4]]},{id:666595154,type:"residential",name:"",width:6.5,points:[[-2435.5,596.8],[-2426.3,589]]},{id:666606612,type:"residential",name:"",width:6.5,points:[[-2501.2,505.3],[-2491.4,498.4]]},{id:666793099,type:"residential",name:"",width:6.5,points:[[854.9,-1711.6],[858,-1772.7]]},{id:666793100,type:"residential",name:"",width:6.5,points:[[865.5,-1560.3],[866.9,-1612.7],[863,-1612.7],[856.3,-1612.8],[847.1,-1613.2],[847.5,-1618.4],[851.7,-1671.4],[854.9,-1711.6],[1047.6,-1693.6]]},{id:675338707,type:"residential",name:"",width:6.5,points:[[-2076.2,2175.6],[-2019.4,2136.7],[-1977.9,2102.9],[-1974,2100.8],[-1980.6,2088.3],[-1958.2,2073.3],[-1942,2060.6]]},{id:675340429,type:"tertiary",name:"",width:9,points:[[-1886.3,999],[-1896.5,990.9],[-1905.7,978.4],[-1906.8,959.7]]},{id:675340430,type:"tertiary",name:"",width:9,points:[[-1894.6,959.4],[-1891.6,982],[-1886.3,999]]},{id:675340431,type:"tertiary",name:"",width:9,points:[[-1793.8,1113],[-1801.4,1103.4],[-1886.3,999]]},{id:675340432,type:"tertiary",name:"",width:9,points:[[-1773.9,1137],[-1793.8,1113]]},{id:675351983,type:"residential",name:"",width:6.5,points:[[965,-1273.8],[973.2,-1457.6],[974.6,-1489.9]]},{id:675352598,type:"residential",name:"",width:6.5,points:[[1051,-1739.1],[1052.5,-1741.7],[1053.8,-1742.7],[1057.5,-1743.7],[1064.7,-1743.4],[1091.9,-1741.1],[1099.5,-1854.7]]},{id:675355107,type:"cycleway",name:"",width:2.2,points:[[-132,1424.8],[-125,1420.1],[217.1,1172.3]]},{id:675897377,type:"tertiary",name:"",width:9,points:[[-516.6,1662.2],[-518.2,1660.2],[-519.1,1659.1],[-533.6,1641.4],[-557.2,1612.1]]},{id:675897499,type:"residential",name:"",width:6.5,points:[[-744.5,-1277],[-720.1,-1245.7],[-769.7,-1211]]},{id:675897500,type:"residential",name:"",width:6.5,points:[[-777.8,-1220.4],[-769.7,-1211],[-766.8,-1207.6]]},{id:675897501,type:"residential",name:"",width:6.5,points:[[-824.7,-1283.4],[-777.8,-1220.4],[-880.5,-1149.8]]},{id:675897613,type:"residential",name:"",width:6.5,points:[[71.8,1473.3],[4.6,1379.3]]},{id:675897614,type:"residential",name:"",width:6.5,points:[[71.8,1473.3],[24.8,1508.7],[3.4,1525.4],[-20.6,1542.4],[-22.8,1543.8],[-25.3,1544.3],[-27.9,1544.1]]},{id:675897615,type:"residential",name:"",width:6.5,points:[[-27.9,1544.1],[-30.3,1542.6],[-32.1,1540.4],[-33.8,1538.3],[-66.8,1493.6],[-82.9,1471.7]]},{id:675897616,type:"residential",name:"",width:6.5,points:[[-45.2,1412.3],[-31,1431.8],[-15.4,1453.3],[24.8,1508.7]]},{id:675897617,type:"residential",name:"",width:6.5,points:[[-82.9,1471.7],[-31,1431.8]]},{id:675897618,type:"residential",name:"",width:6.5,points:[[-15.4,1453.3],[-66.8,1493.6]]},{id:675898293,type:"residential",name:"",width:6.5,points:[[1631.8,-1462.2],[1641.1,-1466.6],[1648.2,-1473],[1656.4,-1481.7],[1666.5,-1493.2],[1670.8,-1498.1],[1675.7,-1514.6],[1682.6,-1523],[1707.8,-1533.6],[1731.6,-1549.5],[1742.7,-1556.9],[1770.1,-1582.3],[1786,-1595.3],[1790.7,-1592.1],[1807.8,-1583.6]]},{id:675898294,type:"residential",name:"",width:6.5,points:[[1622.8,-1458.9],[1631.8,-1462.2],[1641.8,-1462.7],[1650.8,-1459.9],[1656.7,-1456.1],[1659.8,-1455],[1665.7,-1454.8],[1675.2,-1457.6],[1688.8,-1461.7],[1697,-1463],[1704.4,-1460.9],[1714.2,-1455],[1725.5,-1451.4],[1739.3,-1451.4],[1763.7,-1445.8],[1781.9,-1448.9],[1792.2,-1451.4],[1810.7,-1455.8],[1823,-1459.4],[1838.9,-1459.9],[1849.4,-1462],[1859.2,-1464],[1876.9,-1462.5],[1890.7,-1458.1],[1904,-1456.7],[1913.8,-1455.8]]},{id:675901999,type:"residential",name:"",width:6.5,points:[[662.4,-2032.6],[577.6,-2037.1]]},{id:675902e3,type:"residential",name:"",width:6.5,points:[[660,-1975.2],[662.4,-2032.6],[698,-2030.5]]},{id:675902252,type:"residential",name:"",width:6.5,points:[[-343.1,561.1],[-363.9,533.3],[-415,462.8],[-416.3,459.8],[-416,456.4],[-412.7,453.6],[-365.5,419.8]]},{id:675908042,type:"residential",name:"",width:6.5,points:[[-12.8,1156.3],[45.1,1116.6]]},{id:675910707,type:"residential",name:"",width:6.5,points:[[560.1,2310.2],[485,2225]]},{id:675910859,type:"residential",name:"",width:6.5,points:[[-1798.6,-230.8],[-1749.8,-164.9],[-1719.4,-123.7],[-1637.2,-12.5]]},{id:675917531,type:"residential",name:"",width:6.5,points:[[-2519.7,-2098.2],[-2512.4,-2102.5]]},{id:675917532,type:"residential",name:"",width:6.5,points:[[-2505,-2071.6],[-2496.6,-2075.3]]},{id:675917533,type:"residential",name:"",width:6.5,points:[[-2539.5,-2131.4],[-2533.1,-2136.3]]},{id:675917534,type:"residential",name:"",width:6.5,points:[[-2528.1,-1938.8],[-2524.4,-1948.3],[-2513,-1954.7],[-2482.1,-1971.7],[-2475.3,-1981.3],[-2472,-1989.4],[-2474.6,-2020.8],[-2505,-2071.6],[-2519.7,-2098.2],[-2539.5,-2131.4],[-2559.4,-2165],[-2561.2,-2175.3]]},{id:675917535,type:"residential",name:"",width:6.5,points:[[-2474.6,-2020.8],[-2465.1,-2018.9]]},{id:675917536,type:"residential",name:"",width:6.5,points:[[-2450.7,-1989],[-2423.7,-2011.8],[-2407.1,-2025.6],[-2391.2,-2040.2],[-2355.2,-2066],[-2346.3,-2071.6],[-2341.7,-2066.7],[-2337.2,-2062.1],[-2307.1,-2019.3]]},{id:675917537,type:"residential",name:"",width:6.5,points:[[-2561.2,-2175.3],[-2550.6,-2167.2],[-2535.6,-2140.6],[-2533.1,-2136.3],[-2512.4,-2102.5],[-2496.6,-2075.3],[-2465.1,-2018.9],[-2450.7,-1989],[-2450.8,-1985],[-2456.4,-1978.3],[-2508.7,-1941.1]]},{id:675934091,type:"residential",name:"",width:6.5,points:[[-55.8,2156.5],[-43,2146.1]]},{id:676149869,type:"residential",name:"",width:6.5,points:[[630.4,-1264.3],[672.4,-1263.2],[674,-1263.3],[675.5,-1263.8],[676.9,-1264.7],[677.9,-1265.9],[678.7,-1267.3],[679.1,-1268.8],[679.1,-1271.1],[679.1,-1275.6],[679.5,-1319.9],[680.4,-1332.6],[681.7,-1342.3],[686.7,-1390.5],[691.6,-1449]]},{id:690084940,type:"residential",name:"",width:6.5,points:[[-2426.6,951.5],[-2419.1,962.5]]},{id:690098290,type:"residential",name:"",width:6.5,points:[[-2079.5,1342.7],[-2023.5,1299.8],[-2042.1,1275],[-2056.8,1255.4],[-2068.9,1240.1]]},{id:690129240,type:"residential",name:"",width:6.5,points:[[-2303.3,780.7],[-2293.7,773]]},{id:690191788,type:"residential",name:"",width:6.5,points:[[-1467.5,347.7],[-1404.1,298.1],[-1492.2,174.2],[-1511.4,147.1],[-1524.8,128.3],[-1549.9,93]]},{id:733520711,type:"residential",name:"",width:6.5,points:[[-1875.3,-149.6],[-1871.3,-152.2],[-1862,-158.2]]},{id:734653220,type:"residential",name:"",width:6.5,points:[[405.9,1827.3],[481.6,1774.6]]},{id:734653221,type:"residential",name:"",width:6.5,points:[[376.5,1787.6],[444.7,1738.9]]},{id:734653222,type:"residential",name:"",width:6.5,points:[[347.1,1748.1],[376.5,1787.6],[405.9,1827.3],[424.8,1853.4],[425.1,1856.1],[423.8,1858.1],[286.9,1955.8],[222.2,2002],[218.9,2002],[214,1999.2],[190.1,1977.1],[182.7,1972.7],[58.5,1916.8],[52.1,1913.4],[36.7,1902.6],[24.6,1889],[13.8,1870.8],[5.4,1848.4]]},{id:738403379,type:"residential",name:"",width:6.5,points:[[2026.8,1051.6],[2104,1009],[2148.6,982],[2166.8,973.3],[2208.4,950.4]]},{id:738403380,type:"residential",name:"",width:6.5,points:[[2063.2,1177.3],[2056,1145],[2047.7,1111.1],[2041.6,1086.5],[2026.8,1051.6],[2002.6,1000.2]]},{id:744558274,type:"residential",name:"",width:6.5,points:[[333.8,-2447],[361.4,-2446.2],[364.5,-2445.2],[367.2,-2442.9],[368,-2437.7],[367.2,-2356.8]]},{id:744558277,type:"residential",name:"",width:6.5,points:[[81.4,-2522.6],[78.4,-2459],[76.1,-2435.3],[76.5,-2433.9],[78,-2432.1],[80,-2430.8],[114.8,-2426.7]]},{id:744558278,type:"residential",name:"",width:6.5,points:[[328.8,-2340.6],[333.8,-2447],[246.3,-2453],[180.8,-2457.2],[174.6,-2456.2],[78.4,-2459],[12,-2459.5]]},{id:744665533,type:"footway",name:"",width:2.2,points:[[-1841.1,1085.7],[-1850.6,1092.8],[-1870.1,1065.7],[-1860.6,1059.1],[-1865.1,1052.9]]},{id:744823799,type:"cycleway",name:"",width:2.2,points:[[-1081.2,939.5],[-1167.3,825.1],[-1178.8,826.7]]},{id:744963372,type:"footway",name:"",width:2.2,points:[[-1706,1314.4],[-1682.1,1296.6],[-1674.1,1307.3],[-1686.1,1315.9]]},{id:755056017,type:"residential",name:"",width:6.5,points:[[-2520.5,859.9],[-2615.1,728.5],[-2629.5,708.5],[-2647.1,684],[-2751.6,538.9],[-2768.6,515.2],[-2788.3,487.8],[-2795.9,477.3]]},{id:758637980,type:"residential",name:"",width:6.5,points:[[618.4,-638.3],[680.4,-644.7]]},{id:758637981,type:"residential",name:"",width:6.5,points:[[576.8,-528.5],[576.1,-555.9],[576.1,-558.2],[577.1,-575.7],[579.4,-586],[585.1,-592.4],[594.3,-593.9],[604.6,-594.2],[609.7,-601.6],[618.4,-638.3],[616.6,-657],[611.8,-676.3],[605.3,-692.4],[605.3,-708.4],[659,-708.4]]},{id:758688575,type:"residential",name:"",width:6.5,points:[[2208.4,950.4],[2207.8,977.5],[2207.4,989.3],[2205.6,1009.9]]},{id:758688576,type:"residential",name:"",width:6.5,points:[[2363.8,1017.8],[2280.4,1009],[2279.1,1009],[2277.5,1011.7],[2275.5,1016.1],[2274.5,1016.3],[2205.6,1009.9]]},{id:758842961,type:"residential",name:"",width:6.5,points:[[2091.9,1277.9],[2069.2,1275.2],[2038.8,1271.9],[2016.5,1269.6],[1998.8,1267.8],[1956.3,1263.9]]},{id:758842962,type:"residential",name:"",width:6.5,points:[[2106.1,1228],[2097.7,1232.8],[2094.9,1254.8],[2091.9,1277.9],[2091.3,1287.7]]},{id:770273819,type:"residential",name:"",width:6.5,points:[[-2408.7,1083.7],[-2133.9,879],[-2095.4,850.6]]},{id:792433991,type:"residential",name:"",width:6.5,points:[[-3157.6,1626.2],[-3134.8,1607.8],[-3115.5,1592.1]]},{id:795222972,type:"residential",name:"",width:6.5,points:[[-3200.9,1653.4],[-3161.4,1629.1],[-3157.6,1626.2]]},{id:802571405,type:"footway",name:"",width:2.2,points:[[-383,-1392.6],[-391.1,-1407.2],[-394.7,-1417.7],[-399.2,-1433.7],[-403.3,-1446.5]]},{id:802571407,type:"footway",name:"",width:2.2,points:[[-189.4,-1536.7],[-190.8,-1530.2],[-190.8,-1524.1],[-191.3,-1519.2],[-193.4,-1515.5],[-196.5,-1513.8],[-200.6,-1513.4],[-206.6,-1513.5],[-211.4,-1514.3],[-213.8,-1514.3],[-218.3,-1513.3],[-222.4,-1511.6],[-227.1,-1508.9],[-236.2,-1503.8],[-252.3,-1496.9]]},{id:803763297,type:"footway",name:"",width:2.2,points:[[-1864.9,-525.5],[-1861.3,-518.6],[-1855.3,-510.9],[-1851.3,-505.1],[-1849,-496.5],[-1848.7,-489.9],[-1848.7,-483.7],[-1849.3,-476.4],[-1852.4,-467.8],[-1853.6,-461.5]]},{id:803763298,type:"footway",name:"",width:2.2,points:[[-1859.8,-540.8],[-1862.8,-534.1],[-1864.9,-525.5],[-1869.2,-519.5],[-1873.5,-516.8],[-1881.4,-513.7],[-1889.5,-511.1],[-1897.5,-508.8],[-1904.3,-506.1],[-1917.1,-502],[-1929.3,-499.5],[-1950.9,-485.9]]},{id:803763299,type:"footway",name:"",width:2.2,points:[[-1863.6,-582.5],[-1858.7,-576.2],[-1853.6,-565.8],[-1852.7,-561.2],[-1854.5,-557],[-1857.2,-553.1],[-1858.9,-548.2],[-1859.4,-544.4],[-1859.8,-540.8],[-1857.8,-538.2],[-1854.1,-535.5],[-1849.7,-535.7],[-1845.1,-536.7]]},{id:803763300,type:"footway",name:"",width:2.2,points:[[-1965.2,-508.7],[-1961.2,-502.4],[-1950.9,-485.9],[-1954.7,-479.1],[-1956.5,-463.9]]},{id:803763302,type:"footway",name:"",width:2.2,points:[[-2364.1,503.8],[-2359,500.3],[-2348.2,492.8]]},{id:803763303,type:"footway",name:"",width:2.2,points:[[-2279.1,408.4],[-2302.9,371.9]]},{id:803763304,type:"footway",name:"",width:2.2,points:[[-2259,598.9],[-2257.2,601.5],[-2254.2,606],[-2197.2,686.6],[-2181.9,700.6],[-2175.2,704.3],[-2169,704.7],[-2162.6,704.3],[-2157.9,702.3],[-2152.4,697.4],[-2149.9,693.4],[-2148.8,687.8],[-2148.5,683.8],[-2148.7,676.4],[-2181,628.4],[-2187,633.8],[-2195.2,641.2]]},{id:803763305,type:"footway",name:"",width:2.2,points:[[-2241.1,553],[-2248.6,569.2],[-2252.9,578.8]]},{id:803763306,type:"footway",name:"",width:2.2,points:[[-2302.8,550],[-2298.5,538.4],[-2293.4,524.7]]},{id:803763307,type:"footway",name:"",width:2.2,points:[[-2283.5,615.8],[-2309,634.2]]},{id:803763308,type:"footway",name:"",width:2.2,points:[[-2365.1,470.6],[-2353.6,486.8],[-2348.2,492.8],[-2330.6,516],[-2293.4,524.7],[-2241.1,553],[-2181,628.4],[-2148.7,602.4],[-2136.9,592.4]]},{id:803763309,type:"footway",name:"",width:2.2,points:[[-2000.9,425.8],[-2026,391.5],[-1997.9,371.6],[-2018.1,344.7],[-2091.6,250.2],[-2091.2,145]]},{id:803763310,type:"footway",name:"",width:2.2,points:[[-1960.6,302.5],[-1940.6,287.3],[-1977.6,229.5]]},{id:803763311,type:"footway",name:"",width:2.2,points:[[-2018.1,344.7],[-2002.7,333.2],[-1960.6,302.5],[-1945.9,322.3],[-1926,352.8],[-1914.3,360]]},{id:803763312,type:"footway",name:"",width:2.2,points:[[-1959.6,395.1],[-1859,526.7],[-1852.1,535]]},{id:803763313,type:"footway",name:"",width:2.2,points:[[-2211.5,369.3],[-2266,407.7],[-2279.1,408.4],[-2365.1,470.6],[-2403.8,498.5],[-2392.7,514.7],[-2309,634.2],[-2287.3,666.1],[-2271.6,679]]},{id:803763314,type:"footway",name:"",width:2.2,points:[[-2460.1,541.9],[-2454.1,537],[-2403.8,498.5],[-2430.9,460.2]]},{id:803763315,type:"footway",name:"",width:2.2,points:[[-2393,434.1],[-2430.9,460.2]]},{id:803763316,type:"footway",name:"",width:2.2,points:[[-2526.9,297.7],[-2530.6,314.5],[-2435.9,452.9],[-2430.9,460.2]]},{id:803763317,type:"footway",name:"",width:2.2,points:[[-2328.3,389.5],[-2393,434.1],[-2398.7,426.4],[-2495.9,295.5],[-2518.9,291.9]]},{id:803763318,type:"footway",name:"",width:2.2,points:[[-2317.2,319.8],[-2314.9,323.2],[-2288.3,361.8]]},{id:803763319,type:"footway",name:"",width:2.2,points:[[-2041.7,214.3],[-2091.6,250.2],[-2179.5,310.8],[-2228.9,345],[-2235.4,348.1],[-2264.4,345.3],[-2288.3,361.8],[-2302.9,371.9],[-2328.3,389.5],[-2334.5,380.6],[-2356.9,349.2]]},{id:803763320,type:"footway",name:"",width:2.2,points:[[-1868.9,87.4],[-1842.4,122.6],[-1838.8,127.7],[-1795.7,187.2],[-1789.6,195.8]]},{id:803763321,type:"footway",name:"",width:2.2,points:[[-1761.3,72.8],[-1838.8,127.7],[-1977.6,229.5],[-2011.8,254.4],[-2041.7,214.3]]},{id:803763322,type:"footway",name:"",width:2.2,points:[[-1791.5,31.4],[-1785.2,40],[-1761.3,72.8],[-1718.5,131.3],[-1711.9,140.3]]},{id:803763324,type:"footway",name:"",width:2.2,points:[[-2168.8,37],[-2164.4,42.7],[-2091.2,145],[-2041.7,214.3]]},{id:803763326,type:"residential",name:"",width:6.5,points:[[-1845.2,265.1],[-1865,238]]},{id:803763327,type:"residential",name:"",width:6.5,points:[[-1929.7,148.3],[-1953.3,115.8]]},{id:803763332,type:"residential",name:"",width:6.5,points:[[-1953.3,115.8],[-2e3,51.6],[-2027.3,14],[-2065.1,-38.1],[-2073.6,-47.2],[-2080.2,-58.9]]},{id:803763333,type:"residential",name:"",width:6.5,points:[[-1912.3,172.5],[-1929.7,148.3]]},{id:803763334,type:"residential",name:"",width:6.5,points:[[-1884.3,211.5],[-1912.3,172.5]]},{id:803763335,type:"residential",name:"",width:6.5,points:[[-1865,238],[-1884.3,211.5]]},{id:803763336,type:"pedestrian",name:"",width:4,points:[[-2263.7,606.2],[-2257.2,601.5],[-2251.2,597.2],[-2248.5,596],[-2246.3,596],[-2243.9,596.7],[-2230.3,615.8],[-2236.2,620.2],[-2203.6,666.1],[-2182.8,689.7],[-2170.1,697.5],[-2160.1,699.1],[-2157.7,693.8],[-2157.9,679.5],[-2164.1,665.1],[-2187,633.8],[-2192.6,626.1],[-2220.6,593.2],[-2244.2,571.7],[-2248.6,569.2],[-2263.7,560.9],[-2261.1,556.3],[-2272.7,549.8],[-2298.5,538.4],[-2310.1,533.2],[-2337.6,530.7],[-2359,500.3],[-2362.4,495.4],[-2363.5,493.9],[-2353.6,486.8],[-2347.8,482.4],[-2327.3,511.1],[-2323.2,508.2],[-2318.8,505.1],[-2314.3,502.2],[-2310,499.1],[-2305.5,496.1],[-2301.1,493],[-2296.8,489.9],[-2292.3,487],[-2287.9,483.9],[-2283.5,480.9],[-2279.1,477.8],[-2273.3,483.8],[-2270.2,488.2],[-2267.1,492.5],[-2264.1,496.9],[-2261,501.3],[-2257.9,505.7],[-2254.8,510],[-2251.8,514.4],[-2248.7,518.8],[-2245.6,523.2],[-2242.6,527.5],[-2239.5,531.9],[-2236.4,536.3],[-2233.3,540.7],[-2227.2,549.4],[-2224.1,553.8],[-2221,558.2],[-2218,562.5],[-2214.9,566.9],[-2211.8,571.3],[-2208.8,575.7],[-2205.7,580.1],[-2202.6,584.4],[-2199.5,588.8],[-2196.5,593.2],[-2193.4,597.6],[-2190.3,601.9],[-2187.3,606.3],[-2184.2,610.7],[-2181.1,615.1],[-2154.1,596.1],[-2148.7,602.4],[-2142.8,609.1],[-2172.1,629.8],[-2123.7,698.4],[-2120.7,702.7],[-2117.6,706.9],[-2114.6,711.2],[-2110.2,717.8],[-2111.6,719.6],[-2154.7,704.7],[-2155.8,705.4],[-2157.6,706.7],[-2138.4,737.1],[-2157.7,750.2],[-2161.2,745.8],[-2167.2,737.7],[-2173.2,729.6],[-2179.1,721.5],[-2185.1,713.4],[-2191.1,705.2],[-2197.1,697.1],[-2203.1,689],[-2209,680.9],[-2215,672.8],[-2221,664.6],[-2227,656.5],[-2232.9,648.4],[-2238.9,640.3],[-2244.9,632.1],[-2251.2,623.5],[-2257.4,614.8],[-2263.7,606.2]]},{id:827907976,type:"tertiary",name:"",width:9,points:[[-1905,930.4],[-1907.3,917.6],[-1912.6,894],[-1915.3,883.7]]},{id:827907977,type:"tertiary",name:"",width:9,points:[[-1915.3,883.7],[-1907.4,890.3],[-1898.6,910.7],[-1893.5,932]]},{id:884241185,type:"residential",name:"",width:6.5,points:[[1904.1,-1372.3],[1942.7,-1329.4],[1963.4,-1305.2],[2056.5,-1197.1],[2094,-1153.7],[2123.3,-1123.5],[2147.9,-1089.4],[2192.3,-1045.7],[2349.1,-876.8],[2363.5,-852.1],[2406.4,-812.4]]},{id:884241186,type:"residential",name:"",width:6.5,points:[[1849.4,-1462],[1837.7,-1502.3],[1885.5,-1541.6]]},{id:884241187,type:"residential",name:"",width:6.5,points:[[1914.3,-1479.8],[1930.9,-1479.4],[1943,-1485.5]]},{id:960940543,type:"footway",name:"",width:2.2,points:[[-281.1,-338.3],[-331.4,-404.3],[-333.8,-407.1]]},{id:994188280,type:"residential",name:"",width:6.5,points:[[-2676.7,1961.6],[-2682.2,1961.1],[-2702.8,1935.5]]},{id:994188282,type:"residential",name:"",width:6.5,points:[[-3424.9,1281.4],[-3391.6,1333.5],[-3379.8,1329.4],[-3315.1,1279.7],[-3312,1275.6],[-3267.9,1243.6]]},{id:994188286,type:"residential",name:"",width:6.5,points:[[-2993.3,1039.9],[-2947.1,990.6],[-2896.7,951.1]]},{id:994188287,type:"residential",name:"",width:6.5,points:[[-2588.8,383.3],[-2768.6,515.2]]},{id:994188288,type:"residential",name:"",width:6.5,points:[[-3045.4,-636.5],[-3092.9,-703]]},{id:994188293,type:"residential",name:"",width:6.5,points:[[-2340,-1617.2],[-2278.9,-1660.3],[-2248.4,-1681.3],[-2246.5,-1684.6],[-2246.7,-1688.4],[-2263.3,-1710.3]]},{id:994188294,type:"residential",name:"",width:6.5,points:[[-1876.2,-1834.5],[-1899.4,-1817],[-1905.3,-1816.3]]},{id:994188295,type:"residential",name:"",width:6.5,points:[[-1074.2,-1881.7],[-1043.4,-1831.4],[-1027.3,-1807.1]]},{id:994188298,type:"residential",name:"",width:6.5,points:[[369.5,-1916.1],[298.7,-1920.4],[295.1,-1921.7],[294.3,-1922.3],[294,-1922.9],[294.4,-1931.5],[301.4,-2026.8],[302,-2037],[303.8,-2043.1],[306.9,-2047.4],[307.8,-2050],[307.5,-2052.9],[305.7,-2056.5],[288.3,-2087.1]]},{id:994188299,type:"residential",name:"",width:6.5,points:[[461.5,-2008.3],[436.9,-2001.2],[427.1,-1999.2],[413.2,-1997.1],[377.5,-1995.4]]},{id:994188300,type:"residential",name:"",width:6.5,points:[[413.2,-2088.8],[358.3,-2057.9]]},{id:994188301,type:"residential",name:"",width:6.5,points:[[421.3,-2075.6],[481.5,-2091]]},{id:994188304,type:"residential",name:"",width:6.5,points:[[809.7,-2016.8],[772.9,-2019.3],[770.7,-2018.5],[769.7,-2016.6],[768.7,-2010.6],[768.1,-1994.3],[766.2,-1952.9]]},{id:994188306,type:"residential",name:"",width:6.5,points:[[809.7,-2016.8],[816,-2016.3],[852.7,-2014.4]]},{id:994188307,type:"residential",name:"",width:6.5,points:[[809.7,-2016.8],[808.2,-1952.5]]},{id:994188308,type:"residential",name:"",width:6.5,points:[[467.5,-1522.3],[470.4,-1613],[470.5,-1628.6],[471.1,-1637.1],[472.4,-1647.3],[473.2,-1665.9],[473.3,-1671.6],[469.5,-1672.4],[464.8,-1672.7],[458.3,-1673.8],[443.9,-1675.2],[405.5,-1677.9],[364.9,-1680.8],[346,-1682.1],[331.7,-1683.1]]},{id:994188309,type:"residential",name:"",width:6.5,points:[[783.2,-1615],[831.6,-1613.7],[847.1,-1613.2]]},{id:994188311,type:"residential",name:"",width:6.5,points:[[851.7,-1671.4],[917.6,-1667.3]]},{id:994188312,type:"residential",name:"",width:6.5,points:[[866.9,-1612.7],[878.4,-1612.3],[924.8,-1610.6]]},{id:994188313,type:"residential",name:"",width:6.5,points:[[915.6,-1769.6],[919.1,-1825]]},{id:994188314,type:"residential",name:"",width:6.5,points:[[529.6,-1521.8],[474.2,-1522.1],[467.5,-1522.3],[443.2,-1520.6]]},{id:994188315,type:"residential",name:"",width:6.5,points:[[940.1,-1391.8],[936,-1346.1],[932.4,-1276.2]]},{id:994188316,type:"residential",name:"",width:6.5,points:[[755.4,-1254.8],[685.7,-1260],[676.9,-1264.7]]},{id:994188317,type:"residential",name:"",width:6.5,points:[[697.2,-1175.3],[786.2,-1166.6],[818,-1164]]},{id:994188318,type:"residential",name:"",width:6.5,points:[[786.2,-1166.6],[789.1,-1221.2]]},{id:994188319,type:"residential",name:"",width:6.5,points:[[896,-1002],[896,-933.2],[898.1,-922.4],[933.5,-927.5]]},{id:994188320,type:"residential",name:"",width:6.5,points:[[757.1,-539.3],[804.2,-540.5],[872.5,-573.4]]},{id:994188321,type:"residential",name:"",width:6.5,points:[[757.1,-539.3],[764.7,-579],[762.2,-653.4]]},{id:994188323,type:"residential",name:"",width:6.5,points:[[966.9,-567.1],[888.9,-570.3],[872.5,-573.4]]},{id:994188324,type:"residential",name:"",width:6.5,points:[[980,-1118.9],[1016.3,-1117.4],[1017,-1150.5]]},{id:994188325,type:"residential",name:"",width:6.5,points:[[1060.4,-1485.4],[1062.5,-1558.1]]},{id:994188326,type:"residential",name:"",width:6.5,points:[[1172.8,-1513.4],[1126.6,-1524.2],[1103.5,-1527.8],[1100,-1484.2],[1181,-1466.2],[1184.6,-1464.2],[1187.7,-1447.7],[1177.4,-1414.9]]},{id:994245016,type:"residential",name:"",width:6.5,points:[[390,630.7],[371,607.1],[350.5,544]]},{id:994245019,type:"residential",name:"",width:6.5,points:[[143.7,2243.7],[172.1,2288.4],[190.4,2276.8],[247.9,2225]]},{id:994245025,type:"residential",name:"",width:6.5,points:[[36.7,1902.6],[46.2,1939.7],[40.1,1957.1],[4.2,2035.1]]},{id:994245026,type:"residential",name:"",width:6.5,points:[[-106.8,1932],[-168.4,1972.5],[-183.2,1981.2]]},{id:994245028,type:"residential",name:"",width:6.5,points:[[-1026.3,1711.4],[-983.7,1786.6]]},{id:994245034,type:"residential",name:"",width:6.5,points:[[-1671.4,1469.1],[-1698.3,1434.1]]},{id:994245035,type:"residential",name:"",width:6.5,points:[[-1768.4,1144.7],[-1782,1157.3],[-1788.7,1159.8],[-1826.2,1184],[-1853.9,1202.9],[-1876.5,1216.3]]},{id:994245036,type:"residential",name:"",width:6.5,points:[[-1788.7,1159.8],[-1809.2,1127.5],[-1810.3,1126]]},{id:994245037,type:"residential",name:"",width:6.5,points:[[-1826.2,1184],[-1848.8,1142.5]]},{id:994245038,type:"residential",name:"",width:6.5,points:[[-779.2,675.4],[-765.5,694.3],[-760.6,701],[-741.2,727.9],[-709.1,772.4],[-704.3,779.2],[-693.1,793.9]]},{id:994245039,type:"residential",name:"",width:6.5,points:[[-1182.9,754.3],[-1084.6,686.1]]},{id:994245042,type:"residential",name:"",width:6.5,points:[[-1386.8,285.9],[-1356.2,318.6],[-1350.4,324.8]]},{id:994245044,type:"residential",name:"",width:6.5,points:[[-1745.6,197.4],[-1710.2,170.8],[-1706.6,173.3],[-1692.8,195.9],[-1693.8,199.5],[-1724.6,221.5],[-1732.3,217.4]]},{id:994245045,type:"residential",name:"",width:6.5,points:[[-1745.6,197.4],[-1732.3,217.4]]},{id:994245047,type:"residential",name:"",width:6.5,points:[[-1709.6,339.2],[-1687.6,368.5],[-1662.4,396.7],[-1661.9,397.2],[-1653.7,407.6]]},{id:994245048,type:"residential",name:"",width:6.5,points:[[-1709.6,339.2],[-1719.4,346.9],[-1728.6,355.1],[-1731.7,360.3],[-1731.7,363.3],[-1728.6,369.5],[-1718.9,381.8],[-1708.6,394.6]]},{id:994245049,type:"residential",name:"",width:6.5,points:[[-1709.6,339.2],[-1693.7,325.9]]},{id:994245050,type:"residential",name:"",width:6.5,points:[[-249,266],[-375.3,94.5],[-478.4,-49.1]]},{id:994245051,type:"residential",name:"",width:6.5,points:[[-341.9,334.4],[-428.6,216.6],[-486.6,135.6],[-570.8,17.9]]},{id:994245052,type:"residential",name:"",width:6.5,points:[[-590.4,107.9],[-590.8,108.2],[-641,145],[-683.1,175.7]]},{id:994245053,type:"residential",name:"",width:6.5,points:[[-641,145],[-584.7,221.1],[-626.9,253.8]]},{id:994245054,type:"residential",name:"",width:6.5,points:[[-475.8,372.5],[-532.7,297.1],[-537.8,298.6],[-575.2,325.3]]},{id:994245055,type:"residential",name:"",width:6.5,points:[[-475.8,372.5],[-426.8,335.1]]},{id:994245056,type:"residential",name:"",width:6.5,points:[[-415,462.8],[-457.5,488]]},{id:994245057,type:"residential",name:"",width:6.5,points:[[-475.8,372.5],[-519.5,402.3]]},{id:994245058,type:"residential",name:"",width:6.5,points:[[-773,-194.8],[-792,-222.2],[-834.6,-272.1]]},{id:994245060,type:"residential",name:"",width:6.5,points:[[-1859.5,-1325.9],[-1839.5,-1299.1],[-1823,-1277],[-1816.2,-1269.8]]},{id:994277645,type:"residential",name:"",width:6.5,points:[[-790.7,1080.3],[-761.7,1058.3]]},{id:994277646,type:"residential",name:"",width:6.5,points:[[-2597.2,587.5],[-2568.7,568.2]]},{id:994277649,type:"residential",name:"",width:6.5,points:[[-2401.5,1608.2],[-2407.1,1600.9],[-2415.4,1591.7],[-2471.3,1514.1]]},{id:994277650,type:"residential",name:"",width:6.5,points:[[-2288.2,1827.1],[-2283.5,1834.1],[-2250,1884.6],[-2244,1893.6]]},{id:994277651,type:"residential",name:"",width:6.5,points:[[-196.5,1437.2],[-219.9,1454.4]]},{id:994277653,type:"residential",name:"",width:6.5,points:[[-3119.4,562.6],[-3086.6,562.4],[-3060.4,560.3],[-3050,559.5]]},{id:994277655,type:"residential",name:"",width:6.5,points:[[508.1,-2109.1],[491.1,-2152.8],[473.2,-2188.2],[467.6,-2197.4]]},{id:994277656,type:"residential",name:"",width:6.5,points:[[344.4,-2274.5],[350.1,-2262.6],[359.1,-2237.6],[360.1,-2233.3],[363.9,-2217.7],[368,-2203.6],[370.4,-2196.4],[373.5,-2189.1],[394.6,-2151.7]]},{id:994277657,type:"residential",name:"",width:6.5,points:[[247.2,-2196.1],[259.3,-2183.2],[265.2,-2176.2],[273.1,-2170.9],[279.7,-2166.8],[287.1,-2164.5],[292.3,-2163.8],[296.1,-2163.6],[298.7,-2161.8],[300.3,-2159.9],[302.4,-2156.8],[325,-2108.5]]},{id:994277658,type:"residential",name:"",width:6.5,points:[[204.2,-2157.5],[167.2,-2150.9],[163.6,-2150.4],[158.3,-2151.4],[154.6,-2154.5],[145,-2168.3]]},{id:994277659,type:"residential",name:"",width:6.5,points:[[53.3,-2161.1],[58,-2148.3],[69.8,-2124]]},{id:994277660,type:"residential",name:"",width:6.5,points:[[523.9,-2189],[589.1,-2214.8],[623.2,-2224.1]]},{id:994277661,type:"residential",name:"",width:6.5,points:[[665.1,-2188.2],[702,-2186.6],[720.1,-2186.1]]},{id:994277662,type:"residential",name:"",width:6.5,points:[[720.9,-2204.2],[764.4,-2201.5],[781.8,-2201]]},{id:994277663,type:"residential",name:"",width:6.5,points:[[725.3,-2255.1],[791.7,-2251.9],[816.3,-2251]]},{id:994277664,type:"residential",name:"",width:6.5,points:[[508.8,-2221.7],[574.8,-2250.2],[584,-2251.3],[619.9,-2261],[626.6,-2261.6]]},{id:994277665,type:"residential",name:"",width:6.5,points:[[571.4,-2267.7],[566.6,-2292.8],[555.4,-2329.9]]},{id:1023104281,type:"residential",name:"",width:6.5,points:[[-3036.1,1827.1],[-2957,1941.4]]},{id:1023135651,type:"residential",name:"",width:6.5,points:[[981.9,-1152.6],[1017,-1150.5],[1079.7,-1147.8]]},{id:1023135652,type:"residential",name:"",width:6.5,points:[[1079.7,-1147.8],[1083.7,-1216]]},{id:1023136930,type:"residential",name:"",width:6.5,points:[[653.8,-1455.8],[657.9,-1451.2],[691.6,-1449],[801.2,-1441.8],[829.6,-1439.9]]},{id:1024118089,type:"pedestrian",name:"",width:4,points:[[2259.9,581.9],[2219,608.2],[2216.3,609.9],[2164.4,643.4],[2110.8,680.1],[2006.7,750.2],[1976.6,771.2],[1893.8,819.9],[1852.1,840.3],[1790.4,865.4],[1730.7,882.7],[1667.2,898.3],[1572.5,911],[1505.7,914.6],[1443.6,911.6],[1428.5,910.1],[1402.5,907.6],[1352,899.4],[1309.8,891.5],[1264.7,881.4],[1216.2,865.5],[1142.8,835.8],[1134.3,831.2],[1044.5,782.3],[956.2,719.5],[889.7,660.7],[860.1,630.2],[827.6,590.3],[713.4,433.7],[663.3,362.6],[563.5,223],[561.1,219.7],[478,107],[462.9,85.4],[455.6,74.9],[432.5,49.5],[433.9,39],[429.5,21.4],[424.3,9.1],[421,1.2],[407.7,-67.4],[402,-96.8],[398.1,-116.6],[397.2,-121.3],[389.6,-155.7]]},{id:1024118134,type:"secondary",name:"Uttar Marg",width:11,points:[[411,36.4],[408.2,26.8],[403,18],[393.2,5.4],[378,-16.3],[354.6,-48.8],[348.1,-57.9],[300.5,-124.2],[200.7,-263],[149.8,-333.7]]},{id:1024118778,type:"residential",name:"",width:6.5,points:[[-1259.2,-1444.7],[-1320.5,-1399.7],[-1366,-1363.6],[-1388.2,-1343],[-1415.4,-1306],[-1453.5,-1244.7],[-1466.4,-1214.4],[-1489.3,-1168.5],[-1508.4,-1146.7],[-1553.7,-1131.4],[-1592.2,-1116.2]]},{id:1024125820,type:"residential",name:"",width:6.5,points:[[801.2,-1441.8],[789.1,-1221.2]]},{id:1024152356,type:"residential",name:"",width:6.5,points:[[2324.7,1336.9],[2238,1326.6],[2173.2,1317.4]]},{id:1024165666,type:"residential",name:"",width:6.5,points:[[1091.2,-1341.8],[1152.5,-1336.6]]},{id:1024443119,type:"footway",name:"",width:2.2,points:[[-1259.1,-1147.1],[-1275.2,-1172.4],[-1310.2,-1200.6],[-1311.4,-1227.6],[-1270.3,-1260.7],[-1212.6,-1244.2],[-1167.8,-1247.2],[-1192.4,-1336.6],[-1220.8,-1391]]},{id:1025451552,type:"residential",name:"",width:6.5,points:[[1518.5,-1383.5],[1519.3,-1324.1],[1521.3,-1174.2]]},{id:1025452651,type:"residential",name:"",width:6.5,points:[[1289.2,-1397.4],[1285.1,-1216.2]]},{id:1026261348,type:"footway",name:"",width:2.2,points:[[2487.6,-567],[2375.3,-333.2],[2298.7,-222.2]]},{id:1029481639,type:"secondary",name:"Himalaya Marg",width:11,points:[[-935,24.8],[-917.9,12.4],[-768.2,-100.3],[-750.9,-112.6],[-618.7,-206.7],[-546.5,-259.4],[-473.7,-312.1],[-432.8,-342.8]]},{id:1029481640,type:"residential",name:"",width:6.5,points:[[-929,32.6],[-935,24.8]]},{id:1029481641,type:"secondary",name:"Himalaya Marg",width:11,points:[[-1394.9,357],[-1350.4,324.8],[-1159.8,187.2],[-1106.3,148.5]]},{id:1029481865,type:"secondary",name:"Himalaya Marg",width:11,points:[[-746.4,-107.2],[-779.4,-79.4],[-911.2,19.8],[-921.7,27.4],[-929,32.6]]},{id:1030586415,type:"secondary",name:"Madhya Marg",width:11,points:[[-1926.8,-258.9],[-1928.8,-227.3],[-1918.5,-204.4],[-1875.3,-149.6],[-1748.7,25.1],[-1516,339.1],[-1504.5,355.7]]},{id:1030701175,type:"secondary",name:"Uttar Marg",width:11,points:[[-267.3,-912.8],[-275.8,-924.5],[-295.8,-952.5],[-305.4,-965.5],[-338.6,-1011.6],[-388.9,-1081.4],[-467.7,-1192.7],[-535.3,-1287.9],[-542.1,-1297.7]]},{id:1030701177,type:"secondary",name:"Uttar Marg",width:11,points:[[-76.5,-647.9],[-103.3,-685.2],[-267.3,-912.8]]},{id:1030701178,type:"secondary",name:"Uttar Marg",width:11,points:[[25.9,-505.5],[-.2,-541.7],[-50,-611],[-76.5,-647.9]]},{id:1030704264,type:"secondary",name:"Himalaya Marg",width:11,points:[[-1100.4,156.6],[-1354.2,340.3],[-1389.4,365.8]]},{id:1030704265,type:"residential",name:"",width:6.5,points:[[-1401.6,496.1],[-1372.6,505.7]]},{id:1031637876,type:"secondary",name:"",width:11,points:[[87.1,324.5],[77.3,327],[67.3,326.5],[57.9,323.1]]},{id:1031637877,type:"secondary",name:"",width:11,points:[[104.6,279.7],[107.5,296.2],[102.1,312]]},{id:1031637878,type:"secondary",name:"",width:11,points:[[92.9,265.7],[104.6,279.7]]},{id:1031637879,type:"secondary",name:"",width:11,points:[[63.1,261.7],[78.5,260.2],[92.9,265.7]]},{id:1031637880,type:"secondary",name:"",width:11,points:[[102.1,312],[87.1,324.5]]},{id:1031637881,type:"secondary",name:"",width:11,points:[[57.9,323.1],[47,313.7]]},{id:1031637882,type:"secondary",name:"",width:11,points:[[47,313.7],[41.1,300.6]]},{id:1031637883,type:"secondary",name:"",width:11,points:[[45.9,275],[63.1,261.7]]},{id:1031637884,type:"secondary",name:"Sarovar Path",width:11,points:[[-910.2,1017.4],[-924.8,1028],[-936.2,1039.8],[-942.8,1048.1]]},{id:1031897143,type:"secondary",name:"Madhya Marg",width:11,points:[[-1504.5,355.7],[-1472.8,400.1],[-1466.2,408.8]]},{id:1031897144,type:"secondary",name:"Madhya Marg",width:11,points:[[-1514.6,357.5],[-1525.2,343.1],[-1757.3,31],[-1928.6,-199.3],[-1938.9,-211.1],[-1965.9,-223.3]]},{id:1031897145,type:"secondary",name:"Madhya Marg",width:11,points:[[-1423.2,480.4],[-1456.6,435.5],[-1466.7,421.8],[-1472.8,413.6],[-1479.4,404.8],[-1514.6,357.5]]},{id:1031897146,type:"secondary",name:"Himalaya Marg",width:11,points:[[-1534.2,458.3],[-1486.2,423.3],[-1472.8,413.6],[-1466.2,408.8]]},{id:1031897147,type:"secondary",name:"Himalaya Marg",width:11,points:[[-1389.4,365.8],[-1417.3,385.8],[-1449.3,409.1],[-1460.1,417],[-1466.7,421.8],[-1480.3,431.7],[-1527.8,466.3]]},{id:1031897148,type:"secondary",name:"Udyog Path",width:11,points:[[-2501,1265.3],[-2512.7,1250],[-2518.2,1244.4],[-2526.1,1239.4],[-2538.4,1232.4]]},{id:1031897149,type:"secondary",name:"Udyog Path",width:11,points:[[-2513.6,1213.1],[-2511.2,1227.7],[-2510,1231.6],[-2508.4,1235.2],[-2505.2,1241.3],[-2493.7,1260.6]]},{id:1031897150,type:"secondary",name:"Himalaya Marg",width:11,points:[[-2491.6,1156],[-2451.7,1126.8]]},{id:1031897151,type:"secondary",name:"Himalaya Marg",width:11,points:[[-2526.4,1171.4],[-2510.2,1167.1],[-2491.6,1156]]},{id:1031897152,type:"residential",name:"",width:6.5,points:[[-2095.4,850.6],[-2087.9,799.4]]},{id:1031897153,type:"residential",name:"",width:6.5,points:[[-2087.9,799.4],[-2031,804.8]]},{id:1031897154,type:"secondary",name:"Himalaya Marg",width:11,points:[[-1636.4,545.4],[-1785,653.7]]},{id:1031897155,type:"secondary",name:"Himalaya Marg",width:11,points:[[-2487.7,1162.2],[-2503.7,1176.1],[-2512,1190.7]]},{id:1031897156,type:"secondary",name:"Himalaya Marg",width:11,points:[[-1785,653.7],[-1976.5,792.5]]},{id:1031897157,type:"secondary",name:"Himalaya Marg",width:11,points:[[-1527.8,466.3],[-1636.4,545.4]]},{id:1033215705,type:"secondary",name:"Sukhna Path",width:11,points:[[-454.2,1659.5],[-443,1656.6],[-432.5,1653.8],[-405.3,1635.9]]},{id:1033215706,type:"secondary",name:"Chandi Path",width:11,points:[[62.1,2280],[77.1,2276.2],[107.3,2258.9],[127.8,2243.1],[142.2,2232.6],[306.5,2114.4]]},{id:1033215707,type:"secondary",name:"Chandi Path",width:11,points:[[312.5,2120.3],[218.3,2189.2],[143.7,2243.7],[113.7,2265.6],[106.4,2272.1],[90.3,2286.2],[87.8,2289.9],[77.4,2305.3]]},{id:1033215708,type:"secondary",name:"Vigyan Path",width:11,points:[[858,1188.4],[744.5,1156.2]]},{id:1033215709,type:"secondary",name:"Vigyan Path",width:11,points:[[595.5,1017.8],[579,994.2],[541.6,946.1]]},{id:1033215710,type:"secondary",name:"Chandi Path",width:11,points:[[306.5,2114.4],[376.2,2061],[431,2020.8],[618,1884.5]]},{id:1033215711,type:"secondary",name:"Chandi Path",width:11,points:[[618,1884.5],[632.2,1874.2]]},{id:1033215712,type:"secondary",name:"Sarovar Path",width:11,points:[[-952.8,1032.1],[-931.6,1021.9],[-910.2,1006.2]]},{id:1034047273,type:"secondary",name:"Junciton 28",width:11,points:[[-2023.8,1854.6],[-2027.2,1860.6],[-2030.2,1864.1],[-2033.8,1867.5],[-2037.8,1870.1],[-2048.5,1873.9]]},{id:1034047274,type:"secondary",name:"Junciton 28",width:11,points:[[-2062.5,1808.7],[-2057.2,1807.8],[-2050.5,1807.9],[-2044.7,1809.1],[-2041.1,1810.4],[-2036.5,1812.8]]},{id:1034047275,type:"secondary",name:"Junciton 28",width:11,points:[[-2036.5,1812.8],[-2032.1,1816.2],[-2028,1820.7],[-2024.9,1825.2],[-2023.3,1827.6]]},{id:1034047276,type:"secondary",name:"Junciton 28",width:11,points:[[-2023.3,1827.6],[-2021.3,1836.1],[-2020.9,1841.1],[-2021.6,1848.1],[-2023.8,1854.6]]},{id:1034047277,type:"secondary",name:"Sarovar Path",width:11,points:[[-2036.5,1812.8],[-2012.3,1800.7],[-2000.3,1792.2],[-1659.4,1551.9]]},{id:1034047278,type:"secondary",name:"Sarovar Path",width:11,points:[[-1651.5,1557.1],[-1999.7,1807.4],[-2023.3,1827.6]]},{id:1034047279,type:"secondary",name:"Sarovar Path",width:11,points:[[-1659.4,1551.9],[-1572.3,1489.4],[-1544.4,1468.4],[-1530.6,1459.1],[-1496.2,1435.7]]},{id:1034047280,type:"secondary",name:"Sarovar Path",width:11,points:[[-1490.6,1440.9],[-1517,1461.8],[-1527,1469.7],[-1651.5,1557.1]]},{id:1034047281,type:"secondary",name:"",width:11,points:[[-952.8,1032.1],[-945.7,1041.1],[-944.1,1044.5],[-942.8,1048.1],[-941.8,1054],[-941.6,1057.1],[-942.4,1064],[-944.5,1070.6],[-948,1076.6]]},{id:1034047282,type:"secondary",name:"",width:11,points:[[-983.3,1024.7],[-978.1,1023.8],[-971.3,1023.9],[-965.5,1025],[-961.8,1026.3],[-957.3,1028.7],[-952.8,1032.1]]},{id:1035048460,type:"secondary",name:"Udyan Path",width:11,points:[[-2408.7,-1007.8],[-2414.9,-1003.3],[-2434.4,-985]]},{id:1035048461,type:"secondary",name:"Udyan Path",width:11,points:[[-2179.4,-1174.3],[-2291,-1094.5]]},{id:1035051762,type:"secondary",name:"Madhya Marg",width:11,points:[[-2196.9,-582.3],[-2200.6,-587.6],[-2287.9,-712.5]]},{id:1035051763,type:"secondary",name:"",width:11,points:[[-2882.5,-1647.7],[-2881.4,-1641.7],[-2881.3,-1638.7],[-2882,-1631.7],[-2884.2,-1625.2],[-2887.6,-1619.2]]},{id:1035051764,type:"secondary",name:"",width:11,points:[[-2903.8,-1607.3],[-2908.9,-1606],[-2917.1,-1605.6],[-2922.8,-1606.5],[-2925.8,-1607.5],[-2927.7,-1608.2],[-2931.7,-1610.3]]},{id:1035051765,type:"secondary",name:"",width:11,points:[[-2931.7,-1610.3],[-2934.3,-1612],[-2935.7,-1613.1],[-2944.9,-1625],[-2946.2,-1628.3]]},{id:1035051766,type:"secondary",name:"",width:11,points:[[-2943.2,-1655.8],[-2940.5,-1659.7],[-2938.4,-1662.1],[-2930.8,-1667.9],[-2922.9,-1671]]},{id:1035053137,type:"secondary",name:"Jan Marg",width:11,points:[[-2002.3,-228.8],[-2026.1,-223.7],[-2041.8,-218],[-2063.7,-202]]},{id:1035053138,type:"secondary",name:"",width:11,points:[[-1961.1,-324.6],[-1945,-316.3],[-1930.3,-298.9],[-1924.5,-277.3]]},{id:1035053139,type:"secondary",name:"",width:11,points:[[-1965.9,-223.3],[-1974.5,-222.2],[-1992.5,-224.6],[-2002.3,-228.8]]},{id:1037295780,type:"footway",name:"",width:2.2,points:[[-176.8,-621.9],[-149.1,-653.3],[-103.3,-685.2]]},{id:1037296341,type:"secondary",name:"",width:11,points:[[-388.6,-336.8],[-400.3,-335.7],[-410.2,-339]]},{id:1037296342,type:"secondary",name:"",width:11,points:[[-370.6,-368],[-370.2,-359],[-374.1,-348.1]]},{id:1037296343,type:"secondary",name:"",width:11,points:[[-374.1,-348.1],[-380.4,-341.1],[-388.6,-336.8]]},{id:1037296344,type:"secondary",name:"",width:11,points:[[-410.2,-339],[-418.2,-345.9],[-422.9,-355.6]]},{id:1037296345,type:"secondary",name:"",width:11,points:[[-422.9,-355.6],[-423.6,-365.7],[-420.5,-375.2]]},{id:1037296346,type:"secondary",name:"",width:11,points:[[-420.5,-375.2],[-413.4,-383.6],[-404.4,-388.2]]},{id:1037296347,type:"secondary",name:"",width:11,points:[[-404.4,-388.2],[-393.5,-389],[-386.6,-386.5]]},{id:1037512293,type:"secondary",name:"Udyan Path",width:11,points:[[-1751.1,-1493.5],[-1413.4,-1737.8],[-1408.6,-1745.4]]},{id:1037512294,type:"secondary",name:"Udyan Path",width:11,points:[[-1809.3,-1451.3],[-1751.1,-1493.5]]},{id:1037513419,type:"footway",name:"",width:2.2,points:[[-1827.6,-2233.1],[-1828.9,-2241.5],[-1850.1,-2273.3],[-1859,-2286.7]]},{id:1037513420,type:"footway",name:"",width:2.2,points:[[-1789.3,-2295.3],[-1820.7,-2291.9],[-1850.1,-2273.3],[-2090.7,-2120.9],[-2312.5,-1982.3],[-2361.7,-1951.5]]},{id:1037516011,type:"footway",name:"",width:2.2,points:[[-1242.4,1158.6],[-1199,1215.9]]},{id:1037516012,type:"footway",name:"",width:2.2,points:[[-1545.7,1375.9],[-1496.2,1435.7]]},{id:1041398456,type:"footway",name:"",width:2.2,points:[[-534.2,1812.5],[-569.7,1763.6]]},{id:1042607575,type:"secondary",name:"Vigyan Path",width:11,points:[[-906.7,-1070.1],[-961.4,-1146.2],[-980.3,-1172.4],[-1092.9,-1328.8]]},{id:1042607576,type:"secondary",name:"Vigyan Path",width:11,points:[[-1092.9,-1328.8],[-1165.2,-1429.4]]},{id:1042607577,type:"secondary",name:"Vigyan Path",width:11,points:[[-1165.2,-1429.4],[-1189.1,-1462.5]]},{id:1042613917,type:"secondary",name:"Madhya Marg",width:11,points:[[-2438.3,-953],[-2429.5,-930],[-2419.8,-916.2]]},{id:1042613918,type:"secondary",name:"Madhya Marg",width:11,points:[[-2351.8,-819.4],[-2342.7,-806.5]]},{id:1042613919,type:"secondary",name:"Madhya Marg",width:11,points:[[-2342.7,-806.5],[-2275.7,-711.2]]},{id:1042613920,type:"secondary",name:"Madhya Marg",width:11,points:[[-2275.7,-711.2],[-2270.5,-703.8]]},{id:1043823246,type:"secondary",name:"Sukhna Path",width:11,points:[[-489,1716.4],[-512.4,1724.1],[-527.9,1732.9]]},{id:1043823247,type:"secondary",name:"Sukhna Path",width:11,points:[[-959.6,2035.1],[-583.3,1761.4],[-582.3,1760.6],[-534.1,1725.6],[-529.7,1722.3],[-515.5,1707.8],[-504.4,1695]]},{id:1043823248,type:"secondary",name:"Sukhna Path",width:11,points:[[-997.1,2062.4],[-991.8,2058.5],[-987.4,2055.3],[-986.2,2054.5],[-977.6,2048.2],[-968.9,2041.9],[-959.6,2035.1]]},{id:1046416694,type:"secondary",name:"Madhya Marg",width:11,points:[[-2761,-1420.2],[-2682.4,-1303.8]]},{id:1046416695,type:"secondary",name:"Madhya Marg",width:11,points:[[-2769,-1432.2],[-2761,-1420.2]]},{id:1046416696,type:"secondary",name:"Madhya Marg",width:11,points:[[-2518.6,-1060.8],[-2516.6,-1058],[-2500.9,-1034.7],[-2490.2,-1018.8],[-2473.6,-1004.8]]},{id:1046420240,type:"secondary",name:"Udyan Path",width:11,points:[[-2897.3,-663.4],[-2524.1,-935.4],[-2504.4,-949.7],[-2497.8,-965.4]]},{id:1046420241,type:"secondary",name:"Udyan Path",width:11,points:[[-2549.5,-903.6],[-2907.3,-642.5],[-2956.6,-603.8],[-2964.4,-597.9],[-2972.2,-591.5],[-3054.4,-535.1]]},{id:1046420242,type:"secondary",name:"Udyan Path",width:11,points:[[-2482.4,-944],[-2500.4,-939.5],[-2519.5,-925.6],[-2549.5,-903.6]]},{id:1046420243,type:"secondary",name:"Udyan Path",width:11,points:[[-3072.3,-535.9],[-3061.1,-544.1],[-2984.4,-599.9],[-2972.4,-608.7]]},{id:1046420244,type:"secondary",name:"Udyan Path",width:11,points:[[-3054.4,-535.1],[-3066.1,-526.5],[-3200.2,-426.4]]},{id:1047478829,type:"residential",name:"",width:6.5,points:[[2453.2,-1025],[2447,-1048.6],[2454.2,-1158.4],[2456.8,-1178.9],[2456.3,-1326.2],[2448,-1334.4],[2435.7,-1336.4],[2345.4,-1337.4],[2322.3,-1325.6],[2304.3,-1322.6],[2283.8,-1323.1],[2212,-1393.9]]},{id:1047478830,type:"residential",name:"",width:6.5,points:[[2187.4,-1360.5],[2165.8,-1344.6],[2182.2,-1272.3],[2186.3,-1236.4],[2185.3,-1220.5],[2181.2,-1218.9],[2170.9,-1218.9],[2149.4,-1221.5],[2132.9,-1221],[2066.2,-1227.6],[2061.1,-1225.1],[2056.5,-1197.1]]},{id:1047478831,type:"residential",name:"",width:6.5,points:[[2063.7,-1473.4],[2063.1,-1438],[2065.2,-1432.4],[2060.6,-1399.4]]},{id:1047478832,type:"residential",name:"",width:6.5,points:[[2113,-1363.2],[2109.3,-1296.9]]},{id:1047478833,type:"residential",name:"",width:6.5,points:[[2212,-1393.9],[2177.5,-1372.8]]},{id:1047478834,type:"residential",name:"",width:6.5,points:[[1859.3,-1895.6],[1858.5,-1874.6],[1857.8,-1866.8],[1856.7,-1863],[1855.7,-1861.8],[1853.2,-1861.2],[1850.2,-1862],[1847.5,-1864.9],[1844.6,-1870.4],[1841.5,-1874.8],[1837.8,-1877.1],[1834.9,-1876.6],[1833,-1875.5],[1828.9,-1871.2],[1822.9,-1863.9],[1814.9,-1858],[1807.5,-1853.3],[1799.1,-1845.8],[1795.9,-1841.7],[1795.1,-1827.5],[1799.5,-1767.8],[1800.1,-1758.7],[1800.6,-1752.5],[1802.3,-1692.6],[1802.4,-1687.2],[1803.3,-1674.1]]},{id:1047478835,type:"residential",name:"",width:6.5,points:[[1763,-1375],[1765.1,-1325.5],[1784.6,-1321.4],[1788.2,-1319.4],[1790.7,-1301.9],[1777.4,-1082.4],[1779.4,-1063.4],[1847.7,-1060.3],[1848.7,-1013.7],[1845.1,-959.3],[1845.6,-947.5],[1859,-940.8],[1947.2,-936.2]]},{id:1047478836,type:"residential",name:"",width:6.5,points:[[1792.2,-1451.4],[1796.8,-1411.4],[1795.3,-1372.8]]},{id:1047478837,type:"residential",name:"",width:6.5,points:[[1731.6,-1549.5],[1750.1,-1519.1],[1759.9,-1489.4],[1729.1,-1480.6],[1697,-1463],[1666.5,-1493.2]]},{id:1047478838,type:"residential",name:"",width:6.5,points:[[1611.8,-1627],[1617.5,-1585.3],[1618.3,-1580.4],[1622.3,-1575.1],[1641.1,-1554.9],[1643.6,-1553.1],[1648.8,-1551.5],[1654.4,-1553.2],[1728.4,-1598.2],[1739.5,-1603.7],[1744.2,-1605.4],[1751.3,-1607.8],[1759.4,-1607.9],[1766.9,-1605.9],[1786,-1595.3]]},{id:1047478839,type:"residential",name:"",width:6.5,points:[[1429.3,-1448.8],[1510.9,-1444.8]]},{id:1047478840,type:"residential",name:"",width:6.5,points:[[1519.3,-1324.1],[1555.1,-1323.1]]},{id:1047478841,type:"residential",name:"",width:6.5,points:[[1429.3,-1448.8],[1430.4,-1488.3]]},{id:1047478842,type:"residential",name:"",width:6.5,points:[[1256.4,-1399.9],[1258,-1479.6],[1262.6,-1533.9],[1263.2,-1549.9],[1261,-1576.8],[1261.9,-1589.5]]},{id:1047478843,type:"residential",name:"",width:6.5,points:[[1152.3,-1339],[1156.9,-1340.5],[1164.1,-1348.2],[1177.4,-1352.3],[1203.6,-1348.2],[1228,-1344.6]]},{id:1047478844,type:"residential",name:"",width:6.5,points:[[1442.8,-1859.2],[1401.6,-1831.8],[1396.5,-1828.2],[1390.5,-1824.6],[1380.8,-1818.1],[1363.6,-1805.4],[1354.9,-1797.3],[1344.5,-1784],[1310.9,-1731.1],[1305.9,-1726.4],[1301.4,-1724.4],[1296.7,-1724.2],[1091.9,-1741.1]]},{id:1047478845,type:"residential",name:"",width:6.5,points:[[1177.2,-1994.5],[1177.8,-1998.4],[1179.1,-2001],[1181.2,-2003.2],[1183.9,-2004],[1209.7,-2004],[1252,-2004],[1257.5,-2002.1],[1260.1,-1998.5],[1262.3,-1994.6],[1266.1,-1989.6],[1267.5,-1987.8],[1268.6,-1985.1],[1269.1,-1980],[1270.2,-1952],[1269.6,-1947.3],[1267.4,-1942.9],[1262.5,-1941.4]]},{id:1047478846,type:"residential",name:"",width:6.5,points:[[966.9,-567.1],[997.2,-567.1],[1023.4,-594.8],[1037.7,-603.6],[1121.4,-606.6],[1270.2,-597.4],[1283.1,-584.6],[1290.8,-554.3],[1304.6,-533.8],[1304.6,-475.2]]},{id:1047478847,type:"residential",name:"",width:6.5,points:[[987.4,-466.5],[1081.9,-467],[1113.2,-460.9],[1125,-460.4],[1182.5,-474.7],[1304.6,-475.2],[1364.2,-461.4],[1391.4,-470.6],[1434,-476.8],[1444.7,-474.2],[1457.1,-464.5],[1465.3,-449.1],[1477.6,-387.5],[1485.8,-370],[1493.5,-363.9],[1505.8,-361.8],[1531,-361.3]]},{id:1047478848,type:"residential",name:"",width:6.5,points:[[1477.6,-387.5],[1471.4,-378.2],[1476,-356.2],[1486.8,-337.2],[1489.9,-324.9],[1488.9,-309.5],[1490.4,-299.2],[1502.7,-271],[1510.5,-207.3],[1510.9,-203.7]]},{id:1047478849,type:"footway",name:"",width:2.2,points:[[843.9,-454.7],[859.4,-454.6],[880.2,-448.4],[895.3,-434.8],[919.2,-393.2],[936.4,-382.5],[966.7,-384],[990.3,-392],[1002.6,-405],[1017.7,-412.5],[1030.8,-410.9],[1041.6,-396.6],[1050.6,-381.4],[1095.7,-366.6],[1134,-353],[1258.9,-266],[1289,-241.1],[1334.9,-229],[1375.2,-218.5],[1399.3,-209.8],[1437.3,-195.6],[1465.3,-194.9],[1504.3,-200],[1510.9,-203.7],[1551,-208.5],[1583.8,-207.7],[1632.6,-194.4],[1671.9,-193.3],[1752.4,-187.7],[1842.2,-177.1],[1884.6,-200.7],[1986.7,-290.5],[2004.1,-303.9],[2019,-312.6],[2055,-325.4],[2073.4,-328.5],[2092.4,-325.9],[2108.8,-318.2],[2128.9,-304.4],[2177.6,-263.8],[2222.3,-237.6],[2256.1,-225.3],[2298.7,-222.2],[2321.6,-216.9],[2335,-192.8],[2331.4,-167.9],[2374,-135.6],[2427.9,-78.9],[2485.1,19.9],[2519.2,70.2],[2542.6,147.7],[2573.6,198.7],[2577.6,220.7],[2574.2,243.6],[2576.3,271.7],[2573.3,291.8],[2565.4,334.3],[2535,363.4],[2478.5,370.6],[2154.1,321.3],[2209.6,530.7],[2252.7,571.8],[2259.9,581.9]]},{id:1047478850,type:"residential",name:"",width:6.5,points:[[1523.3,1415],[1833.2,1456.1],[1924.7,1465.2],[1946.6,1467.4],[1994.8,1474.6],[2055,1481.8],[2111.5,1488.5],[2141.6,1492.1],[2200.6,1499.2],[2221.2,1504.1]]},{id:1047478851,type:"residential",name:"",width:6.5,points:[[2321.2,1367],[2279.7,1364.8],[2199.5,1358.6],[2196.6,1358.6],[2146.3,1355.5]]},{id:1047479483,type:"residential",name:"",width:6.5,points:[[2157.8,1293.3],[2210.1,1297.6],[2243.8,1302]]},{id:1047479484,type:"residential",name:"",width:6.5,points:[[2296.6,1043.6],[2360,1051.1]]},{id:1047479485,type:"residential",name:"",width:6.5,points:[[2197.4,1055.4],[2199.4,1040.9],[2205.6,1009.9]]},{id:1047479486,type:"residential",name:"",width:6.5,points:[[2226.4,945.9],[2235.1,955.6],[2257.7,956.7],[2291,935.6]]},{id:1047479487,type:"residential",name:"",width:6.5,points:[[2282.3,910.7],[2260.2,927.4],[2226.4,945.9],[2208.4,950.4]]},{id:1047479488,type:"residential",name:"",width:6.5,points:[[2164.3,1041.3],[2168.4,998.2],[2166.8,973.3],[2170.4,881.9]]},{id:1047479489,type:"residential",name:"",width:6.5,points:[[2146.8,1080.8],[2149.4,1032.6],[2148.6,982]]},{id:1047479490,type:"residential",name:"",width:6.5,points:[[2149.4,1032.6],[2130.4,1034.7],[2109.4,1048.5],[2041.6,1086.5]]},{id:1047479491,type:"residential",name:"",width:6.5,points:[[2193.3,1085.5],[2146.8,1080.8],[2116.5,1078.3],[2099.1,1085.4]]},{id:1047479492,type:"residential",name:"",width:6.5,points:[[2193.3,1085.5],[2234.6,1090.6]]},{id:1047479493,type:"residential",name:"",width:6.5,points:[[2170.5,1249.6],[2176.1,1215.8],[2181.2,1155.2],[2187.4,1113.7],[2181.2,1112.6],[2168.9,1114.2]]},{id:1047479494,type:"residential",name:"",width:6.5,points:[[2168.9,1114.2],[2165.8,1117.3],[2139.6,1127.5],[2063.2,1177.3]]},{id:1047479495,type:"residential",name:"",width:6.5,points:[[2168.9,1114.2],[2163.2,1109.6],[2145.3,1106],[2140.2,1107.5],[2105.3,1107.5],[2093.5,1110.1],[2047.7,1111.1]]},{id:1047479496,type:"residential",name:"",width:6.5,points:[[2146.8,1080.8],[2145.3,1106]]},{id:1047479497,type:"residential",name:"",width:6.5,points:[[2170.5,1249.6],[2142.2,1247.6],[2148.9,1170.6]]},{id:1047479498,type:"residential",name:"",width:6.5,points:[[2170.5,1249.6],[2175.1,1250.7],[2218.2,1254.3]]},{id:1047479499,type:"residential",name:"",width:6.5,points:[[2021.6,1245.5],[2094.9,1254.8]]},{id:1047479500,type:"residential",name:"",width:6.5,points:[[2021.6,1245.5],[2021.1,1239.9],[2030.3,1169.3]]},{id:1047479501,type:"residential",name:"",width:6.5,points:[[2021.6,1245.5],[2016.5,1269.6]]},{id:1047479502,type:"residential",name:"",width:6.5,points:[[1892.3,1120.8],[1933.3,1098.8],[1953.3,1087]]},{id:1047479503,type:"residential",name:"",width:6.5,points:[[1945.4,1114.7],[1950.3,1110.6],[1953.8,1107],[1967.7,1109],[1986.2,1113.7],[2001.6,1119.3],[2009.8,1126.5],[2018,1134.2]]},{id:1047479504,type:"residential",name:"",width:6.5,points:[[1960,1133.2],[1952.3,1124.4],[1945.4,1114.7],[1933.3,1098.8]]},{id:1047479505,type:"residential",name:"",width:6.5,points:[[2026.8,1051.6],[1997.5,1070.1],[1984.7,1078.3]]},{id:1047479506,type:"residential",name:"",width:6.5,points:[[1822.9,1144.1],[1823.5,1159.8],[1831.2,1182.9],[1846.1,1208.1]]},{id:1047479507,type:"residential",name:"",width:6.5,points:[[1902.5,1233.7],[1956.9,1240.9],[1959,1229.1],[1957.9,1225],[1962.6,1194.7],[1964.6,1162.4]]},{id:1047479508,type:"residential",name:"",width:6.5,points:[[1902.5,1233.7],[1906.1,1217.8],[1913.3,1157]]},{id:1047479509,type:"residential",name:"",width:6.5,points:[[1957.9,1225],[1906.1,1217.8]]},{id:1047479510,type:"residential",name:"",width:6.5,points:[[1902.5,1233.7],[1897.9,1264.5]]},{id:1047480375,type:"residential",name:"",width:6.5,points:[[1847.6,2002.2],[1838.9,2000.8],[1818.9,1996.8],[1770.2,2006.9],[1714,2015.9],[1700.2,2018.4],[1693.6,2021.2],[1690.7,2032.8],[1684.1,2094.4],[1681,2098.4],[1674.6,2098.9],[1653.5,2097],[1636.7,2095.5]]},{id:1047480383,type:"residential",name:"",width:6.5,points:[[1426.2,-1389.7],[1429.3,-1448.8]]},{id:1049519706,type:"residential",name:"",width:6.5,points:[[80.3,-2358.6],[81.3,-2317.2],[82.4,-2302.4]]},{id:1049519709,type:"residential",name:"",width:6.5,points:[[324.8,-2266.1],[312.7,-2288.3],[307.7,-2300.6],[302.3,-2313.3],[297.1,-2326.8]]},{id:1049519710,type:"residential",name:"",width:6.5,points:[[403.8,-2465],[401.2,-2440.3],[400.7,-2370.6]]},{id:1049519711,type:"residential",name:"",width:6.5,points:[[917.3,-2235],[917.8,-2244.8],[917.3,-2253.6],[915.8,-2263.3],[913.7,-2269.8],[910.8,-2275.8],[907.9,-2279.4],[903.3,-2283.7],[900.5,-2290.2],[897.4,-2298.3],[896.6,-2305.8],[894.4,-2311.1],[887.7,-2319.4],[879.8,-2332.1],[877.4,-2334.4],[874,-2334.1],[871.2,-2332.7],[870,-2329.7],[870.1,-2325.4],[870.4,-2312.5],[870.8,-2303.7],[869.3,-2293.7],[867.2,-2284.7],[861.3,-2261.7],[858.9,-2249.2],[856.4,-2236.4],[853.6,-2210.7],[853.9,-2203.7],[856.3,-2201.4],[860.5,-2198.6]]},{id:1049519713,type:"residential",name:"",width:6.5,points:[[511,-2310.7],[517.6,-2293.9],[529.2,-2264.9]]},{id:1049519714,type:"residential",name:"",width:6.5,points:[[601.1,-2416.2],[573.3,-2406.9],[568.8,-2404.6],[566.8,-2403.2],[566.1,-2400],[567,-2394.4],[585.6,-2339.6]]},{id:1049519715,type:"residential",name:"",width:6.5,points:[[601.1,-2416.2],[604.6,-2454.2]]},{id:1049519716,type:"residential",name:"",width:6.5,points:[[601.1,-2416.2],[607.8,-2383.1],[607.4,-2380.9],[605.9,-2379.5],[601.4,-2378],[597.3,-2376.6],[596.6,-2375.2],[596.6,-2373.6],[598.4,-2368.3]]},{id:1049519717,type:"residential",name:"",width:6.5,points:[[605.6,-2345.4],[598.4,-2368.3]]},{id:1055679943,type:"residential",name:"",width:6.5,points:[[-3134.8,1607.8],[-3175,1554.8]]},{id:1055683293,type:"tertiary",name:"",width:9,points:[[-3033.5,556.4],[-3112.3,551.3],[-3155.6,546.9]]},{id:1055683294,type:"residential",name:"",width:6.5,points:[[-3324.8,916.5],[-3277.1,894.1],[-3257.9,894.1]]},{id:1055683298,type:"residential",name:"",width:6.5,points:[[-2555.7,501.5],[-2533.4,496.7],[-2517.3,482.9],[-2508.2,475.2]]},{id:1061496837,type:"secondary",name:"Jan Marg",width:11,points:[[-3158.1,522.7],[-3135.5,503.2],[-3131.5,499.8],[-3118.9,488.8]]},{id:1061496838,type:"secondary",name:"",width:11,points:[[-3092.7,537.9],[-3099.1,533.6],[-3113.7,516.3],[-3119.2,498.8],[-3118.8,495],[-3118.9,488.8]]},{id:1061496839,type:"secondary",name:"",width:11,points:[[-3118.9,488.8],[-3111.9,464.7]]},{id:1061496844,type:"secondary",name:"Udyog Path",width:11,points:[[-3105.4,423],[-3088.7,434.6],[-3071.3,439.7]]},{id:1061496845,type:"secondary",name:"Udyog Path",width:11,points:[[-2575.1,1187.5],[-2577.7,1169.4],[-2587,1151.6],[-2594.1,1142.1]]},{id:1061964631,type:"secondary",name:"Himalaya Marg",width:11,points:[[-3084.1,1602],[-3129.3,1634.9],[-3418.6,1845.7],[-3555.5,1944.1]]},{id:1061964632,type:"secondary",name:"Himalaya Marg",width:11,points:[[-3076.8,1596.9],[-3084.1,1602]]},{id:1061964633,type:"secondary",name:"Himalaya Marg",width:11,points:[[-2557.1,1230.2],[-2577.8,1236.6],[-2594.6,1245.5]]},{id:1061964635,type:"secondary",name:"Himalaya Marg",width:11,points:[[-2601.5,1237.5],[-2587.8,1225.4],[-2576.6,1206.8]]},{id:1061964638,type:"secondary",name:"Sarovar Path",width:11,points:[[-2122.2,1884.4],[-2111.4,1876.5],[-2098.8,1865.8],[-2092.7,1858.5],[-2086.8,1848.2]]},{id:1062538285,type:"secondary",name:"Himalaya Marg",width:11,points:[[-3562.9,1933.3],[-3530.1,1909.6],[-3425.8,1837],[-3150.6,1636.9],[-3129.2,1621.3]]},{id:1062538286,type:"secondary",name:"Himalaya Marg",width:11,points:[[-3029.9,1562.4],[-3044.1,1572.8],[-3076.8,1596.9]]},{id:1062782536,type:"residential",name:"",width:6.5,points:[[-1905.2,2033.6],[-1905.2,2034.1],[-1942,2060.6]]},{id:1066407935,type:"pedestrian",name:"",width:4,points:[[-1203.6,2199.7],[-1198.6,2209]]},{id:1074452826,type:"residential",name:"",width:6.5,points:[[-831.3,1030.2],[-842.3,1034.1],[-871.6,995.7]]},{id:1074768081,type:"residential",name:"",width:6.5,points:[[529.6,-1521.8],[531.9,-1522.6],[533.8,-1524.2],[536,-1530.3],[536.4,-1535.6],[537.7,-1576.1],[542.2,-1636.4],[546.5,-1639.4],[551.2,-1640.3],[590.8,-1637.2]]},{id:1074768082,type:"residential",name:"",width:6.5,points:[[537.7,-1576.1],[621.3,-1570.7]]},{id:1076736107,type:"residential",name:"",width:6.5,points:[[-602,1736.6],[-632.5,1698]]},{id:1076837058,type:"residential",name:"",width:6.5,points:[[-2367.9,166.5],[-2376.5,150.8],[-2396.1,130.8],[-2395.7,119.2],[-2401,106],[-2406.3,89.4],[-2415.9,73.4]]},{id:1078122644,type:"residential",name:"",width:6.5,points:[[-2829.5,-1721.3],[-2722.1,-1787.8]]},{id:1078122645,type:"residential",name:"",width:6.5,points:[[-2508.7,-1941.1],[-2518.3,-1938.1],[-2528.1,-1938.8]]},{id:1079433846,type:"residential",name:"",width:6.5,points:[[-3108.8,-1931],[-3099.3,-1937.4]]},{id:1080431112,type:"footway",name:"",width:2.2,points:[[23,893.8],[37.9,882.3],[43.6,885.8],[45.6,889.4],[46.7,891.6],[46.7,899.4],[46.9,902.7]]},{id:1080431113,type:"footway",name:"",width:2.2,points:[[45.6,889.4],[52.7,883.6],[51.2,880.4],[49.9,875.4],[50.4,872],[52.7,868.6],[60.4,862.5],[90.1,842.3],[103.6,832.2],[120.8,819.8],[124,816.3],[125.3,814.9],[142,786.6]]},{id:1080431114,type:"footway",name:"",width:2.2,points:[[142,786.6],[145.3,781.6],[148.4,779.2],[150,777.9],[155.7,775.8],[161.7,775.6],[167.5,777.3],[172.4,780.7],[176.1,785.5],[178,791.1],[178.2,797.1],[176.4,802.9],[172.3,808.3],[168.3,811.3],[162.7,813.3],[156.8,813.4],[151.1,811.8],[146.2,808.4],[142.6,803.8],[140.6,798.2],[140.4,792.3],[142,786.6]]},{id:1080431115,type:"footway",name:"",width:2.2,points:[[172.3,808.3],[183.7,799],[195.4,790.5],[202.1,785.6],[202.7,784.5],[203.5,783],[183,749],[179.4,744.9],[176.7,744.6],[162.8,760.9],[148.4,779.2]]},{id:1080431116,type:"footway",name:"",width:2.2,points:[[90.1,842.3],[95.3,865.6]]},{id:1080431117,type:"footway",name:"",width:2.2,points:[[124,816.3],[129.6,814.9],[132.9,814.6],[136.8,816.3],[139.2,818.1],[140.9,821.8],[141.3,825.8],[140.7,832.7]]},{id:1080687334,type:"footway",name:"",width:2.2,points:[[52.7,883.6],[56.8,886],[63.4,886.4],[71.7,883.4],[83.2,874.5],[95.3,865.6],[140.7,832.7],[142.4,831.5],[162.8,817],[168.3,811.3]]},{id:1090405981,type:"residential",name:"",width:6.5,points:[[-3287.9,1124.4],[-3273.7,1146.7],[-3291.6,1165.9]]},{id:1099972616,type:"residential",name:"",width:6.5,points:[[-1946.7,113.6],[-1912.8,159.3],[-1856.7,233.1]]},{id:1099972617,type:"residential",name:"",width:6.5,points:[[-2080.2,-58.9],[-2132.3,-130.6]]},{id:1099972618,type:"residential",name:"",width:6.5,points:[[-1653.2,529.4],[-1703.4,460.1]]},{id:1099972619,type:"residential",name:"",width:6.5,points:[[-1776.6,348.7],[-1711.3,432.9],[-1704.9,444.8],[-1703.4,460.1]]},{id:1099972620,type:"residential",name:"",width:6.5,points:[[-2080.2,-58.9],[-2067.8,-51.4],[-2060.7,-41.3],[-1995.5,47.8]]},{id:1100994978,type:"footway",name:"",width:2.2,points:[[-74.9,1235.4],[-66.5,1229.6],[-49.8,1249.9],[7.8,1211.4],[-20.2,1174.4],[-74.9,1214.7],[-66.5,1229.6]]},{id:1102602478,type:"residential",name:"",width:6.5,points:[[703.2,-2092.3],[586.6,-2095.3]]},{id:1102763694,type:"residential",name:"",width:6.5,points:[[1051,-1739.1],[1050.1,-1722.9],[1047.7,-1696.2],[1047.6,-1693.6],[1043.7,-1639],[1041,-1594.6],[1038.9,-1576.7],[1035.6,-1550.1]]},{id:1102763695,type:"residential",name:"",width:6.5,points:[[910.7,-2149.1],[904.6,-2012.2]]},{id:1102763696,type:"residential",name:"",width:6.5,points:[[962.3,-2097.2],[963.4,-2134.7],[964.7,-2138.4],[969,-2142.9],[973.2,-2145.4],[976.2,-2149.2],[977.6,-2155.2],[979.2,-2192.1]]},{id:1102763697,type:"residential",name:"",width:6.5,points:[[856.4,-2236.4],[884.3,-2236.4],[913.7,-2235.1],[916.9,-2235.1],[917.3,-2235],[917.6,-2234.6],[917.7,-2234.3],[917.6,-2232.1],[917.8,-2227.8],[918.2,-2195.7]]},{id:1102775788,type:"residential",name:"",width:6.5,points:[[1744.2,-1605.4],[1741,-1613.5],[1737.3,-1615.8],[1729.7,-1618],[1716.2,-1619.6],[1706.1,-1619.9],[1698.8,-1617.3],[1690.3,-1612.5],[1663.9,-1597.5],[1653.6,-1591.7],[1622.3,-1575.1]]},{id:1102775789,type:"residential",name:"",width:6.5,points:[[372.6,-1785.3],[364.9,-1680.8]]},{id:1102775790,type:"residential",name:"",width:6.5,points:[[473.3,-1671.6],[502.2,-1668],[504.7,-1666.7],[506.1,-1663.3],[506.3,-1657.5],[503.7,-1624.9]]},{id:1102775962,type:"residential",name:"",width:6.5,points:[[858.9,-2249.2],[856.5,-2255.9],[861,-2319.1],[846.5,-2318.9],[846.1,-2378.6]]},{id:1102777014,type:"residential",name:"",width:6.5,points:[[918.6,-2488],[916.9,-2437.7],[914.8,-2433],[911.5,-2430.7],[906.9,-2429],[889.8,-2423.9]]},{id:1102777020,type:"residential",name:"",width:6.5,points:[[773.6,-2407.8],[793.9,-2366.8]]},{id:1102777021,type:"residential",name:"",width:6.5,points:[[1035.9,-2155.6],[1090.9,-2154]]},{id:1102777022,type:"residential",name:"",width:6.5,points:[[1047.6,-2058.4],[1056.2,-2058],[1063.5,-2056.8],[1074.2,-2055.2],[1107,-2052.9],[1119.1,-2052.1]]},{id:1102777023,type:"residential",name:"",width:6.5,points:[[1045.6,-2038.5],[1013.1,-2041.3]]},{id:1102777024,type:"residential",name:"",width:6.5,points:[[1034.5,-2109.2],[1045.2,-2107],[1048.5,-2104.2],[1049.7,-2100.2],[1049.7,-2092.5],[1048.6,-2069.4],[1047.6,-2058.4],[1045.6,-2038.5],[1045,-1997.8]]},{id:1102777025,type:"residential",name:"",width:6.5,points:[[504,-1826.7],[521.2,-1835.7],[530.8,-1839.3],[542.1,-1842.2],[562.5,-1847.6]]},{id:1102778293,type:"residential",name:"",width:6.5,points:[[-42.7,-2252.4],[-75.1,-2249.8]]},{id:1102778294,type:"residential",name:"",width:6.5,points:[[229.4,-2050.6],[207.1,-2109.7]]},{id:1102778295,type:"residential",name:"",width:6.5,points:[[360.1,-2233.3],[350.6,-2228.7],[347.6,-2226.8],[346.7,-2224.6],[347.6,-2218.5],[347.8,-2208.3],[349.1,-2202.8],[352.2,-2196.3],[362.2,-2177.4],[376.9,-2148.8],[380.1,-2142.5]]},{id:1102778296,type:"residential",name:"",width:6.5,points:[[959,-2347.4],[961.8,-2410.9]]},{id:1102778297,type:"residential",name:"",width:6.5,points:[[993.1,-2336.9],[996.4,-2395.1],[998,-2423]]},{id:1102778302,type:"residential",name:"",width:6.5,points:[[1806.3,-2374.8],[1775.5,-2378.8],[1773.2,-2378.8],[1771.2,-2377.7],[1769,-2372.4],[1766.3,-2333.8],[1766,-2321.7],[1767.3,-2319.1],[1771.4,-2317.5],[1818.9,-2312.4]]},{id:1102778303,type:"residential",name:"",width:6.5,points:[[758.2,-1896.8],[760.2,-1914.8],[761.7,-1939.1],[762.6,-1952.9]]},{id:1102784690,type:"residential",name:"",width:6.5,points:[[1305.9,-1726.4],[1310.7,-1723.9],[1311.3,-1721.1],[1311.2,-1719.5],[1310.6,-1717.7],[1298.3,-1699.8],[1280.8,-1673],[1254.3,-1638.1],[1225.5,-1591.7],[1219.4,-1584.2],[1212,-1577.7],[1204.7,-1577.3],[1194.4,-1578.7],[1188.5,-1580.3],[1185.9,-1582.6],[1185,-1588.2],[1187.1,-1621.1]]},{id:1102794451,type:"residential",name:"",width:6.5,points:[[-33.4,-2375.1],[-18.8,-2385.8],[-14,-2391.8],[-12.9,-2396.7],[-13.1,-2401.5],[-20.2,-2412.4],[-47.9,-2449.2],[-52.4,-2455.2]]},{id:1102794454,type:"residential",name:"",width:6.5,points:[[24.8,-2275.2],[26.4,-2331]]},{id:1102794455,type:"residential",name:"",width:6.5,points:[[118.5,-2245.3],[157.8,-2260.6]]},{id:1102794456,type:"residential",name:"",width:6.5,points:[[729.2,-2311.4],[768.8,-2309.9]]},{id:1103361260,type:"residential",name:"",width:6.5,points:[[-2215.8,-1951.6],[-2086.7,-1770.4]]},{id:1103361261,type:"residential",name:"",width:6.5,points:[[-2356.7,-1768.1],[-2389.7,-1744.8],[-2417.8,-1725]]},{id:1103361262,type:"residential",name:"",width:6.5,points:[[-2328.9,-1664.8],[-2389.7,-1744.8]]},{id:1103391134,type:"residential",name:"",width:6.5,points:[[-2051.2,-1663.6],[-2024.2,-1683.7],[-1993.3,-1706.8]]},{id:1103391135,type:"residential",name:"",width:6.5,points:[[-2024.2,-1683.7],[-1959.8,-1595.2]]},{id:1103391136,type:"residential",name:"",width:6.5,points:[[-2032.7,-1759.5],[-2007,-1779.7],[-1954.3,-1821.1]]},{id:1103391137,type:"residential",name:"",width:6.5,points:[[-1933.7,-1793.6],[-1954.3,-1821.1],[-1977.1,-1851.5]]},{id:1103391138,type:"residential",name:"",width:6.5,points:[[-1989.3,-1753.3],[-2007,-1779.7],[-2029.5,-1813.8]]},{id:1103391139,type:"residential",name:"",width:6.5,points:[[-1678,-1724.2],[-1735.8,-1806.8]]},{id:1103391141,type:"residential",name:"",width:6.5,points:[[-2127.5,-1640.3],[-2146.4,-1669.4]]},{id:1103391142,type:"residential",name:"",width:6.5,points:[[-2114.2,-1929.7],[-2091.1,-1898.8],[-2070.1,-1870.6],[-2050,-1842.5],[-2029.5,-1813.8]]},{id:1103391143,type:"residential",name:"",width:6.5,points:[[-2050,-1842.5],[-1965.5,-1902.1]]},{id:1103391144,type:"residential",name:"",width:6.5,points:[[-2017,-1910.2],[-2036.7,-1936.2],[-2060.4,-1967.6]]},{id:1103391145,type:"residential",name:"",width:6.5,points:[[-2091.1,-1898.8],[-2036.7,-1936.2]]},{id:1103391146,type:"residential",name:"",width:6.5,points:[[-2060.4,-1967.6],[-2079.6,-1993.2],[-2107.4,-2030.3]]},{id:1103391147,type:"residential",name:"",width:6.5,points:[[-2114.2,-1929.7],[-2133.3,-1955.7],[-2159.9,-1992.1]]},{id:1103391148,type:"residential",name:"",width:6.5,points:[[-2159.4,-1935.8],[-2133.3,-1955.7],[-2079.6,-1993.2]]},{id:1103391149,type:"residential",name:"",width:6.5,points:[[-2046.4,-2074.5],[-2037.8,-2061.1],[-2020.3,-2035.2],[-2007.4,-2016.1],[-2002.6,-2009]]},{id:1103391150,type:"residential",name:"",width:6.5,points:[[-1764.5,-1915.5],[-1630.6,-2008.4]]},{id:1103402502,type:"residential",name:"",width:6.5,points:[[-1962.3,-1950.5],[-1964.9,-1954.3],[-1980.6,-1977],[-1997.6,-2001.6],[-2002.6,-2009]]},{id:1103416606,type:"residential",name:"",width:6.5,points:[[-3095.8,-1931.8],[-3105.5,-1925.8]]},{id:1103416610,type:"residential",name:"",width:6.5,points:[[-3099.3,-1937.4],[-3063.8,-1963.5],[-3052.7,-1967.2]]},{id:1103416611,type:"residential",name:"",width:6.5,points:[[-3052.7,-1967.2],[-3058.4,-1957],[-3095.8,-1931.8]]},{id:1103427160,type:"secondary",name:"Uttar Marg",width:11,points:[[-1086.2,-2046.4],[-1102.1,-2070.4],[-1239.7,-2262.9],[-1247.6,-2274],[-1337.3,-2399.6],[-1441.1,-2544.9],[-1445.6,-2551.1]]},{id:1103427161,type:"secondary",name:"Uttar Marg",width:11,points:[[-1050.8,-1987],[-1054.1,-1987.5],[-1057,-1988.9],[-1059.3,-1991.2],[-1060.7,-1994.2],[-1061.2,-1997.4],[-1060.6,-2000.6],[-1059,-2003.4],[-1056.6,-2005.6],[-1053.4,-2007],[-1050,-2007.2],[-1046.7,-2006.3],[-1044.5,-2004.9]]},{id:1103427162,type:"secondary",name:"Uttar Marg",width:11,points:[[-1016.7,-1949.5],[-1024.2,-1954.8],[-1031.5,-1961.8],[-1050.8,-1987]]},{id:1103427163,type:"secondary",name:"Uttar Marg",width:11,points:[[-1042.5,-1991.7],[-1023.7,-1966.5],[-1019.9,-1959.1],[-1016.7,-1949.5]]},{id:1103427164,type:"secondary",name:"Uttar Marg",width:11,points:[[-1060.6,-2000.6],[-1083,-2036.2],[-1085.3,-2041.9],[-1086.2,-2046.4]]},{id:1103427165,type:"secondary",name:"Uttar Marg",width:11,points:[[-1086.2,-2046.4],[-1081.4,-2043.9],[-1077.3,-2040.1],[-1053.4,-2007]]},{id:1103708862,type:"residential",name:"",width:6.5,points:[[-2472,-1989.4],[-2450.8,-1985]]},{id:1106770956,type:"footway",name:"",width:2.2,points:[[-1654.8,2013.9],[-1707.3,2050.8]]},{id:1110946162,type:"residential",name:"",width:6.5,points:[[-1521.4,1552.9],[-1543,1569.9]]},{id:1115168005,type:"tertiary",name:"",width:9,points:[[-3155.6,546.9],[-3192.4,576.9],[-3605,874.9],[-4045.9,1191.8],[-4059.8,1190.1]]},{id:1116522727,type:"residential",name:"",width:6.5,points:[[-2969.7,-2021.6],[-2935.3,-1967.1]]},{id:1118218768,type:"residential",name:"",width:6.5,points:[[2126.3,1252.4],[2142.2,1247.6]]},{id:1118237500,type:"secondary",name:"",width:11,points:[[-929,32.6],[-1100.4,156.6]]},{id:1118578767,type:"tertiary",name:"",width:9,points:[[-2587.6,2201.3],[-2578.7,2214],[-2578.3,2214.7],[-2572.8,2222.9]]},{id:1118578768,type:"footway",name:"",width:2.2,points:[[-2194.7,1964.4],[-2198.4,1971.1],[-2197.6,1979.6]]},{id:1119284704,type:"residential",name:"",width:6.5,points:[[-2580.2,-2209.5],[-2488,-2273.2],[-2480.8,-2272.8],[-2474.6,-2268.7],[-2346.3,-2071.6]]},{id:1119284705,type:"residential",name:"",width:6.5,points:[[-2535.6,-2140.6],[-2524.5,-2147],[-2462.1,-2183.2],[-2451.8,-2165.1],[-2513.5,-2128],[-2524.5,-2147]]},{id:1119823429,type:"residential",name:"",width:6.5,points:[[2305.3,898.7],[2334.8,923.6],[2340.9,924.6],[2346.6,924.1],[2355.1,921.1],[2371.5,916.4]]},{id:1120269899,type:"residential",name:"",width:6.5,points:[[-1592.3,1410.4],[-1599,1413.7],[-1603.7,1411.9],[-1608.8,1405.2],[-1623.4,1380.9],[-1655.8,1334.8],[-1668.5,1316.3],[-1667.8,1312.1],[-1662.9,1307.6],[-1656.8,1304.1]]},{id:1121672664,type:"residential",name:"",width:6.5,points:[[794.5,-1513.5],[798.7,-1564.1]]},{id:1122288135,type:"residential",name:"",width:6.5,points:[[-1750.8,330],[-1758,319.3],[-1746.6,311.8],[-1743.7,308.5],[-1744.1,304.5],[-1748.5,298],[-1752.5,297.3],[-1782.6,314.8],[-1784.6,317.7],[-1785,321],[-1779.1,330],[-1776,330.2],[-1771.4,328.3],[-1758,319.3]]},{id:1122567405,type:"residential",name:"",width:6.5,points:[[-1108.2,1350],[-1071.8,1400]]},{id:1122567406,type:"residential",name:"",width:6.5,points:[[-1123.9,1328.3],[-1159.7,1283.1]]},{id:1123316556,type:"residential",name:"",width:6.5,points:[[-1787.1,-1814.7],[-1812,-1799.7],[-1830.8,-1788],[-1838.2,-1783.4]]},{id:1123814548,type:"residential",name:"",width:6.5,points:[[-1208.8,122.6],[-1296.7,-6.6]]},{id:1127413713,type:"residential",name:"",width:6.5,points:[[-852.1,299.7],[-892.2,329.3],[-895.7,331],[-899.1,330.2],[-901.6,327.7],[-1011.9,172.7],[-1012.7,168.6],[-1012.2,164.5]]},{id:1127413714,type:"residential",name:"",width:6.5,points:[[-1039.6,129.4],[-1012.2,164.5]]},{id:1127413715,type:"residential",name:"",width:6.5,points:[[-995,152.1],[-1024,114.9]]},{id:1127663261,type:"residential",name:"",width:6.5,points:[[877.4,-2334.4],[885.6,-2355.9],[897.4,-2374.7],[899.4,-2392.9]]},{id:1128387562,type:"residential",name:"",width:6.5,points:[[-3092.9,-703],[-3140.7,-773.1]]},{id:1130789574,type:"residential",name:"",width:6.5,points:[[-2237,223.4],[-2241.7,230.7],[-2235.9,239.7],[-2228.4,251],[-2263.2,274.6],[-2270.9,263.7],[-2276.8,254.3],[-2241.7,230.7]]},{id:1130789575,type:"residential",name:"",width:6.5,points:[[-2270.9,263.7],[-2235.9,239.7]]},{id:1135429214,type:"residential",name:"",width:6.5,points:[[-2672.5,2201.5],[-2668.1,2199.1],[-2630.7,2252.5]]},{id:1135688300,type:"footway",name:"",width:2.2,points:[[-205.7,-1708],[-206.3,-1697.9],[-229.6,-1699.6],[-229.5,-1703.5],[-208.4,-1702.8]]},{id:1135688301,type:"footway",name:"",width:2.2,points:[[-336,-1842.9],[-382.3,-1809.1],[-408.2,-1846.7]]},{id:1135688302,type:"footway",name:"",width:2.2,points:[[-382.3,-1809.1],[-360.5,-1778.8]]},{id:1141922789,type:"residential",name:"",width:6.5,points:[[-1856.7,-1417.1],[-1897.2,-1486.8],[-1890.2,-1494.9],[-1850.5,-1499.5],[-1809.3,-1451.3]]},{id:1148123945,type:"residential",name:"",width:6.5,points:[[846.5,-2318.9],[817.5,-2317.7],[794.3,-2317.3],[793.7,-2309],[768.8,-2309.9]]},{id:1148123946,type:"residential",name:"",width:6.5,points:[[817.5,-2317.7],[817.5,-2294.8]]},{id:1149687210,type:"footway",name:"",width:2.2,points:[[-952.2,-1246.7],[-952.8,-1251.5],[-952.2,-1254.7],[-951.9,-1256.3],[-949.4,-1260.5],[-945.6,-1263.8],[-940.9,-1265.7],[-937.1,-1267.2],[-935.8,-1266],[-931,-1264.5],[-926.9,-1261.5],[-924,-1257.3],[-922.7,-1252.4],[-923.1,-1247.3],[-925.1,-1242.6],[-928.5,-1239.1],[-932.7,-1236.7],[-937.5,-1235.9],[-942.3,-1236.6],[-946.7,-1238.8],[-950.1,-1242.3],[-952.2,-1246.7]]},{id:1149687211,type:"footway",name:"",width:2.2,points:[[-941.5,-1276.2],[-942.2,-1274.4],[-942.3,-1272.4],[-941.8,-1270.5],[-940.6,-1268.9],[-939,-1267.7],[-937.1,-1267.2],[-935.2,-1267.3],[-933.3,-1268],[-931.9,-1269.2],[-930.8,-1270.9],[-930.4,-1272.8],[-930.6,-1274.7],[-931.5,-1276.5],[-932.8,-1277.9],[-934.6,-1278.8],[-936.5,-1279.1],[-938.5,-1278.7],[-940.2,-1277.7],[-941.5,-1276.2]]},{id:1149687212,type:"footway",name:"",width:2.2,points:[[-931.5,-1276.5],[-929,-1282.5],[-926,-1286.7],[-921.9,-1291],[-916.3,-1295.1],[-908.9,-1298.2],[-903,-1299.3],[-895.9,-1298.8],[-890.9,-1298],[-885.2,-1294.9],[-879.8,-1289.5],[-874.8,-1281.2],[-874.6,-1275],[-875.3,-1268.5],[-876.2,-1266.9],[-879.6,-1260.8],[-882.8,-1255.9],[-887.4,-1252.6],[-893.3,-1250.4],[-898,-1249.6],[-901.1,-1247.6],[-904.8,-1243.1],[-908.2,-1238.3],[-911.5,-1234.8],[-916.5,-1231.6],[-922.8,-1230],[-928.8,-1230.1],[-932.8,-1231.4],[-937.5,-1235.9]]},{id:1149687213,type:"footway",name:"",width:2.2,points:[[-970.6,-1253.1],[-965.7,-1255.4],[-962.5,-1255.7],[-957.3,-1255.6],[-952.2,-1254.7]]},{id:1149687214,type:"footway",name:"",width:2.2,points:[[-876.2,-1266.9],[-863.6,-1272.4],[-862,-1277.4],[-860.5,-1278.3],[-850.2,-1265.2]]},{id:1149687215,type:"footway",name:"",width:2.2,points:[[-2612,-75.1],[-2607.5,-64.3],[-2599.5,-54.8],[-2589.2,-46.2],[-2572.6,-33.9]]},{id:1155187134,type:"tertiary",name:"",width:9,points:[[3242.3,1562.5],[3240.8,1562.1],[3218.2,1555.5],[3174.7,1550],[3170.1,1549.5],[2979.5,1526.2],[2905.7,1517.7],[2826,1508.7],[2819.4,1508],[2761.4,1501.2],[2740.6,1498.8],[2632.8,1485.7],[2434.5,1464.9],[2340.2,1455],[2323.3,1455],[2308,1463]]},{id:1155242701,type:"footway",name:"",width:2.2,points:[[2202.6,679.5],[2200.3,681.7],[2196.3,682.9],[2192.5,682.2],[2190.9,680.8],[2189.3,677],[2190,673.3],[2192.1,669.1],[2195.5,665.8],[2201.1,662.9],[2207.8,660.7],[2205.5,665.7],[2203.9,669.4],[2203.5,672.7],[2203.2,676.1],[2203.2,677.8],[2202.6,679.5]]},{id:1155242702,type:"footway",name:"",width:2.2,points:[[2207.8,660.7],[2210.3,658.4],[2212.1,656.9],[2214.1,656.1]]},{id:1155242703,type:"footway",name:"",width:2.2,points:[[2214.1,656.1],[2214.9,653.4],[2217.5,650.8],[2220.7,648.4],[2226.2,645.6],[2230.3,644.6],[2233.3,645.2]]},{id:1155242704,type:"footway",name:"",width:2.2,points:[[2248,644.4],[2245.3,642.6],[2242.1,641.7],[2238.8,641.9],[2235.8,643.1],[2233.3,645.2],[2231.4,648.2],[2230.7,651.7],[2231.3,655.2],[2232.9,658.3],[2235.6,660.7],[2238.9,662],[2242.4,662.2],[2245.8,661.1],[2248.4,659.1],[2250.3,656.4],[2251.2,653.3],[2251.1,650],[2250,647],[2248,644.4]]},{id:1155242705,type:"footway",name:"",width:2.2,points:[[2214.1,656.1],[2217.8,655.5],[2221,655.3],[2224.8,655.3],[2228,656.3],[2232.9,658.3]]},{id:1155242710,type:"footway",name:"",width:2.2,points:[[-164.3,854.3],[-194.2,876.3],[-193.1,881.2],[-190.5,884.6],[-181,890.9],[-173.6,898.4],[-167.6,907],[-163.6,917.5],[-161.6,928.7],[-161,937],[-161.3,943.3],[-166.4,949.6],[-171.6,951.6],[-176.7,950.2],[-196.5,928.1],[-204.8,918.7],[-214.8,913.5],[-229.4,910.4],[-236,914.7],[-244.3,917.8],[-253.8,916.4],[-260.3,910.7],[-267.8,898.7],[-268.6,890.1],[-266.6,881.2],[-261.2,874.3],[-251.7,867.7],[-246.3,864],[-243.8,863.1],[-233.7,859.4],[-216.8,856.3],[-210.8,857.1],[-207.1,863.4],[-203.4,873.2],[-201.9,880.6],[-207.9,887.8],[-222.5,902.7],[-229.4,910.4]]},{id:1155242711,type:"footway",name:"",width:2.2,points:[[-201.9,880.6],[-190.5,884.6]]},{id:1155242712,type:"footway",name:"",width:2.2,points:[[-210.8,857.1],[-213.1,850],[-217.4,837.7],[-224.5,826.8],[-230.3,819.9],[-237.4,814.2],[-243.2,811.9],[-249.2,813],[-254.9,821.1],[-260.1,828.2],[-259.2,835.7],[-253.2,843.7],[-245.5,851.1],[-243.2,860.8],[-243.8,863.1]]},{id:1155242713,type:"footway",name:"",width:2.2,points:[[-260.8,799.9],[-254.6,803.9],[-250.3,807.3],[-249.2,813]]},{id:1155242714,type:"footway",name:"",width:2.2,points:[[-371.4,707.1],[-364.3,711.4],[-355.4,716.2],[-353.7,719.7],[-356.5,725.7],[-356.8,732.3],[-355.1,739.4],[-350.8,746.3],[-345.7,753.2],[-341.1,758.6],[-338.1,761.2],[-336.8,762.4],[-333.4,767.2],[-328.5,777.5],[-325.6,783.8],[-321.3,787.5],[-314.5,790.1],[-305.9,792.4],[-303.4,798.5]]},{id:1155242715,type:"footway",name:"",width:2.2,points:[[-353.7,719.7],[-346.5,721.1],[-338.2,723.7],[-331.9,727.1],[-328.2,733.4],[-324.8,741.2],[-322.2,749.8],[-321.2,754.8],[-320.8,756.9],[-312.2,769.8],[-307,777.8],[-305.3,785.8],[-305.9,792.4]]},{id:1155242716,type:"footway",name:"",width:2.2,points:[[-338.1,761.2],[-330.5,756.9],[-321.2,754.8]]},{id:1155242718,type:"footway",name:"",width:2.2,points:[[-634.9,1112],[-671.8,1136.3],[-620.5,1209.1],[-581.6,1183.3],[-610.9,1144.1],[-634.9,1112]]},{id:1155242719,type:"footway",name:"",width:2.2,points:[[-610.9,1144.1],[-599.9,1135.7]]},{id:1176523494,type:"tertiary",name:"",width:9,points:[[-1768.4,1144.7],[-1773.9,1137]]},{id:1176523495,type:"residential",name:"",width:6.5,points:[[-1995.5,47.8],[-1950,109.2],[-1946.7,113.6]]},{id:1176523496,type:"residential",name:"",width:6.5,points:[[-1856.7,233.1],[-1828.9,272],[-1776.6,348.7]]},{id:1189614776,type:"residential",name:"",width:6.5,points:[[-2204,-1996.3],[-2196.6,-1986.7],[-2186.2,-1973.1]]},{id:1189623985,type:"residential",name:"",width:6.5,points:[[647.5,440.3],[648.7,427],[620.3,387.9]]},{id:1189625095,type:"residential",name:"",width:6.5,points:[[-578.4,1373.5],[-574.9,1350.2]]},{id:1189639080,type:"residential",name:"",width:6.5,points:[[867.1,-2152.1],[910.7,-2149.1]]},{id:1189639081,type:"unclassified",name:"",width:6,points:[[929.4,-2195.1],[932.3,-2191.3],[933.8,-2188.6],[935.3,-2185.8],[937.4,-2180],[939.7,-2174.7],[942.7,-2170.7],[946.3,-2167.2],[950.6,-2163.1],[951.5,-2162.2],[952.3,-2160.9],[952.8,-2159.9],[953.2,-2158.6],[953.8,-2156.8],[954,-2155.5],[953.3,-2145.7],[955.6,-2145.3],[957.8,-2144.5],[959.8,-2143.3],[961.6,-2142.1],[964.7,-2138.4]]},{id:1189639082,type:"unclassified",name:"",width:6,points:[[910.7,-2149.1],[953.3,-2145.7]]},{id:1189639083,type:"unclassified",name:"",width:6,points:[[918.2,-2195.7],[918.9,-2177.5],[918,-2170],[916.1,-2162.6],[910.7,-2149.1]]},{id:1189646556,type:"residential",name:"",width:6.5,points:[[-1538.7,581.4],[-1518.1,581.4],[-1513,582.9]]},{id:1189646557,type:"residential",name:"",width:6.5,points:[[-1513,582.9],[-1498.7,601.3],[-1485.8,619.9],[-1465.3,640.4]]},{id:1189646562,type:"residential",name:"",width:6.5,points:[[680.4,-644.7],[692.7,-645.7]]},{id:1189654869,type:"residential",name:"",width:6.5,points:[[-1199.7,1065.4],[-1204,1060]]},{id:1189832986,type:"residential",name:"",width:6.5,points:[[444.7,1738.9],[454.8,1737.8]]},{id:1190312651,type:"residential",name:"",width:6.5,points:[[-3006.2,1209.9],[-3010.5,1216.4]]},{id:1190312965,type:"residential",name:"",width:6.5,points:[[-2873.1,1293.5],[-2876.3,1303.8],[-2907,1327.9],[-2923.7,1342.8]]},{id:1190313745,type:"residential",name:"",width:6.5,points:[[-2559.4,1535.3],[-2539.3,1560.9],[-2535.6,1568.1],[-2536.9,1569.7],[-2556.2,1583.7],[-2643.3,1647.1],[-2651.5,1652.1]]},{id:1190316235,type:"residential",name:"",width:6.5,points:[[-2743.9,-340.4],[-2723.8,-325.3]]},{id:1192039594,type:"residential",name:"",width:6.5,points:[[-2263.3,185.8],[-2195,138.5]]},{id:1192251785,type:"footway",name:"",width:2.2,points:[[-611,275.9],[-518.4,208.2]]},{id:1192340195,type:"residential",name:"",width:6.5,points:[[-271.2,1035.9],[-255.7,1061.6],[-243.8,1081.6]]},{id:1195440611,type:"residential",name:"",width:6.5,points:[[-2123.3,392.1],[-2068.8,356.2]]},{id:1201946114,type:"footway",name:"",width:2.2,points:[[-113.8,-909.4],[-111.7,-912.1],[-111.2,-912.7],[-105.5,-915.3],[-101.9,-913.7],[-98.8,-910.7],[-97.8,-907.6],[-97.8,-904],[-97.8,-899.4],[-98.8,-895.3]]},{id:1201946115,type:"footway",name:"",width:2.2,points:[[-142,-873.2],[-135.3,-875.2],[-129.1,-875.2],[-119,-878.6]]},{id:1202222114,type:"footway",name:"",width:2.2,points:[[-202,-958.2],[-196.2,-949]]},{id:1202222949,type:"footway",name:"",width:2.2,points:[[663.3,362.6],[654.5,367.9]]},{id:1202222950,type:"footway",name:"",width:2.2,points:[[1134.3,831.2],[1127.2,842.9]]},{id:1202232914,type:"footway",name:"",width:2.2,points:[[-2416.5,-202.5],[-2406.4,-202.9]]},{id:1202232915,type:"footway",name:"",width:2.2,points:[[-2427.5,-95.6],[-2443.4,-103.1]]},{id:1202232916,type:"footway",name:"",width:2.2,points:[[-2463.3,-112.8],[-2482.5,-122.8]]},{id:1202232917,type:"footway",name:"",width:2.2,points:[[-2443.4,-103.1],[-2446.1,-104.4],[-2445.1,-107],[-2449.8,-109.4],[-2453.1,-101.6],[-2458.9,-104.3],[-2456.4,-109.6],[-2463.3,-112.8]]},{id:1210937594,type:"residential",name:"",width:6.5,points:[[-1415.1,255.9],[-1281.2,167.4],[-1208.8,122.6]]},{id:1210937595,type:"cycleway",name:"",width:2.2,points:[[-1302.8,-744.4],[-1360.4,-702.5],[-1408.7,-667.3],[-1493.8,-605.4],[-1646.1,-494.5],[-1805.4,-379.6],[-1897.1,-313.4],[-1907.2,-295.7],[-1915.3,-266.3],[-1920.3,-232.7],[-1912.6,-208.8],[-1871.3,-152.2],[-1789.4,-40],[-1516.8,328.4],[-1511.4,333],[-1499.4,343.4],[-1498.4,343.7]]},{id:1210937596,type:"residential",name:"",width:6.5,points:[[-1159.8,187.2],[-1164.9,180.6]]},{id:1213766501,type:"tertiary",name:"",width:9,points:[[-1089.8,1952.3],[-1093.5,1953.9],[-1099,1954.2],[-1104.3,1952.4],[-1108.6,1948.7],[-1111.2,1943.3],[-1111.5,1937.9],[-1109.1,1931.7]]},{id:1213766502,type:"tertiary",name:"",width:9,points:[[-1375.6,1641.6],[-1370.7,1641.6],[-1366.2,1643.3],[-1362.4,1646.4],[-1359.5,1651.7],[-1358.9,1657.6],[-1360.8,1663.3]]},{id:1213766503,type:"tertiary",name:"",width:9,points:[[-1517,1461.8],[-1502.4,1466.3],[-1493.2,1471.5],[-1483.8,1482.6]]},{id:1213766504,type:"tertiary",name:"",width:9,points:[[-1544.4,1468.4],[-1555.4,1460.3],[-1567.3,1449.6],[-1573.7,1439.6],[-1592.3,1410.4]]},{id:1213766505,type:"tertiary",name:"",width:9,points:[[-1592.3,1410.4],[-1574.4,1418.6],[-1562.3,1433.5],[-1546.4,1449.4],[-1530.6,1459.1],[-1517,1461.8]]},{id:1213766507,type:"secondary",name:"Himalaya Marg",width:11,points:[[-1982.3,784.6],[-1913.9,734.8],[-1896.1,721.9],[-1588.9,498.1],[-1534.2,458.3]]},{id:1213766508,type:"secondary",name:"Udyog Path",width:11,points:[[-2587.6,1138.1],[-2579.8,1148.8],[-2562,1161.1],[-2547.1,1166.4]]},{id:1213766509,type:"secondary",name:"",width:11,points:[[-3014.7,489.3],[-3017,507.7],[-3026.4,525.2]]},{id:1213766510,type:"residential",name:"",width:6.5,points:[[-2605.9,339.4],[-2598.5,349.8]]},{id:1213766511,type:"residential",name:"",width:6.5,points:[[-2518.9,291.9],[-2526.9,297.7],[-2578,334.9],[-2598.5,349.8]]},{id:1213766512,type:"residential",name:"",width:6.5,points:[[-2598.5,349.8],[-2608,356.7],[-2788.3,487.8],[-2824.7,514.3],[-2955.9,609.7]]},{id:1213766513,type:"residential",name:"",width:6.5,points:[[-2518.9,291.9],[-2480.7,344.5],[-2489.2,350]]},{id:1213766514,type:"residential",name:"",width:6.5,points:[[-2602.5,176.5],[-2596.2,185.1]]},{id:1213766515,type:"secondary",name:"Jan Marg",width:11,points:[[-2526.4,133.9],[-2541.6,145.1],[-2562.1,160],[-2587.4,178.6],[-2596.2,185.1]]},{id:1213766516,type:"secondary",name:"Jan Marg",width:11,points:[[-2063.7,-202],[-2239.2,-74.7],[-2495.1,111.2],[-2526.4,133.9]]},{id:1213766517,type:"residential",name:"",width:6.5,points:[[-2901.8,-387.7],[-2854.2,-423],[-2651.9,-573.6]]},{id:1213766518,type:"residential",name:"",width:6.5,points:[[-2939.4,-360.1],[-2901.8,-387.7]]},{id:1213766519,type:"residential",name:"",width:6.5,points:[[-3054.4,-535.1],[-3023,-478]]},{id:1213766523,type:"secondary",name:"Vidya Marg",width:11,points:[[-2931.7,-1610.3],[-2944.8,-1609.4],[-2967.4,-1594.8],[-3484.6,-1218.6]]},{id:1213771358,type:"secondary",name:"Vidya Marg",width:11,points:[[-3497.7,-1221.7],[-3494.5,-1224],[-3490.5,-1226.9],[-2959.9,-1611.6],[-2954.6,-1616.9],[-2946.2,-1628.3]]},{id:1213771360,type:"secondary",name:"Udyan Path",width:11,points:[[-2972.4,-608.7],[-2964.7,-614.3],[-2953.9,-622.2],[-2897.3,-663.4]]},{id:1213771361,type:"secondary",name:"Udyan Path",width:11,points:[[-3195.3,-444.1],[-3072.3,-535.9]]},{id:1213771362,type:"residential",name:"",width:6.5,points:[[-2532.5,125.3],[-2551.7,98.6]]},{id:1213771363,type:"secondary",name:"Jan Marg",width:11,points:[[-2532.5,125.3],[-2519.4,115.7],[-2245.9,-84.2],[-2046,-230.2],[-2034.4,-245.4],[-2028.8,-267.8]]},{id:1213771364,type:"secondary",name:"",width:11,points:[[-3035.2,450.3],[-3028.8,458],[-3020.6,467.7],[-3014.7,489.3]]},{id:1213771365,type:"secondary",name:"",width:11,points:[[-3026.4,525.2],[-3042.8,538.5],[-3056.5,542.2]]},{id:1213771366,type:"secondary",name:"Junction 27",width:11,points:[[-2547.1,1166.4],[-2540.3,1166.5],[-2534.6,1167.6],[-2530.9,1169],[-2526.4,1171.4],[-2521.9,1174.7],[-2514.8,1183.7],[-2513.2,1187.1],[-2512,1190.7]]},{id:1213771367,type:"tertiary",name:"",width:9,points:[[-1982.3,784.6],[-1976.5,792.5]]},{id:1213771370,type:"tertiary",name:"",width:9,points:[[-1385.8,1648.2],[-1383,1645],[-1379.6,1642.7],[-1375.6,1641.6]]},{id:1213771371,type:"tertiary",name:"",width:9,points:[[-1360.8,1663.3],[-1363.2,1666.4],[-1366.4,1668.7]]},{id:1213771372,type:"tertiary",name:"",width:9,points:[[-1109.1,1931.7],[-1105.9,1928.3]]},{id:1213994975,type:"secondary",name:"Chandi Path",width:11,points:[[638,1882.3],[312.5,2120.3]]},{id:1213994977,type:"secondary",name:"Sukhna Path",width:11,points:[[227.6,1172.2],[522,956.6],[541.6,946.1]]},{id:1213994978,type:"secondary",name:"Sukhna Path",width:11,points:[[-405.3,1635.9],[-394.4,1628.7],[-375.1,1614.5],[-127.1,1431.8],[-120.2,1426.7]]},{id:1213994979,type:"tertiary",name:"",width:9,points:[[-120.2,1426.7],[-114.8,1433.9]]},{id:1213994980,type:"secondary",name:"Sarovar Path",width:11,points:[[-634.2,804.5],[-627.5,799.6],[-602.3,781.2],[-595.5,776.3]]},{id:1213994981,type:"secondary",name:"Sarovar Path",width:11,points:[[-910.2,1006.2],[-870.9,977.5],[-634.2,804.5]]},{id:1213994982,type:"residential",name:"Gurudwara Road",width:6.5,points:[[-628.4,812.7],[-634.2,804.5]]},{id:1213994983,type:"residential",name:"Gurudwara Road",width:6.5,points:[[-1100.4,156.6],[-1106.3,148.5]]},{id:1213994984,type:"secondary",name:"Himalaya Marg",width:11,points:[[-1106.3,148.5],[-1098.8,143.1],[-935,24.8]]},{id:1213994985,type:"secondary",name:"",width:11,points:[[-1926.8,-258.9],[-1936.1,-241.6],[-1952.5,-228.2],[-1965.9,-223.3]]},{id:1213994986,type:"secondary",name:"Jan Marg",width:11,points:[[-906.7,-1047.2],[-922.1,-1034.9],[-936.3,-1023.8],[-946.6,-1015.7],[-1376.6,-702.1],[-1392.3,-690.6],[-1414,-674.8]]},{id:1213994987,type:"residential",name:"",width:6.5,points:[[-1470.4,-633.6],[-1476.6,-642.3]]},{id:1213994988,type:"residential",name:"",width:6.5,points:[[-1704.9,-969.1],[-1701.3,-968.2],[-1698.3,-965.9],[-1696.3,-962],[-1695.8,-958.9]]},{id:1213994989,type:"residential",name:"",width:6.5,points:[[-1836,-1379.6],[-1832.3,-1368.6]]},{id:1213994990,type:"secondary",name:"Udyan Path",width:11,points:[[-1401.8,-1736.3],[-1411.3,-1732.5],[-1730.2,-1500.8],[-1829.5,-1428.6]]},{id:1213994991,type:"secondary",name:"",width:11,points:[[-1408.6,-1745.4],[-1409,-1748.4],[-1408.9,-1750.8],[-1406.6,-1756.9],[-1403.4,-1760.3]]},{id:1213994992,type:"secondary",name:"",width:11,points:[[-1401.8,-1736.3],[-1403.4,-1737.4],[-1406.1,-1740.1],[-1408.6,-1745.4]]},{id:1213994993,type:"secondary",name:"Vidya Marg",width:11,points:[[-1811.1,-2325.5],[-1695.5,-2396.8],[-1630.7,-2436.8],[-1445.6,-2551.1],[-1407,-2570.1]]},{id:1213994994,type:"secondary",name:"",width:11,points:[[-2922.9,-1671],[-2917.7,-1672],[-2910.9,-1671.9],[-2905.1,-1670.7],[-2901.5,-1669.4],[-2896.9,-1667],[-2892.4,-1663.7]]},{id:1213996169,type:"secondary",name:"",width:11,points:[[-2892.4,-1663.7],[-2885.3,-1654.7],[-2883.7,-1651.3],[-2882.5,-1647.7]]},{id:1213996170,type:"secondary",name:"Vidya Marg",width:11,points:[[-1407,-2570.1],[-1441.1,-2544.9],[-1626.6,-2429.9],[-1806.5,-2319.1]]},{id:1213996171,type:"secondary",name:"Vigyan Path",width:11,points:[[-1806.5,-2319.1],[-1811.1,-2325.5]]},{id:1213996172,type:"secondary",name:"Udyan Path",width:11,points:[[-1863.6,-1412.1],[-1860.7,-1414.3],[-1856.7,-1417.1],[-1809.3,-1451.3]]},{id:1213996173,type:"residential",name:"",width:6.5,points:[[-1715.3,-960.3],[-1714.3,-963.5],[-1711.9,-966.8],[-1708.6,-968.7],[-1704.9,-969.1]]},{id:1213996174,type:"residential",name:"",width:6.5,points:[[-1706.4,-949.7],[-1709.1,-950.7],[-1712.7,-953.2],[-1714.6,-956.5],[-1715.3,-960.3]]},{id:1213996175,type:"secondary",name:"Jan Marg",width:11,points:[[-1420.3,-683.6],[-1399.4,-698.9],[-955.1,-1024.7],[-929.7,-1044.6],[-912.3,-1058.1]]},{id:1213996176,type:"secondary",name:"",width:11,points:[[-1981,-326.9],[-1961.1,-324.6]]},{id:1213996177,type:"secondary",name:"",width:11,points:[[-2002.3,-228.8],[-2008.8,-233],[-2023.3,-250.4],[-2028.8,-267.8]]},{id:1213996178,type:"secondary",name:"Sarovar Path",width:11,points:[[-628.4,812.7],[-882.3,997.2],[-910.2,1017.4]]},{id:1213996179,type:"secondary",name:"Sarovar Path",width:11,points:[[-596.2,789.3],[-621.6,807.8],[-628.4,812.7]]},{id:1213996180,type:"tertiary",name:"",width:9,points:[[-596.2,789.3],[-602.3,781.2]]},{id:1213996181,type:"secondary",name:"Sukhna Path",width:11,points:[[225.8,1185.3],[207.2,1199],[-114.8,1433.9],[-118,1436.3],[-121.8,1439.1]]},{id:1213996182,type:"secondary",name:"Sukhna Path",width:11,points:[[541.6,946.1],[526.7,961.8],[233.2,1179.7],[225.8,1185.3]]},{id:1213999488,type:"secondary",name:"Junction 27",width:11,points:[[-2512,1190.7],[-2511.1,1196.7],[-2510.7,1199.7],[-2511.5,1206.6],[-2513.6,1213.1]]},{id:1213999489,type:"secondary",name:"Junction 27",width:11,points:[[-2575.1,1187.5],[-2572.7,1182.5],[-2569.8,1178.8],[-2567.8,1176.2],[-2560.3,1170.4],[-2552.3,1167.3],[-2547.1,1166.4]]},{id:1213999490,type:"secondary",name:"",width:11,points:[[-3071.3,439.7],[-3051.4,441.9],[-3035.2,450.3]]},{id:1213999497,type:"secondary",name:"",width:11,points:[[-3283.6,-2195.6],[-3282.1,-2199.5],[-3279.4,-2202.7],[-3275.9,-2204.9],[-3271.8,-2205.9],[-3267.7,-2205.6]]},{id:1213999498,type:"secondary",name:"",width:11,points:[[-3271.5,-2179.3],[-3276,-2180.4],[-3279.8,-2182.9],[-3282.6,-2186.6],[-3283.9,-2191],[-3283.6,-2195.6]]},{id:1213999499,type:"secondary",name:"",width:11,points:[[-3259.7,-2185.2],[-3262.8,-2181.9],[-3266.9,-2179.8],[-3271.5,-2179.3]]},{id:1213999500,type:"secondary",name:"",width:11,points:[[-2454.5,-941],[-2459.6,-939.7],[-2467.8,-939.3],[-2473.5,-940.3],[-2476.5,-941.2],[-2478.4,-941.9],[-2482.4,-944],[-2485,-945.7],[-2486.4,-946.8],[-2495.6,-958.8],[-2496.9,-962],[-2497.8,-965.4],[-2498.5,-970.1],[-2496.3,-984.6],[-2493.9,-989.5],[-2491.2,-993.4]]},{id:1213999501,type:"secondary",name:"",width:11,points:[[-2017.8,-307.3],[-2001,-321.1],[-1981,-326.9]]},{id:1213999502,type:"secondary",name:"",width:11,points:[[-1003.6,1040],[-1000.9,1036.1],[-998.8,1033.7],[-991.2,1027.9],[-983.3,1024.7]]},{id:1213999503,type:"secondary",name:"",width:11,points:[[-455.5,1716.8],[-466.2,1720.6],[-474.3,1721],[-480.1,1720.1],[-483.1,1719.1],[-485,1718.4],[-489,1716.4],[-491.6,1714.6],[-493,1713.5],[-502.2,1701.6],[-503.5,1698.3],[-504.4,1695]]},{id:1214001322,type:"secondary",name:"",width:11,points:[[-441.4,1701.4],[-444.9,1707.4],[-447.9,1710.9],[-455.5,1716.8]]},{id:1214001323,type:"secondary",name:"",width:11,points:[[-502.9,1675.7],[-500.5,1670.8],[-497.8,1666.9],[-495.7,1664.5],[-488.1,1658.7],[-480.2,1655.5]]},{id:1214001324,type:"secondary",name:"",width:11,points:[[-948,1076.6],[-951,1080.1],[-958.6,1086],[-963.3,1087.7]]},{id:1214001325,type:"secondary",name:"Madhya Marg",width:11,points:[[-1466.2,408.8],[-1460.1,417],[-1449.9,430.8],[-1422.7,467.8]]},{id:1214001326,type:"secondary",name:"Himalaya Marg",width:11,points:[[-1466.2,408.8],[-1455.1,400.7],[-1423.2,377.4],[-1394.9,357]]},{id:1214001327,type:"secondary",name:"",width:11,points:[[-2438.3,-953],[-2441.3,-949.4],[-2448.9,-943.5],[-2454.5,-941]]},{id:1214001328,type:"secondary",name:"",width:11,points:[[-2491.2,-993.4],[-2489.1,-995.8],[-2481.5,-1001.6],[-2473.6,-1004.8]]},{id:1214001329,type:"secondary",name:"",width:11,points:[[-2887.6,-1619.2],[-2890.6,-1615.7],[-2898.2,-1609.8],[-2903.8,-1607.3]]},{id:1214001331,type:"secondary",name:"Junction 27",width:11,points:[[-2513.6,1213.1],[-2517.1,1219.1],[-2520,1222.7],[-2527.6,1228.6],[-2538.4,1232.4]]},{id:1214001332,type:"secondary",name:"Junciton 28",width:11,points:[[-2082.9,1824],[-2080,1820.2],[-2078,1817.7],[-2074.4,1814.6],[-2070.4,1811.9],[-2062.5,1808.7]]},{id:1214019779,type:"secondary",name:"",width:11,points:[[-2473.6,-1004.8],[-2468.4,-1005.7],[-2461.6,-1005.6],[-2455.8,-1004.5],[-2452.2,-1003.1],[-2447.6,-1000.8]]},{id:1214982439,type:"secondary",name:"Junction 27",width:11,points:[[-2538.4,1232.4],[-2546.5,1232.9],[-2552.2,1231.9],[-2555.3,1231],[-2557.1,1230.2]]},{id:1214982440,type:"secondary",name:"Madhya Marg",width:11,points:[[-2419.8,-916.2],[-2397.4,-884.4],[-2351.8,-819.4]]},{id:1214982441,type:"secondary",name:"Udyan Path",width:11,points:[[-2291,-1094.5],[-2408.7,-1007.8]]},{id:1214989918,type:"secondary",name:"Madhya Marg",width:11,points:[[-3259.7,-2185.2],[-3238.4,-2152.6],[-3162.1,-2034],[-3143,-2006.8],[-3103.8,-1944.5],[-3100.4,-1939.2],[-3099.3,-1937.4]]},{id:1215011334,type:"secondary",name:"",width:11,points:[[-1924.5,-277.3],[-1926.8,-258.9]]},{id:1215046473,type:"secondary",name:"Sarovar Path",width:11,points:[[-2572.8,2222.9],[-2580.2,2228.2],[-2623,2259],[-2644.7,2274.6]]},{id:1215046475,type:"secondary",name:"Jan Marg",width:11,points:[[-3694.3,915.3],[-3616.7,859.1],[-3280.2,615.4],[-3275.5,612],[-3158.1,522.7]]},{id:1215055460,type:"tertiary",name:"",width:9,points:[[-2605.2,1084.4],[-2601.3,1092],[-2594.3,1105.7],[-2592.7,1110],[-2590.5,1120.1],[-2590,1125.7],[-2590.9,1128.9],[-2592.6,1131.4]]},{id:1215055461,type:"tertiary",name:"",width:9,points:[[-2735.3,908.3],[-2638.6,1039.1],[-2605.2,1084.4]]},{id:1215055462,type:"secondary",name:"Udyog Path",width:11,points:[[-2592.6,1131.4],[-2587.6,1138.1]]},{id:1215055463,type:"secondary",name:"Udyog Path",width:11,points:[[-3026.4,525.2],[-3017.6,548.1],[-3006.6,565.5],[-3003.6,570.2]]},{id:1215055464,type:"secondary",name:"Himalaya Marg",width:11,points:[[-3129.2,1621.3],[-3090.4,1593.1]]},{id:1215055465,type:"tertiary",name:"",width:9,points:[[-3084.1,1602],[-3090.4,1593.1]]},{id:1215055466,type:"tertiary",name:"",width:9,points:[[-2580.2,2228.2],[-2585,2219.6],[-2594.9,2205.4]]},{id:1215055467,type:"secondary",name:"Sarovar Path",width:11,points:[[-2657.2,2271.9],[-2650.2,2267],[-2630.7,2252.5],[-2599.5,2229.2]]},{id:1215057723,type:"secondary",name:"",width:11,points:[[-3056.5,542.2],[-3064.8,544.4],[-3082.9,542.1],[-3086.4,540.6],[-3092.7,537.9]]},{id:1215062633,type:"secondary",name:"Sukhna Path",width:11,points:[[-527.9,1732.9],[-569.7,1763.6],[-953.1,2042.4]]},{id:1215062634,type:"secondary",name:"Madhya Marg",width:11,points:[[-433.5,1740.3],[-438.2,1734.8],[-455.5,1716.8]]},{id:1215094065,type:"secondary",name:"",width:11,points:[[-504.4,1695],[-505.1,1690.3],[-502.9,1675.7]]},{id:1215103868,type:"tertiary",name:"",width:9,points:[[-312.4,-1531.6],[-309.2,-1521.2],[-310.8,-1512.8],[-319.7,-1502.4],[-335.3,-1488.5],[-356,-1477.3],[-366.1,-1475.1],[-370.7,-1477]]},{id:1215103869,type:"secondary",name:"",width:11,points:[[-559.6,-1295.2],[-563.9,-1299],[-566.5,-1304.3]]},{id:1215103870,type:"secondary",name:"",width:11,points:[[-542.1,-1297.7],[-543.7,-1296.3],[-545.2,-1295.3],[-548.9,-1293.8],[-554.3,-1293.5],[-559.6,-1295.2]]},{id:1215103871,type:"secondary",name:"",width:11,points:[[-542,-1317.7],[-541,-1316.6],[-538.7,-1312.2],[-538.1,-1305.9],[-538.8,-1303.1],[-540.3,-1300],[-542.1,-1297.7]]},{id:1215103872,type:"secondary",name:"",width:11,points:[[-891.5,-1071.6],[-886.4,-1067.5],[-884.1,-1063],[-883.6,-1060.6]]},{id:1215103873,type:"secondary",name:"",width:11,points:[[-912.3,-1058.1],[-912.2,-1060.5],[-909.9,-1066.7],[-906.7,-1070.1],[-902,-1072.5],[-896,-1073],[-891.5,-1071.6]]},{id:1215103874,type:"secondary",name:"",width:11,points:[[-906.7,-1047.2],[-909.3,-1049.9],[-911.9,-1055.2],[-912.3,-1058.1]]},{id:1215704369,type:"secondary",name:"Uttar Marg",width:11,points:[[-1042.5,-1991.7],[-1044.8,-1989.2],[-1047.6,-1987.6],[-1050.8,-1987]]},{id:1215704370,type:"secondary",name:"Uttar Marg",width:11,points:[[-1041.8,-2001.4],[-1041,-1998.3],[-1041.2,-1994.9],[-1042.5,-1991.7]]},{id:1215704371,type:"secondary",name:"Uttar Marg",width:11,points:[[-1044.5,-2004.9],[-1041.8,-2001.4]]},{id:1215704372,type:"secondary",name:"",width:11,points:[[-566.5,-1304.3],[-566.8,-1309.7],[-564.5,-1315.8],[-561.3,-1319.3]]},{id:1215711840,type:"secondary",name:"Uttar Marg",width:11,points:[[149.8,-333.7],[136.6,-351.3],[25.9,-505.5]]},{id:1215711841,type:"secondary",name:"Jan Marg",width:11,points:[[-1476.6,-642.3],[-1459.8,-654.6],[-1431.9,-675],[-1420.3,-683.6]]},{id:1215711842,type:"residential",name:"",width:6.5,points:[[-1414,-674.8],[-1420.3,-683.6]]},{id:1215713122,type:"secondary",name:"Jan Marg",width:11,points:[[-1414,-674.8],[-1425.6,-666.3],[-1454,-645.6],[-1470.4,-633.6]]},{id:1215814535,type:"secondary",name:"Chandi Path",width:11,points:[[632.2,1874.2],[649.1,1861.8]]},{id:1215814544,type:"tertiary",name:"",width:9,points:[[2263.4,1469.1],[2262,1461.8],[2262.4,1458.8],[2263,1454.5],[2266.5,1447.5],[2272.1,1442.1],[2279.2,1438.9],[2286.5,1438.2],[2293.6,1439.8],[2299.9,1443.6]]},{id:1215814545,type:"tertiary",name:"",width:9,points:[[2270.1,1478.8],[2266.1,1474.4],[2263.4,1469.1]]},{id:1215814546,type:"tertiary",name:"",width:9,points:[[2299.9,1443.6],[2304.6,1449.1],[2307.4,1455.8],[2308,1463]]},{id:1215814547,type:"tertiary",name:"",width:9,points:[[1705.9,2633.9],[1717.5,2584.7],[1727.6,2541.9],[1784,2306.6],[1838,2080.3],[1850.8,2025.6],[1864.7,1988],[1880.7,1955.6],[1907.3,1916.8],[2044.6,1739.5],[2166.2,1586],[2236,1503],[2253.2,1482.5],[2263.4,1469.1]]},{id:1215814549,type:"secondary",name:"",width:11,points:[[656.9,1856.1],[663.8,1863.4]]},{id:1215814550,type:"secondary",name:"Chandi Path",width:11,points:[[663.8,1863.4],[655.3,1869.6],[638,1882.3]]},{id:1216183848,type:"tertiary",name:"",width:9,points:[[2278.6,1483.4],[2274.1,1481.5],[2270.1,1478.8]]},{id:1216183849,type:"tertiary",name:"",width:9,points:[[2308,1463],[2306.3,1470.1],[2302.5,1476.2]]},{id:1216185442,type:"secondary",name:"Madhya Marg",width:11,points:[[-2860.6,-1568.7],[-2852.5,-1555.9],[-2769,-1432.2]]},{id:1216185443,type:"secondary",name:"Vidya Marg",width:11,points:[[-2853.8,-1670.8],[-2868.4,-1662.2],[-2882.5,-1647.7]]},{id:1216221559,type:"tertiary",name:"",width:9,points:[[-991.7,2070.5],[-997.1,2062.4]]},{id:1216221560,type:"secondary",name:"Sukhna Path",width:11,points:[[-953.1,2042.4],[-969.9,2054.6],[-980.1,2062.1],[-981.2,2062.9],[-991.7,2070.5]]},{id:1216265436,type:"secondary",name:"Sukhna Path",width:11,points:[[-991.7,2070.5],[-1020.3,2091.3]]},{id:1216265456,type:"secondary",name:"Sukhna Path",width:11,points:[[-1198.6,2209],[-1022.7,2081],[-997.1,2062.4]]},{id:1216577827,type:"tertiary",name:"",width:9,points:[[2172.4,-1380.1],[2177.5,-1372.8],[2187.4,-1360.5],[2239.1,-1297.1],[2265.4,-1258.8],[2307.6,-1198.5],[2341.6,-1138.2],[2378.5,-1068.4],[2398,-1028.7],[2417.8,-978.3],[2430.3,-947.8],[2436.6,-938.2],[2446.6,-930.8],[2453.3,-929.1],[2465.3,-928.4],[2477.5,-927.9],[2631.3,-916.3],[2689.5,-912.4],[2769.2,-893.2],[2887.3,-864.9],[2913.2,-853.9],[2930.2,-839.3],[2965.3,-809.2],[2986.6,-795.4],[3068.2,-752.1],[3152.9,-707.8],[3166,-698.6],[3174.2,-681.9],[3189.8,-656.7],[3208.2,-643.3],[3222.8,-635.4],[3254,-631.6],[3383.7,-624.5],[3414.1,-623.2],[3478.9,-620.6]]},{id:1222204968,type:"footway",name:"",width:2.2,points:[[-2644.9,1706.5],[-2636.8,1716.7],[-2632.1,1720.9],[-2623.1,1725],[-2618.8,1726.1],[-2597.3,1731.5],[-2576.6,1734.2],[-2568.7,1740.2],[-2528.1,1747.1],[-2521,1748.3],[-2463.9,1765.4]]},{id:1222204969,type:"footway",name:"",width:2.2,points:[[-2658.9,1716.9],[-2651.3,1720.3],[-2641.2,1723.3],[-2626.1,1725.5],[-2618.8,1726.1]]},{id:1222204970,type:"footway",name:"",width:2.2,points:[[-2576.6,1734.2],[-2586.8,1729.2],[-2594.7,1721.3],[-2599.5,1711.1],[-2600.7,1699.9],[-2598.1,1688.9],[-2592.1,1679.4],[-2583.2,1672.5],[-2572.5,1668.9],[-2561.2,1669],[-2550.7,1672.9],[-2546.2,1675.9],[-2539.4,1682],[-2535.5,1691.5],[-2533.8,1701.8],[-2537.5,1717.6],[-2543,1725],[-2550.1,1730.7],[-2558.5,1734.3],[-2567.6,1735.5],[-2576.6,1734.2]]},{id:1222204971,type:"footway",name:"",width:2.2,points:[[-2534,1709.9],[-2537.5,1717.6],[-2538.3,1725.2],[-2536.9,1732.7],[-2533.2,1739.5],[-2527.8,1744.8],[-2521,1748.3],[-2512.9,1749.7],[-2504.7,1748.3],[-2497.5,1744.5],[-2491.8,1738.6],[-2488.3,1731.1],[-2487.4,1722.9],[-2489.1,1714.9],[-2493.3,1707.8],[-2497.2,1704.1],[-2501.8,1701.2],[-2506.9,1699.4],[-2512.4,1698.2],[-2520.6,1699.9],[-2528.1,1703.8],[-2534,1709.9]]},{id:1222204972,type:"footway",name:"",width:2.2,points:[[-2539.4,1682],[-2536.6,1688.3],[-2531.9,1693.5],[-2526,1697],[-2519.3,1698.6],[-2512.4,1698.2],[-2505.8,1695.6],[-2500.4,1691.3],[-2496.5,1685.5],[-2494.5,1678.3],[-2494.9,1670.8],[-2497.6,1663.9],[-2502.5,1658.2],[-2508.9,1654.4],[-2516.1,1652.8],[-2523.5,1653.6],[-2530.3,1656.8],[-2535.7,1661.9],[-2539.1,1668.6],[-2540.3,1675.3],[-2539.4,1682]]},{id:1222204973,type:"footway",name:"",width:2.2,points:[[-2550.7,1672.9],[-2547.6,1672.3],[-2544.1,1670.9],[-2539.1,1668.6]]},{id:1222204974,type:"footway",name:"",width:2.2,points:[[-2493.3,1707.8],[-2495.5,1700],[-2496.5,1692.9],[-2496.5,1685.5],[-2442.7,1650.1]]},{id:1225419440,type:"footway",name:"",width:2.2,points:[[-2569.4,1248.4],[-2570.4,1241.2],[-2570.7,1239.7]]},{id:1258921781,type:"residential",name:"",width:6.5,points:[[-1172.1,304.8],[-1117.9,265.1]]},{id:1258925188,type:"residential",name:"",width:6.5,points:[[-1327.1,814.2],[-1331.3,808.9],[-1348.7,784.6],[-1397.4,716.8]]},{id:1258925189,type:"residential",name:"",width:6.5,points:[[-1348.7,784.6],[-1412.6,829.8],[-1414.4,831.1]]},{id:1258925190,type:"residential",name:"",width:6.5,points:[[-1414.4,831.1],[-1449.6,856]]},{id:1258928093,type:"residential",name:"",width:6.5,points:[[-779.2,675.4],[-784.2,668.1],[-893.9,508],[-896.7,507.4],[-922,526.7],[-925.7,529.5]]},{id:1258928446,type:"residential",name:"",width:6.5,points:[[-866.5,919.1],[-868.7,915.6],[-881.9,895],[-882.2,892.3],[-881.5,889.3],[-879.3,886.4],[-779.9,816.5],[-777.3,813.3],[-778.3,808.7],[-791.1,789.4],[-794,785]]},{id:1258941442,type:"residential",name:"",width:6.5,points:[[-1466.8,115.4],[-1458.4,127.5],[-1446.1,145.1]]},{id:1258941634,type:"residential",name:"",width:6.5,points:[[-1029.3,494.3],[-1034.2,497.3],[-1060.7,513.5],[-1087.5,531.6],[-1093.2,536.1]]},{id:1258941635,type:"residential",name:"",width:6.5,points:[[-1060.7,513.5],[-1115.5,434.9]]},{id:1258941636,type:"residential",name:"",width:6.5,points:[[-1139.3,452.7],[-1135,448.9],[-1115.5,434.9],[-1090.4,419.3],[-1085.6,416.3]]},{id:1258942456,type:"residential",name:"",width:6.5,points:[[-1081.6,374.5],[-1008.8,480.3]]},{id:1258942457,type:"residential",name:"",width:6.5,points:[[-976.9,459.2],[-1008.8,480.3],[-1029.3,494.3]]},{id:1258942985,type:"residential",name:"",width:6.5,points:[[-1260.7,367.4],[-1213.2,333.7]]},{id:1258980008,type:"residential",name:"",width:6.5,points:[[-749.9,1415.9],[-746.9,1412],[-742.9,1407.1],[-738.3,1400.3],[-735,1393.5],[-733.2,1388.2]]},{id:1258980009,type:"residential",name:"",width:6.5,points:[[-720.9,1403.3],[-723.7,1404],[-726.7,1404.7],[-730.9,1406.7],[-738.4,1410.5],[-745.8,1414.1],[-749.9,1415.9]]},{id:1258984749,type:"tertiary",name:"",width:9,points:[[-905.5,1171.6],[-940.8,1125.4],[-947.8,1117.2],[-950.7,1114.4]]},{id:1258992681,type:"residential",name:"",width:6.5,points:[[-810,1589.4],[-827.5,1564],[-834,1553.5]]},{id:1258992682,type:"residential",name:"",width:6.5,points:[[-1090.7,1926.8],[-1085.1,1924.8],[-1077.5,1922.1],[-1072.5,1919.4]]},{id:1258992683,type:"residential",name:"",width:6.5,points:[[-1072.5,1919.4],[-1079.7,1928.3],[-1083.3,1935.4]]},{id:1259019565,type:"residential",name:"",width:6.5,points:[[-1366.2,1643.3],[-1343.7,1632.6]]},{id:1259019566,type:"residential",name:"",width:6.5,points:[[-1343.7,1632.6],[-1353.3,1639.9],[-1357.9,1646.2],[-1359.5,1651.7]]},{id:1259019567,type:"residential",name:"",width:6.5,points:[[-1173.7,1509],[-1173.4,1504.8],[-1166.6,1500.4],[-1162.3,1497.5],[-1158.9,1498.3]]},{id:1259019568,type:"residential",name:"",width:6.5,points:[[-1158.9,1498.3],[-1159.1,1501.4],[-1169.4,1509.2],[-1173.7,1509]]},{id:1259019569,type:"residential",name:"",width:6.5,points:[[-1156.1,1495.2],[-1160.3,1493.4],[-1164,1486.8],[-1164.7,1485],[-1165.1,1482.9],[-1165.1,1479],[-1161.8,1471.7],[-1154.2,1461.4],[-1149.8,1460.7]]},{id:1259019570,type:"residential",name:"",width:6.5,points:[[-1149.8,1460.7],[-1149.1,1465.3],[-1154,1472.2],[-1158.8,1481.4],[-1156.7,1488.4],[-1155.4,1492.1],[-1156.1,1495.2]]},{id:1259022834,type:"residential",name:"",width:6.5,points:[[-1072.3,1737.9],[-1074.2,1738],[-1076.1,1736.1],[-1076.8,1734.2],[-1075.7,1732.6],[-1031.2,1699.9]]},{id:1259022835,type:"residential",name:"",width:6.5,points:[[-1028.2,1706.9],[-1072.3,1737.9]]},{id:1259022836,type:"residential",name:"",width:6.5,points:[[-1076.1,1736.1],[-1080.3,1735.2],[-1083.6,1732.3],[-1086.9,1726.9],[-1102.3,1705],[-1120.1,1679.7]]},{id:1259053731,type:"residential",name:"",width:6.5,points:[[-401.5,1585.7],[-435.5,1545.2]]},{id:1259056528,type:"residential",name:"",width:6.5,points:[[-480.4,1468.3],[-518.2,1421.3],[-552.4,1378.3],[-563.7,1364.3],[-574.9,1350.2]]},{id:1259084304,type:"tertiary",name:"",width:9,points:[[-121.8,1439.1],[-127.1,1431.8],[-132,1424.8],[-142.9,1409.5],[-150.3,1392.9]]},{id:1259084305,type:"tertiary",name:"",width:9,points:[[-150.3,1392.9],[-135.3,1405.6],[-125,1420.1],[-120.2,1426.7]]},{id:1259084306,type:"tertiary",name:"",width:9,points:[[-568.3,814.3],[-575.3,812.6],[-585.3,801.9],[-592.7,793.8],[-596.2,789.3]]},{id:1259084307,type:"tertiary",name:"",width:9,points:[[-595.5,776.3],[-589.4,784.4],[-569.3,809]]},{id:1259084308,type:"tertiary",name:"",width:9,points:[[-569.3,809],[-568.3,814.3]]},{id:1259084310,type:"tertiary",name:"",width:9,points:[[-568.3,814.3],[-565.7,817.6],[-542.6,847.3],[-492.4,918.5],[-467,948.9],[-463.9,953.1],[-456.9,960.5]]},{id:1260492382,type:"residential",name:"",width:6.5,points:[[-1851.8,2058.2],[-1828,2040.3],[-1807.2,2025.5],[-1788.7,2012.4],[-1768.2,1997.7],[-1752.5,1987.4]]},{id:1260514352,type:"residential",name:"",width:6.5,points:[[-3203.8,-30.9],[-3220.7,-55.4],[-3250.7,-98.4]]},{id:1260514353,type:"residential",name:"",width:6.5,points:[[-3276.9,-73.9],[-3250.7,-98.4],[-3235.6,-116.6],[-3217.7,-139.5],[-3184.5,-180.7]]},{id:1260514354,type:"residential",name:"",width:6.5,points:[[-3200.4,-26],[-3203.8,-30.9]]},{id:1260545913,type:"residential",name:"",width:6.5,points:[[-3213.5,991.3],[-3265.4,1028.6]]},{id:1260548044,type:"residential",name:"",width:6.5,points:[[-3263.2,836.1],[-3247.4,857.3],[-3240.2,866.5]]},{id:1261366816,type:"residential",name:"",width:6.5,points:[[-2058,839.9],[-2063.5,832.5],[-2087.9,799.4],[-2098.1,785.7],[-2125,749.2],[-2132.9,738.6],[-2154.2,707.7]]},{id:1261368722,type:"residential",name:"",width:6.5,points:[[-237.8,410.4],[-229.8,421.2],[-215.6,437]]},{id:1274770727,type:"residential",name:"",width:6.5,points:[[-3204.5,916.1],[-3267.9,957.6]]},{id:1274770728,type:"residential",name:"",width:6.5,points:[[-3204.5,916.1],[-3240.2,866.5]]},{id:1274770733,type:"residential",name:"",width:6.5,points:[[-1492.5,796],[-1457.8,771],[-1427.8,749.3]]},{id:1274770754,type:"residential",name:"",width:6.5,points:[[-1517.9,687.8],[-1457.8,771]]},{id:1275175937,type:"residential",name:"",width:6.5,points:[[-2413.2,1087],[-2425.8,1068.9],[-2450.4,1034.4],[-2474.1,1002.4],[-2482,991.7],[-2496.5,972],[-2559.1,888.4],[-2554.7,884.8]]},{id:1275175938,type:"residential",name:"",width:6.5,points:[[-2478.2,988.9],[-2482,991.7]]},{id:1275175939,type:"residential",name:"",width:6.5,points:[[-2470.3,999.6],[-2474.1,1002.4]]},{id:1275179465,type:"secondary",name:"Himalaya Marg",width:11,points:[[-2058,839.9],[-1988.5,789],[-1986.9,787.8]]},{id:1275179466,type:"residential",name:"",width:6.5,points:[[-2051.5,847.9],[-2058,839.9]]},{id:1275179467,type:"secondary",name:"Himalaya Marg",width:11,points:[[-1981.2,795.9],[-2044.8,843.1],[-2051.5,847.9]]},{id:1275183794,type:"tertiary",name:"",width:9,points:[[-1890.4,956.4],[-1894.6,959.4],[-1898.6,960.6],[-1902.8,960.7],[-1906.8,959.7],[-1909.2,958.6],[-1912.8,955.5],[-1915.4,951.4],[-1916.5,946.8],[-1916.3,942.5],[-1914.9,938.4],[-1912.4,934.8],[-1909,932.1],[-1905,930.4],[-1901.1,930],[-1897.1,930.5],[-1893.5,932],[-1890.5,934.3],[-1888.1,937.2],[-1886.1,942],[-1885.9,947.2],[-1887.3,952.2],[-1890.4,956.4]]},{id:1275205379,type:"cycleway",name:"",width:2.2,points:[[-1035.5,998.9],[-1074.4,948.4],[-1081.2,939.5]]},{id:1275569350,type:"tertiary",name:"",width:9,points:[[-2964.4,-597.9],[-2969.1,-604.3],[-2972.4,-608.7]]},{id:1275569351,type:"tertiary",name:"",width:9,points:[[-2964.7,-614.3],[-2961.9,-610.8],[-2956.6,-603.8]]},{id:1275652662,type:"residential",name:"",width:6.5,points:[[-2405.3,-621.3],[-2425.3,-644.5]]},{id:1275959444,type:"tertiary",name:"",width:9,points:[[-1400.9,532.7],[-1399.9,523.2],[-1398.7,512.6]]},{id:1276013954,type:"residential",name:"",width:6.5,points:[[-2257.3,1151.7],[-2252.5,1148.2],[-2020.3,978.2]]},{id:1276016483,type:"residential",name:"",width:6.5,points:[[-2251.8,1325.5],[-2314.7,1241.4]]},{id:1276016484,type:"residential",name:"",width:6.5,points:[[-2334.6,1211.4],[-2334.4,1206.9],[-2330.7,1203.4],[-2260.1,1153.6],[-2257.3,1151.7]]},{id:1276016485,type:"footway",name:"",width:2.2,points:[[-2384.5,1246.4],[-2334.6,1211.4]]},{id:1276018392,type:"residential",name:"",width:6.5,points:[[-1927,1033],[-2077.4,1140.6],[-2080.1,1142.5]]},{id:1276018838,type:"residential",name:"",width:6.5,points:[[-2189.3,1401.7],[-2184.1,1409.5],[-2142.9,1472.4],[-2141.5,1474.6]]},{id:1276021631,type:"residential",name:"",width:6.5,points:[[-2174.1,1546],[-2167.9,1542],[-2126.5,1514.7]]},{id:1276021632,type:"residential",name:"",width:6.5,points:[[-2091,1481.6],[-2093.7,1483.4],[-2114.3,1497.1]]},{id:1276021633,type:"residential",name:"",width:6.5,points:[[-2075.2,1473.6],[-2068.3,1468.5],[-2018.4,1431.1],[-2015.7,1429.1]]},{id:1276035447,type:"residential",name:"",width:6.5,points:[[-2851.7,2098.8],[-2855.7,2102.1],[-3028.6,2226.3]]},{id:1276039355,type:"residential",name:"",width:6.5,points:[[-2943.8,1727.3],[-2938.2,1735.7],[-2854.3,1852.5]]},{id:1276041579,type:"residential",name:"",width:6.5,points:[[-1831.8,860.5],[-1629.1,712.3]]},{id:1276044426,type:"residential",name:"",width:6.5,points:[[-1547.4,1850.2],[-1551.4,1852.9],[-1631.4,1910.8],[-1637.6,1914.8]]},{id:1276051272,type:"residential",name:"",width:6.5,points:[[-1050,-89.3],[-1054.9,-83.9],[-1083.1,-52.8]]},{id:1276051273,type:"residential",name:"",width:6.5,points:[[-1124.2,-10.2],[-1122.4,-12.3],[-1102.5,-34.8]]},{id:1276051274,type:"residential",name:"",width:6.5,points:[[-1103.5,7.8],[-1102,6],[-1089.1,-9.1]]},{id:1276052002,type:"residential",name:"",width:6.5,points:[[-1600.4,129.6],[-1621.8,94.4]]},{id:1276054400,type:"residential",name:"",width:6.5,points:[[-1429.9,88.9],[-1420.7,103.3],[-1391.5,149.5]]},{id:1276062667,type:"tertiary",name:"",width:9,points:[[-1032.6,2002.7],[-1018.9,2009],[-1002.6,2033],[-987.4,2055.3],[-981.2,2062.9],[-961.2,2087.4],[-938.6,2115],[-936.5,2127]]},{id:1276062668,type:"tertiary",name:"",width:9,points:[[-1059.6,1975],[-1039.8,1995]]},{id:1276062669,type:"tertiary",name:"",width:9,points:[[-1059.6,1975],[-1068.3,1973.4],[-1089.8,1952.3]]},{id:1276062670,type:"tertiary",name:"",width:9,points:[[-1083.7,1944.4],[-1061.2,1967.1],[-1059.6,1975]]},{id:1276062671,type:"tertiary",name:"",width:9,points:[[-1039.8,1995],[-1032.6,2002.7]]},{id:1276065279,type:"tertiary",name:"",width:9,points:[[-936.5,2127],[-947.6,2120.3],[-971.4,2093.3],[-991.7,2070.5]]},{id:1276094929,type:"residential",name:"",width:6.5,points:[[-2945.5,-987.6],[-2919.5,-1005.7],[-2899.6,-1019.5]]},{id:1276094930,type:"residential",name:"",width:6.5,points:[[-2894.1,-967.1],[-2919.5,-1005.7],[-2942.2,-1040.1]]},{id:1276304610,type:"tertiary",name:"",width:9,points:[[-401.2,1797.3],[-461.2,1732.5]]},{id:1276676964,type:"residential",name:"",width:6.5,points:[[-2468.9,-575.7],[-2487.2,-601.4],[-2516.5,-642.4]]},{id:1276677089,type:"residential",name:"",width:6.5,points:[[-2545.3,-519.5],[-2551.3,-527.8],[-2674.3,-696.7],[-2680.5,-705.1]]},{id:1276677331,type:"residential",name:"",width:6.5,points:[[-3047.8,-1202.1],[-3029.9,-1177.5],[-3003.7,-1141.2]]},{id:1276677655,type:"residential",name:"",width:6.5,points:[[-3029.9,-1177.5],[-3021.5,-1183.4],[-2901.1,-1267.8],[-2892,-1274.2]]},{id:1276678039,type:"residential",name:"",width:6.5,points:[[-3211.6,-1086.4],[-3208.3,-1081.7],[-3178.9,-1039.5],[-3174.5,-1033.3]]},{id:1276678040,type:"residential",name:"",width:6.5,points:[[-3235,-974.7],[-3191,-1007.5]]},{id:1276711025,type:"residential",name:"",width:6.5,points:[[-1766.4,-1785.5],[-1735.8,-1806.8],[-1702.7,-1830]]},{id:1276711026,type:"residential",name:"",width:6.5,points:[[-1622.8,-1718.8],[-1627.5,-1715.2],[-1655.2,-1693.9],[-1676.3,-1677.8],[-1804.4,-1584.1],[-1808,-1581.4]]},{id:1276711027,type:"residential",name:"",width:6.5,points:[[-1655.2,-1693.9],[-1674.6,-1719.6],[-1678,-1724.2]]},{id:1276712954,type:"residential",name:"",width:6.5,points:[[-1773.7,-1824.9],[-1778.2,-1828.8],[-1781.2,-1829.6],[-1785,-1829.3],[-1808.1,-1813.8],[-1811.1,-1811.8]]},{id:1276713444,type:"residential",name:"",width:6.5,points:[[-1803.8,-2201.2],[-1807.2,-2198.8],[-1910,-2126.4],[-1913.8,-2123.8]]},{id:1276713749,type:"residential",name:"",width:6.5,points:[[-1965.8,-2132.9],[-1956.3,-2118.1],[-1941.2,-2094.7],[-1925.9,-2071],[-1923.1,-2066.7]]},{id:1276713750,type:"residential",name:"",width:6.5,points:[[-2020.3,-2035.2],[-1941.2,-2094.7]]},{id:1276714088,type:"residential",name:"",width:6.5,points:[[-1980.6,-1977],[-1903.8,-2030.5],[-1902.2,-2032.4],[-1901.8,-2034.7],[-1912.6,-2051.3],[-1923.1,-2066.7]]},{id:1276714971,type:"residential",name:"",width:6.5,points:[[-1873.2,-2067.4],[-1766.4,-2143.6],[-1762.8,-2146.2]]},{id:1276718334,type:"residential",name:"",width:6.5,points:[[-2064.4,-1556],[-2082.6,-1580.1],[-2103.2,-1607.4],[-2103.4,-1609.1],[-2101.6,-1612.2]]},{id:1276718335,type:"residential",name:"",width:6.5,points:[[-2064,-1681.2],[-2115.5,-1644.5]]},{id:1276718336,type:"residential",name:"",width:6.5,points:[[-2150.5,-1591],[-2136,-1600.4],[-2113.3,-1615.2]]},{id:1276718337,type:"residential",name:"",width:6.5,points:[[-2021.8,-1623.1],[-2082.6,-1580.1]]},{id:1276718338,type:"residential",name:"",width:6.5,points:[[-2124,-1550.3],[-2111.7,-1559],[-2089.1,-1574.5]]},{id:1276718904,type:"residential",name:"",width:6.5,points:[[-2241,-1546.3],[-2152.2,-1420.4],[-2148.5,-1416.2]]},{id:1276719471,type:"residential",name:"",width:6.5,points:[[-1905.4,-1051],[-1901.3,-1045.3],[-1840.2,-958],[-1838.2,-955.3]]},{id:1276719777,type:"residential",name:"",width:6.5,points:[[-1838.2,-955.3],[-1820.7,-930.6]]},{id:1276721176,type:"residential",name:"",width:6.5,points:[[-1015.8,-609.2],[-1022,-608],[-1028.1,-606.9],[-1030.9,-607.4],[-1033.8,-609.4],[-1046.8,-629.5]]},{id:1276725405,type:"residential",name:"",width:6.5,points:[[-802.8,-950],[-804.4,-929.9],[-813.9,-923.5],[-889.8,-872.6]]},{id:1278084199,type:"residential",name:"",width:6.5,points:[[-746.4,-107.2],[-750.9,-112.6]]},{id:1278092615,type:"residential",name:"",width:6.5,points:[[1767.3,-2319.1],[1736.6,-2322.8]]},{id:1278092616,type:"residential",name:"",width:6.5,points:[[1771.2,-2377.7],[1744,-2383.7]]},{id:1278108932,type:"residential",name:"",width:6.5,points:[[1656.7,2159.7],[1732.5,2166.5],[1736.2,2165.9],[1740.9,2165.2],[1744.1,2160.7],[1751.8,2106.8],[1761.9,2035.4],[1767.4,2031.3],[1776.4,2030.4],[1827.2,2037.1],[1836.2,2038.3]]},{id:1278108933,type:"residential",name:"",width:6.5,points:[[1751.8,2106.8],[1808.1,2118.1],[1817.4,2120]]},{id:1278109151,type:"residential",name:"",width:6.5,points:[[1736.2,2165.9],[1733.4,2201.7],[1737.1,2206.8],[1744.9,2209.4],[1783.9,2216.8],[1794.8,2219]]},{id:1278124188,type:"tertiary",name:"",width:9,points:[[-1960.1,818.6],[-1964.8,817.2],[-1981.2,795.9]]},{id:1278124189,type:"tertiary",name:"",width:9,points:[[-1981.2,795.9],[-1986.9,787.8]]},{id:1278124190,type:"secondary",name:"Himalaya Marg",width:11,points:[[-1976.5,792.5],[-1981.2,795.9]]},{id:1278124191,type:"tertiary",name:"",width:9,points:[[-1976.5,792.5],[-1968.1,803.9],[-1960.3,814.3],[-1960.1,818.6]]},{id:1278124192,type:"secondary",name:"Himalaya Marg",width:11,points:[[-1986.9,787.8],[-1982.3,784.6]]},{id:1278386476,type:"tertiary",name:"",width:9,points:[[-3155.6,546.9],[-3167.2,544.2]]},{id:1279001837,type:"residential",name:"",width:6.5,points:[[-1647.4,-83.7],[-1646.5,-90.1],[-1647.3,-95.8],[-1654.1,-106.1],[-1658.9,-107.8],[-1664.6,-108.2],[-1671.5,-106.7],[-1674.7,-104.5],[-1677.3,-102.3]]},{id:1279007073,type:"residential",name:"",width:6.5,points:[[-1635,-211.5],[-1628.6,-202.6]]},{id:1279021340,type:"residential",name:"",width:6.5,points:[[-579.4,24.2],[-653.1,-70.8],[-655.3,-71.9],[-660.2,-72.6],[-700.6,-43.8]]},{id:1279021664,type:"residential",name:"",width:6.5,points:[[-142.5,341.3],[-143.8,338.9],[-160.7,316.7]]},{id:1279024278,type:"residential",name:"",width:6.5,points:[[-1069.4,-320.8],[-1071.6,-324.2],[-1089.3,-346.1]]},{id:1279024643,type:"residential",name:"",width:6.5,points:[[-1054.7,-421.6],[-1047.1,-426.6],[-1017.9,-446.5]]},{id:1279024988,type:"residential",name:"",width:6.5,points:[[-1049.9,-414.8],[-1044,-420.1],[-1028.6,-431.5],[-999.4,-453.2]]},{id:1279025762,type:"residential",name:"",width:6.5,points:[[-1105.7,-493.3],[-1110.8,-489.7],[-1127.1,-478.1],[-1141,-468.2]]},{id:1279025763,type:"residential",name:"",width:6.5,points:[[-1127.1,-478.1],[-1118.9,-465.9]]},{id:1279026688,type:"residential",name:"",width:6.5,points:[[-1109.4,-498.6],[-1118,-491.2],[-1143.6,-472.2]]},{id:1279026689,type:"residential",name:"",width:6.5,points:[[-1127.1,-523.5],[-1136.6,-515.8],[-1170.2,-492.5]]},{id:1279027481,type:"residential",name:"",width:6.5,points:[[-568.1,-331.4],[-559.3,-317.7],[-555.2,-311.7],[-555.2,-308.4],[-555.5,-304.9],[-549.9,-297.8]]},{id:1279027482,type:"residential",name:"",width:6.5,points:[[-555.5,-304.9],[-573.5,-292.7],[-576.3,-292.2],[-579.4,-292.5],[-581.9,-294],[-586.2,-300.5],[-593.4,-314.2]]},{id:1279030248,type:"residential",name:"",width:6.5,points:[[484.8,-1970.3],[528.9,-1975.2]]},{id:1279031940,type:"residential",name:"",width:6.5,points:[[647.2,-1784],[644.7,-1752.9]]},{id:1279032244,type:"residential",name:"",width:6.5,points:[[710.9,-1780.6],[704.9,-1732.5]]},{id:1279057985,type:"residential",name:"",width:6.5,points:[[405.5,-1677.9],[409.6,-1727.8]]},{id:1279058365,type:"residential",name:"",width:6.5,points:[[973.2,-1457.6],[928.8,-1459.2],[926.2,-1457.4],[925.7,-1413.6]]},{id:1279634317,type:"residential",name:"",width:6.5,points:[[2213.4,855.7],[2219.2,925.9]]},{id:1279634385,type:"residential",name:"",width:6.5,points:[[2295.3,805.8],[2308.3,836.1]]},{id:1279635896,type:"residential",name:"",width:6.5,points:[[2199.4,1040.9],[2259.4,1044.3]]},{id:1279636332,type:"residential",name:"",width:6.5,points:[[2356.8,1075.3],[2326,1071.8]]},{id:1281106383,type:"tertiary",name:"",width:9,points:[[-2416.2,-946.3],[-2370.2,-875.3]]},{id:1281113278,type:"tertiary",name:"",width:9,points:[[-2061.7,-438.6],[-2035.7,-400.1],[-2033.6,-393.7],[-2038.7,-374.1]]},{id:1282669876,type:"footway",name:"",width:2.2,points:[[-3100,1579.8],[-3093.7,1575.6]]},{id:1282673689,type:"footway",name:"",width:2.2,points:[[-1492.7,414],[-1479.4,404.8],[-1472.8,400.1],[-1461.2,392],[-1455.1,400.7],[-1449.3,409.1],[-1439.3,423.4],[-1449.9,430.8],[-1456.6,435.5],[-1470.8,445.4],[-1480.3,431.7],[-1486.2,423.3],[-1492.7,414]]},{id:1282673690,type:"footway",name:"",width:2.2,points:[[-1472.6,511.4],[-1474.2,497.5]]},{id:1283105631,type:"footway",name:"",width:2.2,points:[[-266.4,-1476.4],[-284.1,-1463.6],[-288.8,-1470.1]]},{id:1283105632,type:"footway",name:"",width:2.2,points:[[-252.3,-1496.9],[-285.4,-1472.6]]},{id:1283105633,type:"footway",name:"",width:2.2,points:[[-285.4,-1472.6],[-288.8,-1470.1],[-307.5,-1456.5],[-375.5,-1398.4],[-383,-1392.6],[-436.9,-1358.7],[-527.8,-1299.1],[-526.6,-1294.1]]},{id:1284450693,type:"footway",name:"",width:2.2,points:[[527.5,-676.5],[539.3,-669.5],[538.5,-633.6],[524.2,-629.8],[523.5,-593.8],[526.9,-574.1],[534.1,-563.5],[545.3,-557.1],[563.5,-555.3],[576.1,-555.9]]},{id:1284450696,type:"footway",name:"",width:2.2,points:[[503.4,-615.5],[509,-610.8]]},{id:1284450697,type:"footway",name:"",width:2.2,points:[[377.7,-510.6],[367.2,-527.8],[371.2,-532],[378.6,-539.6]]},{id:1284450707,type:"footway",name:"",width:2.2,points:[[528.4,-867.4],[529.4,-861.7],[532.5,-857.4],[536.6,-852.9],[539.2,-849.8],[540.6,-845.1],[540.6,-841],[540,-834.1],[542.1,-823.9],[551.3,-815],[558.2,-809.3],[560.6,-804.2],[563.4,-792.3],[569.4,-783.3],[544.5,-765.2],[537.1,-749.5],[535.3,-739],[534.8,-723.7],[531.9,-704.6],[529.1,-699.2]]},{id:1284450708,type:"footway",name:"",width:2.2,points:[[525.2,-869.4],[525.6,-870.8],[526.7,-871.7],[528.2,-871.8],[529.4,-871],[529.9,-869.7],[529.5,-868.3],[528.4,-867.4],[526.9,-867.3],[525.7,-868.1],[525.2,-869.4]]},{id:1284450709,type:"footway",name:"",width:2.2,points:[[514.7,-846.2],[513.3,-853.5],[509.1,-860.3],[505.6,-866.2],[504.4,-872.5],[506.3,-878.8],[511,-882.7],[516,-883],[523.2,-880.3],[526,-877.3],[526.7,-871.7]]},{id:1284450710,type:"footway",name:"",width:2.2,points:[[513.5,-844],[513.8,-845.3],[514.7,-846.2],[516,-846.3],[517.2,-845.7],[517.7,-844.5],[517.5,-843.3],[516.5,-842.4],[515.2,-842.2],[514.1,-842.8],[513.5,-844]]},{id:1284450711,type:"footway",name:"",width:2.2,points:[[378.6,-539.6],[385.4,-543.9],[395.9,-546.6],[408.9,-547.5],[414.9,-546.6],[423.3,-543.2],[434,-539.3],[439.8,-540.1],[448.2,-542.8],[457.7,-546.8],[467.7,-555.5],[472.7,-560],[482.4,-579.4],[491.8,-592.6],[509,-610.8],[511.9,-613.9],[524.2,-629.8],[527.5,-676.5],[529.1,-699.2],[523.6,-707.7],[519.1,-721.4],[516.2,-737.1],[520.5,-764.2],[523.7,-777.9],[524.6,-785.4],[524.6,-792.6],[526.4,-799.2],[527,-803.1],[526.9,-807],[522.9,-816.1],[520.7,-819.6],[518.9,-824.7],[519,-832.1],[518.3,-837],[516.5,-842.4]]},{id:1284450712,type:"footway",name:"",width:2.2,points:[[351.8,-486.4],[368.3,-489]]},{id:1284688263,type:"footway",name:"",width:2.2,points:[[403,18],[412.7,13],[424.3,9.1]]},{id:1284688265,type:"footway",name:"",width:2.2,points:[[365.4,-69.6],[370,-61.2]]},{id:1284688266,type:"footway",name:"",width:2.2,points:[[354.6,-48.8],[370,-61.2],[407.7,-67.4]]},{id:1284688267,type:"footway",name:"",width:2.2,points:[[348.1,-57.9],[365.4,-69.6],[370,-102.2],[385.4,-115.1],[398.1,-116.6]]},{id:1284688269,type:"footway",name:"",width:2.2,points:[[352.1,2.6],[388.5,52.6],[395.6,61.1],[403.8,70.4],[432.8,106.5],[443.6,116],[480.4,167.7],[500.2,193.8],[524.7,227.7],[531.4,238.2],[539.8,255.5],[556.9,283.1],[569.4,295.9],[608.9,360.3],[623.9,376.3],[628.9,382.9]]},{id:1284688270,type:"footway",name:"",width:2.2,points:[[462.9,85.4],[432.8,106.5],[439.2,122.8],[452.2,143],[486.5,187.7],[506.8,214.5],[517,224.5],[525.7,235.5],[531.4,238.2]]},{id:1284688271,type:"footway",name:"",width:2.2,points:[[561.1,219.7],[553.1,224.8],[531.4,238.2]]},{id:1284688272,type:"cycleway",name:"",width:2.2,points:[[591,1000.7],[605.4,1013.1],[626.1,1036.4],[656.3,1071.2],[696.3,1115.9],[710.7,1130.7]]},{id:1284688273,type:"footway",name:"",width:2.2,points:[[2227.3,625],[2228.2,627.5],[2230.7,629.8],[2234.6,630.7],[2239.7,630.3],[2242,628.6],[2246.2,626.8],[2249.2,626.3],[2251.8,627.1]]},{id:1284688274,type:"footway",name:"",width:2.2,points:[[2219,608.2],[2223.3,613.9]]},{id:1284688275,type:"footway",name:"",width:2.2,points:[[2231.9,623.3],[2229.8,624.6],[2227.3,625],[2224.9,624.4],[2222.9,622.9],[2221.6,620.8],[2221.2,618.3],[2221.8,615.9],[2223.3,613.9],[2225.4,612.6],[2227.8,612.2],[2230.2,612.8],[2232.2,614.3],[2233.5,616.4],[2233.9,618.9],[2233.3,621.3],[2231.9,623.3]]},{id:1284688276,type:"footway",name:"",width:2.2,points:[[2006.7,750.2],[2012.8,759.8]]},{id:1284688278,type:"footway",name:"",width:2.2,points:[[1730.7,882.7],[1733.9,894.4]]},{id:1284688280,type:"footway",name:"",width:2.2,points:[[1428.5,910.1],[1427.2,922.1]]},{id:1284688282,type:"footway",name:"",width:2.2,points:[[553.1,224.8],[557.5,236.9],[651.1,369.9],[735.3,487.1],[791.2,566.6],[855.6,646.5],[879,670.6],[960,741.8],[1025.3,787.8],[1080.2,820.8],[1126.1,845.6],[1185.7,871.2],[1296.7,906.1],[1386.8,920.8],[1427,924.4],[1473.2,928.4],[1527.1,927.5],[1629.2,919.7],[1680,909.7],[1734.9,897.8],[1792.2,878],[1851.8,854],[1927.2,817.5],[2013.9,761.6],[2045.7,742.3],[2105.9,704.6],[2134.1,686],[2149.9,674.5],[2184.6,651.4],[2222.9,622.9]]},{id:1284688283,type:"footway",name:"",width:2.2,points:[[889.7,660.7],[881.1,667.9]]},{id:1284688286,type:"pedestrian",name:"",width:4,points:[[2259.9,581.9],[2267.3,578.5],[2275,576.1]]},{id:1284688291,type:"footway",name:"",width:2.2,points:[[2154.1,321.3],[1947.2,297.1],[1823.5,272.9],[1788.6,265.2],[1765,270.4]]},{id:1284688294,type:"footway",name:"",width:2.2,points:[[833,-454.8],[843.9,-454.7]]},{id:1284688295,type:"footway",name:"",width:2.2,points:[[538.6,-496.4],[565.8,-496.7],[584.3,-493.8],[613.7,-486.9],[644.3,-480.5],[661,-471.3],[670,-455.1],[680,-443.8],[694.4,-439.7],[706.4,-444.6],[726,-456.6],[753.5,-470.1],[773.8,-472.3],[790.4,-471.8],[816.3,-458.8],[833,-454.8]]},{id:1291218535,type:"residential",name:"",width:6.5,points:[[2221.2,1504.1],[2262.4,1458.8]]},{id:1305869494,type:"residential",name:"",width:6.5,points:[[-967,2201.7],[-963.6,2198.2],[-960.6,2193.5],[-959.6,2186.8],[-962.6,2180],[-990.1,2137],[-993.8,2133.9],[-998.6,2133.4],[-1006.1,2135.8],[-1012.4,2139.7]]},{id:1305872316,type:"residential",name:"",width:6.5,points:[[-1508.2,328.8],[-1481.2,358.3]]},{id:1305872317,type:"cycleway",name:"",width:2.2,points:[[-1488.3,346.4],[-1470.4,351.1],[-1398.6,349.2],[-1356.2,318.6],[-1290.1,270.9],[-1164.9,180.6]]},{id:1305872318,type:"cycleway",name:"",width:2.2,points:[[-1498.4,343.7],[-1488.3,346.4]]},{id:1305872319,type:"residential",name:"",width:6.5,points:[[-1475.6,354],[-1467.5,347.7]]},{id:1305872320,type:"residential",name:"",width:6.5,points:[[-1481.2,358.3],[-1475.6,354]]},{id:1305890100,type:"residential",name:"",width:6.5,points:[[-1217.6,514.1],[-1215.7,512.7],[-1176,481.5],[-1142.2,455],[-1139.3,452.7]]},{id:1305890101,type:"residential",name:"",width:6.5,points:[[-1176,481.5],[-1118.2,557.1]]},{id:1305890102,type:"residential",name:"",width:6.5,points:[[-1158.5,590.6],[-1155.4,588],[-1118.2,557.1],[-1095.2,537.8],[-1093.2,536.1]]},{id:1306083717,type:"tertiary",name:"",width:9,points:[[-3304,1180],[-3295.5,1188.6],[-3272,1230.6],[-3267.9,1243.6],[-3260.8,1267.5],[-3243.4,1300.7]]},{id:1306096010,type:"residential",name:"",width:6.5,points:[[2141.6,1492.1],[2143.9,1467],[2149,1425.3]]},{id:1306096241,type:"residential",name:"",width:6.5,points:[[2111.5,1488.5],[2119.1,1427.3]]},{id:1306096242,type:"residential",name:"",width:6.5,points:[[2055,1481.8],[2057.7,1459.5],[2062.3,1415.1]]},{id:1306097775,type:"residential",name:"",width:6.5,points:[[1924.7,1465.2],[1928.1,1434.9],[1937.8,1345.1]]},{id:1306110419,type:"residential",name:"",width:6.5,points:[[-3257.5,102.2],[-3201.1,62.8]]},{id:1306148487,type:"residential",name:"",width:6.5,points:[[-1891.3,-1150],[-1883.6,-1139.3],[-1853.4,-1097.2]]},{id:1306149407,type:"residential",name:"",width:6.5,points:[[-1897,-1095.7],[-1901.8,-1092.2],[-1952.3,-1056.4]]},{id:1306150293,type:"residential",name:"",width:6.5,points:[[-1709.8,-1169.2],[-1710.2,-1173.7],[-1712.6,-1199.1]]},{id:1306892170,type:"residential",name:"",width:6.5,points:[[218.9,2002],[267.2,2071.7]]},{id:1333173665,type:"residential",name:"",width:6.5,points:[[2406.4,-812.4],[2385.5,-806.9],[2366.8,-802.2],[2353.8,-796.9],[2341.6,-786.7],[2336.4,-774.5],[2325.3,-756.6],[2322.3,-754.8],[2306.8,-753.2],[2290.4,-753.1],[2279.3,-753],[2264.7,-755.6],[2241.7,-757.2],[2222.8,-755.5],[2203.4,-752.4],[2191.1,-752.1],[2186.5,-750.9],[2183.2,-748],[2181.5,-743.1],[2181.3,-726.1],[2181.1,-716.9],[2179.3,-703.3],[2176.5,-687.8],[2171.8,-675.5],[2162.4,-656.8]]},{id:1337865916,type:"residential",name:"",width:6.5,points:[[535.8,-2163.7],[551,-2169.4],[564.3,-2173.7],[573.6,-2176.5]]},{id:1337917717,type:"residential",name:"",width:6.5,points:[[-1841.4,867.6],[-1831.8,860.5]]},{id:1337922795,type:"residential",name:"",width:6.5,points:[[-1116.2,2080.1],[-1131.5,2058.8]]},{id:1337922796,type:"residential",name:"",width:6.5,points:[[-1164.6,2011.7],[-1164.5,2008.1],[-1152.9,1999.5],[-1145,1995.9],[-1140.2,1996.3],[-1107.8,2042.1],[-1131.5,2058.8]]},{id:1337930343,type:"residential",name:"",width:6.5,points:[[-802.8,-950],[-789.1,-966.6],[-743.2,-1015.6],[-641.9,-1090.8],[-620.6,-1106.6],[-592.1,-1127]]},{id:1337930344,type:"residential",name:"",width:6.5,points:[[-1862,-158.2],[-1873.4,-175.3],[-1798.6,-230.8],[-1780.8,-244]]},{id:1351240796,type:"residential",name:"",width:6.5,points:[[1859.4,1150],[1867.1,1143.4],[1892.3,1120.8]]},{id:1396307039,type:"footway",name:"",width:2.2,points:[[-3115.2,-1873.3],[-3159.7,-1926.5],[-3259.3,-2065.7],[-3407.7,-2278.6]]},{id:1408127972,type:"footway",name:"",width:2.2,points:[[-1741.5,12.2],[-1771.3,39.6]]},{id:1425277089,type:"residential",name:"",width:6.5,points:[[2242.5,1426.1],[2233.7,1431.4],[2152.8,1420.9]]},{id:1427566388,type:"residential",name:"",width:6.5,points:[[-2320.5,1620.6],[-2354.5,1573.8]]},{id:1427566390,type:"footway",name:"",width:2.2,points:[[-2408.2,1628.8],[-2387.8,1613.4],[-2388.9,1608.3],[-2359.3,1586.8],[-2341.5,1608.8],[-2410.8,1655.3],[-2425.8,1634.9],[-2413.2,1625.6],[-2408.2,1628.8]]},{id:1447232735,type:"footway",name:"",width:2.2,points:[[-539.1,-1284.2],[-542.1,-1285.6]]},{id:1447232736,type:"footway",name:"",width:2.2,points:[[-526.6,-1294.1],[-535.3,-1287.9],[-539.1,-1284.2]]},{id:1447232737,type:"footway",name:"",width:2.2,points:[[-573.7,-1330.2],[-570.6,-1332.2],[-561.8,-1338.1]]},{id:1448399274,type:"residential",name:"",width:6.5,points:[[-1003.4,-2434.5],[-913.8,-2314.2]]},{id:1451540346,type:"tertiary",name:"",width:9,points:[[-3211.3,1359],[-3193.3,1393.4],[-3195.6,1398.5],[-3201.7,1396.8],[-3220.8,1364]]},{id:1451540347,type:"tertiary",name:"",width:9,points:[[-3226,1362.6],[-3242.7,1374.8],[-3247.9,1375.3],[-3247.3,1370.4],[-3231.4,1355]]},{id:1451540348,type:"tertiary",name:"",width:9,points:[[-3228.9,1345.8],[-3244.5,1307.7],[-3243.4,1300.7],[-3236,1303.8],[-3218.2,1342.2]]},{id:1451540349,type:"tertiary",name:"",width:9,points:[[-3214.6,1343.8],[-3194,1334.3],[-3190.2,1334.8],[-3190.7,1339],[-3209.7,1351.2]]},{id:1451541806,type:"residential",name:"",width:6.5,points:[[-1158.9,1498.3],[-1155.4,1496.2]]},{id:1535190699,type:"footway",name:"",width:2.2,points:[[883.3,820.9],[918.5,785.5],[876.4,751.8],[821.7,700.1],[786.6,700.3],[728.4,671.8],[649.4,551.2],[606.8,481.4],[566.9,437.9],[563.2,398.2],[561.1,375.4],[558.5,351.4],[556,343.2],[547.4,326.1],[537.3,312],[524.5,299.2],[481.1,303.8],[473.6,310.8],[464.8,322],[453,339.4],[452.1,343],[453.5,346.2],[457.6,349.8],[464.6,354.1],[473.4,356.8],[482.1,358.4],[488.3,362.5],[498.5,368],[509,371.5],[561.1,375.4],[569.8,375.7],[579.1,379.7],[586.5,386.1],[603.2,404.5]]},{id:1535190700,type:"footway",name:"",width:2.2,points:[[847,836.4],[852.3,831.8],[863.2,827.3],[877.7,821.3],[883.3,820.9]]},{id:1535190701,type:"footway",name:"",width:2.2,points:[[883.3,820.9],[878.3,837.5],[867.6,862.1],[862.7,859.1],[860.1,851.3],[854.9,843.7],[847,836.4]]},{id:1535190702,type:"footway",name:"",width:2.2,points:[[847,836.4],[840.9,842.6],[832.8,852.8],[830.1,856.1],[823.3,864.7],[810.3,880.8],[805.9,886.1],[799.5,889.6],[789.7,890.1],[771.2,890.4],[741.9,885.9]]},{id:1535190703,type:"footway",name:"",width:2.2,points:[[847,836.4],[839.4,834.8],[823.3,834.7],[810.7,829.7]]},{id:1535190706,type:"footway",name:"",width:2.2,points:[[512.8,740.8],[551.5,736.8],[577.2,736],[612.5,732.8],[643.8,729.7],[666.1,728.7],[685.4,730.3],[706.2,734.1],[730.1,738.9],[755.7,745.4],[778.5,751.9],[790.9,756.2],[798.3,761.6],[809,773.1],[815.2,779.7],[821.4,786.3],[828.1,785.8],[832.4,788.6],[848.3,790.4],[851.6,791.3],[855.2,793.1],[858.2,796.6],[865.8,806],[877.4,818.4],[883.3,820.9]]},{id:1535190710,type:"footway",name:"",width:2.2,points:[[810.7,829.7],[814.4,825.6],[822,815.8],[832.1,797.6],[821.4,786.3]]},{id:1535190711,type:"footway",name:"",width:2.2,points:[[810.7,829.7],[789.9,822.9],[776.3,820.5],[769.2,818.3],[758.9,813.8],[733.2,804.7],[702,796.8],[645.2,785.7],[598.8,778.7]]},{id:1535190712,type:"footway",name:"",width:2.2,points:[[506.8,815.9],[518,811.5],[526.5,810.1],[532.4,810.1],[541.6,812.5],[551.6,819.2],[562.9,825.2],[580.4,829.5],[615.8,839.4],[678.2,849.1],[742.4,858],[794.6,858.3],[830.1,856.1]]},{id:1535190713,type:"footway",name:"",width:2.2,points:[[506.8,815.9],[512.1,826.9],[523.8,853.2],[552,891],[596.8,951.2],[601.9,954],[613,957.8],[676.6,987.8],[684.7,994.4],[712,1031.2],[714.5,1036.2],[715.4,1037.9],[714.8,1042.9],[720.5,1050.7],[728.7,1055.2],[734.6,1060.4],[739.3,1066.7],[744.4,1073],[750.9,1081.7],[758.9,1086.4],[772.2,1092.3],[791.6,1096],[823.4,1103.2],[826.4,1104.3],[829,1106.8],[843.7,1112.3]]},{id:1535190715,type:"footway",name:"",width:2.2,points:[[867.6,862.1],[844.4,901.6],[826.8,932.3],[821.8,941.2],[818.5,945.7],[814.4,948],[807.2,950.4],[799.3,950.9],[793.4,950.9],[768.2,942.8],[680,905.5]]},{id:1535190716,type:"footway",name:"",width:2.2,points:[[673.6,1062.8],[673.6,1059.9],[675.1,1057.7],[684.4,1049.8],[694,1042.5],[697.2,1041.5],[702.7,1042],[706.6,1042.3],[714.5,1036.2]]},{id:1535475329,type:"footway",name:"",width:2.2,points:[[944.8,1172.3],[943.3,1167.2],[943,1150.7],[943.9,1145.9],[945.6,1140.6],[947.7,1135.5],[950.9,1130.7],[955.7,1123.6],[959.1,1118.6],[963.3,1111.9],[969.1,1100.4],[970.2,1096],[971.1,1088.9],[970.8,1085.6],[970.1,1082.3],[969.1,1078.9],[967.9,1075.7],[967.5,1064.3],[967.9,1056.1],[969.5,1048.8]]},{id:1535475330,type:"footway",name:"",width:2.2,points:[[944.8,1172.3],[969.5,1138.5],[991.7,1122.1],[1020.7,1119.6],[1044.3,1124.1],[1069.2,1129.6],[1079.5,1129.2],[1095.8,1125.1],[1098.5,1122.8],[1109.5,1113.7]]},{id:1535475331,type:"footway",name:"",width:2.2,points:[[1098.5,1122.8],[1103.1,1122],[1110.2,1121.4],[1116.5,1121.2]]},{id:1535475332,type:"footway",name:"",width:2.2,points:[[1279.7,1061.6],[1284.3,1061.9],[1300.6,1064.5],[1332.7,1064.9],[1342,1063.8],[1348.9,1065],[1359.6,1069.1],[1382.7,1079.8],[1407.6,1074.9],[1461.1,1066.7],[1463,1074.4],[1463.2,1094.2],[1466.3,1097],[1476.6,1099.2],[1495.5,1101.8]]},{id:1535475333,type:"footway",name:"",width:2.2,points:[[1495.5,1101.8],[1515.1,1091],[1538.2,1076.8],[1543.5,1073.2],[1550.3,1067.8],[1557.7,1062.2],[1563.5,1059.6],[1574.7,1056.8],[1584.4,1057.6],[1589.3,1056.9],[1602.2,1051.2],[1607.7,1049.8],[1625.6,1045.8],[1639.4,1043.8]]},{id:1535475334,type:"footway",name:"",width:2.2,points:[[1808,934.9],[1789.1,941.9],[1771.3,950.9],[1754.4,961.6],[1749.8,966.5],[1746,975],[1745.2,979],[1744.9,984],[1745.6,988.9],[1748.9,1000.4],[1751.2,1003.8],[1757.6,1009],[1765.9,1013.2],[1773.3,1014.7],[1782.7,1014],[1800.1,1007.7],[1815.9,998.7],[1836.3,983.4],[1849.2,973.7],[1852.3,971.9],[1859.1,962.4],[1860.8,960],[1863.9,962],[1876.5,971.6]]},{id:1535475335,type:"footway",name:"",width:2.2,points:[[1855.1,965],[1859.8,958.1],[1855,954.7],[1851.6,951.4],[1849.7,949.1],[1848.2,947.2],[1847.1,945.2],[1844,939.1],[1842.6,935],[1841.8,931.8],[1841.3,926.7],[1831.5,927.3],[1824.9,927.4],[1819.2,930.2],[1808,934.9],[1815.6,947.1],[1821.4,956],[1828.3,965.7],[1832.4,974.2],[1836.3,983.4]]}],buildings:[],waters:[{name:"",points:[[-249.2,-1842.4],[-232.7,-1821.6],[-221.7,-1829.5],[-190.6,-1850.5],[-220.6,-1894.8],[-241,-1879.1],[-226.3,-1858.8],[-249.2,-1842.4]]},{name:"",points:[[-339,-1807.7],[-320.9,-1821.9],[-306.2,-1801.4],[-283.1,-1818],[-266,-1796.2],[-277.6,-1787.9],[-308.1,-1766.7],[-339,-1807.7]]},{name:"",points:[[-3293.4,-2291.2],[-3277,-2301.1],[-3258.8,-2271],[-3268.4,-2265.1],[-3276.1,-2277.8],[-3282.9,-2273.7],[-3293.4,-2291.2]]},{name:"",points:[[2343.8,433.7],[2320.5,433.4],[2283.6,441.8],[2283.5,433],[2316,422.8],[2311.1,391.8],[2302.1,361],[2242.1,352.5],[2270.8,442.6],[2258.2,446.2],[2235.6,401.8],[2220.3,355.3],[2211.3,348.4],[2197.4,341.7],[2171.5,342.5],[2167.4,351.2],[2171.2,374.6],[2206.4,456.2],[2235.1,452.1],[2239.4,459.1],[2222.3,466.3],[2213.2,481],[2229.5,520.1],[2266.6,564.3],[2297.8,546.9],[2303.5,556.9],[2316.4,548.7],[2329.2,540.5],[2321.6,530.6],[2336.1,522.5],[2345.1,517.5],[2338.4,505.8],[2337.3,481.1],[2336.8,446.4],[2353.4,443.3],[2354.8,435.8],[2352.5,426.9],[2343.8,433.7]]},{name:"",points:[[-1264.7,2140.5],[-1267.1,2136.8],[-1282.9,2148.1],[-1280.7,2151.1],[-1264.7,2140.5]]},{name:"",points:[[1556.9,-1489.9],[1587.4,-1455.3],[1570.2,-1406.6],[1574.6,-1402.2],[1570.5,-1394.7],[1554.8,-1389.6],[1527.1,-1392.2],[1510.9,-1444.8],[1516.8,-1465.6],[1534.3,-1483.5],[1556.9,-1489.9]]},{name:"",points:[[218.9,1742.1],[255.1,1720.2],[278,1684.3],[267.8,1667.6],[288.3,1656.7],[305.7,1691.9],[290,1719.2],[266.4,1742.1],[228.5,1764.3],[218.9,1742.1]]},{name:"",points:[[684.9,-807.5],[703.2,-800.2],[713.6,-790.1],[703.5,-767.2],[659.9,-768.9],[664.7,-790.9],[638.6,-794.8],[616.5,-804.8],[614.2,-816.6],[626,-836.5],[632.9,-877.8],[639.6,-874.9],[645.9,-871.7],[641,-845],[631.3,-817],[640.5,-812.1],[678.2,-793.9],[684.9,-807.5]]},{name:"",points:[[719.5,-903.9],[732.1,-912.7],[738.5,-913],[741.5,-908.9],[740.8,-895.7],[729.3,-894.1],[718.1,-899.8],[719.5,-903.9]]},{name:"",points:[[718.5,-893.1],[713.6,-894.8],[705.9,-886.9],[661.3,-846.4],[691.1,-844.6],[691.8,-832.6],[698.5,-833.8],[701.3,-826.6],[694.4,-818.2],[717.5,-812.5],[723.4,-819.5],[720,-830.5],[711.1,-833.6],[704.4,-830.5],[702.6,-837.9],[707.7,-843.6],[718,-843.8],[715.2,-880.3],[722.4,-886.9],[718.5,-893.1]]},{name:"",points:[[430.5,-574.5],[431.7,-580.4],[438.8,-589.9],[439,-598.7],[441.1,-614.6],[456.1,-618],[461.5,-607.6],[471.5,-600.2],[471.4,-589.8],[467.9,-576.3],[468.8,-570.4],[466.5,-561.4],[456.1,-552.2],[443.9,-546.9],[439.3,-553.2],[439.4,-558.4],[435.1,-563.5],[430.5,-574.5]]},{name:"",points:[[468.9,-551],[467.4,-548.2],[463.8,-545.1],[462.3,-542.3],[463.8,-538.7],[467.8,-537.7],[472.7,-538.4],[476.8,-539.6],[477.6,-540.8],[477.7,-545.3],[475.8,-548.7],[474.5,-549.8],[473.1,-551.4],[468.9,-551]]},{name:"",points:[[2321.6,576.3],[2334.1,568.8],[2345.2,562],[2375.4,591.8],[2388.3,616],[2394.3,659.6],[2386.6,703.1],[2370,733.6],[2352.4,725.3],[2332.9,712.5],[2351.4,682.5],[2355.6,662.3],[2351.2,635.9],[2335,595.4],[2321.6,576.3]]},{name:"",points:[[856.1,930.2],[856.3,925.8],[857.7,920.6],[860.5,914],[864.6,907.1],[869.1,902.3],[873,899.3],[874.8,898.9],[880,900.1],[881.7,901.2],[881.9,904.3],[880.8,909.6],[881,911.8],[879.4,918.9],[876.8,925.6],[873.5,931.4],[871.3,934.3],[868.1,936.7],[864.5,938],[860.6,937.4],[856.5,933.9],[856.1,930.2]]}],landmarks:[{id:"sukhna",name:"SUKHNA LAKE",lat:30.7421,lon:76.8188,point:[1195.9,233.8]},{id:"sector1",name:"SECTOR 1",lat:30.7595,lon:76.8072,point:[86.1,-1703.2]},{id:"sector3",name:"SECTOR 3",lat:30.7531,lon:76.7876,point:[-1789.1,-990.7]},{id:"sector4",name:"SECTOR 4",lat:30.748,lon:76.7972,point:[-870.6,-423]},{id:"sector5",name:"SECTOR 5",lat:30.7414,lon:76.801,point:[-507.1,311.7]},{id:"sector8",name:"SECTOR 8",lat:30.7392,lon:76.7915,point:[-1416,556.6]},{id:"rock",name:"ROCK GARDEN",lat:30.7525,lon:76.8055,point:[-76.5,-924]},{id:"capitol",name:"CAPITOL COMPLEX",lat:30.7564,lon:76.8068,point:[47.8,-1358.1]}]};var fs=document.getElementById("gameCanvas"),t3=document.getElementById("loadingScreen"),wo=document.getElementById("loadingText"),Kd=document.getElementById("startButton"),e3=document.getElementById("hud"),i3=document.getElementById("mapCard"),Qd=document.getElementById("mobileControls"),n3=document.getElementById("locationName"),s3=document.getElementById("streetName"),r3=document.getElementById("coinCount"),us=document.getElementById("toast"),$1=document.getElementById("miniMap"),de=$1.getContext("2d"),Pi=new go({canvas:fs,antialias:!0,powerPreference:"high-performance"});Pi.setPixelRatio(Math.min(window.devicePixelRatio,1.65));Pi.setSize(window.innerWidth,window.innerHeight,!1);Pi.outputColorSpace=Ne;Pi.toneMapping=er;Pi.toneMappingExposure=1.1;Pi.shadowMap.enabled=!0;Pi.shadowMap.type=En;var ms=new Ns;ms.background=new It("#8db9d7");ms.fog=new Us("#afc7d1",32e-5);var Pn=new Fe(58,window.innerWidth/window.innerHeight,.1,6500),ur=new tr;ur.connect(document);var _e=new Ke;ms.add(_e);var a3=new Ks("#d9efff","#54613d",2.25);ms.add(a3);var ei=new js("#fff0d1",3.5);ei.position.set(-500,850,420);ei.castShadow=!0;ei.shadow.mapSize.set(2048,2048);ei.shadow.camera.left=-250;ei.shadow.camera.right=250;ei.shadow.camera.top=250;ei.shadow.camera.bottom=-250;ei.shadow.camera.near=1;ei.shadow.camera.far=1800;ei.shadow.bias=-35e-5;ms.add(ei);var oi={forward:!1,backward:!1,left:!1,right:!1,run:!1},ge={heading:Math.PI,cameraYaw:0,cameraPitch:.22,moving:!1,coins:0,started:!1,lastSafe:new I},Ye,Ft,o3,Ri,Be,ze,Yd=[],jd=[],vo=[],tl=[],Zd,Z1=0,J1=0,Rn=null;function d3(n,t){let e=111320*Math.cos(Ye.origin.lat*Math.PI/180);return new I((t-Ye.origin.lon)*e,0,(Ye.origin.lat-n)*111320)}function ae(n){let t=Math.sin(n*12.9898)*43758.5453;return t-Math.floor(t)}function Ee(n,t=.78,e=0){return new bn({color:n,roughness:t,metalness:e})}function l3(){let n=new Gt(new rn(7e3,6e3),Ee("#668d53",.98));n.rotation.x=-Math.PI/2,n.position.set(-350,-.11,0),n.receiveShadow=!0,_e.add(n);let t=new Gt(new sn(1150,96),Ee("#739b5e",1));t.rotation.x=-Math.PI/2,t.position.set(850,-.06,120),_e.add(t)}function Jd(n,t=1){let e=[],i=[];for(let r of n){let a=r.width*t;for(let o=1;o<r.points.length;o++){let[d,l]=r.points[o-1],[h,u]=r.points[o],c=h-d,m=u-l,_=Math.hypot(c,m);if(_<.4||_>500)continue;let v=-m/_*a*.5,f=c/_*a*.5,p=e.length/3;e.push(d+v,.01,l+f,d-v,.01,l-f,h-v,.01,u-f,h+v,.01,u+f),i.push(p,p+1,p+2,p,p+2,p+3)}}let s=new ye;return s.setAttribute("position",new Ht(e,3)),s.setIndex(i),s.computeVertexNormals(),s}function c3(){let n=Ye.roads.filter(s=>["primary","secondary","tertiary","residential","unclassified"].includes(s.type)),t=Ye.roads.filter(s=>["pedestrian","footway","cycleway"].includes(s.type)),e=new Gt(Jd(n),Ee("#343941",.94));e.receiveShadow=!0,e.position.y=.02,_e.add(e),Yd.push(e);let i=new Gt(Jd(t,1.3),Ee("#c9bda6",.98));i.receiveShadow=!0,i.position.y=.035,_e.add(i),Yd.push(i),h3(n.filter(s=>["primary","secondary","tertiary"].includes(s.type))),tl=Ye.roads.filter(s=>s.name)}function h3(n){let t=[],e=[];for(let r of n)for(let a=1;a<r.points.length;a++){let[o,d]=r.points[a-1],[l,h]=r.points[a],u=l-o,c=h-d,m=Math.hypot(u,c);if(m<8||m>450)continue;let _=u/m,v=c/m,f=-v*.12,p=_*.12;for(let M=4;M<m;M+=13){let A=Math.min(m,M+5),w=o+_*M,E=d+v*M,b=o+_*A,C=d+v*A,g=t.length/3;t.push(w+f,.07,E+p,w-f,.07,E-p,b-f,.07,C-p,b+f,.07,C+p),e.push(g,g+1,g+2,g,g+2,g+3)}}let i=new ye;i.setAttribute("position",new Ht(t,3)),i.setIndex(e);let s=new Gt(i,new nn({color:"#e8e4d6"}));_e.add(s)}function p3(){Be=d3(30.7427,76.825),ze={x:760,z:300,rotation:-.08};let n=new Zs({color:"#3d94a9",roughness:.19,metalness:.04,transmission:.12,transparent:!0,opacity:.94,clearcoat:.55});Ri=new Gt(new sn(1,128),n),Ri.rotation.x=-Math.PI/2,Ri.rotation.z=ze.rotation,Ri.scale.set(ze.x,ze.z,1),Ri.position.copy(Be),Ri.position.y=.08,Ri.receiveShadow=!0,_e.add(Ri);let t=new Gt(new qs(1,1.025,128),Ee("#d3c7a5",.96));t.rotation.x=-Math.PI/2,t.rotation.z=ze.rotation,t.scale.set(ze.x,ze.z,1),t.position.copy(Be),t.position.y=.11,_e.add(t)}function u3(){let n=Be.x-ze.x-28,t=new Gt(new rn(82,520),Ee("#c7b99e",.94));t.rotation.x=-Math.PI/2,t.position.set(n,.12,Be.z+15),t.receiveShadow=!0,_e.add(t);let e=new Gt(new si(1.4,.7,520),Ee("#e2d6ba",.9));e.position.set(n+41,.42,Be.z+15),e.castShadow=!0,e.receiveShadow=!0,_e.add(e);let i=Ee("#d7d2c4",.42,.18),s=new Hi(new si(.22,1.15,.22),i,34),r=new Jt;for(let d=0;d<34;d++)r.makeTranslation(n+39.5,.95,Be.z-240+d*14.5),s.setMatrixAt(d,r);s.castShadow=!0,_e.add(s);for(let d=0;d<9;d++){let l=new Ke,h=new Gt(new si(3.2,.2,.72),Ee("#704a2f",.9));h.position.y=.78,h.castShadow=!0,l.add(h);for(let u of[-1.25,1.25]){let c=new Gt(new si(.16,.72,.16),Ee("#30363b",.7,.2));c.position.set(u,.39,0),l.add(c)}l.position.set(n-24,.12,Be.z-210+d*52),l.rotation.y=Math.PI/2,_e.add(l)}let a=new Hi(new ss(.12,.18,5,9),Ee("#303943",.54,.3),12);for(let d=0;d<12;d++)r.makeTranslation(n-32,2.62,Be.z-235+d*43),a.setMatrixAt(d,r);a.castShadow=!0,_e.add(a);let o=new Gt(new sn(45,48),Ee("#b9aa8e",.96));o.rotation.x=-Math.PI/2,o.position.set(n-25,.13,Be.z+15),o.receiveShadow=!0,_e.add(o)}function Mo(n,t=0){let e=n.x-Be.x,i=n.z-Be.z,s=Math.cos(-ze.rotation),r=Math.sin(-ze.rotation),a=e*s-i*r,o=e*r+i*s;return a*a/(ze.x+t)**2+o*o/(ze.z+t)**2<1}function f3(){let n=Ye.roads.filter(o=>["residential","tertiary","secondary"].includes(o.type)),t=[],e=0;for(let o of n){if(e>=620)break;if(ae(o.id)<.48)continue;let d=Math.max(2,Math.floor(o.points.length/4));for(let l=0;l<o.points.length&&e<620;l+=d){let[h,u]=o.points[l],c=o.points[Math.min(o.points.length-1,l+1)],m=c[0]-h,_=c[1]-u,v=Math.hypot(m,_)||1,f=ae(o.id+l*7)>.5?1:-1,p=18+ae(o.id+l*13)*24,M=h+-_/v*p*f,A=u+m/v*p*f,w=new I(M,0,A);if(Mo(w,25))continue;let E=11+ae(o.id+l*3)*22,b=10+ae(o.id+l*5)*25,C=7+ae(o.id+l*11)*21;t.push({x:M,z:A,width:E,depth:b,height:C,rotation:Math.atan2(m,_),color:new It().setHSL(.07+ae(o.id+l)*.05,.18,.53+ae(l+o.id)*.18)}),e++}}let i=new si(1,1,1),s=new Hi(i,Ee("#bca98f",.91),t.length),r=new Jt,a=new Xe;t.forEach((o,d)=>{a.setFromAxisAngle(new I(0,1,0),o.rotation),r.compose(new I(o.x,o.height/2,o.z),a,new I(o.width,o.height,o.depth)),s.setMatrixAt(d,r),s.setColorAt(d,o.color)}),s.castShadow=!0,s.receiveShadow=!0,s.instanceMatrix.needsUpdate=!0,_e.add(s)}function m3(){let n=[],t=Ye.roads.filter(r=>["primary","secondary","tertiary","pedestrian","cycleway"].includes(r.type));for(let r of t){if(n.length>=430)break;if(ae(r.id)<.66)continue;let a=r.points[Math.floor(ae(r.id+9)*r.points.length)],o=r.points[Math.min(r.points.length-1,1)],d=o[0]-r.points[0][0],l=o[1]-r.points[0][1],h=Math.hypot(d,l)||1,u=ae(r.id+2)>.5?1:-1,c=a[0]+-l/h*(r.width+6)*u,m=a[1]+d/h*(r.width+6)*u,_=new I(c,0,m);Mo(_,4)||n.push({x:c,z:m,scale:.8+ae(r.id+4)*.65})}let e=new Hi(new ss(.28,.42,4,7),Ee("#68452d",1),n.length),i=new Hi(new Xs(2.4,1),Ee("#2f7042",.96),n.length),s=new Jt;n.forEach((r,a)=>{s.compose(new I(r.x,2*r.scale,r.z),new Xe,new I(r.scale,r.scale,r.scale)),e.setMatrixAt(a,s),s.compose(new I(r.x,5.1*r.scale,r.z),new Xe,new I(r.scale,r.scale,r.scale)),i.setMatrixAt(a,s)}),e.castShadow=!0,i.castShadow=!0,_e.add(e,i)}function el(n,t,e="#b87950"){let i=new Ke,s=Ee(e,.82),r=Ee(n,.76),a=Ee(t,.9),o=Ee("#181a20",.95),d=new Gt(new Sn(.38,.7,4,8),r);d.position.y=1.35,d.castShadow=!0,i.add(d);let l=new Gt(new rs(.3,16,12),s);l.position.y=2.16,l.castShadow=!0,i.add(l);let h=new Gt(new rs(.31,16,8,0,Math.PI*2,0,Math.PI*.48),o);h.position.y=2.23,i.add(h);let u=[];for(let m of[-1,1]){let _=new Ke;_.position.set(m*.5,1.62,0);let v=new Gt(new Sn(.105,.62,3,7),s);v.position.y=-.35,v.castShadow=!0,_.add(v),i.add(_);let f=new Ke;f.position.set(m*.22,.98,0);let p=new Gt(new Sn(.13,.7,3,7),a);p.position.y=-.48,p.castShadow=!0,f.add(p),i.add(f),u.push({arm:_,leg:f,side:m})}let c=new Gt(new sn(.65,20),new nn({color:"#000000",transparent:!0,opacity:.22,depthWrite:!1}));return c.rotation.x=-Math.PI/2,c.position.y=.03,i.add(c),i.userData.limbs=u,i}function il(n,t,e=1){for(let i of n.userData.limbs){let s=Math.sin(t)*.72*e*i.side;i.arm.rotation.x=s,i.leg.rotation.x=-s}}function y3(){Ft=el("#d94d37","#233554","#c48459");let n=new I(Be.x-ze.x-28,0,Be.z+145);Ft.position.copy(n),Ft.rotation.y=ge.heading,Ft.scale.setScalar(1.08),ge.lastSafe.copy(Ft.position),_e.add(Ft),o3=Ft.userData}function nl(n=1100){let t=[];for(let e of Ye.roads)for(let i=0;i<e.points.length;i+=3){let[s,r]=e.points[i];Math.hypot(s-Ft.position.x,r-Ft.position.z)<n&&t.push({x:s,z:r,id:e.id+i})}return t}function g3(){let n=nl(),t=["#2f7ebd","#e09a32","#6c4ca5","#32946b","#c54b5c","#e6c84b"];for(let e=0;e<24;e++){let i=e<10?{x:Ft.position.x+(e%2?16:-17)+(ae(e)-.5)*10,z:Ft.position.z-35-e*25}:n[Math.floor(ae(e+44)*n.length)]||{x:Ft.position.x+(ae(e)-.5)*300,z:Ft.position.z+(ae(e+2)-.5)*300},s=el(t[e%t.length],e%2?"#30394d":"#4d4037");s.scale.setScalar(.9+ae(e+6)*.15),s.position.set(i.x,0,i.z),s.rotation.y=ae(e+3)*Math.PI*2,s.userData.heading=s.rotation.y,s.userData.speed=.85+ae(e+8)*.85,s.userData.phase=ae(e+12)*10,s.userData.home=s.position.clone(),s.userData.turnTimer=2+ae(e+16)*5,_e.add(s),jd.push(s)}}function _3(){let n=nl(1450).filter((i,s)=>s%3===0),t=new Ys(.42,.13,10,22),e=new bn({color:"#ffca28",emissive:"#8a4f00",emissiveIntensity:.32,roughness:.3,metalness:.75});for(let i=0;i<42;i++){let s=i<12?{x:Ft.position.x+(i%3-1)*7,z:Ft.position.z-22-i*15}:n[Math.floor(ae(i+101)*n.length)];if(!s)continue;let r=new Gt(t,e);r.position.set(s.x,1.15,s.z),r.castShadow=!0,r.userData.phase=ae(i)*Math.PI*2,_e.add(r),vo.push(r)}}function x3(){for(let n of Ye.landmarks){if(!["sukhna","sector1","sector3","sector4","sector5","sector8","rock","capitol"].includes(n.id))continue;let t=document.createElement("canvas");t.width=512,t.height=112;let e=t.getContext("2d");e.fillStyle="rgba(13,38,34,.9)",e.roundRect(8,8,496,96,20),e.fill(),e.strokeStyle="#f2e8cb",e.lineWidth=5,e.stroke(),e.fillStyle="#ffffff",e.font="900 42px Segoe UI",e.textAlign="center",e.fillText(n.name,256,70);let i=new Gs(t);i.colorSpace=Ne;let s=new zs(new is({map:i,transparent:!0,depthTest:!1}));s.position.set(n.point[0],22,n.point[1]),s.scale.set(46,10,1),_e.add(s)}}function w3(n,t){let e=Number(oi.left)-Number(oi.right);ge.heading+=e*n*1.75;let i=Number(oi.forward)-Number(oi.backward),s=oi.run?9.4:5.1;ge.moving=i!==0,i&&(ge.lastSafe.copy(Ft.position),Ft.position.x+=Math.sin(ge.heading)*s*i*n,Ft.position.z+=Math.cos(ge.heading)*s*i*n,Mo(Ft.position,2)&&Ft.position.copy(ge.lastSafe)),Ft.rotation.y=ge.heading,il(Ft,t*(oi.run?12:8),ge.moving?1:.08)}function $d(n){let t=ge.heading+ge.cameraYaw,e=new I(Math.sin(t),0,Math.cos(t)),i=Ft.position.clone().addScaledVector(e,-6.7).add(new I(0,3.8+ge.cameraPitch*4.5,0));Pn.position.lerp(i,1-Math.exp(-n*6.5));let s=Ft.position.clone().add(new I(0,1.35,0));Pn.lookAt(s),ei.position.set(Ft.position.x-500,850,Ft.position.z+420),ei.target.position.copy(Ft.position)}function v3(n,t){for(let e of jd){e.userData.turnTimer-=n,e.userData.turnTimer<=0&&(e.userData.heading+=(ae(t+e.id)-.5)*1.7,e.userData.turnTimer=2.5+ae(t*2+e.id)*5),e.position.distanceTo(e.userData.home)>85&&(e.userData.heading=Math.atan2(e.userData.home.x-e.position.x,e.userData.home.z-e.position.z));let s=e.position.clone();e.position.x+=Math.sin(e.userData.heading)*e.userData.speed*n,e.position.z+=Math.cos(e.userData.heading)*e.userData.speed*n,Mo(e.position,1)&&(e.position.copy(s),e.userData.heading+=Math.PI*.7),e.rotation.y=e.userData.heading,il(e,t*6+e.userData.phase,.68)}}function M3(n,t){for(let e=vo.length-1;e>=0;e--){let i=vo[e];i.rotation.y+=n*2.8,i.position.y=1.18+Math.sin(t*2.2+i.userData.phase)*.16,i.position.distanceTo(Ft.position)<1.65&&(_e.remove(i),vo.splice(e,1),ge.coins++,r3.textContent=ge.coins,b3("+1 Chandigarh coin"))}}function sl(){let n=null,t=1/0;for(let s of Ye.landmarks){let r=Math.hypot(s.point[0]-Ft.position.x,s.point[1]-Ft.position.z);r<t&&(t=r,n=s)}n3.textContent=n?.name||"CHANDIGARH";let e="Exploring the City Beautiful",i=1/0;for(let s of tl)for(let r=0;r<s.points.length;r+=2){let a=s.points[r],o=Math.hypot(a[0]-Ft.position.x,a[1]-Ft.position.z);o<i&&(i=o,e=s.name)}s3.textContent=i<70?e:"Between sectors"}function S3(){let n=$1.width,t=$1.height,e=.085;de.clearRect(0,0,n,t),de.fillStyle="#0b1724",de.fillRect(0,0,n,t),de.save(),de.translate(n/2,t/2),de.strokeStyle="rgba(201,215,218,.34)",de.lineWidth=1;for(let r=0;r<Ye.roads.length;r+=3){let a=Ye.roads[r];a.points.some(o=>Math.abs(o[0]-Ft.position.x)<n/e&&Math.abs(o[1]-Ft.position.z)<t/e)&&(de.beginPath(),a.points.forEach((o,d)=>{let l=(o[0]-Ft.position.x)*e,h=(o[1]-Ft.position.z)*e;d?de.lineTo(l,h):de.moveTo(l,h)}),de.stroke())}let i=(Be.x-Ft.position.x)*e,s=(Be.z-Ft.position.z)*e;de.fillStyle="rgba(74,160,184,.72)",de.beginPath(),de.ellipse(i,s,ze.x*e,ze.z*e,ze.rotation,0,Math.PI*2),de.fill(),de.rotate(-ge.heading),de.fillStyle="#ffd34f",de.beginPath(),de.moveTo(0,-9),de.lineTo(6,7),de.lineTo(-6,7),de.closePath(),de.fill(),de.restore()}function b3(n){clearTimeout(Zd),us.textContent=n,us.classList.remove("hidden"),us.style.animation="none",us.offsetWidth,us.style.animation="",Zd=setTimeout(()=>us.classList.add("hidden"),900)}function rl(n){ur.update(n);let t=Math.min(ur.getDelta(),.035),e=ur.getElapsed();Ft&&ge.started?(w3(t,e),$d(t),v3(t,e),M3(t,e),Z1-=t,J1-=t,Z1<=0&&(sl(),Z1=.65),J1<=0&&(S3(),J1=.16)):Ft&&$d(t),Ri&&Ri.material.color.offsetHSL(0,0,Math.sin(e*.45)*12e-5),Pi.render(ms,Pn),requestAnimationFrame(rl)}async function E3(){try{wo.textContent="Loading real roads around Sukhna Lake...",Ye=qd,wo.textContent="Constructing roads, lake and sector blocks...",l3(),p3(),u3(),c3(),f3(),m3(),y3(),g3(),_3(),x3(),Pn.position.copy(Ft.position).add(new I(-7,5,-7)),Pn.lookAt(Ft.position),wo.textContent="Sukhna Lake and nearby sectors are ready.",Kd.disabled=!1}catch(n){console.error(n),wo.textContent="The 3D city could not load. Refresh to try again."}}Kd.addEventListener("click",()=>{ge.started=!0,t3.classList.add("hidden"),e3.classList.remove("hidden"),i3.classList.remove("hidden"),matchMedia("(pointer: coarse)").matches&&Qd.classList.remove("hidden"),sl(),ur.reset()});var al={ArrowUp:"forward",w:"forward",W:"forward",ArrowDown:"backward",s:"backward",S:"backward",ArrowLeft:"left",a:"left",A:"left",ArrowRight:"right",d:"right",D:"right",Shift:"run"};window.addEventListener("keydown",n=>{let t=al[n.key];t&&(n.preventDefault(),oi[t]=!0)});window.addEventListener("keyup",n=>{let t=al[n.key];t&&(n.preventDefault(),oi[t]=!1)});Qd.querySelectorAll("button").forEach(n=>{let t=n.dataset.key,e=s=>{s.preventDefault(),oi[t]=!0,n.classList.add("active")},i=s=>{s.preventDefault(),oi[t]=!1,n.classList.remove("active")};n.addEventListener("pointerdown",e),n.addEventListener("pointerup",i),n.addEventListener("pointercancel",i),n.addEventListener("pointerleave",i)});fs.addEventListener("pointerdown",n=>{Rn={x:n.clientX,y:n.clientY},fs.setPointerCapture?.(n.pointerId)});fs.addEventListener("pointermove",n=>{if(!Rn)return;let t=n.clientX-Rn.x,e=n.clientY-Rn.y;ge.cameraYaw-=t*.004,ge.cameraPitch=S1.clamp(ge.cameraPitch+e*.0025,-.08,.68),Rn={x:n.clientX,y:n.clientY}});fs.addEventListener("pointerup",()=>{Rn=null});fs.addEventListener("pointercancel",()=>{Rn=null});window.addEventListener("blur",()=>Object.keys(oi).forEach(n=>{oi[n]=!1}));window.addEventListener("resize",()=>{Pn.aspect=window.innerWidth/window.innerHeight,Pn.updateProjectionMatrix(),Pi.setSize(window.innerWidth,window.innerHeight,!1),Pi.setPixelRatio(Math.min(window.devicePixelRatio,1.65))});E3();rl();})();
+/*! Bundled license information:
+
+three/build/three.core.js:
+three/build/three.module.js:
+  (**
+   * @license
+   * Copyright 2010-2026 Three.js Authors
+   * SPDX-License-Identifier: MIT
+   *)
+*/

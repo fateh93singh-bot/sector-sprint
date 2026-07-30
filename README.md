@@ -1,32 +1,44 @@
-# Sector Sprint
+# Sector Sprint 3D
 
-An original, mobile-friendly browser endless runner set in a colourful,
-fictional Chandigarh-inspired city.
+A free-roaming third-person 3D prototype set around Sukhna Lake and nearby
+Chandigarh sectors.
 
-Run through changing sectors, collect coins, switch between three lanes, and
-jump over police nakas while a comic police character gives chase.
+The game uses a simplified offline derivative of OpenStreetMap road data,
+procedural 3D buildings and vegetation, a playable character, roaming
+pedestrians, collectible coins, a Sukhna Lake promenade and an in-game minimap.
 
 ## Play on the web
 
-No installation or build step is required. Open `docs/index.html` in a browser,
-or serve the repository with any static web server:
+Install dependencies and create the browser bundle:
 
 ```sh
+pnpm install
+pnpm build:web
 python -m http.server 8080
 ```
 
-Then open `http://localhost:8080/docs/`.
+Open `http://localhost:8080/docs/`.
 
-## Run as an Android app
+## Controls
 
-Open the `android` folder in Android Studio and press **Run**. The native app
-packages the same files from `docs`, works offline, and is locked to landscape.
-See [`android/README.md`](android/README.md) for APK instructions.
+- W or Up Arrow: walk forward
+- S or Down Arrow: walk backward
+- A/D or Left/Right Arrow: turn
+- Shift: run
+- Mouse or touch drag: look around
+- Mobile: hold the on-screen movement controls
 
-## Run as an iOS app
+## Android
 
-The `ios` folder is a Capacitor iOS project powered by the same game files in
-`docs`. On a Mac with Xcode 26 or newer:
+Open `android` in Android Studio and press **Run**, or install the debug APK from:
+
+`android/app/build/outputs/apk/debug/app-debug.apk`
+
+The Android app packages the 3D engine and map locally and works offline.
+
+## iOS
+
+On a Mac with a compatible Xcode version:
 
 ```sh
 pnpm install
@@ -34,43 +46,38 @@ pnpm sync:ios
 pnpm open:ios
 ```
 
-Choose an iPhone simulator or connected device in Xcode and press **Run**.
+Select an iPhone simulator or device and press **Run**.
 
-## Cross-platform update rule
+## Shared build workflow
 
-All gameplay, interface, and art changes belong in `docs`. Android packages that
-folder directly. After every change, run:
+The editable 3D source is `src/game-3d.js`. Run:
 
 ```sh
 pnpm sync:stores
 pnpm check:sync
 ```
 
-This copies the same version into the Xcode project and verifies that the web,
-Android, and iOS game assets are aligned.
+This bundles the Three.js game into `docs/game.js`, copies the same web assets
+into the iOS project, and verifies the shared files. Android packages `docs`
+directly.
 
-## Controls
+## Map data
 
-- Left/Right arrows or A/D: switch lanes
-- Up arrow, W, or Space: jump
-- Mobile: swipe or use the on-screen controls
+The simplified map database in `docs/data/chandigarh-map.json` is derived from
+OpenStreetMap. Map data © OpenStreetMap contributors and is available under the
+Open Database License (ODbL) 1.0. See `docs/data/README.md`.
 
-## Features in version 0.1
+## Current prototype scope
 
-- Responsive HTML5 Canvas gameplay
-- Keyboard, swipe, and touch controls
-- Increasing speed and difficulty
-- Police chase and jumpable naka barricades
-- Five changing Chandigarh-inspired areas
-- Coins, distance, and persistent best score
-- Generated sound effects with mute control
-- No external packages or copyrighted game assets
-
-## Deployment
-
-The `docs` directory is a static site and can be hosted on GitHub Pages, Cloudflare
-Pages, Netlify, Vercel, or any normal web server.
+- Third-person walking and running
+- Sukhna Lake promenade, water, railings, benches and lamps
+- Real road geometry around Sukhna Lake and Sectors 1, 3, 4, 5 and 8
+- Procedural sector buildings and trees
+- Animated NPC pedestrians
+- 3D collectible coins
+- Location HUD and local minimap
+- Offline web, Android and iOS assets
 
 ## License
 
-MIT
+Source code: MIT. Map data remains subject to ODbL 1.0.

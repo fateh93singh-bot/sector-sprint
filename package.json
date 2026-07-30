@@ -3,18 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@11.9.0",
-  "description": "A Chandigarh-inspired endless runner for web, Android, and iOS.",
+  "description": "A free-roaming 3D Chandigarh prototype for web, Android, and iOS.",
   "scripts": {
+    "build:web": "esbuild src/game-3d.js --bundle --minify --format=iife --target=es2020 --outfile=docs/game.js",
     "sync:ios": "cap sync ios",
-    "sync:stores": "cap sync ios",
+    "sync:stores": "pnpm build:web && cap sync ios",
     "check:sync": "node scripts/check-platform-sync.mjs",
     "open:ios": "cap open ios"
   },
   "dependencies": {
     "@capacitor/core": "^8.0.0",
-    "@capacitor/ios": "^8.0.0"
+    "@capacitor/ios": "^8.0.0",
+    "three": "^0.185.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.0.0"
+    "@capacitor/cli": "^8.0.0",
+    "esbuild": "^0.28.1"
   }
 }

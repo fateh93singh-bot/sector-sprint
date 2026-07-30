@@ -6,7 +6,8 @@ const sharedFiles = [
   "index.html",
   "style.css",
   "game.js",
-  "assets/sukhna-lake-runner.png"
+  "assets/sukhna-lake-runner.png",
+  "data/chandigarh-map.json"
 ];
 const sourceRoot = resolve("docs");
 const iosRoot = resolve("ios", "App", "App", "public");
