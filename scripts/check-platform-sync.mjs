@@ -2,7 +2,12 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const sharedFiles = ["index.html", "style.css", "game.js"];
+const sharedFiles = [
+  "index.html",
+  "style.css",
+  "game.js",
+  "assets/sukhna-lake-runner.png"
+];
 const sourceRoot = resolve("docs");
 const iosRoot = resolve("ios", "App", "App", "public");
 

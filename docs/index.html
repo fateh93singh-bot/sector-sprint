@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#141a30">
-  <meta name="description" content="Sector Sprint — a fast browser endless runner through a playful Chandigarh-inspired city.">
+  <meta name="description" content="Sector Sprint - a route-picking endless runner through Chandigarh.">
   <title>Sector Sprint</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -23,18 +23,36 @@
 
       <div id="hud" class="hud hidden" aria-live="polite">
         <div><span>DISTANCE</span><strong id="distance">0 m</strong></div>
-        <div class="sector-chip"><span>NOW RUNNING</span><strong id="sector">SECTOR 17</strong></div>
+        <div class="sector-chip"><span>NOW RUNNING</span><strong id="sector">SUKHNA LAKE</strong></div>
         <div><span>COINS</span><strong id="coins">0</strong></div>
       </div>
 
       <div id="startScreen" class="overlay">
         <div class="poster-badge">🏃‍♂️ 🚧 🚓</div>
-        <p class="kicker">THE CITY NEVER STOPS</p>
-        <h2>Run the sectors.<br>Dodge the nakas.</h2>
-        <p class="intro">Switch lanes, leap over police barricades and collect coins as Chandigarh changes around you.</p>
+        <p class="kicker">STARTING AT SUKHNA LAKE</p>
+        <h2>Run the city.<br>Choose your route.</h2>
+        <p class="intro">Clear the nakas, reach Chandigarh's roundabouts and decide where the chase goes next.</p>
         <button id="startButton" class="primary-button" type="button">START RUNNING</button>
         <div class="controls">
-          <span>← → move</span><span>↑ / space jump</span><span>swipe on mobile</span>
+          <span>← → move / choose</span><span>↑ / space jump</span><span>swipe on mobile</span>
+        </div>
+      </div>
+
+      <div id="routeScreen" class="route-screen hidden" aria-live="assertive">
+        <p class="kicker">ROUNDABOUT AHEAD</p>
+        <h2 id="junctionName">OLD BARRICADE CHOWK</h2>
+        <p>Pick your next Chandigarh route.</p>
+        <div class="route-options">
+          <button id="routeLeft" class="route-button" type="button">
+            <span>← LEFT</span>
+            <strong id="routeLeftName">ROCK GARDEN</strong>
+            <small id="routeLeftRoad">via Uttar Marg</small>
+          </button>
+          <button id="routeRight" class="route-button" type="button">
+            <span>RIGHT →</span>
+            <strong id="routeRightName">SECTOR 8</strong>
+            <small id="routeRightRoad">via Sarovar Path</small>
+          </button>
         </div>
       </div>
 
@@ -57,7 +75,7 @@
     </section>
 
     <footer>
-      <p>Original browser game prototype · Built for quick play on desktop and mobile</p>
+      <p>Original Chandigarh runner prototype · Web, Android and iOS share one game build</p>
     </footer>
   </main>
   <script src="game.js"></script>

@@ -121,13 +121,78 @@ canvas {
   backdrop-filter: blur(4px);
 }
 
-.overlay h2 {
+.overlay h2,
+.route-screen h2 {
   margin: 6px 0 12px;
   font-size: clamp(30px, 6vw, 66px);
   line-height: .95;
   letter-spacing: -.05em;
   text-transform: uppercase;
 }
+
+.route-screen {
+  position: absolute;
+  z-index: 6;
+  inset: auto 18px 82px;
+  width: min(720px, calc(100% - 36px));
+  margin: auto;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(10,18,32,.94), rgba(22,35,57,.9));
+  box-shadow: 0 20px 70px rgba(0,0,0,.5);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.route-screen h2 {
+  margin: 4px 0;
+  font-size: clamp(24px, 5vw, 44px);
+}
+
+.route-screen > p:not(.kicker) {
+  margin: 0 0 14px;
+  color: #cbd3e5;
+}
+
+.route-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.route-button {
+  display: grid;
+  gap: 2px;
+  min-height: 92px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 16px;
+  background: rgba(255,255,255,.09);
+  color: white;
+  cursor: pointer;
+}
+
+.route-button:hover,
+.route-button:focus-visible {
+  border-color: var(--yellow);
+  background: rgba(255,212,90,.15);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.route-button span {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .15em;
+}
+
+.route-button strong {
+  font-size: clamp(15px, 3vw, 22px);
+}
+
+.route-button small { color: #aeb8cf; }
 
 .kicker {
   margin: 0;
@@ -222,6 +287,8 @@ footer {
   .mobile-controls { display: flex; }
   .controls { display: none; }
   .overlay { padding-bottom: 60px; }
+  .route-screen { bottom: 72px; padding: 12px; }
+  .route-button { min-height: 76px; padding: 8px; }
 }
 
 @media (max-width: 480px) {
@@ -229,4 +296,26 @@ footer {
   .results { gap: 5px; }
   .results div { padding: 8px 4px; }
   footer { display: none; }
+  .route-screen { inset-inline: 8px; width: calc(100% - 16px); }
+  .route-screen > p:not(.kicker) { display: none; }
+}
+
+@media (max-height: 760px) and (orientation: landscape) {
+  body {
+    padding: 0;
+    background: #080b14;
+  }
+
+  .game-shell {
+    width: min(100vw, calc(100vh * 16 / 9));
+  }
+
+  .brand,
+  footer {
+    display: none;
+  }
+
+  .game-frame {
+    border-radius: 0;
+  }
 }
